@@ -16,6 +16,7 @@ function parse(spec) {
   const opts = {}, flags = new Set();
   rest.forEach((r) => {
     const i = r.indexOf("=");
+    if (i < 0 && /^\d+(\.\d+)?:/.test(r)) opts[r] = ""; // a data point with no label (e.g. an unlabeled IR peak "730:0.8:25")
     if (i < 0) flags.add(r); else opts[r.slice(0, i).trim()] = r.slice(i + 1).trim();
   });
   return { type, opts, flags };

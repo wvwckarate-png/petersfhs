@@ -66,6 +66,11 @@ The College Board publishes a free Course and Exam Description for each AP subje
 - [x] C1. Saved answers on the 5 questions whose answer keys were corrected (APUSH 8-2; AP Lit Unit 9 4-11, 1-12 and 5-10; AP Lang Unit 9 1-3) are cleared on each student's next visit so they count correctly (v8.7.5)
 - [ ] C2. Test the draggable home-page cards with a real finger on a phone or tablet
 
+## E. College Hub
+
+- [x] E1. Organic Chemistry 1 rebuilt as a primary learning resource around WVU CHEM 233 (McMurry 9e, exam blocks from the most recent public syllabus) with Klein's OCSL as the skills companion: tutor-voice rewrite of every unit, new "On the Exam", "Make It Stick" and "Know These Cold" boxes, a WVU/McMurry column in each companion box, a Game Plan section, an exam-prep capstone per unit, and a new Unit 13 NMR Spectroscopy (WVU teaches it in 233). 54 → 160 sections, 414 → 968 questions, 618 → 1,169 flashcards, 517 worked examples; every unit independently checked. McMurry's values used throughout (NH₃ pKa 36, π bond 350 kJ/mol). Two flawed Unit 10 questions (10-28, 10-30) rewritten and their saved answers cleared (v8.9.0)
+- [ ] E2. Organic Chemistry 2 (CHEM 234) the same way, if wanted
+
 ## D. Ideas
 
 - [ ] D1. A parent view of each child's progress
@@ -78,6 +83,7 @@ The College Board publishes a free Course and Exam Description for each AP subje
 
 | Version | What |
 |---|---|
+| v8.9.0 | Organic Chemistry 1 rebuilt around WVU CHEM 233 and McMurry: 13 units (new NMR unit), 160 sections, 968 questions, 1,169 flashcards, tutor voice with exam, memory and must-know boxes; wide College tables scroll on phones; unlabeled spectrum peaks now draw |
 | v8.8.0 | Physics 1 gaps: 5 new sections (incl. Circular Motion and Gravitation), 38 study-guide additions, 158 MCQs (Physics 1 now 678), 12 new FRQs, 49 figures; 4-25/4-55, lever-arm and PE wording fixes |
 | v8.7.0 | Recipes section: 73 recipes with printable 4x6 cards, favorites synced to each profile, home-page card |
 | v8.6.3 | Exam and FRQ audit for the four sciences: 856 exam explanations rewritten; about 125 unit-FRQ fixes; 21 FRQ-exam fixes; 3 figure-description fixes; no answer keys changed |

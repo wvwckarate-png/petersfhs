@@ -12,6 +12,7 @@ import unit09 from "./unit09";
 import unit10 from "./unit10";
 import unit11 from "./unit11";
 import unit12 from "./unit12";
+import unit13 from "./unit13";
 
 export const ORGO1_CONTENT = buildCourseContent("Organic Chemistry 1", [
   unit01,
@@ -26,4 +27,5 @@ export const ORGO1_CONTENT = buildCourseContent("Organic Chemistry 1", [
   unit10,
   unit11,
   unit12,
+  unit13,
 ], STRUCTS);

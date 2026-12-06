@@ -78,12 +78,16 @@ function renderBlock(b) {
   if (b.table) {
     const head = b.table.headers.map((h) => `<th>${h}</th>`).join("");
     const rows = b.table.rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("\n      ");
-    return `  <table class="wp-table">\n    <thead><tr>${head}</tr></thead>\n    <tbody>\n      ${rows}\n    </tbody>\n  </table>`;
+    const cols = b.table.headers.length;
+    return `  <div class="tbl-scroll"><table class="wp-table" data-cols="${Math.min(cols, 6)}">\n    <thead><tr>${head}</tr></thead>\n    <tbody>\n      ${rows}\n    </tbody>\n  </table></div>`;
   }
   if (b.key) return `  <div class="key-idea">\n    <span class="tag-label idea">Key Idea</span>\n    <p>${b.key}</p>\n  </div>`;
   if (b.trap) return `  <div class="trap">\n    <span class="tag-label trap">Watch Out For This</span>\n    <p>${b.trap}</p>\n  </div>`;
   if (b.skill) return `  <div class="skillbox">\n    <span class="tag-label skill">${b.skill.label}</span>\n    <p>${b.skill.text}</p>\n  </div>`;
   if (b.worked) return `  <div class="worked">\n    <span class="tag-label example">${b.worked.label || "Worked Example"}</span>\n    <p>${b.worked.q}</p>\n    <details class="solution"><summary>Show the reasoning</summary>\n      <div class="sol-content">${b.worked.a}</div>\n    </details>\n  </div>`;
+  if (b.exam) return `  <div class="exam-box">\n    <span class="exam-label">${b.examLabel || "On the Exam"}</span>\n    <p>${b.exam}</p>\n  </div>`;
+  if (b.stick) return `  <div class="stick-box">\n    <span class="stick-label">${b.stickLabel || "Make It Stick"}</span>\n    <p>${b.stick}</p>\n  </div>`;
+  if (b.know) return `  <div class="know-box">\n    <span class="know-label">${b.knowLabel || "Know These Cold"}</span>\n    <ul>\n${b.know.map((r) => `      <li>${r}</li>`).join("\n")}\n    </ul>\n  </div>`;
   if (b.recap) return `  <div class="recap">\n    <span class="tag-label recap">Before You Move On</span>\n    <ul>\n${b.recap.map((r) => `      <li>${r}</li>`).join("\n")}\n    </ul>\n  </div>`;
   return "";
 }
@@ -92,7 +96,7 @@ function renderBlock(b) {
 export function buildStudyHtml(courseLabel, unit, qCount) {
   const toc = unit.sections.map((s) => `    <li><a href="#${s.id}">${s.num} ${esc(s.title)}</a></li>`).join("\n");
   const sections = unit.sections.map((s) => {
-    return `  <h2 id="${s.id}"><span class="num">${s.num}</span>${esc(s.title)}</h2>\n${s.blocks.map(renderBlock).join("\n\n")}`;
+    return `  <h2 id="${s.id}"${s.added ? ` data-added="${s.added}"` : ""}><span class="num">${s.num}</span>${esc(s.title)}</h2>\n${s.blocks.map(renderBlock).join("\n\n")}`;
   }).join("\n\n");
   const practice = unit.practice.map((p, i) => `  <div class="practice-item"><span class="qnum-badge">${i + 1}</span><span>${p[0]}</span></div>`).join("\n");
   const answers = unit.practice.map((p, i) => `        <p><strong>${i + 1}.</strong> ${p[1]}</p>`).join("\n");
@@ -113,6 +117,7 @@ ${unit.companion ? `<div class="companion">
   <div class="companion-grid">
     <div><span class="companion-src">Organic Chemistry as a Second Language</span><span class="companion-ref">${unit.companion.ocsl}</span></div>
     <div><span class="companion-src">Khan Academy</span><span class="companion-ref">${unit.companion.khan}</span></div>
+    ${unit.companion.wvu ? `<div><span class="companion-src">WVU CHEM 233 · McMurry, Organic Chemistry 9e</span><span class="companion-ref">${unit.companion.wvu}</span></div>` : ""}
   </div>
   ${unit.companion.note ? `<p class="companion-note">${unit.companion.note}</p>` : ""}
 </div>

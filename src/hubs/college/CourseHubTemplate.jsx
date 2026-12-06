@@ -15,6 +15,7 @@ import { storage } from "../../lib/storage";
 import StructText, { WordParts } from "./StructText";
 import { FIGS } from "./figures";
 import { getEngineCSS } from "../shared/engineStyles";
+import { dropOutdatedAnswers } from "../../lib/answerFixes";
 import { useSectionProgress } from "../shared/useSectionProgress";
 import { useMcqPosition } from "../shared/useMcqPosition";
 import QuestionScrubber from "../shared/QuestionScrubber";
@@ -82,10 +83,25 @@ const EXTRA_CSS = `
   .companion-src{display:block; font-size:12.5px; color:#767F73; font-weight:700;}
   .companion-ref{display:block; font-size:15px; color:#002855; font-weight:700; line-height:1.4;}
   .companion-note{margin:12px 0 0; font-size:14.5px; color:#2E332E;}
+  .exam-box, .stick-box, .know-box{position:relative; border-radius:16px; padding:16px 20px 14px; margin:24px 0; box-shadow:0 6px 16px rgba(0,40,85,0.08);}
+  .exam-box{background:#F3F6FB; border:2px solid #002855;}
+  .stick-box{background:#FFF8E1; border:2px dashed #EAAA00;}
+  .know-box{background:#fff; border:1px solid var(--border); border-left:6px solid #002855;}
+  .exam-label, .stick-label, .know-label{display:inline-block; font-family:'Nunito',sans-serif; font-weight:800; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; border-radius:100px; padding:4px 12px; margin-bottom:10px;}
+  .exam-label{background:#002855; color:#EAAA00;}
+  .exam-label::before{content:"\\1F3AF  ";}
+  .stick-label{background:#EAAA00; color:#002855;}
+  .stick-label::before{content:"\\1F9E0  ";}
+  .know-label{background:#E8EEF6; color:#002855;}
+  .exam-box p, .stick-box p{margin:0 0 8px; font-size:15.5px; line-height:1.6;}
+  .know-box ul{margin:0; padding-left:20px;} .know-box li{margin:4px 0; font-size:15px;}
   .wp-table{width:100%; border-collapse:separate; border-spacing:0; margin:20px 0; font-size:14.5px; border-radius:16px; overflow:hidden; box-shadow:var(--shadow);}
   .wp-table th{background:#002855; color:#fff; text-align:left; padding:10px 14px; font-family:'Nunito',sans-serif; font-weight:700; font-size:12px; letter-spacing:0.03em;}
   .wp-table td{padding:9px 14px; background:#fff; border-bottom:1px solid var(--border); vertical-align:top;}
   .wp-table tr:last-child td{border-bottom:none;}
+  .tbl-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:20px 0; border-radius:16px; box-shadow:var(--shadow);}
+  .tbl-scroll .wp-table{margin:0; box-shadow:none;}
+  .tbl-scroll .wp-table[data-cols="4"]{min-width:500px;} .tbl-scroll .wp-table[data-cols="5"]{min-width:600px;} .tbl-scroll .wp-table[data-cols="6"]{min-width:700px;}
   .wp-table td:first-child{font-family:'IBM Plex Mono',monospace; font-weight:600; color:#002855; white-space:nowrap;}
   .wp-table td em{color:#8A6500; font-style:normal; font-weight:700;}
   @media (max-width:520px){ .wp-table{font-size:13.5px;} .wp-table th, .wp-table td{padding:8px 10px;} .wp-table td:first-child{white-space:normal;} }
@@ -200,7 +216,11 @@ export default function CourseHubTemplate({ course, content }) {
     (async () => {
       try {
         const r = await storage.get(MCQ_STORAGE_KEY, false);
-        if (r && r.value) setAnswered(JSON.parse(r.value));
+        if (r && r.value) {
+          const { next, changed } = dropOutdatedAnswers(JSON.parse(r.value), MCQ_STORAGE_KEY);
+          setAnswered(next);
+          if (changed) storage.set(MCQ_STORAGE_KEY, JSON.stringify(next), false).catch(() => {});
+        }
       } catch { /* storage unavailable or unreadable — ignore */ }
       try {
         const r = await storage.get(CARD_STORAGE_KEY, false);

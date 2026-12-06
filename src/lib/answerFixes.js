@@ -8,20 +8,25 @@
 export const KEY_FIX_CUTOFF = 1795601865 * 1000;
 
 // storage key of each hub's practice progress -> the corrected questions in that hub
+// (a plain list uses KEY_FIX_CUTOFF; { ids, cutoff } sets its own cutoff in ms)
 export const CORRECTED_QUESTIONS = {
   "ushistory-hub-mcq-progress-v1": ["8-2"],
   "englit-hub-mcq-progress-v1": ["u9-4-11", "u9-1-12", "u9-5-10"],
   "englang-hub-mcq-progress-v1": ["u9-1-3"],
+  // Organic Chemistry 1 Unit 10: Q30 targeted 1-pentyne but its key makes 1-butyne; Q28 drew its own answer in the stem (both rewritten)
+  "college-organic-chemistry-1-mcq-progress-v1": { ids: ["10-28", "10-30"], cutoff: Date.UTC(2026, 11, 6, 12) },
 };
 
 /** @returns {{ next: object, changed: boolean }} the answers with outdated ones for the corrected questions removed */
 export function dropOutdatedAnswers(answers, storageKey) {
-  const ids = CORRECTED_QUESTIONS[storageKey] || [];
+  const entry = CORRECTED_QUESTIONS[storageKey] || [];
+  const ids = Array.isArray(entry) ? entry : entry.ids;
+  const cutoff = Array.isArray(entry) ? KEY_FIX_CUTOFF : entry.cutoff;
   if (!answers || typeof answers !== "object" || !ids.length) return { next: answers, changed: false };
   let next = answers, changed = false;
   for (const id of ids) {
     const a = answers[id];
-    if (a && !(a.ts > KEY_FIX_CUTOFF)) { // no timestamp (older saves) counts as old
+    if (a && !(a.ts > cutoff)) { // no timestamp (older saves) counts as old
       if (next === answers) next = { ...answers };
       delete next[id];
       changed = true;
