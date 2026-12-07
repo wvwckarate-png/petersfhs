@@ -257,6 +257,21 @@ function ms({ opts }) {
 // nmr; 1.25:t:3H; 2.05:s:3H; 4.12:q:2H      (shift : multiplicity s|d|t|q|quint|sext|sept|m|br : integration)
 // Splitting is exaggerated (0.09 ppm per line) so the pattern is visible at this size.
 const PASCAL = { s: [1], d: [1, 1], t: [1, 2, 1], q: [1, 3, 3, 1], quint: [1, 4, 6, 4, 1], sext: [1, 5, 10, 10, 5, 1], sept: [1, 6, 15, 20, 15, 6, 1], m: [1, 2, 3, 4, 3, 2, 1], br: [1] };
+
+// Stagger labels that would collide: returns a row index (0 or 1, 2...) per x position, given an approximate label width.
+function stagger(xs, widths) {
+  const order = xs.map((x, i) => i).sort((a, b) => xs[a] - xs[b]);
+  const rows = new Array(xs.length).fill(0), lastEnd = [];
+  order.forEach((i) => {
+    const left = xs[i] - widths[i] / 2;
+    let r = 0;
+    while (lastEnd[r] !== undefined && left < lastEnd[r] + 3) r++;
+    rows[i] = r; lastEnd[r] = xs[i] + widths[i] / 2;
+  });
+  return rows;
+}
+const tw = (t, size) => String(t).replace(/<[^>]+>/g, "").length * size * 0.58;
+
 function nmr({ opts: o, flags }) {
   const opts = { ...o, ...Object.fromEntries([...flags].map((k) => [k, ""])) };
   const W = 440, H = 200, x0 = 20, x1 = W - 14, yBase = 140, yTop = 34;
@@ -279,11 +294,16 @@ function nmr({ opts: o, flags }) {
         out += line(px(d), yBase, px(d), yBase - hh(h), 2, "").replace(INK, "#1d4e89");
       });
     }
-    const labelY = yTop - 8;
-    out += text(px(s.d), yBase + 32 + 0, s.n, { size: 11, fill: "#8a1c1c" });
-    if (s.label) out += text(px(s.d), labelY, s.label, { size: 10, fill: "#333" });
   });
-  return wrap(W, H + 10, out, opts.label || "1H NMR spectrum");
+  const xs = sig.map((s) => px(s.d));
+  const nRow = stagger(xs, sig.map((s) => tw(s.n || "", 11)));
+  const lRow = stagger(xs, sig.map((s) => (s.label ? tw(s.label, 10) : 0)));
+  sig.forEach((s, i) => {
+    out += text(xs[i], yBase + 32 + nRow[i] * 13, s.n, { size: 11, fill: "#8a1c1c" });
+    if (s.label) out += text(xs[i], yTop - 8 + lRow[i] * 12, s.label, { size: 10, fill: "#333" });
+  });
+  const extra = Math.max(0, ...nRow) * 13;
+  return wrap(W, H + 10 + extra, out, opts.label || "1H NMR spectrum");
 }
 
 // ---------- 13C NMR spectrum ----------
@@ -295,10 +315,20 @@ function cnmr({ opts: o, flags }) {
   let out = line(x0, yBase, x1, yBase, 1.4);
   for (let t = 0; t <= 200; t += 20) out += line(px(t), yBase, px(t), yBase + 5, 1.2) + text(px(t), yBase + 18, String(t), { size: 10 });
   out += text((x0 + x1) / 2, H - 4, "Chemical shift δ (ppm)", { size: 11 });
-  Object.entries(opts).filter(([k]) => /^\d+(\.\d+)?$/.test(k)).forEach(([k, v]) => {
-    out += line(px(+k), yBase, px(+k), yTop + 16, 2).replace(INK, "#1d4e89");
-    out += text(px(+k), yTop + 8, k, { size: 10, fill: "#333" });
-    if (v) out += text(px(+k), yTop - 4, v, { size: 10, fill: "#8a1c1c" });
+  const raw = Object.entries(opts).filter(([k]) => /^\d+(\.\d+)?$/.test(k)).sort((a, b) => +b[0] - +a[0]);
+  // peaks closer than ~3 px share one label ("129.8, 129.7")
+  const groups = [];
+  raw.forEach(([k, v]) => { const g = groups[groups.length - 1];
+    if (g && Math.abs(px(+k) - px(+g.ks[g.ks.length - 1])) < 3) { g.ks.push(k); if (v && !g.vs.includes(v)) g.vs.push(v); }
+    else groups.push({ ks: [k], vs: v ? [v] : [] }); });
+  groups.forEach((g) => { g.x = g.ks.reduce((a, k) => a + px(+k), 0) / g.ks.length; g.k = g.ks.join(", "); g.v = g.vs.join(", "); });
+  const rows = stagger(groups.map((g) => g.x), groups.map((g) => Math.max(tw(g.k, 10), tw(g.v, 10))));
+  raw.forEach(([k]) => { const g = groups.find((gg) => gg.ks.includes(k)); const r = rows[groups.indexOf(g)];
+    out += line(px(+k), yBase, px(+k), yTop + 16 + r * 24, 2).replace(INK, "#1d4e89"); });
+  groups.forEach((g, i) => {
+    const dy = rows[i] * 24;
+    out += text(g.x, yTop + 8 + dy, g.k, { size: 10, fill: "#333" }).replace("<text", `<text paint-order="stroke" stroke="#fff" stroke-width="3"`);
+    if (g.v) out += text(g.x, yTop - 4 + dy, g.v, { size: 10, fill: "#8a1c1c" }).replace("<text", `<text paint-order="stroke" stroke="#fff" stroke-width="3"`);
   });
   return wrap(W, H, out, opts.label || "13C NMR spectrum");
 }

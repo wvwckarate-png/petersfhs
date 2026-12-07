@@ -117,7 +117,7 @@ ${unit.companion ? `<div class="companion">
   <div class="companion-grid">
     <div><span class="companion-src">Organic Chemistry as a Second Language</span><span class="companion-ref">${unit.companion.ocsl}</span></div>
     <div><span class="companion-src">Khan Academy</span><span class="companion-ref">${unit.companion.khan}</span></div>
-    ${unit.companion.wvu ? `<div><span class="companion-src">WVU CHEM 233 · McMurry, Organic Chemistry 9e</span><span class="companion-ref">${unit.companion.wvu}</span></div>` : ""}
+    ${unit.companion.wvu ? `<div><span class="companion-src">WVU ${/Organic Chemistry 2/.test(courseLabel) ? "CHEM 234" : "CHEM 233"} · McMurry, Organic Chemistry 9e</span><span class="companion-ref">${unit.companion.wvu}</span></div>` : ""}
   </div>
   ${unit.companion.note ? `<p class="companion-note">${unit.companion.note}</p>` : ""}
 </div>

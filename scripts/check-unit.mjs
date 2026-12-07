@@ -37,6 +37,9 @@ walk(unit, (s) => { for (const [, kind, spec] of s.matchAll(TOKEN)) { const k = 
   try { structs[k] = kind === "mol" ? molSvg(spec.trim()) : kind === "svg" ? handSvg(spec) : rxnSvg(spec); }
   catch (e) { problems.push(`structure ${k.slice(0, 90)} -> ${e.message}`); } } });
 
+// tokens with an unknown prefix (e.g. {{CCO}} missing "mol:") would show as raw text
+walk(unit, (str) => { for (const m of str.matchAll(/\{\{([^}:]*?)(:|\}\})/g)) { if (!["mol", "rxn", "svg", "fig", "wp"].includes(m[1])) problems.push(`token without a known prefix: {{${m[1].slice(0, 40)}...`); } });
+
 // append-only check against git HEAD
 let old = null;
 try {
@@ -78,7 +81,7 @@ if (share > 0.3) problems.push(`correct answer strictly longest in ${(share * 10
 unit.cards.forEach((c, i) => { if (!c[0] || !c[1]) problems.push(`card ${i + 1} malformed`); });
 // build + preview
 try {
-  const C = buildCourseContent("Organic Chemistry 1", [unit], structs);
+  const C = buildCourseContent(course === "orgchem2" ? "Organic Chemistry 2" : "Organic Chemistry 1", [unit], structs);
   const html = C.STUDY_CONTENT[unit.id];
   if (/structure missing/.test(html)) problems.push("study HTML has a missing structure");
   if (outDir) {

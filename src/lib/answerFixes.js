@@ -15,6 +15,8 @@ export const CORRECTED_QUESTIONS = {
   "englang-hub-mcq-progress-v1": ["u9-1-3"],
   // Organic Chemistry 1 Unit 10: Q30 targeted 1-pentyne but its key makes 1-butyne; Q28 drew its own answer in the stem (both rewritten)
   "college-organic-chemistry-1-mcq-progress-v1": { ids: ["10-28", "10-30"], cutoff: Date.UTC(2026, 11, 6, 12) },
+  // Organic Chemistry 2: Unit 2 Q24 drew its own answer; Unit 9 Q22 had two defensible answers and Q24 asked two questions (all rewritten)
+  "college-organic-chemistry-2-mcq-progress-v1": { ids: ["2-24", "9-22", "9-24"], cutoff: Date.UTC(2026, 11, 7, 2, 31) },
 };
 
 /** @returns {{ next: object, changed: boolean }} the answers with outdated ones for the corrected questions removed */
