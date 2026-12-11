@@ -1,0 +1,17 @@
+FIGS = {
+    "b115-u05-mosaic": ("Figure 05 01 01.jpg", "OpenStax figure of the fluid mosaic model: a phospholipid bilayer with integral and peripheral proteins, a protein channel, cholesterol, glycoproteins and glycolipids on the outer surface, and cytoskeletal filaments underneath"),
+    "b115-u05-phospholipid": ("Figure 05 01 02.jpg", "OpenStax figure of a phospholipid: a hydrophilic head of phosphate and glycerol attached to two hydrophobic fatty acid tails, one saturated and straight, one unsaturated and kinked"),
+    "b115-u05-lipid-spheres": ("Figure 05 01 03.jpg", "OpenStax figure of phospholipid assemblies in water: a lipid-bilayer sphere (vesicle) cut open, a single-layer lipid sphere (micelle), and a flat lipid-bilayer sheet"),
+    "b115-u05-integral": ("Figure 05 01 04.jpg", "OpenStax figure of integral membrane proteins: (1) a single-pass alpha-helix, (2) a multi-pass protein of several alpha-helices, (3) a beta-barrel"),
+    "b115-u05-hiv-cd4": ("Figure 05 01 05.jpg", "OpenStax figure of HIV docking on a cell: glycoproteins on the virus bind the CD4 receptor glycoprotein on the cell surface"),
+    "b115-u05-rbc": ("Figure 05 02 07.jpg", "OpenStax figure of red blood cells in hypertonic, isotonic and hypotonic solutions: shriveled, normal and swollen, with arrows showing net water movement"),
+    "b115-u05-plant-tonicity": ("Figure 05 02 08.jpg", "OpenStax figure of plant cells in hypertonic, isotonic and hypotonic conditions: plasma membrane pulled away from the wall (plasmolyzed), flaccid, and turgid with a full central vacuole"),
+    "b115-u05-paramecium": ("Figure 05 02 10.jpg", "OpenStax micrograph of a Paramecium with its contractile vacuoles labeled; scale bar 25 micrometers"),
+    "b115-u05-electrochem": ("Figure 05 03 01.jpg", "OpenStax figure of the electrochemical gradient across a plasma membrane: more sodium and chloride outside, more potassium and anionic proteins inside, net positive charge outside and net negative inside"),
+    "b115-u05-phago": ("Figure 05 04 01.jpg", "OpenStax figure of phagocytosis: the plasma membrane surrounds a large particle and pinches off into a vacuole"),
+    "b115-u05-receptor-endo": ("Figure 05 04 03.jpg", "OpenStax figure of receptor-mediated endocytosis: cargo binds receptors in a clathrin-coated pit, which pinches off as a coated vesicle"),
+    "b115-u05-exo": ("Figure 05 04 04.jpg", "OpenStax figure of exocytosis: vesicles fuse with the plasma membrane and release their contents outside the cell"),
+    "b115-u05-rhoeo": ("Rhoeo Discolor - Plasmolysis.jpg", "Light micrograph of Rhoeo (Tradescantia) leaf epidermis cells after plasmolysis: the pink protoplasts have shrunk away from the cell walls"),
+    "b115-u05-aquaporin": ("Aquaporin-Sideview.png", "Ribbon model of aquaporin-1 seen from the side: bundles of alpha-helices that span the membrane, from PDB 1J4N"),
+    "b115-u05-freeze-yeast": ("Bakers yeast membrane 1.jpg", "Freeze-fracture replica of a baker's yeast plasma membrane, showing a fracture face studded with small particles (membrane proteins) and several long ridges; scale bar 0.1 micrometer"),
+}

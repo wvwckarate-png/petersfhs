@@ -71,6 +71,14 @@ The College Board publishes a free Course and Exam Description for each AP subje
 - [x] E1. Organic Chemistry 1 rebuilt as a primary learning resource around WVU CHEM 233 (McMurry 9e, exam blocks from the most recent public syllabus) with Klein's OCSL as the skills companion: tutor-voice rewrite of every unit, new "On the Exam", "Make It Stick" and "Know These Cold" boxes, a WVU/McMurry column in each companion box, a Game Plan section, an exam-prep capstone per unit, and a new Unit 13 NMR Spectroscopy (WVU teaches it in 233). 54 → 160 sections, 414 → 968 questions, 618 → 1,169 flashcards, 517 worked examples; every unit independently checked. McMurry's values used throughout (NH₃ pKa 36, π bond 350 kJ/mol). Two flawed Unit 10 questions (10-28, 10-30) rewritten and their saved answers cleared (v8.9.0)
 - [x] E2. Organic Chemistry 2 rebuilt the same way around WVU CHEM 234 (McMurry Ch. 14-25 and the WVU 'Synthetic Transformations' and organometallics blocks; exam blocks from the Summer 2019 syllabus): Unit 1 refocused as a spectroscopy toolkit with a CHEM 234 Game Plan, two new units in WVU order (13 Alcohols, Phenols, Ethers and Epoxides; 14 Carbonyl Toolkit: oxidation, reduction, Grignard, protecting groups, Gilman, Suzuki), biomolecule units rebuilt (metabolism kept as a labeled bonus); 49 → 186 sections, 394 → 1,052 questions, 609 → 1,277 flashcards, 600 worked examples; every unit independently checked; four flawed questions (2-24, 9-22, 9-24 and their stems) rewritten with saved answers cleared (v8.10.0)
 
+- [ ] E3. Freshman foundation courses as full College courses (replace the AP links), built from the WVU syllabi in ~/Desktop/petersfhs-syllabi: BIOL 115 (Coltogirone), CHEM 115 (Mersing), BIOL 117 (Stewart/Cunningham, Freeman 7e), CHEM 116 (Tinsley). One at a time, unit map approved first.
+  - [x] BIOL 115 Principles of Biology: 17 units, 148 sections, 1,276 questions, 1,903 flashcards (v8.11.0, 2026-12-11).
+  - [ ] CHEM 115 (Mersing): unit map first.
+  - [ ] BIOL 117 (Stewart/Cunningham, Freeman 7e).
+  - [ ] CHEM 116 (Tinsley).
+- [ ] E4. LATER (orgo is sophomore year): update Organic Chemistry 1 and 2 for WVU's 2024 switch to Karty, Organic Chemistry: Principles and Mechanisms 3e (Perrone, Richards-Babb, Osbourn): Game Plan sections, companion McMurry/Karty chapter lines, exam-block statements in On the Exam boxes; NMR/IR/MS now in CHEM 234 Exam 1; ACS standardized final confirmed (CHEM 234 covers both semesters).
+- [ ] E5. LATER: Physics 101/102 the same way (Vogtman 2024 syllabi saved)
+
 ## D. Ideas
 
 - [ ] D1. A parent view of each child's progress

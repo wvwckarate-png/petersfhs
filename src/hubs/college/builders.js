@@ -85,6 +85,7 @@ function renderBlock(b) {
   if (b.trap) return `  <div class="trap">\n    <span class="tag-label trap">Watch Out For This</span>\n    <p>${b.trap}</p>\n  </div>`;
   if (b.skill) return `  <div class="skillbox">\n    <span class="tag-label skill">${b.skill.label}</span>\n    <p>${b.skill.text}</p>\n  </div>`;
   if (b.worked) return `  <div class="worked">\n    <span class="tag-label example">${b.worked.label || "Worked Example"}</span>\n    <p>${b.worked.q}</p>\n    <details class="solution"><summary>Show the reasoning</summary>\n      <div class="sol-content">${b.worked.a}</div>\n    </details>\n  </div>`;
+  if (b.html) return `  ${b.html}`; // raw figure/diagram HTML (e.g. an SVG diagram in a <div class="diagram">)
   if (b.exam) return `  <div class="exam-box">\n    <span class="exam-label">${b.examLabel || "On the Exam"}</span>\n    <p>${b.exam}</p>\n  </div>`;
   if (b.stick) return `  <div class="stick-box">\n    <span class="stick-label">${b.stickLabel || "Make It Stick"}</span>\n    <p>${b.stick}</p>\n  </div>`;
   if (b.know) return `  <div class="know-box">\n    <span class="know-label">${b.knowLabel || "Know These Cold"}</span>\n    <ul>\n${b.know.map((r) => `      <li>${r}</li>`).join("\n")}\n    </ul>\n  </div>`;
@@ -115,9 +116,11 @@ export function buildStudyHtml(courseLabel, unit, qCount) {
 ${unit.companion ? `<div class="companion">
   <div class="companion-label">Study this unit alongside</div>
   <div class="companion-grid">
-    <div><span class="companion-src">Organic Chemistry as a Second Language</span><span class="companion-ref">${unit.companion.ocsl}</span></div>
-    <div><span class="companion-src">Khan Academy</span><span class="companion-ref">${unit.companion.khan}</span></div>
-    ${unit.companion.wvu ? `<div><span class="companion-src">WVU ${/Organic Chemistry 2/.test(courseLabel) ? "CHEM 234" : "CHEM 233"} · McMurry, Organic Chemistry 9e</span><span class="companion-ref">${unit.companion.wvu}</span></div>` : ""}
+${(unit.companion.items || [
+  ["Organic Chemistry as a Second Language", unit.companion.ocsl],
+  ["Khan Academy", unit.companion.khan],
+  ...(unit.companion.wvu ? [[`WVU ${/Organic Chemistry 2/.test(courseLabel) ? "CHEM 234" : "CHEM 233"} · McMurry, Organic Chemistry 9e`, unit.companion.wvu]] : []),
+]).filter(([, v]) => v).map(([src, ref]) => `    <div><span class="companion-src">${src}</span><span class="companion-ref">${ref}</span></div>`).join("\n")}
   </div>
   ${unit.companion.note ? `<p class="companion-note">${unit.companion.note}</p>` : ""}
 </div>

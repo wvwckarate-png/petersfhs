@@ -87,7 +87,7 @@ const tl = (x, y, s, o = {}) => text(x, y, s, { size: 12, anchor: "start", ...o 
   s += text(315, 282, "cell Ψ = (+3) + (−8) = −5 bar", { size: 12, weight: "bold", fill: GREEN });
   s += text(605, 282, "cell Ψ = (+3) + (−8) = −5 bar", { size: 12, weight: "bold", fill: GREEN });
   s += text(315, 318, "0 > −5: water ENTERS the cell;\nthe wall pushes back, Ψp rises (turgid)", { size: 12, weight: "bold", fill: BLUE });
-  s += text(605, 318, "−5 > −7: water LEAVES the cell;\nΨp falls, then plasmolysis", { size: 12, weight: "bold", fill: RED });
+  s += text(605, 318, "−5 > −7: water LEAVES the cell;\nΨp falls to about +1 (it goes limp)", { size: 12, weight: "bold", fill: RED });
   FIGS["water-potential-cells"] = { svg: svg(760, 366, s, "A plant cell with water potential minus 5 bar gains water from pure water and loses water to a minus 7 bar salt solution"), caption: "Add the two parts to get each Ψ, then compare: water always moves toward the more negative value. This cell (Ψ = −5 bar) gains water from pure water (Ψ = 0) until its wall pressure rises, but loses water to a salt solution at −7 bar." };
 }
 
@@ -104,8 +104,8 @@ const tl = (x, y, s, o = {}) => text(x, y, s, { size: 12, anchor: "start", ...o 
   for (const [gx, gy, n] of grana) for (let i = 0; i < n; i++) { const y = gy - (n * 11) / 2 + i * 11; s += rect(gx - 26, y, 52, 9, { fill: "#4caf50", stroke: "#1f6b22", w: 1.3, rx: 4.5 }); }
   // labels with leader lines (right side)
   const lab = (x1, y1, ty, t, col = C.ink) => line(x1, y1, 556, ty - 4, { w: 1.2, stroke: "#888" }) + tl(562, ty, t, { weight: "bold", fill: col });
-  s += lab(498, 110, 70, "outer membrane");
-  s += lab(503, 136, 98, "inner membrane");
+  s += lab(476, 110, 70, "outer membrane");
+  s += lab(494, 137, 98, "inner membrane");
   s += lab(486, 196, 154, "granum: a stack of thylakoids");
   s += text(562, 172, "thylakoid membranes hold pigments,\nphotosystems, ETC and ATP synthase", { size: 11, anchor: "start" });
   s += lab(422, 223, 226, "stroma lamella (links grana)", C.muted);
@@ -276,7 +276,7 @@ const num = (x, y, t) => text(x, y + PS / 2 + 16, t, { size: 11, fill: C.muted }
   // gen III: unaffected son, affected daughter, unaffected daughter, affected son
   s += ind(470, 268, "m", false) + ind(530, 268, "f", true) + ind(590, 268, "f", false) + ind(650, 268, "m", true);
   s += num(470, 268, "1") + num(530, 268, "2") + num(590, 268, "3") + num(650, 268, "4");
-  s += rect(262, 312, 478, 66, NOTE) + text(501, 333, "II-2 × II-3 are both unaffected, yet two children are affected → recessive.", { size: 12, weight: "bold" }) + text(501, 354, "III-2 is an affected daughter of an unaffected father → not X-linked.\nSo: autosomal recessive; II-2 and II-3 must both be carriers.", { size: 12 });
+  s += rect(262, 312, 478, 66, NOTE) + text(501, 333, "II-2 × II-3 are both unaffected, yet two children are affected → recessive.", { size: 12, weight: "bold" }) + text(501, 354, "III-2 is an affected daughter of an unaffected father → not X-linked recessive.\nSo: autosomal recessive; II-2 and II-3 must both be carriers.", { size: 12 });
   FIGS["pedigree-ar"] = { svg: svg(760, 404, s, "Pedigree key and a three-generation family showing an autosomal recessive trait"), caption: "Squares are males, circles females, shaded symbols affected. In generation III, affected children appear from two unaffected parents, so the trait is recessive; because one of them is a daughter whose father is unaffected, it cannot be X-linked recessive, so it is autosomal recessive." };
 }
 

@@ -1,0 +1,18 @@
+FIGS = {
+    "b115-u10-os-ecm": ("Figure 04 06 01.jpg", "OpenStax figure of the animal extracellular matrix: collagen fibers and proteoglycan complexes outside the plasma membrane, fibronectin linking them to integrins, and integrins linked to microfilaments of the cytoskeleton"),
+    "b115-u10-collagen-tem": ("Collagen fibrils in rabbit skin.jpg", "Transmission electron micrograph of collagen fibrils in rabbit skin, showing long parallel fibrils with regular light and dark banding"),
+    "b115-u10-os-plasmod": ("Figure 04 06 02.jpg", "OpenStax figure of plasmodesmata: channels through the cell walls of adjacent plant cells that connect their cytoplasm"),
+    "b115-u10-os-tight": ("Figure 04 06 03.jpg", "OpenStax figure of a tight junction: rows of tight junction proteins in the plasma membranes of cell A and cell B seal the extracellular space between them"),
+    "b115-u10-os-desmo": ("Figure 04 06 04.jpg", "OpenStax figure of a desmosome: cadherins from two adjacent cells bind across the extracellular space and are anchored to intermediate filaments inside each cell"),
+    "b115-u10-os-gap": ("Figure 04 06 05.jpg", "OpenStax figure of a gap junction: connexons in the plasma membranes of two adjacent cells align to form channels, shown closed and open"),
+    "b115-u10-ecad-ihc": ("Membranous staining for E-cadherin on immunohistochemistry.jpg", "Immunohistochemistry of breast duct cells stained brown for E-cadherin, outlining every cell at its plasma membrane"),
+    "b115-u10-gpcr-3d": ("Muscarinic receptor M2 coupled to protein G - 6OIK.png", "Three-dimensional structure of the human M2 muscarinic acetylcholine receptor, a G-protein-coupled receptor, embedded in a membrane and bound to its heterotrimeric G protein"),
+    "b115-u10-camp-mol": ("Figure 09 02 03.jpg", "OpenStax figure: adenylyl cyclase converts ATP into cyclic AMP and pyrophosphate"),
+    "b115-u10-pip2": ("Figure 09 02 04.jpg", "OpenStax figure: phospholipase C cleaves the membrane lipid PIP2 into diacylglycerol (DAG) and inositol trisphosphate (IP3)"),
+    "b115-u10-phospho-aa": ("Figure 09 02 02.jpg", "OpenStax figure: structures of phosphoserine, phosphothreonine and phosphotyrosine"),
+    "b115-u10-ras-ribbon": ("Hras secondary structure ribbon.png", "Ribbon diagram of the H-Ras protein with a bound GTP analog and magnesium ion"),
+    "b115-u10-paw-apoptosis": ("Figure 09 03 02.jpg", "OpenStax figure: histological section of a mouse embryo paw, where apoptosis removes the tissue between the developing digits"),
+    "b115-u10-yeast": ("Figure 09 04 01.jpg", "OpenStax figure: budding yeast cells under the microscope"),
+    "b115-u10-os-quorum": ("Figure 09 04 02.jpg", "OpenStax figure of quorum sensing: at low cell density autoinducers diffuse away; at high density they accumulate, bind receptors, and turn on genes including those for more autoinducer"),
+    "b115-u10-squid": ("Euprymna scolopes - image.pbio.v12.i02.g001.png", "The Hawaiian bobtail squid Euprymna scolopes, whose light organ is colonized by the bioluminescent bacterium Vibrio fischeri"),
+}

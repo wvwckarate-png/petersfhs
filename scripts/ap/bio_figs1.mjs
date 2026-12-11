@@ -27,6 +27,7 @@ function water(x, y, rot = 0, label = true) {
     + hb(w4.h2[0], w4.h2[1], w2.o[0] - 8, w2.o[1] - 14) // placeholder; refined below
     ;
   // cleaner explicit cluster: three molecules in a staggered chain with labeled bonds
+  const hbEdge = (h, o) => { const dx = o[0] - h[0], dy = o[1] - h[1], L = Math.hypot(dx, dy), k = 12 / L; return line(h[0] + dx * k, h[1] + dy * k, o[0], o[1], { stroke: C.teal, w: 3, dash: "6 5" }); };
   const a = water(360, 190, 0), b = water(500, 150, 60), c = water(640, 200, -40);
   const inner2 = defs
     + text(380, 26, "Water is polar, and polar molecules stick together", { size: 16, weight: "bold" })
@@ -37,8 +38,8 @@ function water(x, y, rot = 0, label = true) {
     + line(268, 56, 268, 250, { stroke: C.line, w: 1.5 })
     + text(530, 54, "Neighboring molecules", { size: 13, weight: "bold", fill: C.muted })
     + a.svg + b.svg + c.svg
-    + line(a.h2[0], a.h2[1], b.o[0] - 12, b.o[1] + 8, { stroke: C.teal, w: 3, dash: "6 5" })
-    + line(b.h1[0], b.h1[1], c.o[0] - 14, c.o[1] - 8, { stroke: C.teal, w: 3, dash: "6 5" })
+    + hbEdge(a.h2, [b.o[0] - 12, b.o[1] + 8])
+    + hbEdge(b.h1, [c.o[0] - 14, c.o[1] - 8])
     + text(432, 118, "hydrogen\nbond", { size: 12.5, weight: "bold", fill: C.teal })
     + text(588, 112, "hydrogen\nbond", { size: 12.5, weight: "bold", fill: C.teal })
     + line(330, 262, 372, 262, { w: 3 }) + text(380, 266, "covalent bond (strong)", { size: 12, anchor: "start" })
@@ -55,10 +56,10 @@ function water(x, y, rot = 0, label = true) {
   const ring = (cx, cy, r, n, rotOffset, orient) => { let s = ""; for (let i = 0; i < n; i++) { const ang = rotOffset + i * 2 * Math.PI / n; const x = cx + r * Math.cos(ang), y = cy + r * Math.sin(ang); const toward = Math.atan2(cy - y, cx - x) * 180 / Math.PI; s += water(x, y, orient === "O" ? (toward + 90) + 180 : toward + 90 - 0, false).svg; } return s; };
   // For Na+: oxygens (δ-) point at the ion: water's axis (pointing from O between Hs) should point AWAY from the ion.
   // For Cl-: hydrogens point at the ion: the axis (between the Hs) points TOWARD the ion.
-  const waterAround = (cx, cy, r, n, off, hTowardIon) => { let s = ""; for (let i = 0; i < n; i++) { const ang = off + i * 2 * Math.PI / n; const x = cx + r * Math.cos(ang), y = cy + r * Math.sin(ang); const towardDeg = Math.atan2(cy - y, cx - x) * 180 / Math.PI; const axis = hTowardIon ? towardDeg : towardDeg + 180; s += water(x, y, axis + 90, false).svg; } return s; };
+  const waterAround = (cx, cy, r, n, off, hTowardIon) => { let s = ""; for (let i = 0; i < n; i++) { const ang = off + i * 2 * Math.PI / n; const x = cx + r * Math.cos(ang), y = cy + r * Math.sin(ang); const towardDeg = Math.atan2(cy - y, cx - x) * 180 / Math.PI; const axis = hTowardIon ? towardDeg + 52.25 : towardDeg + 180; s += water(x, y, axis + 90, false).svg; } return s; };
   const inner = defs
     + text(380, 26, "Dissolving salt: water forms a hydration shell around each ion", { size: 16, weight: "bold" })
-    + waterAround(na[0], na[1], 84, 6, 0.2, false) + waterAround(cl[0], cl[1], 96, 5, 0.5, true)
+    + waterAround(na[0], na[1], 84, 6, 0.2, false) + waterAround(cl[0], cl[1], 98, 6, 0.5, true)
     + circle(...na, 34, { fill: "#cfe0f7", stroke: C.blue, w: 2.5 }) + text(na[0], na[1] + 7, "Na⁺", { size: 22, weight: "bold", fill: C.blue })
     + circle(...cl, 34, { fill: "#d6efd6", stroke: C.green, w: 2.5 }) + text(cl[0], cl[1] + 7, "Cl⁻", { size: 22, weight: "bold", fill: C.green })
     + text(na[0], 318, "δ⁻ oxygens face the positive ion", { size: 13, fill: C.red, weight: "bold" })
@@ -112,7 +113,7 @@ function water(x, y, rot = 0, label = true) {
     + bar + ticks
     + text(x0 + 60, y0 + 28, "ACIDIC", { size: 14, weight: "bold", fill: "#fff" }) + text(x1 - 60, y0 + 28, "BASIC", { size: 14, weight: "bold", fill: "#fff" })
     + labels
-    + text(x0, 275, "[H⁺] = 10⁰ M = 1 M", { size: 12.5, anchor: "start", fill: C.muted }) + text(x1, 275, "[H⁺] = 10⁻¹⁴ M", { size: 12.5, anchor: "end", fill: C.muted })
+    + text(x0, y0 + h + 38, "[H⁺] = 10⁰ M = 1 M", { size: 12.5, anchor: "start", fill: C.muted }) + text(x1, y0 + h + 38, "[H⁺] = 10⁻¹⁴ M", { size: 12.5, anchor: "end", fill: C.muted })
     + text(380, 275, "pH = −log [H⁺]   (pH 3 has 10× more H⁺ than pH 4, and 100× more than pH 5)", { size: 13, fill: C.ink })
     + text(380, 232, "left = more H⁺, right = less H⁺ (more OH⁻)", { size: 12, fill: C.muted });
   FIGS["ph-scale"] = { svg: svg(760, 296, inner, "The pH scale from 0 to 14 with common examples"), caption: "The pH scale is logarithmic: a one-unit change is a ten-fold change in hydrogen ion concentration. Blood is held within about 0.1 pH unit of 7.4." };

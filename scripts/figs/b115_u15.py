@@ -1,0 +1,10 @@
+FIGS = {
+    "b115-u15-neurospora": ("Neurospora crassahyphae.jpg", "Light micrograph of Neurospora crassa hyphae, the bread mold Beadle and Tatum used, showing long tubular cells divided by a septum"),
+    "b115-u15-os-dogma": ("Figure 15 01 02.jpg", "OpenStax figure of the flow of genetic information: transcription of DNA by RNA polymerase, RNA processing that removes introns and adds a cap and poly-A tail, and translation of the mRNA by a ribosome with tRNAs in the E, P and A sites"),
+    "b115-u15-sickle": ("Sickle cell 01.jpg", "Illustration of normal disc-shaped red blood cells flowing freely in a blood vessel compared with sickled red blood cells that stick together and block flow, with cross sections showing normal hemoglobin and abnormal hemoglobin strands"),
+    "b115-u15-os-altsplice": ("Figure 15 04 02.jpg", "OpenStax figure of five types of alternative splicing: exon skipping, mutually exclusive exons, alternative 5 prime donor sites, alternative 3 prime acceptor sites and intron retention, each producing two different mRNAs"),
+    "b115-u15-trna-3d": ("TRNA-Phe yeast 1ehz.png", "X-ray crystal structure of yeast phenylalanine tRNA folded into an L shape, colored by region: acceptor stem, D loop, anticodon loop, variable loop, T psi C loop and the CCA 3 prime end, with a cloverleaf key"),
+    "b115-u15-ribosome-shape": ("Ribosome shape.png", "Two views of the E. coli 70S ribosome surface: the large 50S subunit in reds and the small 30S subunit in blues, with darker shades for rRNA and lighter shades for ribosomal proteins, with a 20 nanometer scale bar"),
+    "b115-u15-ribosome-art": ("Ribosome mRNA translation en.svg", "Illustration of a ribosome translating mRNA: tRNAs carrying amino acids enter the A site of the large and small subunits, the growing protein leaves from the P site tRNA, and the mRNA threads between the subunits"),
+    "b115-u15-os-translation": ("Figure 15 05 02.png", "OpenStax figure of translation: the initiator tRNA with methionine pairs with AUG, then a charged tRNA enters the A site, a peptide bond forms, and the ribosome moves along the mRNA as tRNAs shift through the P and E sites"),
+}

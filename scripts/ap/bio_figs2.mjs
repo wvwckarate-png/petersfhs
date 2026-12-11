@@ -61,7 +61,7 @@ FIGS["fatty-acids"] = { html: figure("fatty-acids",
   s += rect(30, 70, 70, 130, { fill: "#e8f1fb", stroke: C.blue, rx: 8 }) + text(65, 92, "glycerol", { size: 13, weight: "bold", fill: C.blue });
   for (let i = 0; i < 3; i++) s += text(65, 124 + i * 36, "–OH", { size: 14, weight: "bold", fill: C.red }) + line(40, 114 + i * 36, 90, 114 + i * 36, { stroke: "#d0d6dd", w: 1 });
   s += text(116, 140, "+", { size: 26, weight: "bold" });
-  for (let i = 0; i < 3; i++) { const y = 108 + i * 36; s += text(150, y + 12, "HO–C", { size: 13, weight: "bold", fill: C.red, anchor: "start" }) + zig(200, y + 8, 12, 12, 8, { stroke: i === 1 ? "#d89a2b" : C.gold }); }
+  for (let i = 0; i < 3; i++) { const y = 108 + i * 36; s += text(150, y + 12, "HOOC–", { size: 13, weight: "bold", fill: C.red, anchor: "start" }) + zig(200, y + 8, 12, 12, 8, { stroke: i === 1 ? "#d89a2b" : C.gold }); }
   s += text(215, 82, "3 fatty acids (hydrocarbon tails)", { size: 12.5, fill: C.muted });
   s += arrow(372, 170, 430, 170, { w: 3 }) + text(401, 128, "dehydration\nsynthesis", { size: 11.5, fill: C.muted });
   // triglyceride

@@ -2834,5 +2834,1426 @@ export const FIGS = {
   "license": "CC BY 4.0",
   "author": "OpenStax College",
   "page": "https://commons.wikimedia.org/wiki/File:Figure_28_02_07.jpg"
+ },
+ "b115-u01-sci-method": {
+  "src": "/college-figs/b115-u01-sci-method.png",
+  "alt": "OpenStax flow chart of the scientific method: observation, question, hypothesis, prediction, experiment, results that support or refute the hypothesis.",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_01_01_05.png"
+ },
+ "b115-u01-levels": {
+  "src": "/college-figs/b115-u01-levels.png",
+  "alt": "OpenStax diagram of the levels of biological organization from molecules and organelles up to the biosphere.",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_01_02_15new.png"
+ },
+ "b115-u01-woese-tree": {
+  "src": "/college-figs/b115-u01-woese-tree.png",
+  "alt": "Carl Woese's rRNA-based tree of life showing three domains: Bacteria, Archaea, and Eukarya.",
+  "license": "Public domain",
+  "author": "This vector version: Eric Gaba (Sting, fr:Sting), Cherkash",
+  "page": "https://commons.wikimedia.org/wiki/File:Phylogenetic_tree.svg"
+ },
+ "b115-u01-darwin-1837": {
+  "src": "/college-figs/b115-u01-darwin-1837.png",
+  "alt": "Charles Darwin's 1837 notebook sketch of a branching tree headed 'I think'.",
+  "license": "Public domain",
+  "author": "Charles Darwin",
+  "page": "https://commons.wikimedia.org/wiki/File:Darwin_Tree_1837.png"
+ },
+ "b115-u01-finches": {
+  "src": "/college-figs/b115-u01-finches.jpg",
+  "alt": "John Gould's drawings of the heads of four Galapagos finch species with different beak shapes.",
+  "license": "Public domain",
+  "author": "John Gould (14.Sep.1804 - 3.Feb.1881)",
+  "page": "https://commons.wikimedia.org/wiki/File:Darwin%27s_finches_by_Gould.jpg"
+ },
+ "b115-u01-hooke-cork": {
+  "src": "/college-figs/b115-u01-hooke-cork.png",
+  "alt": "Robert Hooke's 1665 drawing of thin slices of cork showing box-like cells.",
+  "license": "Public domain",
+  "author": "Robert Hooke",
+  "page": "https://commons.wikimedia.org/wiki/File:Cork_Micrographia_Hooke.png"
+ },
+ "b115-u01-ecoli": {
+  "src": "/college-figs/b115-u01-ecoli.jpg",
+  "alt": "Scanning electron micrograph of rod-shaped Escherichia coli bacteria at about 10,000 times magnification.",
+  "license": "Public domain",
+  "author": "Photo by Eric Erbe, digital colorization by Christopher Pooley, both o",
+  "page": "https://commons.wikimedia.org/wiki/File:E_coli_at_10000x,_original.jpg"
+ },
+ "b115-u01-diversity": {
+  "src": "/college-figs/b115-u01-diversity.png",
+  "alt": "Four OpenStax photos: rod-shaped E. coli bacteria, a colorful hot spring colonized by archaea, a sunflower, and a lion.",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_01_02_17abcd.png"
+ },
+ "b115-u9-leaf": {
+  "src": "/college-figs/b115-u9-leaf.png",
+  "alt": "Cross section of a leaf: upper epidermis with cuticle, palisade mesophyll, spongy mesophyll with air spaces, lower epidermis with a stoma where CO2 enters and O2 leaves",
+  "license": "CC BY-SA 4.0",
+  "author": "ELaurent",
+  "page": "https://commons.wikimedia.org/wiki/File:Cross_section_of_leaf.png"
+ },
+ "b115-u9-chloro-tem": {
+  "src": "/college-figs/b115-u9-chloro-tem.png",
+  "alt": "Transmission electron micrograph of a chloroplast in an Anemone leaf cell, showing dark stacked thylakoids (grana) running through the paler stroma",
+  "license": "CC BY-SA 3.0",
+  "author": "and3k and caper437",
+  "page": "https://commons.wikimedia.org/wiki/File:Chloroplast_in_leaf_of_Anemone_sp_TEM_12000x.png"
+ },
+ "b115-u9-lettuce-3d": {
+  "src": "/college-figs/b115-u9-lettuce-3d.jpg",
+  "alt": "Electron tomography slice and 3D model of a lettuce chloroplast: grana stacks (yellow in the model) joined by unstacked stroma lamellae (green), with plastoglobules",
+  "license": "CC BY-SA 4.0",
+  "author": "Yuv345",
+  "page": "https://commons.wikimedia.org/wiki/File:Lettuce_Chloroplast_STEM.jpg"
+ },
+ "b115-u9-spectrum": {
+  "src": "/college-figs/b115-u9-spectrum.jpg",
+  "alt": "OpenStax figure of the electromagnetic spectrum, showing visible light from about 400 nm (violet, more energy) to 700 nm (red, less energy)",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_08_02_04.jpg"
+ },
+ "b115-u9-pigments": {
+  "src": "/college-figs/b115-u9-pigments.jpg",
+  "alt": "OpenStax figure: structures of chlorophyll a, chlorophyll b and beta-carotene, and their absorption spectra across 350 to 700 nm",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_08_02_05abcd.jpg"
+ },
+ "b115-u9-photosystems": {
+  "src": "/college-figs/b115-u9-photosystems.png",
+  "alt": "OpenStax figure: photosystem II and photosystem I in the thylakoid membrane, each with light-harvesting pigments funneling energy to a reaction center chlorophyll pair and a primary electron acceptor; water is split at photosystem II",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_08_02_07ab.png"
+ },
+ "b115-u9-os-etc": {
+  "src": "/college-figs/b115-u9-os-etc.jpg",
+  "alt": "OpenStax figure of the thylakoid membrane: photosystem II, plastoquinone, cytochrome complex, plastocyanin, photosystem I, ferredoxin and NADP+ reductase, with protons accumulating in the lumen and flowing out through ATP synthase",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_08_02_08.jpg"
+ },
+ "b115-u9-os-overview": {
+  "src": "/college-figs/b115-u9-os-overview.jpg",
+  "alt": "OpenStax figure: the light-dependent reactions in the thylakoids turn water and light into O2, ATP and NADPH, which the Calvin cycle in the stroma spends to fix CO2 into G3P",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_08_01_06.jpg"
+ },
+ "b115-u9-c4-anatomy": {
+  "src": "/college-figs/b115-u9-c4-anatomy.png",
+  "alt": "C4 leaf anatomy: a ring of mesophyll cells around large bundle sheath cells that surround the vascular tissue; CO2 is first fixed in mesophyll cells and released for the Calvin cycle in the bundle sheath",
+  "license": "CC BY-SA 4.0",
+  "author": "Adam Schwendt",
+  "page": "https://commons.wikimedia.org/wiki/File:C4_Plant_Anatomy.svg"
+ },
+ "b115-u9-pineapple": {
+  "src": "/college-figs/b115-u9-pineapple.jpg",
+  "alt": "A field of pineapple plants, a commercially important crop that carries out CAM photosynthesis",
+  "license": "CC BY 2.0",
+  "author": "Cliff from Arlington, Virginia, USA",
+  "page": "https://commons.wikimedia.org/wiki/File:Pineapple_(Ananas_comosus)_(2858289060).jpg"
+ },
+ "b115-u9-zscheme-commons": {
+  "src": "/college-figs/b115-u9-zscheme-commons.png",
+  "alt": "The Z-scheme of the light reactions: electron carriers placed on a vertical redox potential scale, with light exciting P680 and P700",
+  "license": "CC BY-SA 4.0",
+  "author": "Theislikerice",
+  "page": "https://commons.wikimedia.org/wiki/File:Z-scheme_(en).svg"
+ },
+ "b115-u02-atom": {
+  "src": "/college-figs/b115-u02-atom.jpg",
+  "alt": "OpenStax diagram of a helium atom: two protons and two neutrons in the nucleus, two electrons in the surrounding shell.",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Bohr_Atom_Structure.jpg"
+ },
+ "b115-u02-periodic": {
+  "src": "/college-figs/b115-u02-periodic.jpg",
+  "alt": "OpenStax periodic table of the elements, with a key showing atomic number, symbol, name and relative atomic mass for hydrogen.",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_02_01_04.jpg"
+ },
+ "b115-u02-orbitals": {
+  "src": "/college-figs/b115-u02-orbitals.jpg",
+  "alt": "OpenStax drawing of atomic orbitals: a spherical 1s and 2s subshell at the center and three dumbbell-shaped 2p orbitals along the x, y and z axes.",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_02_01_07.jpg"
+ },
+ "b115-u02-water-bonds": {
+  "src": "/college-figs/b115-u02-water-bonds.jpg",
+  "alt": "OpenStax Bohr diagrams: two hydrogen atoms and one oxygen atom share electron pairs to form a water molecule with two covalent bonds.",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_02_01_08.jpg"
+ },
+ "b115-u02-ice": {
+  "src": "/college-figs/b115-u02-ice.jpg",
+  "alt": "OpenStax figure: (a) the hydrogen-bonded lattice of ice, with each water hydrogen bonded to four neighbors; (b) icebergs floating on water.",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_02_02_02.jpg"
+ },
+ "b115-u02-needle": {
+  "src": "/college-figs/b115-u02-needle.jpg",
+  "alt": "A steel needle resting on the surface of water, held up by surface tension.",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_02_02_04.jpg"
+ },
+ "b115-u02-capillary": {
+  "src": "/college-figs/b115-u02-capillary.jpg",
+  "alt": "OpenStax diagram of capillary action: water climbs up a narrow glass tube above the level in the beaker.",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_02_02_05.jpg"
+ },
+ "b115-u02-strider": {
+  "src": "/college-figs/b115-u02-strider.jpg",
+  "alt": "A water strider standing on a creek surface; the water dimples under its feet but does not break.",
+  "license": "CC BY-SA 3.0",
+  "author": "Phyzome is Tim McCormack",
+  "page": "https://commons.wikimedia.org/wiki/File:Water_strider_-_surface_tension.jpg"
+ },
+ "b115-u02-methane": {
+  "src": "/college-figs/b115-u02-methane.jpg",
+  "alt": "Methane drawn with wedge-and-dash bonds showing 109.5 degree angles, and as a ball-and-stick tetrahedral model.",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_02_03_01f.jpg"
+ },
+ "b115-u02-shapes": {
+  "src": "/college-figs/b115-u02-shapes.jpg",
+  "alt": "OpenStax models of methane and ethane (tetrahedral carbons, single bonds) and ethene (planar, double bond).",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_02_03_02.jpg"
+ },
+ "b115-u02-rings": {
+  "src": "/college-figs/b115-u02-rings.jpg",
+  "alt": "OpenStax ring structures: cyclopentane, cyclohexane, benzene and pyridine.",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_02_03_03.jpg"
+ },
+ "b115-u02-cis-trans": {
+  "src": "/college-figs/b115-u02-cis-trans.jpg",
+  "alt": "Space-filling models of elaidic acid (trans double bond, nearly straight chain) and oleic acid (cis double bond, kinked chain).",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_02_03_05.jpg"
+ },
+ "b115-u02-alanine": {
+  "src": "/college-figs/b115-u02-alanine.jpg",
+  "alt": "Ball-and-stick models of D-alanine and L-alanine, mirror-image forms of the same amino acid.",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_02_03_06.jpg"
+ },
+ "b115-u02-smoker": {
+  "src": "/college-figs/b115-u02-smoker.jpg",
+  "alt": "A black smoker hydrothermal vent on a mid-ocean ridge in the Atlantic, pouring out hot, mineral-rich water.",
+  "license": "Public domain",
+  "author": "P. Rona / OAR/National Undersea Research Program (NURP); NOAA",
+  "page": "https://commons.wikimedia.org/wiki/File:Blacksmoker_in_Atlantic_Ocean.jpg"
+ },
+ "b115-u02-murchison": {
+  "src": "/college-figs/b115-u02-murchison.jpg",
+  "alt": "A specimen of the Murchison meteorite, a carbonaceous chondrite that fell in Australia in 1969 and contains amino acids.",
+  "license": "CC BY-SA 2.0",
+  "author": "Art Bromage",
+  "page": "https://commons.wikimedia.org/wiki/File:Murchison_meteorite.jpg"
+ },
+ "b115-u03-aa": {
+  "src": "/college-figs/b115-u03-aa.jpg",
+  "alt": "OpenStax figure of the general structure of an amino acid: amino group, alpha carbon with a hydrogen and a side chain R, and carboxyl group",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_03_04_01.jpg"
+ },
+ "b115-u03-twenty": {
+  "src": "/college-figs/b115-u03-twenty.jpg",
+  "alt": "OpenStax chart of the 20 common amino acids grouped by side chain: nonpolar aliphatic, polar uncharged, positively charged, negatively charged and nonpolar aromatic",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_03_04_02.jpg"
+ },
+ "b115-u03-insulin": {
+  "src": "/college-figs/b115-u03-insulin.jpg",
+  "alt": "OpenStax figure of bovine insulin: an A chain of 21 amino acids and a B chain of 30 amino acids joined by disulfide bridges",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_03_04_04.jpg"
+ },
+ "b115-u03-sickle-smear": {
+  "src": "/college-figs/b115-u03-sickle-smear.jpg",
+  "alt": "Light micrograph of a blood smear from a person with sickle cell disease, showing crescent-shaped sickled red blood cells among round ones",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_03_04_06.jpg"
+ },
+ "b115-u03-secondary": {
+  "src": "/college-figs/b115-u03-secondary.jpg",
+  "alt": "OpenStax figure of secondary structure: an alpha helix and a beta pleated sheet held by hydrogen bonds between backbone carbonyl and amide groups",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_03_04_07.jpg"
+ },
+ "b115-u03-tertiary": {
+  "src": "/college-figs/b115-u03-tertiary.jpg",
+  "alt": "OpenStax figure of tertiary structure interactions: ionic bond, hydrogen bond, hydrophobic interactions and a disulfide linkage between side chains of a folded polypeptide",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_03_04_08.jpg"
+ },
+ "b115-u03-levels": {
+  "src": "/college-figs/b115-u03-levels.jpg",
+  "alt": "OpenStax figure of the four levels of protein structure: primary sequence, secondary helices and sheets, tertiary fold, and quaternary assembly of chains",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_03_04_09.jpg"
+ },
+ "b115-u03-miller": {
+  "src": "/college-figs/b115-u03-miller.png",
+  "alt": "Diagram of the Miller-Urey apparatus: boiling water flask, a gas flask with H2O, CH4, NH3 and H2 and electrical sparks, a condenser, and a trap where products collect",
+  "license": "CC BY-SA 3.0",
+  "author": "GYassineMrabetTalk✉",
+  "page": "https://commons.wikimedia.org/wiki/File:Miller-Urey_experiment-en.svg"
+ },
+ "b115-u03-hemoglobin": {
+  "src": "/college-figs/b115-u03-hemoglobin.png",
+  "alt": "Ribbon model of human hemoglobin: two alpha subunits (red) and two beta subunits (blue), each holding a heme group (green)",
+  "license": "CC BY-SA 3.0",
+  "author": "Zephyris at English Wikipedia",
+  "page": "https://commons.wikimedia.org/wiki/File:1GZX_Haemoglobin.png"
+ },
+ "b115-u03-collagen": {
+  "src": "/college-figs/b115-u03-collagen.png",
+  "alt": "Model of the collagen triple helix: three polypeptide chains (red, green, blue) wound around one another",
+  "license": "CC BY-SA 3.0",
+  "author": "Vossman at English Wikipedia",
+  "page": "https://commons.wikimedia.org/wiki/File:Collagentriplehelix.png"
+ },
+ "b115-u08-mito-tem": {
+  "src": "/college-figs/b115-u08-mito-tem.jpg",
+  "alt": "Transmission electron micrograph of two mitochondria in mammalian lung tissue, showing the smooth outer membrane and the folded inner membrane (cristae) running across the dark matrix",
+  "license": "Public domain",
+  "author": "Louisa Howard",
+  "page": "https://commons.wikimedia.org/wiki/File:Mitochondria,_mammalian_lung_-_TEM.jpg"
+ },
+ "b115-u08-mito-diagram": {
+  "src": "/college-figs/b115-u08-mito-diagram.png",
+  "alt": "Labeled diagram of a mitochondrion: outer membrane, intermembrane space, inner membrane folded into cristae, matrix, mitochondrial DNA, ribosomes and ATP synthase particles",
+  "license": "CC BY-SA 3.0",
+  "author": "Kelvinsong; modified by Sowlos",
+  "page": "https://commons.wikimedia.org/wiki/File:Mitochondrion_structure.svg"
+ },
+ "b115-u08-glyc1": {
+  "src": "/college-figs/b115-u08-glyc1.jpg",
+  "alt": "OpenStax figure: the first half of glycolysis, from glucose through glucose-6-phosphate, fructose-6-phosphate and fructose-1,6-bisphosphate to dihydroxyacetone phosphate and glyceraldehyde-3-phosphate, with hexokinase and phosphofructokinase each using one ATP",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_07_02_01.jpg"
+ },
+ "b115-u08-glyc2": {
+  "src": "/college-figs/b115-u08-glyc2.jpg",
+  "alt": "OpenStax figure: the second half of glycolysis, from glyceraldehyde-3-phosphate through 1,3-bisphosphoglycerate, 3-phosphoglycerate, 2-phosphoglycerate and phosphoenolpyruvate to pyruvate, producing NADH and ATP",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_07_02_02.jpg"
+ },
+ "b115-u08-pyr-ox": {
+  "src": "/college-figs/b115-u08-pyr-ox.jpg",
+  "alt": "OpenStax figure: oxidation of pyruvate in three steps: a carboxyl group leaves as carbon dioxide, NAD+ is reduced to NADH, and the acetyl group is attached to coenzyme A",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_07_03_01.jpg"
+ },
+ "b115-u08-krebs-os": {
+  "src": "/college-figs/b115-u08-krebs-os.jpg",
+  "alt": "OpenStax figure: the citric acid cycle with the structure and carbon count of every intermediate, from oxaloacetate and acetyl CoA to citrate, isocitrate, alpha-ketoglutarate, succinyl CoA, succinate, fumarate, malate and back to oxaloacetate, with NADH, FADH2, GTP and CO2 outputs",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_07_03_02.jpg"
+ },
+ "b115-u08-etc-os": {
+  "src": "/college-figs/b115-u08-etc-os.jpg",
+  "alt": "OpenStax figure: the electron transport chain in the inner mitochondrial membrane, complexes I to IV with ubiquinone and cytochrome c, protons pumped into the intermembrane space and oxygen reduced to water in the matrix",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_07_04_01.jpg"
+ },
+ "b115-u08-oxphos-os": {
+  "src": "/college-figs/b115-u08-oxphos-os.png",
+  "alt": "OpenStax figure: oxidative phosphorylation in a crista, with the citric acid cycle feeding NADH and FADH2 to the electron transport chain and protons flowing back through ATP synthase to make ATP",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_07_04_03.png"
+ },
+ "b115-u08-aa-entry": {
+  "src": "/college-figs/b115-u08-aa-entry.jpg",
+  "alt": "OpenStax figure: where the carbon skeletons of the amino acids enter glycolysis and the citric acid cycle, as pyruvate, acetyl CoA, acetoacetate, alpha-ketoglutarate, succinyl CoA, fumarate or oxaloacetate",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_07_06_01.jpg"
+ },
+ "b115-u08-atpsynthase-pdb": {
+  "src": "/college-figs/b115-u08-atpsynthase-pdb.png",
+  "alt": "Cryo-electron microscopy structure of cow mitochondrial ATP synthase, showing the membrane rotor ring, the central stalk and the large F1 head",
+  "license": "CC0",
+  "author": "Zhou A, Rohou A, Schep DG, Bason JV, Montgomery MG",
+  "page": "https://commons.wikimedia.org/wiki/File:Bos_taurus_mitochondrial_ATP_synthase_state_1a_5ARA.png"
+ },
+ "b115-u08-brownfat-pet": {
+  "src": "/college-figs/b115-u08-brownfat-pet.jpg",
+  "alt": "FDG PET/CT scan of a person who was cold during the exam: brown fat in the neck and along the spine lights up because it is taking up glucose to burn for heat",
+  "license": "Public domain",
+  "author": "Hg6996",
+  "page": "https://commons.wikimedia.org/wiki/File:Brownfat_PETCT.jpg"
+ },
+ "b115-u11-os-compaction": {
+  "src": "/college-figs/b115-u11-os-compaction.jpg",
+  "alt": "OpenStax figure: organization of eukaryotic chromosomes, from the DNA double helix to DNA wrapped around histones, nucleosomes coiled into a chromatin fiber, further condensed loops, and a duplicated chromosome",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_10_01_03.jpg"
+ },
+ "b115-u11-karyotype": {
+  "src": "/college-figs/b115-u11-karyotype.png",
+  "alt": "Karyotype of a human male: 22 pairs of autosomes arranged by size plus an X and a Y chromosome, each a replicated chromosome with banding",
+  "license": "Public domain",
+  "author": "Courtesy: National Human Genome Research Institute",
+  "page": "https://commons.wikimedia.org/wiki/File:NHGRI_human_male_karyotype.png"
+ },
+ "b115-u11-kinetochore": {
+  "src": "/college-figs/b115-u11-kinetochore.jpg",
+  "alt": "OpenStax figure: a replicated chromosome with two sister chromatids, the centromeric region, kinetochores on each side and mitotic spindle microtubules attached to them",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_10_02_03.jpg"
+ },
+ "b115-u11-os-cycle": {
+  "src": "/college-figs/b115-u11-os-cycle.jpg",
+  "alt": "OpenStax figure of the cell cycle: interphase made of G1 (cell growth), S (DNA synthesis) and G2 (cell growth), followed by the mitotic phase of mitosis and cytokinesis, forming two daughter cells",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_10_02_01.jpg"
+ },
+ "b115-u11-onion": {
+  "src": "/college-figs/b115-u11-onion.jpg",
+  "alt": "Light micrograph of a stained onion root tip squash: most cells show an interphase nucleus, and scattered cells show condensed chromosomes in prophase, metaphase, anaphase and telophase",
+  "license": "CC BY-SA 3.0",
+  "author": "staticd",
+  "page": "https://commons.wikimedia.org/wiki/File:Onion_root_mitosis.jpg"
+ },
+ "b115-u11-os-mitosis": {
+  "src": "/college-figs/b115-u11-os-mitosis.png",
+  "alt": "OpenStax figure of the stages of mitosis and cytokinesis: prophase, prometaphase, metaphase, anaphase, telophase and cytokinesis, each with a drawing, a list of events and a fluorescence micrograph",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_10_02_02.png"
+ },
+ "b115-u11-newt": {
+  "src": "/college-figs/b115-u11-newt.jpg",
+  "alt": "Fluorescence micrograph of a newt lung cell in mitosis: chromosomes stained blue, spindle microtubules green and keratin filaments red",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:0300_Flourescence_Stained_new.jpg"
+ },
+ "b115-u11-os-cytokinesis": {
+  "src": "/college-figs/b115-u11-os-cytokinesis.jpg",
+  "alt": "OpenStax figure: in an animal cell a contractile ring forms a cleavage furrow that pinches the cell in two; in a plant cell Golgi vesicles fuse into a cell plate that becomes a new wall",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_10_02_04.jpg"
+ },
+ "b115-u11-binary-fission": {
+  "src": "/college-figs/b115-u11-binary-fission.jpg",
+  "alt": "OpenStax figure of binary fission in prokaryotes: replication begins at the origin, the cell elongates, FtsZ proteins form a ring at the midpoint, a septum forms and the cell divides in two",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_10_05_01.jpg"
+ },
+ "b115-u11-mitosis-evolution": {
+  "src": "/college-figs/b115-u11-mitosis-evolution.jpg",
+  "alt": "OpenStax figure comparing cell division in bacteria, yeast and mammals: bacteria use an FtsZ ring and no spindle; yeast keep the nuclear envelope intact and build a spindle inside the nucleus; mammals break down the nuclear envelope",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_10_05_02.jpg"
+ },
+ "b115-u11-os-cyclins": {
+  "src": "/college-figs/b115-u11-os-cyclins.jpg",
+  "alt": "OpenStax graph of cyclin concentrations through the cell cycle: cyclin D across G1 and beyond, cyclin E peaking at the G1/S transition, cyclin A rising through S and G2, and cyclin B peaking at the G2/M transition",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_10_03_02.jpg"
+ },
+ "b115-u11-os-rb": {
+  "src": "/college-figs/b115-u11-os-rb.png",
+  "alt": "OpenStax figure of Rb regulation: unphosphorylated Rb binds the transcription factor E2F so it cannot activate genes; when Rb is phosphorylated it releases E2F, which turns on genes that advance the cell cycle",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_10_03_04.png"
+ },
+ "b115-u11-hela": {
+  "src": "/college-figs/b115-u11-hela.jpg",
+  "alt": "Confocal fluorescence image of HeLa cancer cells in culture: microtubules green, mitochondria yellow, nucleoli red and nuclear DNA purple",
+  "license": "CC BY-SA 4.0",
+  "author": "GerryShaw",
+  "page": "https://commons.wikimedia.org/wiki/File:HeLa-Tubulin-HSP60-Fibrillarin-DNA.jpg"
+ },
+ "b115-u11-polyp": {
+  "src": "/college-figs/b115-u11-polyp.jpg",
+  "alt": "A tubulovillous adenoma, a benign polyp removed from the colon, with a bumpy cauliflower-like surface",
+  "license": "Public domain",
+  "author": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Tubulovillous_Polyp_of_the_Colon_1.jpg"
+ },
+ "b115-u11-metastasis": {
+  "src": "/college-figs/b115-u11-metastasis.png",
+  "alt": "Diagram of a human body showing the main organs where common cancers spread: lung, breast, colorectal, pancreatic, ovarian cancers and melanoma metastasizing to brain, bone, liver, lung, pleura and adrenal glands",
+  "license": "CC0",
+  "author": "Mikael Häggström",
+  "page": "https://commons.wikimedia.org/wiki/File:Metastasis_sites_for_common_cancers.svg"
+ },
+ "b115-u06-animal-cell": {
+  "src": "/college-figs/b115-u06-animal-cell.png",
+  "alt": "OpenStax diagram of a typical animal cell with nucleus, rough and smooth ER, Golgi apparatus, mitochondria, lysosomes, peroxisomes, centrosome, cytoskeleton and plasma membrane labeled",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_04_03_01a.png"
+ },
+ "b115-u06-plant-cell": {
+  "src": "/college-figs/b115-u06-plant-cell.png",
+  "alt": "OpenStax diagram of a typical plant cell with cell wall, central vacuole, chloroplasts, nucleus, endoplasmic reticulum, Golgi apparatus, mitochondria and plasmodesmata labeled",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_04_03_01b.png"
+ },
+ "b115-u06-endomembrane": {
+  "src": "/college-figs/b115-u06-endomembrane.jpg",
+  "alt": "OpenStax figure of the endomembrane system: proteins and lipids made in the ER are modified in the Golgi and shipped in vesicles to the plasma membrane, lysosomes or out of the cell",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_04_04_01.jpg"
+ },
+ "b115-u06-golgi": {
+  "src": "/college-figs/b115-u06-golgi.jpg",
+  "alt": "OpenStax electron micrograph of the Golgi apparatus, a stack of flattened membrane sacs (cisternae) with vesicles budding from its edges",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_04_04_03.jpg"
+ },
+ "b115-u06-cytoskeleton": {
+  "src": "/college-figs/b115-u06-cytoskeleton.jpg",
+  "alt": "OpenStax figure of the three components of the cytoskeleton in an animal cell: microfilaments, intermediate filaments and microtubules",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_04_05_01.jpg"
+ },
+ "b115-u06-prokaryote": {
+  "src": "/college-figs/b115-u06-prokaryote.png",
+  "alt": "Diagram of a typical bacterial cell: nucleoid, plasmid, ribosomes, cytoplasm, plasma membrane, cell wall, capsule, pili and flagellum",
+  "license": "CC BY-SA 4.0",
+  "author": "This vector image is completely made by Ali Zifan",
+  "page": "https://commons.wikimedia.org/wiki/File:Prokaryote_cell.svg"
+ },
+ "b115-u06-pancreas-tem": {
+  "src": "/college-figs/b115-u06-pancreas-tem.jpg",
+  "alt": "Transmission electron micrograph of a pancreatic acinar cell showing the nuclear envelope with nuclear pores and stacked rough endoplasmic reticulum",
+  "license": "Public domain",
+  "author": "Louisa Howard",
+  "page": "https://commons.wikimedia.org/wiki/File:Mammalian_pancreatic_tissue,_nuclear_pores_and_rough_endoplasmic_reticulum.jpg"
+ },
+ "b115-u06-fluor-cells": {
+  "src": "/college-figs/b115-u06-fluor-cells.jpg",
+  "alt": "Fluorescence micrograph of endothelial cells: nuclei stained blue, microtubules green and actin filaments red",
+  "license": "Public domain",
+  "author": "",
+  "page": "https://commons.wikimedia.org/wiki/File:FluorescentCells.jpg"
+ },
+ "b115-u06-flagellum-motor": {
+  "src": "/college-figs/b115-u06-flagellum-motor.png",
+  "alt": "Diagram of the bacterial flagellar motor: a rotor of rings embedded in the cell envelope, a hook and a long filament, driven by proton flow",
+  "license": "Public domain",
+  "author": "LadyofHats",
+  "page": "https://commons.wikimedia.org/wiki/File:Flagellum_base_diagram-en.svg"
+ },
+ "b115-u06-gram-stain": {
+  "src": "/college-figs/b115-u06-gram-stain.jpg",
+  "alt": "Light micrograph of a Gram stain: purple Gram-positive cocci and pink Gram-negative rods",
+  "license": "CC BY-SA 3.0",
+  "author": "Y tambe",
+  "page": "https://commons.wikimedia.org/wiki/File:Gram_stain_01.jpg"
+ },
+ "b115-u10-os-ecm": {
+  "src": "/college-figs/b115-u10-os-ecm.jpg",
+  "alt": "OpenStax figure of the animal extracellular matrix: collagen fibers and proteoglycan complexes outside the plasma membrane, fibronectin linking them to integrins, and integrins linked to microfilaments of the cytoskeleton",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_04_06_01.jpg"
+ },
+ "b115-u10-collagen-tem": {
+  "src": "/college-figs/b115-u10-collagen-tem.jpg",
+  "alt": "Transmission electron micrograph of collagen fibrils in rabbit skin, showing long parallel fibrils with regular light and dark banding",
+  "license": "CC BY-SA 4.0",
+  "author": "Vincesherman",
+  "page": "https://commons.wikimedia.org/wiki/File:Collagen_fibrils_in_rabbit_skin.jpg"
+ },
+ "b115-u10-os-plasmod": {
+  "src": "/college-figs/b115-u10-os-plasmod.jpg",
+  "alt": "OpenStax figure of plasmodesmata: channels through the cell walls of adjacent plant cells that connect their cytoplasm",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_04_06_02.jpg"
+ },
+ "b115-u10-os-tight": {
+  "src": "/college-figs/b115-u10-os-tight.jpg",
+  "alt": "OpenStax figure of a tight junction: rows of tight junction proteins in the plasma membranes of cell A and cell B seal the extracellular space between them",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_04_06_03.jpg"
+ },
+ "b115-u10-os-desmo": {
+  "src": "/college-figs/b115-u10-os-desmo.jpg",
+  "alt": "OpenStax figure of a desmosome: cadherins from two adjacent cells bind across the extracellular space and are anchored to intermediate filaments inside each cell",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_04_06_04.jpg"
+ },
+ "b115-u10-os-gap": {
+  "src": "/college-figs/b115-u10-os-gap.jpg",
+  "alt": "OpenStax figure of a gap junction: connexons in the plasma membranes of two adjacent cells align to form channels, shown closed and open",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_04_06_05.jpg"
+ },
+ "b115-u10-ecad-ihc": {
+  "src": "/college-figs/b115-u10-ecad-ihc.jpg",
+  "alt": "Immunohistochemistry of breast duct cells stained brown for E-cadherin, outlining every cell at its plasma membrane",
+  "license": "CC0",
+  "author": "Mikael Häggström, M.D. Author info - Reusing images- Conflicts of inte",
+  "page": "https://commons.wikimedia.org/wiki/File:Membranous_staining_for_E-cadherin_on_immunohistochemistry.jpg"
+ },
+ "b115-u10-gpcr-3d": {
+  "src": "/college-figs/b115-u10-gpcr-3d.png",
+  "alt": "Three-dimensional structure of the human M2 muscarinic acetylcholine receptor, a G-protein-coupled receptor, embedded in a membrane and bound to its heterotrimeric G protein",
+  "license": "CC BY-SA 4.0",
+  "author": "Vcilleros",
+  "page": "https://commons.wikimedia.org/wiki/File:Muscarinic_receptor_M2_coupled_to_protein_G_-_6OIK.png"
+ },
+ "b115-u10-camp-mol": {
+  "src": "/college-figs/b115-u10-camp-mol.jpg",
+  "alt": "OpenStax figure: adenylyl cyclase converts ATP into cyclic AMP and pyrophosphate",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_09_02_03.jpg"
+ },
+ "b115-u10-pip2": {
+  "src": "/college-figs/b115-u10-pip2.jpg",
+  "alt": "OpenStax figure: phospholipase C cleaves the membrane lipid PIP2 into diacylglycerol (DAG) and inositol trisphosphate (IP3)",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_09_02_04.jpg"
+ },
+ "b115-u10-phospho-aa": {
+  "src": "/college-figs/b115-u10-phospho-aa.jpg",
+  "alt": "OpenStax figure: structures of phosphoserine, phosphothreonine and phosphotyrosine",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_09_02_02.jpg"
+ },
+ "b115-u10-ras-ribbon": {
+  "src": "/college-figs/b115-u10-ras-ribbon.png",
+  "alt": "Ribbon diagram of the H-Ras protein with a bound GTP analog and magnesium ion",
+  "license": "CC BY-SA 3.0",
+  "author": "ElaineMeng",
+  "page": "https://commons.wikimedia.org/wiki/File:Hras_secondary_structure_ribbon.png"
+ },
+ "b115-u10-paw-apoptosis": {
+  "src": "/college-figs/b115-u10-paw-apoptosis.jpg",
+  "alt": "OpenStax figure: histological section of a mouse embryo paw, where apoptosis removes the tissue between the developing digits",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_09_03_02.jpg"
+ },
+ "b115-u10-yeast": {
+  "src": "/college-figs/b115-u10-yeast.jpg",
+  "alt": "OpenStax figure: budding yeast cells under the microscope",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_09_04_01.jpg"
+ },
+ "b115-u10-os-quorum": {
+  "src": "/college-figs/b115-u10-os-quorum.jpg",
+  "alt": "OpenStax figure of quorum sensing: at low cell density autoinducers diffuse away; at high density they accumulate, bind receptors, and turn on genes including those for more autoinducer",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_09_04_02.jpg"
+ },
+ "b115-u10-squid": {
+  "src": "/college-figs/b115-u10-squid.png",
+  "alt": "The Hawaiian bobtail squid Euprymna scolopes, whose light organ is colonized by the bioluminescent bacterium Vibrio fischeri",
+  "license": "CC BY 4.0",
+  "author": "Chris Frazee and Margaret McFall-Ngai",
+  "page": "https://commons.wikimedia.org/wiki/File:Euprymna_scolopes_-_image.pbio.v12.i02.g001.png"
+ },
+ "b115-u17-extraction": {
+  "src": "/college-figs/b115-u17-extraction.jpg",
+  "alt": "OpenStax figure: DNA extraction in four steps: lyse cells with detergent, digest protein and RNA with protease and RNase, pellet debris in a centrifuge, and precipitate DNA with ethanol so it can be spooled on a glass rod",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_17_01_02.jpg"
+ },
+ "b115-u17-gel-photo": {
+  "src": "/college-figs/b115-u17-gel-photo.jpg",
+  "alt": "Photograph of an agarose gel stained to show DNA: ladders of size markers in the outer lanes and sample bands in the middle lanes",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_17_01_03.jpg"
+ },
+ "b115-u17-southern": {
+  "src": "/college-figs/b115-u17-southern.jpg",
+  "alt": "OpenStax figure of Southern blotting: DNA fragments separated on a gel are transferred to a nylon membrane and detected with a labeled complementary probe",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_17_01_05.jpg"
+ },
+ "b115-u17-os-cloning": {
+  "src": "/college-figs/b115-u17-os-cloning.png",
+  "alt": "OpenStax figure of molecular cloning: foreign DNA and a plasmid with ampicillin resistance and lacZ are cut with the same restriction enzyme, ligated, transformed into bacteria and plated on ampicillin and X-gal, giving blue and white colonies",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_17_01_06.png"
+ },
+ "b115-u17-thermocycler": {
+  "src": "/college-figs/b115-u17-thermocycler.jpg",
+  "alt": "A benchtop thermal cycler (PCR machine) with its heated lid open and a row of reaction tubes in the metal block",
+  "license": "CC BY-SA 4.0",
+  "author": "Juan Carlos Fonseca Mata",
+  "page": "https://commons.wikimedia.org/wiki/File:Thermal_cycler_for_PCR.jpg"
+ },
+ "b115-u17-os-pcr": {
+  "src": "/college-figs/b115-u17-os-pcr.jpg",
+  "alt": "OpenStax figure of the first three cycles of PCR: denaturation, primer annealing and extension, with the target region in red and primers in green, showing strands of exactly the target length appearing in cycle 3",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_17_01_04.jpg"
+ },
+ "b115-u17-ddntp": {
+  "src": "/college-figs/b115-u17-ddntp.jpg",
+  "alt": "OpenStax figure comparing a dideoxynucleotide, which has H at the 3 prime carbon, with a deoxynucleotide, which has OH at the 3 prime carbon",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_17_03_01.jpg"
+ },
+ "b115-u17-sanger-dye": {
+  "src": "/college-figs/b115-u17-sanger-dye.jpg",
+  "alt": "OpenStax figure of fluorescent dideoxy sequencing: fragments ending in dye-labeled ddNTPs of four colors and the resulting chromatogram of colored peaks read as a base sequence",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_17_03_02.jpg"
+ },
+ "b115-u17-flowcell": {
+  "src": "/college-figs/b115-u17-flowcell.png",
+  "alt": "Simplified image of a high-throughput sequencing flow cell: a grid of clusters, each colored red, green, blue or yellow by the nucleotide added in one round",
+  "license": "CC BY 4.0",
+  "author": "Thomas Shafee",
+  "page": "https://commons.wikimedia.org/wiki/File:Sequencing_flow_cell_(4_colour).svg"
+ },
+ "b115-u17-minion": {
+  "src": "/college-figs/b115-u17-minion.jpg",
+  "alt": "A handheld Oxford Nanopore MinION sequencer held between two fingers",
+  "license": "CC BY-SA 4.0",
+  "author": "Cirosantilli2",
+  "page": "https://commons.wikimedia.org/wiki/File:Oxford_Nanopore_MinION_side.jpg"
+ },
+ "b115-u17-cas9": {
+  "src": "/college-figs/b115-u17-cas9.jpg",
+  "alt": "Crystal structure of Streptococcus pyogenes Cas9 bound to its single guide RNA and target DNA, with the REC lobes, RuvC and HNH nuclease domains and PAM-interacting domain labeled",
+  "license": "CC BY-SA 3.0",
+  "author": "Hiroshi Nishimasu, F. Ann Ran, Patrick D. Hsu, Silvana Konermann, Sora",
+  "page": "https://commons.wikimedia.org/wiki/File:Crystal_Structure_of_Cas9_in_Complex_with_Guide_RNA_and_Target_DNA.jpg"
+ },
+ "b115-u17-adenovirus": {
+  "src": "/college-figs/b115-u17-adenovirus.jpg",
+  "alt": "OpenStax figure of gene therapy with an adenovirus vector: the vector carrying a new gene binds a cell, enters in a vesicle, releases its DNA, which enters the nucleus, and the cell makes the new protein",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_17_01_08.jpg"
+ },
+ "b115-u17-golden-rice": {
+  "src": "/college-figs/b115-u17-golden-rice.jpg",
+  "alt": "Golden Rice grain, yellow-orange from beta-carotene, held beside ordinary white rice",
+  "license": "CC BY 2.0",
+  "author": "International Rice Research Institute (IRRI)",
+  "page": "https://commons.wikimedia.org/wiki/File:Golden_Rice.jpg"
+ },
+ "b115-u17-glofish": {
+  "src": "/college-figs/b115-u17-glofish.jpg",
+  "alt": "A green fluorescent GloFish tetra in an aquarium, a transgenic fish carrying a fluorescent protein gene",
+  "license": "CC BY-SA 4.0",
+  "author": "Bobby823Sk",
+  "page": "https://commons.wikimedia.org/wiki/File:GloFish_tetra.jpg"
+ },
+ "b115-u17-dolly-os": {
+  "src": "/college-figs/b115-u17-dolly-os.png",
+  "alt": "OpenStax figure of reproductive cloning of Dolly: a nucleus from a Finn-Dorset mammary cell is fused with an enucleated Scottish Blackface egg, the blastocyst is implanted in a surrogate ewe, and Dolly is born",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_17_01_07.png"
+ },
+ "b115-u17-dolly-photo": {
+  "src": "/college-figs/b115-u17-dolly-photo.jpg",
+  "alt": "Dolly the sheep, the first mammal cloned from an adult cell, preserved on display at the National Museum of Scotland in Edinburgh",
+  "license": "CC BY-SA 2.0",
+  "author": "Mike Pennington",
+  "page": "https://commons.wikimedia.org/wiki/File:Dolly_the_sheep,_National_Museums_of_Scotland,_Edinburgh_-_geograph.org.uk_-_1301843.jpg"
+ },
+ "b115-u17-metagenomics": {
+  "src": "/college-figs/b115-u17-metagenomics.jpg",
+  "alt": "OpenStax figure of metagenomics: all the DNA from an environmental sample, from many species, is cut into fragments and cloned for sequencing",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_17_04_02.jpg"
+ },
+ "b115-u17-microarray": {
+  "src": "/college-figs/b115-u17-microarray.png",
+  "alt": "Image of a two-color DNA microarray: a grid of spots glowing red, green, yellow or dark according to relative expression in two samples",
+  "license": "CC BY-SA 3.0",
+  "author": "Guillaume Paumier (user:guillom)",
+  "page": "https://commons.wikimedia.org/wiki/File:DNA_microarray.svg"
+ },
+ "b115-u17-manhattan": {
+  "src": "/college-figs/b115-u17-manhattan.png",
+  "alt": "Manhattan plot from a genome-wide association study of kidney stone disease: the significance of each SNP plotted against its position along chromosomes 1 to 22, with peaks above a genome-wide significance line labeled with nearby genes",
+  "license": "CC BY 4.0",
+  "author": "Sarah A. Howles, Akira Wiberg, Michelle Goldsworthy, Asha L. Bayliss, ",
+  "page": "https://commons.wikimedia.org/wiki/File:Manhattan_plot_from_a_GWAS_of_kidney_stone_disease.png"
+ },
+ "b115-u13-mendel": {
+  "src": "/college-figs/b115-u13-mendel.png",
+  "alt": "Photograph of Gregor Mendel, the Augustinian friar who discovered the rules of inheritance with garden peas",
+  "license": "Public domain",
+  "author": "Unknown authorUnknown author",
+  "page": "https://commons.wikimedia.org/wiki/File:Gregor_Mendel.png"
+ },
+ "b115-u13-pea-traits": {
+  "src": "/college-figs/b115-u13-pea-traits.png",
+  "alt": "The seven pea plant characters Mendel studied, each with a dominant and a recessive form: seed shape and color, flower color, pod shape and color, flower position and stem length",
+  "license": "CC0",
+  "author": "LadyofHats, reworked by Sciencia58",
+  "page": "https://commons.wikimedia.org/wiki/File:Gregor_Mendel_-_characteristics_of_pea_plants_-_english.png"
+ },
+ "b115-u13-os-pea-cross": {
+  "src": "/college-figs/b115-u13-os-pea-cross.jpg",
+  "alt": "OpenStax figure: a cross between true-breeding violet- and white-flowered pea plants gives all violet F1 plants; self-fertilizing the F1 gives an F2 of 705 violet and 224 white plants",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_12_01_02.jpg"
+ },
+ "b115-u13-os-testcross": {
+  "src": "/college-figs/b115-u13-os-testcross.jpg",
+  "alt": "OpenStax figure of a test cross: a yellow pea plant of unknown genotype crossed with a green yy plant; all yellow offspring mean the parent was YY, a 1 to 1 ratio means it was Yy",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_12_02_03.jpg"
+ },
+ "b115-u13-os-trihybrid": {
+  "src": "/college-figs/b115-u13-os-trihybrid.jpg",
+  "alt": "OpenStax forked-line diagram for a trihybrid cross of pea plants, multiplying the probabilities for seed color, seed shape and plant height to give 27:9:9:9:3:3:3:1",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_12_03_03.jpg"
+ },
+ "b115-u13-os-sutton-boveri": {
+  "src": "/college-figs/b115-u13-os-sutton-boveri.jpg",
+  "alt": "Photographs of Walter Sutton and Theodor Boveri, who proposed the chromosomal theory of inheritance",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_13_01_01.jpg"
+ },
+ "b115-u13-morgan": {
+  "src": "/college-figs/b115-u13-morgan.jpg",
+  "alt": "Photograph of Thomas Hunt Morgan, whose fruit fly experiments placed genes on chromosomes",
+  "license": "Public domain",
+  "author": "Unknown authorUnknown author",
+  "page": "https://commons.wikimedia.org/wiki/File:Thomas_Hunt_Morgan.jpg"
+ },
+ "b115-u13-os-fly-xlinked": {
+  "src": "/college-figs/b115-u13-os-fly-xlinked.jpg",
+  "alt": "OpenStax Punnett square of a sex-linked cross in fruit flies: a red-eyed X+Y male crossed with a white-eyed XwXw female gives red-eyed daughters and white-eyed sons",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_12_02_09.jpg"
+ },
+ "b115-u13-karyotype": {
+  "src": "/college-figs/b115-u13-karyotype.png",
+  "alt": "A human male karyotype: 22 pairs of autosomes arranged by size, plus one X and one Y chromosome",
+  "license": "Public domain",
+  "author": "Courtesy: National Human Genome Research Institute",
+  "page": "https://commons.wikimedia.org/wiki/File:NHGRI_human_male_karyotype.png"
+ },
+ "b115-u13-calico": {
+  "src": "/college-figs/b115-u13-calico.jpg",
+  "alt": "A calico cat with patches of orange and black fur on a white background",
+  "license": "CC BY-SA 4.0",
+  "author": "Terragio67",
+  "page": "https://commons.wikimedia.org/wiki/File:Calico_cat,_-_Assisi,_Italy.jpg"
+ },
+ "b115-u13-os-crossover": {
+  "src": "/college-figs/b115-u13-os-crossover.jpg",
+  "alt": "OpenStax figure: homologous chromosomes align, cross over, and exchange segments, producing recombinant chromosomes with new allele combinations",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_12_03_04.jpg"
+ },
+ "b115-u13-os-flymap": {
+  "src": "/college-figs/b115-u13-os-flymap.jpg",
+  "alt": "OpenStax genetic map of Drosophila chromosome 2 based on recombination frequencies, listing short aristae, black body, cinnabar eyes, vestigial wings and brown eyes at their map positions",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_13_01_03.jpg"
+ },
+ "b115-u13-os-rabbits": {
+  "src": "/college-figs/b115-u13-os-rabbits.jpg",
+  "alt": "OpenStax figure of multiple alleles for rabbit coat color: wild type, chinchilla, Himalayan and albino, a dominance series of four alleles of one gene",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_12_02_05.jpg"
+ },
+ "b115-u13-sickle-smear": {
+  "src": "/college-figs/b115-u13-sickle-smear.jpg",
+  "alt": "A blood smear from a person with sickle cell disease, showing crescent shaped sickled red blood cells among normal round ones",
+  "license": "CC BY-SA 4.0",
+  "author": "Paulo Henrique Orlandi Mourao",
+  "page": "https://commons.wikimedia.org/wiki/File:Sickle-cell_smear_2015-09-10.jpg"
+ },
+ "b115-u13-os-epistasis": {
+  "src": "/college-figs/b115-u13-os-epistasis.jpg",
+  "alt": "OpenStax Punnett square of epistasis in mouse coat color: agouti, black and albino offspring in a 9 to 3 to 4 ratio",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_12_03_05.jpg"
+ },
+ "b115-u13-siamese": {
+  "src": "/college-figs/b115-u13-siamese.jpg",
+  "alt": "A Siamese cat with a pale body and dark points on the ears, face, paws and tail, the cooler parts of the body",
+  "license": "CC BY-SA 4.0",
+  "author": "Felinlove",
+  "page": "https://commons.wikimedia.org/wiki/File:Siamese_cat,_chocolate_point.jpg"
+ },
+ "b115-u13-os-alkaptonuria": {
+  "src": "/college-figs/b115-u13-os-alkaptonuria.jpg",
+  "alt": "OpenStax pedigree for alkaptonuria, an autosomal recessive disorder, across four generations with genotypes inferred where possible",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_12_02_11.jpg"
+ },
+ "b115-u13-os-xlinked-human": {
+  "src": "/college-figs/b115-u13-os-xlinked-human.jpg",
+  "alt": "OpenStax figure of X-linked recessive inheritance in humans: an unaffected father and a carrier mother have unaffected daughters and carrier daughters and affected and unaffected sons",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_13_01_05.jpg"
+ },
+ "b115-u14-hershey-os": {
+  "src": "/college-figs/b115-u14-hershey-os.jpg",
+  "alt": "OpenStax figure of the Hershey-Chase experiment: phage with phosphorus-32 labeled DNA or sulfur-35 labeled protein coats infect bacteria; after blending and centrifugation the phosphorus label is found in the bacterial pellet and the sulfur label in the supernatant",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_14_01_03.jpg"
+ },
+ "b115-u14-meselson-os": {
+  "src": "/college-figs/b115-u14-meselson-os.jpg",
+  "alt": "OpenStax figure of the Meselson-Stahl experiment: E. coli grown in nitrogen-15 then transferred to nitrogen-14; cesium chloride density gradients over generations show one heavy band, then one intermediate band, then intermediate and light bands",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_14_03_02.jpg"
+ },
+ "b115-u14-fork-os": {
+  "src": "/college-figs/b115-u14-fork-os.png",
+  "alt": "OpenStax figure of a bacterial replication fork showing helicase, topoisomerase, single-strand binding proteins, primase and RNA primers, DNA polymerase III with sliding clamp on the leading and lagging strands, Okazaki fragments, DNA polymerase I and DNA ligase",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_14_04_01.png"
+ },
+ "b115-u14-telomere-fish": {
+  "src": "/college-figs/b115-u14-telomere-fish.jpg",
+  "alt": "Human metaphase chromosomes stained gray with telomeres lit as bright white dots at the tips of every chromatid by fluorescence in situ hybridization",
+  "license": "Public domain",
+  "author": "U.S. Department of Energy Human Genome Program",
+  "page": "https://commons.wikimedia.org/wiki/File:Telomere_caps.gif"
+ },
+ "b115-u14-uv-kink": {
+  "src": "/college-figs/b115-u14-uv-kink.png",
+  "alt": "Diagram of a DNA double helix before and after absorbing an ultraviolet photon: afterward two adjacent bases on one strand are fused and the helix is distorted",
+  "license": "Public domain",
+  "author": "Mouagip",
+  "page": "https://commons.wikimedia.org/wiki/File:DNA_UV_mutation.svg"
+ },
+ "b115-u04-dna-atoms": {
+  "src": "/college-figs/b115-u04-dna-atoms.png",
+  "alt": "Space-filling model of the DNA double helix with the major and minor grooves labeled, and close-ups of an A-T pair and a G-C pair showing hydrogen bonds between a pyrimidine and a purine",
+  "license": "CC BY-SA 3.0",
+  "author": "Zephyris",
+  "page": "https://commons.wikimedia.org/wiki/File:DNA_Structure%2BKey%2BLabelled.pn_NoBB.png"
+ },
+ "b115-u04-franklin": {
+  "src": "/college-figs/b115-u04-franklin.jpg",
+  "alt": "Rosalind Franklin at a microscope in 1955",
+  "license": "CC BY-SA 4.0",
+  "author": "MRC Laboratory of Molecular Biology",
+  "page": "https://commons.wikimedia.org/wiki/File:Rosalind_Franklin.jpg"
+ },
+ "b115-u04-trna": {
+  "src": "/college-figs/b115-u04-trna.png",
+  "alt": "X-ray crystal structure of yeast phenylalanine tRNA, a single RNA strand folded into an L shape",
+  "license": "CC BY-SA 3.0",
+  "author": "Yikrazuul",
+  "page": "https://commons.wikimedia.org/wiki/File:TRNA-Phe_yeast_1ehz.png"
+ },
+ "b115-u04-ribosome-shape": {
+  "src": "/college-figs/b115-u04-ribosome-shape.png",
+  "alt": "Structure of the E. coli 70S ribosome, with the large 50S subunit and the small 30S subunit",
+  "license": "CC BY-SA 3.0",
+  "author": "Vossman",
+  "page": "https://commons.wikimedia.org/wiki/File:Ribosome_shape.png"
+ },
+ "b115-u04-os-ribosome": {
+  "src": "/college-figs/b115-u04-os-ribosome.jpg",
+  "alt": "OpenStax diagram of a ribosome translating mRNA: tRNAs bring amino acids, and the large subunit links them into a growing peptide chain",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_03_05_04.jpg"
+ },
+ "b115-u04-hammerhead": {
+  "src": "/college-figs/b115-u04-hammerhead.png",
+  "alt": "Stick model of the full-length hammerhead ribozyme, a small self-cleaving RNA, with its helical stems in different colors",
+  "license": "CC BY-SA 3.0",
+  "author": "Wgscott",
+  "page": "https://commons.wikimedia.org/wiki/File:Hammerhead_ribozyme_ribbons.png"
+ },
+ "b115-u04-tetrahymena": {
+  "src": "/college-figs/b115-u04-tetrahymena.png",
+  "alt": "Micrograph of the single-celled ciliate Tetrahymena thermophila, covered in cilia",
+  "license": "CC BY 2.5",
+  "author": "Robinson R (2006), PLoS Biology 4(9): e304",
+  "page": "https://commons.wikimedia.org/wiki/File:Tetrahymena_thermophila.png"
+ },
+ "b115-u04-os-starch": {
+  "src": "/college-figs/b115-u04-os-starch.jpg",
+  "alt": "OpenStax figure of amylose, an unbranched helix of alpha-1,4-linked glucose, and amylopectin, a branched helix with alpha-1,6 branch points",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_03_02_06.jpg"
+ },
+ "b115-u04-os-cellulose": {
+  "src": "/college-figs/b115-u04-os-cellulose.jpg",
+  "alt": "OpenStax figure of cellulose fibers and the cellulose chain, in which beta-1,4-linked glucose units alternate in orientation",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_03_02_07.jpg"
+ },
+ "b115-u04-amylose3d": {
+  "src": "/college-figs/b115-u04-amylose3d.png",
+  "alt": "Chair-conformation structural formula of amylose, alpha-1,4-linked glucose units",
+  "license": "Public domain",
+  "author": "glycoform",
+  "page": "https://commons.wikimedia.org/wiki/File:Amylose_3Dprojection.corrected.png"
+ },
+ "b115-u04-glycogen": {
+  "src": "/college-figs/b115-u04-glycogen.png",
+  "alt": "Cross-sectional diagram of a glycogen granule: a central glycogenin protein with highly branched glucose chains radiating outward",
+  "license": "Public domain",
+  "author": "Mikael Häggström",
+  "page": "https://commons.wikimedia.org/wiki/File:Glycogen_structure.svg"
+ },
+ "b115-u04-cellwall": {
+  "src": "/college-figs/b115-u04-cellwall.png",
+  "alt": "Diagram of a plant cell wall section: cellulose microfibrils embedded in a matrix of hemicellulose, pectin and proteins, outside the plasma membrane",
+  "license": "Public domain",
+  "author": "LadyofHats",
+  "page": "https://commons.wikimedia.org/wiki/File:Plant_cell_wall_diagram-en.svg"
+ },
+ "b115-u04-cicada": {
+  "src": "/college-figs/b115-u04-cicada.jpg",
+  "alt": "The empty shed exoskeleton of a cicada, made largely of chitin",
+  "license": "CC BY-SA 4.0",
+  "author": "Basile Morin",
+  "page": "https://commons.wikimedia.org/wiki/File:Cicada_exuvia.jpg"
+ },
+ "b115-u04-abo": {
+  "src": "/college-figs/b115-u04-abo.png",
+  "alt": "Diagram of ABO blood groups: the antigens on red blood cells of types A, B, AB and O, and the antibodies present in each person's plasma",
+  "license": "Public domain",
+  "author": "InvictaHOG",
+  "page": "https://commons.wikimedia.org/wiki/File:ABO_blood_type.svg"
+ },
+ "b115-u05-mosaic": {
+  "src": "/college-figs/b115-u05-mosaic.jpg",
+  "alt": "OpenStax figure of the fluid mosaic model: a phospholipid bilayer with integral and peripheral proteins, a protein channel, cholesterol, glycoproteins and glycolipids on the outer surface, and cytoskeletal filaments underneath",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_05_01_01.jpg"
+ },
+ "b115-u05-phospholipid": {
+  "src": "/college-figs/b115-u05-phospholipid.jpg",
+  "alt": "OpenStax figure of a phospholipid: a hydrophilic head of phosphate and glycerol attached to two hydrophobic fatty acid tails, one saturated and straight, one unsaturated and kinked",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_05_01_02.jpg"
+ },
+ "b115-u05-lipid-spheres": {
+  "src": "/college-figs/b115-u05-lipid-spheres.jpg",
+  "alt": "OpenStax figure of phospholipid assemblies in water: a lipid-bilayer sphere (vesicle) cut open, a single-layer lipid sphere (micelle), and a flat lipid-bilayer sheet",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_05_01_03.jpg"
+ },
+ "b115-u05-integral": {
+  "src": "/college-figs/b115-u05-integral.jpg",
+  "alt": "OpenStax figure of integral membrane proteins: (1) a single-pass alpha-helix, (2) a multi-pass protein of several alpha-helices, (3) a beta-barrel",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_05_01_04.jpg"
+ },
+ "b115-u05-hiv-cd4": {
+  "src": "/college-figs/b115-u05-hiv-cd4.jpg",
+  "alt": "OpenStax figure of HIV docking on a cell: glycoproteins on the virus bind the CD4 receptor glycoprotein on the cell surface",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_05_01_05.jpg"
+ },
+ "b115-u05-rbc": {
+  "src": "/college-figs/b115-u05-rbc.jpg",
+  "alt": "OpenStax figure of red blood cells in hypertonic, isotonic and hypotonic solutions: shriveled, normal and swollen, with arrows showing net water movement",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_05_02_07.jpg"
+ },
+ "b115-u05-plant-tonicity": {
+  "src": "/college-figs/b115-u05-plant-tonicity.jpg",
+  "alt": "OpenStax figure of plant cells in hypertonic, isotonic and hypotonic conditions: plasma membrane pulled away from the wall (plasmolyzed), flaccid, and turgid with a full central vacuole",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_05_02_08.jpg"
+ },
+ "b115-u05-paramecium": {
+  "src": "/college-figs/b115-u05-paramecium.jpg",
+  "alt": "OpenStax micrograph of a Paramecium with its contractile vacuoles labeled; scale bar 25 micrometers",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_05_02_10.jpg"
+ },
+ "b115-u05-electrochem": {
+  "src": "/college-figs/b115-u05-electrochem.jpg",
+  "alt": "OpenStax figure of the electrochemical gradient across a plasma membrane: more sodium and chloride outside, more potassium and anionic proteins inside, net positive charge outside and net negative inside",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_05_03_01.jpg"
+ },
+ "b115-u05-phago": {
+  "src": "/college-figs/b115-u05-phago.jpg",
+  "alt": "OpenStax figure of phagocytosis: the plasma membrane surrounds a large particle and pinches off into a vacuole",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_05_04_01.jpg"
+ },
+ "b115-u05-receptor-endo": {
+  "src": "/college-figs/b115-u05-receptor-endo.jpg",
+  "alt": "OpenStax figure of receptor-mediated endocytosis: cargo binds receptors in a clathrin-coated pit, which pinches off as a coated vesicle",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_05_04_03.jpg"
+ },
+ "b115-u05-exo": {
+  "src": "/college-figs/b115-u05-exo.jpg",
+  "alt": "OpenStax figure of exocytosis: vesicles fuse with the plasma membrane and release their contents outside the cell",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_05_04_04.jpg"
+ },
+ "b115-u05-rhoeo": {
+  "src": "/college-figs/b115-u05-rhoeo.jpg",
+  "alt": "Light micrograph of Rhoeo (Tradescantia) leaf epidermis cells after plasmolysis: the pink protoplasts have shrunk away from the cell walls",
+  "license": "CC BY-SA 3.0",
+  "author": "Mnolf",
+  "page": "https://commons.wikimedia.org/wiki/File:Rhoeo_Discolor_-_Plasmolysis.jpg"
+ },
+ "b115-u05-aquaporin": {
+  "src": "/college-figs/b115-u05-aquaporin.png",
+  "alt": "Ribbon model of aquaporin-1 seen from the side: bundles of alpha-helices that span the membrane, from PDB 1J4N",
+  "license": "CC BY-SA 3.0",
+  "author": "Vossman",
+  "page": "https://commons.wikimedia.org/wiki/File:Aquaporin-Sideview.png"
+ },
+ "b115-u05-freeze-yeast": {
+  "src": "/college-figs/b115-u05-freeze-yeast.jpg",
+  "alt": "Freeze-fracture replica of a baker's yeast plasma membrane, showing a fracture face studded with small particles (membrane proteins) and several long ridges; scale bar 0.1 micrometer",
+  "license": "CC0",
+  "author": "Tgru001",
+  "page": "https://commons.wikimedia.org/wiki/File:Bakers_yeast_membrane_1.jpg"
+ },
+ "b115-u07-energy-transform": {
+  "src": "/college-figs/b115-u07-energy-transform.jpg",
+  "alt": "OpenStax figure: chemical energy in ice cream becomes the kinetic energy of children riding bicycles, and light energy from the sun becomes chemical energy in a leaf",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_06_02_01.jpg"
+ },
+ "b115-u07-atp-os": {
+  "src": "/college-figs/b115-u07-atp-os.jpg",
+  "alt": "OpenStax figure of ATP: adenine and ribose attached to a chain of alpha, beta and gamma phosphate groups carrying negative charges",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_06_04_01.jpg"
+ },
+ "b115-u07-induced-fit-os": {
+  "src": "/college-figs/b115-u07-induced-fit-os.jpg",
+  "alt": "OpenStax figure of induced fit: substrates enter the active site, the enzyme changes shape slightly to form the enzyme-substrate complex, then the products leave and the enzyme is unchanged",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_06_05_03.jpg"
+ },
+ "b115-u07-allosteric-os": {
+  "src": "/college-figs/b115-u07-allosteric-os.jpg",
+  "alt": "OpenStax figure: an allosteric inhibitor binds a separate site and distorts the active site so substrate cannot bind; an allosteric activator binds and makes the active site fit the substrate better",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_06_05_05.jpg"
+ },
+ "b115-u07-feedback-os": {
+  "src": "/college-figs/b115-u07-feedback-os.jpg",
+  "alt": "OpenStax figure of feedback inhibition: the end product of a three-enzyme pathway binds and inhibits the first enzyme",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_06_05_07.jpg"
+ },
+ "b115-u07-hexokinase": {
+  "src": "/college-figs/b115-u07-hexokinase.png",
+  "alt": "Hexokinase before and after substrate binding: the enzyme's two lobes close around the substrates (ATP and xylose) in an induced-fit motion; binding sites shown in blue",
+  "license": "CC BY 4.0",
+  "author": "Thomas Shafee",
+  "page": "https://commons.wikimedia.org/wiki/File:Hexokinase_induced_fit.svg"
+ },
+ "b115-u16-pro-vs-euk": {
+  "src": "/college-figs/b115-u16-pro-vs-euk.jpg",
+  "alt": "OpenStax figure comparing gene expression in a prokaryote, where ribosomes translate mRNA while it is still being transcribed in the cytoplasm, and a eukaryote, where pre-mRNA is processed in the nucleus and mature mRNA is exported to cytoplasmic ribosomes",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_16_01_01.jpg"
+ },
+ "b115-u16-os-lac": {
+  "src": "/college-figs/b115-u16-os-lac.png",
+  "alt": "OpenStax figure of the lac operon: repressor bound without lactose; repressor released with lactose (slow transcription); cAMP-CAP boosting transcription; and a bound repressor blocking transcription even with cAMP-CAP",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_16_02_03.png"
+ },
+ "b115-u16-laci-operator": {
+  "src": "/college-figs/b115-u16-laci-operator.png",
+  "alt": "Ribbon model of the lac repressor bound to operator DNA, with an inducer molecule in the repressor's core",
+  "license": "CC BY-SA 3.0",
+  "author": "Fdardel",
+  "page": "https://commons.wikimedia.org/wiki/File:LacIOperatorComplex.png"
+ },
+ "b115-u16-beads": {
+  "src": "/college-figs/b115-u16-beads.png",
+  "alt": "Electron micrograph of decondensed chicken erythrocyte chromatin showing 11-nanometer beads-on-a-string fibers: nucleosome cores joined by linker DNA",
+  "license": "CC BY-SA 3.0",
+  "author": "Chromatin_nucleofilaments.png: Chris Woodcock\nderivative work: Goutteg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chromatin_nucleofilaments_(detail).png"
+ },
+ "b115-u16-nucleosome": {
+  "src": "/college-figs/b115-u16-nucleosome.png",
+  "alt": "Crystal structure of a nucleosome core particle: DNA wrapped around an octamer of histone proteins, with histone tails protruding",
+  "license": "CC BY-SA 3.0",
+  "author": "By Richard Wheeler (Zephyris) 2005.",
+  "page": "https://commons.wikimedia.org/wiki/File:Nucleosome_1KX5_2.png"
+ },
+ "b115-u16-os-epigenetic": {
+  "src": "/college-figs/b115-u16-os-epigenetic.png",
+  "alt": "OpenStax figure: chemical modification of histones and DNA by methylation and acetylation changes how tightly DNA is packed and whether genes can be transcribed",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_16_03_02.png"
+ },
+ "b115-u16-os-enhancer": {
+  "src": "/college-figs/b115-u16-os-enhancer.jpg",
+  "alt": "OpenStax figure: a DNA-bending protein loops DNA so that activators bound to distal control elements in an enhancer contact mediator proteins and RNA polymerase at the promoter of gene A; gene B has a different combination of control elements",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_16_04_01.jpg"
+ },
+ "b115-u16-calico": {
+  "src": "/college-figs/b115-u16-calico.jpg",
+  "alt": "A calico cat with white fur and patches of orange and black, a visible result of random X-chromosome inactivation",
+  "license": "CC BY-SA 4.0",
+  "author": "Terragio67",
+  "page": "https://commons.wikimedia.org/wiki/File:Calico_cat,_-_Assisi,_Italy.jpg"
+ },
+ "b115-u16-proteasome": {
+  "src": "/college-figs/b115-u16-proteasome.png",
+  "alt": "Space-filling model of the yeast 26S proteasome: a barrel-shaped 20S core particle capped by a 19S regulatory particle, shown from two angles",
+  "license": "CC BY-SA 4.0",
+  "author": "Oeckes",
+  "page": "https://commons.wikimedia.org/wiki/File:26S_proteasome_structure.png"
+ },
+ "b115-u16-os-ubiquitin": {
+  "src": "/college-figs/b115-u16-os-ubiquitin.jpg",
+  "alt": "OpenStax figure: proteins tagged with ubiquitin are marked for degradation in the proteasome",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_16_06_02.jpg"
+ },
+ "b115-u16-os-altsplice": {
+  "src": "/college-figs/b115-u16-os-altsplice.jpg",
+  "alt": "OpenStax figure: one pre-mRNA with four exons spliced two ways, giving one mRNA with exons 1, 2 and 3 and another with exons 1, 3 and 4",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_16_05_03.jpg"
+ },
+ "b115-u15-neurospora": {
+  "src": "/college-figs/b115-u15-neurospora.jpg",
+  "alt": "Light micrograph of Neurospora crassa hyphae, the bread mold Beadle and Tatum used, showing long tubular cells divided by a septum",
+  "license": "CC BY-SA 3.0",
+  "author": "Roland Gromes",
+  "page": "https://commons.wikimedia.org/wiki/File:Neurospora_crassahyphae.jpg"
+ },
+ "b115-u15-os-dogma": {
+  "src": "/college-figs/b115-u15-os-dogma.jpg",
+  "alt": "OpenStax figure of the flow of genetic information: transcription of DNA by RNA polymerase, RNA processing that removes introns and adds a cap and poly-A tail, and translation of the mRNA by a ribosome with tRNAs in the E, P and A sites",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_15_01_02.jpg"
+ },
+ "b115-u15-sickle": {
+  "src": "/college-figs/b115-u15-sickle.jpg",
+  "alt": "Illustration of normal disc-shaped red blood cells flowing freely in a blood vessel compared with sickled red blood cells that stick together and block flow, with cross sections showing normal hemoglobin and abnormal hemoglobin strands",
+  "license": "Public domain",
+  "author": "The National Heart, Lung, and Blood Institute (NHLBI)",
+  "page": "https://commons.wikimedia.org/wiki/File:Sickle_cell_01.jpg"
+ },
+ "b115-u15-os-altsplice": {
+  "src": "/college-figs/b115-u15-os-altsplice.jpg",
+  "alt": "OpenStax figure of five types of alternative splicing: exon skipping, mutually exclusive exons, alternative 5 prime donor sites, alternative 3 prime acceptor sites and intron retention, each producing two different mRNAs",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_15_04_02.jpg"
+ },
+ "b115-u15-trna-3d": {
+  "src": "/college-figs/b115-u15-trna-3d.png",
+  "alt": "X-ray crystal structure of yeast phenylalanine tRNA folded into an L shape, colored by region: acceptor stem, D loop, anticodon loop, variable loop, T psi C loop and the CCA 3 prime end, with a cloverleaf key",
+  "license": "CC BY-SA 3.0",
+  "author": "Yikrazuul",
+  "page": "https://commons.wikimedia.org/wiki/File:TRNA-Phe_yeast_1ehz.png"
+ },
+ "b115-u15-ribosome-shape": {
+  "src": "/college-figs/b115-u15-ribosome-shape.png",
+  "alt": "Two views of the E. coli 70S ribosome surface: the large 50S subunit in reds and the small 30S subunit in blues, with darker shades for rRNA and lighter shades for ribosomal proteins, with a 20 nanometer scale bar",
+  "license": "CC BY-SA 3.0",
+  "author": "Vossman",
+  "page": "https://commons.wikimedia.org/wiki/File:Ribosome_shape.png"
+ },
+ "b115-u15-ribosome-art": {
+  "src": "/college-figs/b115-u15-ribosome-art.png",
+  "alt": "Illustration of a ribosome translating mRNA: tRNAs carrying amino acids enter the A site of the large and small subunits, the growing protein leaves from the P site tRNA, and the mRNA threads between the subunits",
+  "license": "Public domain",
+  "author": "LadyofHats",
+  "page": "https://commons.wikimedia.org/wiki/File:Ribosome_mRNA_translation_en.svg"
+ },
+ "b115-u15-os-translation": {
+  "src": "/college-figs/b115-u15-os-translation.png",
+  "alt": "OpenStax figure of translation: the initiator tRNA with methionine pairs with AUG, then a charged tRNA enters the A site, a peptide bond forms, and the ribosome moves along the mRNA as tRNAs shift through the P and E sites",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_15_05_02.png"
+ },
+ "b115-u06-mitochondrion": {
+  "src": "/college-figs/b115-u06-mitochondrion.jpg",
+  "alt": "OpenStax electron micrograph of a mitochondrion with the matrix, cristae, outer membrane and inner membrane labeled",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_04_03_07.jpg"
+ },
+ "b115-u06-nucleus-diagram": {
+  "src": "/college-figs/b115-u06-nucleus-diagram.jpg",
+  "alt": "OpenStax diagram of the nucleus: nuclear envelope with nuclear pores, chromatin, nucleolus and nucleoplasm, with the endoplasmic reticulum continuous with the envelope",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_04_03_04.jpg"
+ },
+ "b115-u12-karyotype": {
+  "src": "/college-figs/b115-u12-karyotype.png",
+  "alt": "Karyotype of a human male: 22 pairs of autosomes arranged by size and banding pattern, plus an X and a Y chromosome",
+  "license": "Public domain",
+  "author": "Courtesy: National Human Genome Research Institute",
+  "page": "https://commons.wikimedia.org/wiki/File:NHGRI_human_male_karyotype.png"
+ },
+ "b115-u12-down-karyotype": {
+  "src": "/college-figs/b115-u12-down-karyotype.png",
+  "alt": "Diagram of a human karyotype with three copies of chromosome 21, the chromosome complement of Down syndrome (trisomy 21)",
+  "license": "Public domain",
+  "author": "Courtesy: National Human Genome Research Institute",
+  "page": "https://commons.wikimedia.org/wiki/File:Down_Syndrome_Karyotype.png"
+ },
+ "b115-u12-os-synapsis": {
+  "src": "/college-figs/b115-u12-os-synapsis.jpg",
+  "alt": "OpenStax figure: a pair of replicated homologous chromosomes held together by the synaptonemal complex, with labels for centromere, kinetochore and sister chromatids",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_11_01_01.jpg"
+ },
+ "b115-u12-sc-tem": {
+  "src": "/college-figs/b115-u12-sc-tem.jpg",
+  "alt": "Electron micrographs and diagram of the synaptonemal complex in C. elegans pachytene nuclei: a zipper-like track between paired homologs, with lateral elements and a central region",
+  "license": "CC BY 2.5",
+  "author": "Hillers K.J., Jantsch V., Martinez-Perez E., Yanowitz J.L",
+  "page": "https://commons.wikimedia.org/wiki/File:Nematode_C._elegans_meiosis_Synaptonemal_complex.jpg"
+ },
+ "b115-u12-os-crossover": {
+  "src": "/college-figs/b115-u12-os-crossover.jpg",
+  "alt": "OpenStax figure: crossing over between nonsister chromatids of homologous chromosomes carrying alleles A/a, B/b and C/c produces recombinant chromatids",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_11_01_02.jpg"
+ },
+ "b115-u12-os-assort": {
+  "src": "/college-figs/b115-u12-os-assort.jpg",
+  "alt": "OpenStax figure: two possible arrangements of homologous pairs at metaphase I lead to different combinations of maternal and paternal chromosomes in the gametes",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_11_01_03.jpg"
+ },
+ "b115-u12-os-kinetochores": {
+  "src": "/college-figs/b115-u12-os-kinetochores.jpg",
+  "alt": "OpenStax figure comparing prometaphase and anaphase of meiosis I and meiosis II: in meiosis I microtubules attach to the fused kinetochores of sister chromatids and homologs separate; in meiosis II they attach to individual sister kinetochores and sisters separate",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_11_01_04.jpg"
+ },
+ "b115-u12-os-compare": {
+  "src": "/college-figs/b115-u12-os-compare.jpg",
+  "alt": "OpenStax figure comparing meiosis and mitosis, with a table of DNA synthesis, synapsis, crossover, alignment and outcome",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_11_01_06.jpg"
+ },
+ "b115-u12-os-human-cycle": {
+  "src": "/college-figs/b115-u12-os-human-cycle.jpg",
+  "alt": "OpenStax figure of the human life cycle: diploid adults make haploid eggs and sperm by meiosis in the ovary and testis, fertilization makes a diploid zygote, and mitosis builds the body",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_11_02_01.jpg"
  }
 };

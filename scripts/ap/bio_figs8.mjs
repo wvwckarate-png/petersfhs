@@ -80,8 +80,8 @@ const NOTEBOX = (x, y, w, h) => rect(x, y, w, h, NOTE);
   s += dna(oy);
   s += `<ellipse cx="372" cy="${oy + 36}" rx="24" ry="13" fill="#e7defa" stroke="${PURPLE}" stroke-width="2"/>`;
   s += text(404, oy + 40, "repressor made INACTIVE: cannot bind the operator", { size: 12, anchor: "start", fill: PURPLE });
-  s += path(`M 90 ${oy + 64} Q 150 ${oy + 34} 344 ${oy + 36}`, { stroke: PURPLE, w: 1.6, dash: "4 3", marker: "ah" });
-  s += pol(185, oy + 79);
+  s += path(`M 90 ${oy + 64} Q 110 ${oy + 4} 344 ${oy + 32}`, { stroke: PURPLE, w: 1.6, dash: "4 3", marker: "ah" });
+  s += pol(185, oy + 51);
   s += arrow(222, oy + 104, 330, oy + 104, { stroke: TEAL, w: 2 }) + text(338, oy + 108, "transcription proceeds", { size: 11.5, anchor: "start", fill: TEAL });
   s += wave(282, 730, oy + 122, { stroke: RED, amp: 3.5 }) + text(282, oy + 144, "mRNA → enzymes that build tryptophan", { size: 12, anchor: "start", fill: RED, weight: "bold" });
   // panel 2: trp high

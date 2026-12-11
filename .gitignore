@@ -25,3 +25,4 @@ dist-ssr
 
 # Claude Code personal settings for this project
 .claude/settings.local.json
+scripts/.fetch_figs.lock

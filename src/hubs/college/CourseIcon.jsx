@@ -78,7 +78,7 @@ export default function CourseIcon({ id, color = "#002855", accent = "#EAAA00", 
     );
   }
   // Foundation courses (these open the AP Hub subjects)
-  if (id === "biology") {
+  if (id === "biology" || id === "principles-of-biology") {
     return (
       <svg {...c}>
         <path d="M19 5C19 5 19.5 13 13.5 18C8.5 22 4 19.5 4 19.5C4 19.5 3 13.5 8 9C12.5 5 19 5 19 5Z" {...stroke} />

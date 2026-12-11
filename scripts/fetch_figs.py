@@ -20,6 +20,14 @@ def get(url, path):
             open(path, "wb").write(data); return True
         except Exception: time.sleep(4 * (t + 1))
     return False
+# One run at a time: parallel runs would overwrite each other's manifest.
+LOCK = ROOT + "scripts/.fetch_figs.lock"
+for _ in range(900):
+    try: os.close(os.open(LOCK, os.O_CREAT | os.O_EXCL)); break
+    except FileExistsError:
+        if time.time() - os.path.getmtime(LOCK) > 1800: os.remove(LOCK)  # stale lock
+        time.sleep(2)
+import atexit; atexit.register(lambda: os.path.exists(LOCK) and os.remove(LOCK))
 man = {}
 if os.path.exists(MAN):
     txt = open(MAN).read(); man = json.loads(txt[txt.index("{"):txt.rindex("}") + 1])

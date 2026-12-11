@@ -12,6 +12,8 @@ export const GOLD_DEEP = "#8A6500";
 export const GOLD_PALE = "#FFF6D9";
 
 export const COURSES = [
+  // Freshman foundation sciences, built as full College courses (WVU instructors' syllabi).
+  { id: "principles-of-biology", section: "foundation", kind: "new", name: "Principles of Biology", code: "BIOL 115", description: "Molecules, cells, energy, and genetics: the first-semester majors biology course." },
   { id: "elementary-physiology", kind: "new", name: "Elementary Physiology", code: "PSIO 241", description: "How the major organ systems of the human body work together." },
   { id: "kinesiology", kind: "new", name: "Kinesiology", code: "EXPH 364", description: "The mechanics of human movement: joints, muscles, and motion." },
   { id: "anatomy", kind: "new", name: "Anatomy for Exercise Physiology", code: "EXPH 440", description: "Bones, muscles, and structures that matter for exercise science." },

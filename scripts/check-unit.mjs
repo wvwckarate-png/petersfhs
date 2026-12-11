@@ -71,8 +71,13 @@ unit.questions.forEach((q, i) => {
   const [topic, stem, ch, ex] = q;
   if (!topic || !stem || !Array.isArray(ch) || ch.length !== 4 || !ex) problems.push(`question ${i + 1} malformed`);
   if (stems.has(stem)) problems.push(`question ${i + 1} duplicate stem`); stems.add(stem);
-  if (/\b(choice|option|answer)\s*\(?[A-D]\)?\b|\([A-D]\)/.test(ex)) problems.push(`question ${i + 1} explanation refers to a letter`);
+  if (/\b(choice|option|answer)\s*\(?[A-D]\)?\b|(?<![A-Za-z])\([A-D]\)/.test(ex)) problems.push(`question ${i + 1} explanation refers to a letter`);
   if (ex.length < 50) problems.push(`question ${i + 1} explanation too short`);
+  if (Array.isArray(ch)) {
+    const norm = ch.map((c) => String(c).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").replace(/[.\s]+$/, "").trim());
+    if (new Set(norm).size !== norm.length) problems.push(`question ${i + 1} has two identical choices`);
+    if (/\b(first|second|third|fourth|last) (choice|option|answer)\b/i.test(ex)) problems.push(`question ${i + 1} explanation refers to a choice by position`);
+  }
   const L = ch.map((c) => c.replace(/<[^>]+>|\{\{[^}]+\}\}/g, "").length);
   if (L[0] > Math.max(...L.slice(1))) longest++;
 });
@@ -81,7 +86,7 @@ if (share > 0.3) problems.push(`correct answer strictly longest in ${(share * 10
 unit.cards.forEach((c, i) => { if (!c[0] || !c[1]) problems.push(`card ${i + 1} malformed`); });
 // build + preview
 try {
-  const C = buildCourseContent(course === "orgchem2" ? "Organic Chemistry 2" : "Organic Chemistry 1", [unit], structs);
+  const C = buildCourseContent({ orgchem1: "Organic Chemistry 1", orgchem2: "Organic Chemistry 2", bio115: "Principles of Biology", bio117: "Introductory Physiology", chem115: "Fundamentals of Chemistry 1", chem116: "Fundamentals of Chemistry 2" }[course] || course, [unit], structs);
   const html = C.STUDY_CONTENT[unit.id];
   if (/structure missing/.test(html)) problems.push("study HTML has a missing structure");
   if (outDir) {

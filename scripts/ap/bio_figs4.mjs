@@ -43,7 +43,7 @@ const cube = (x, y, s, fill) => { const d = s * 0.45; return `<polygon points="$
   s += circle(160, 150, 10, { fill: "#e8c775", stroke: "#8a6a2a" }) + text(160, 154, "Q", { size: 10, weight: "bold" }) + circle(280, 150, 10, { fill: "#e8c775", stroke: "#8a6a2a" }) + text(280, 154, "C", { size: 10, weight: "bold" });
   [103, 223, 343].forEach((x) => { s += arrow(x + 22, 128, x + 22, 82, { stroke: C.red, marker: "ahr", w: 3 }) + text(x + 36, 98, "H⁺", { size: 12, weight: "bold", fill: C.red, anchor: "start" }); });
   s += path("M 110 190 C 130 200 140 200 156 160 M 170 160 C 190 196 200 196 212 190 M 270 160 C 290 196 300 196 332 190", { stroke: C.gold, w: 2.5, dash: "5 4", marker: "aho" });
-  s += text(70, 246, "NADH → NAD⁺ + H⁺ + e⁻", { size: 12, anchor: "start", weight: "bold" }) + arrow(100, 238, 100, 214, { w: 2 });
+  s += text(70, 246, "NADH → NAD⁺ + H⁺ + 2 e⁻", { size: 12, anchor: "start", weight: "bold" }) + arrow(100, 238, 100, 214, { w: 2 });
   s += text(300, 262, "½ O₂ + 2 H⁺ + 2 e⁻ → H₂O   (oxygen is the final electron acceptor)", { size: 12, anchor: "start", weight: "bold" }) + arrow(345, 254, 345, 214, { w: 2 });
   s += `<polygon points="560,128 640,128 612,168 588,168" fill="#8ec58f" stroke="#2E7D32" stroke-width="2"/><rect x="588" y="168" width="24" height="20" fill="#8ec58f" stroke="#2E7D32" stroke-width="2"/><rect x="560" y="188" width="80" height="26" rx="12" fill="#a8d9a8" stroke="#2E7D32" stroke-width="2"/>`;
   s += text(600, 205, "ATP synthase", { size: 11, weight: "bold" }) + arrow(600, 62, 600, 124, { stroke: C.red, marker: "ahr", w: 3 }) + text(588, 82, "H⁺ flows back down\nits gradient", { size: 12, anchor: "end", fill: C.red, weight: "bold" });

@@ -14,6 +14,7 @@ export default function CollegeHubPage() {
       </div>
 
       {[
+        ["Freshman foundation courses", (c) => c.section === "foundation"],
         ["Courses", (c) => !c.section],
         ["More Exercise Physiology courses", (c) => c.section === "exph"],
         ["Science and supporting courses", (c) => c.section === "support"],
@@ -38,8 +39,8 @@ export default function CollegeHubPage() {
         </React.Fragment>
       ))}
 
-      <h2 style={styles.sectionTitle}>Foundation courses</h2>
-      <p style={styles.sectionNote}>These are covered in the AP Hub. Tap one to open it there.</p>
+      <h2 style={styles.sectionTitle}>Foundation review in the AP Hub</h2>
+      <p style={styles.sectionNote}>The AP versions of the foundation sciences. Tap one to open it there.</p>
       <div style={styles.grid}>
         {FOUNDATION_COURSES.map((c) => (
           <Link key={c.id} to={c.apPath} style={{ ...styles.card, ...styles.apCard }} className="college-card">

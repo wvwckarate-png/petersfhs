@@ -5,18 +5,17 @@ const BLUE = "#2E6BC6", RED = "#D2451E";
 {
   let s = defs + text(380, 22, "Eukaryotic RNA processing: pre-mRNA → mature mRNA", { size: 16, weight: "bold" });
   const seg = (x, w, col, lab, o = {}) => rect(x, o.y || 70, w, 34, { fill: col, stroke: "#555", rx: 4 }) + text(x + w / 2, (o.y || 70) + 22, lab, { size: 12, weight: "bold", fill: o.fill || "#fff" });
-  s += text(30, 62, "DNA gene", { size: 12, anchor: "start", weight: "bold", fill: C.muted });
   s += text(30, 130, "pre-mRNA", { size: 12, anchor: "start", weight: "bold", fill: C.muted });
   // pre-mRNA with cap, exons, introns
   const y = 140; const parts = [[100, 50, BLUE, "Exon 1"], [150, 70, "#c9c9c9", "Intron", "#333"], [220, 60, RED, "Exon 2"], [280, 70, "#c9c9c9", "Intron", "#333"], [350, 60, "#2d9a5a", "Exon 3"]];
   s += circle(92, y + 17, 9, { fill: C.orange || "#e8a33a", stroke: "#8a5a00" }) + text(92, y + 52, "5′ cap", { size: 11 });
   parts.forEach(([x, w, c, l, f]) => s += seg(x, w, c, l, { y, fill: f }));
   s += text(425, y + 52, "poly-A tail", { size: 11 }) + `<text x="440" y="${y + 22}" font-size="12" font-weight="bold" fill="#8a5a00" text-anchor="start">AAAAAAA</text>`;
-  s += text(300, y - 14, "transcription adds a 5′ cap and a 3′ poly-A tail", { size: 11.5, fill: C.muted });
+  s += text(300, y - 14, "processing enzymes add a 5′ cap and a 3′ poly-A tail", { size: 11.5, fill: C.muted });
   s += arrow(300, 190, 300, 224, { w: 2.5 }) + text(390, 212, "spliceosome cuts out introns, joins exons", { size: 12, weight: "bold", fill: C.green, anchor: "start" });
   const y2 = 236;
   s += circle(152, y2 + 17, 9, { fill: "#e8a33a", stroke: "#8a5a00" }) + seg(165, 50, BLUE, "Exon 1", { y: y2 }) + seg(215, 60, RED, "Exon 2", { y: y2 }) + seg(275, 60, "#2d9a5a", "Exon 3", { y: y2 }) + `<text x="342" y="${y2 + 22}" font-size="12" font-weight="bold" fill="#8a5a00">AAAAAAA</text>`;
-  s += text(400, y2 + 22, "→ leaves nucleus, translated", { size: 12, anchor: "start" });
+  s += text(410, y2 + 22, "→ leaves nucleus, translated", { size: 12, anchor: "start" });
   // alt splicing
   s += rect(520, 60, 220, 70, { fill: "#fbf6e6", stroke: "#eadba0", rx: 8 }) + text(630, 82, "Alternative splicing", { size: 13, weight: "bold" }) + text(630, 102, "skip exon 2 →  Exon 1 + Exon 3", { size: 12 }) + text(630, 120, "one gene, several proteins", { size: 12, fill: C.muted });
   s += text(380, 300, "EXons are EXpressed; INtrons are IN the way (removed).", { size: 12.5, weight: "bold" });
@@ -49,7 +48,7 @@ const BLUE = "#2E6BC6", RED = "#D2451E";
     });
     B.forEach((t, k) => { });
   });
-  s += text(24, y0 + rh * 8, "FIRST\nBASE", { size: 10, weight: "bold", fill: C.muted });
+  s += text(57, 56, "FIRST\nBASE", { size: 10, weight: "bold", fill: C.muted });
   const tx = x0 + cw * 4 + 10;
   B.forEach((t, k) => { });
   s += text(tx + 22, 50, "THIRD", { size: 10.5, weight: "bold", fill: C.muted });

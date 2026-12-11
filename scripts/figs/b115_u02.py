@@ -1,0 +1,17 @@
+FIGS = {
+ "b115-u02-atom": ("Figure 02 01 01.jpg", "OpenStax diagram of a helium atom: two protons and two neutrons in the nucleus, two electrons in the surrounding shell."),
+ "b115-u02-periodic": ("Figure 02 01 04.jpg", "OpenStax periodic table of the elements, with a key showing atomic number, symbol, name and relative atomic mass for hydrogen."),
+ "b115-u02-orbitals": ("Figure 02 01 07.jpg", "OpenStax drawing of atomic orbitals: a spherical 1s and 2s subshell at the center and three dumbbell-shaped 2p orbitals along the x, y and z axes."),
+ "b115-u02-water-bonds": ("Figure 02 01 08.jpg", "OpenStax Bohr diagrams: two hydrogen atoms and one oxygen atom share electron pairs to form a water molecule with two covalent bonds."),
+ "b115-u02-ice": ("Figure 02 02 02.jpg", "OpenStax figure: (a) the hydrogen-bonded lattice of ice, with each water hydrogen bonded to four neighbors; (b) icebergs floating on water."),
+ "b115-u02-needle": ("Figure 02 02 04.jpg", "A steel needle resting on the surface of water, held up by surface tension."),
+ "b115-u02-capillary": ("Figure 02 02 05.jpg", "OpenStax diagram of capillary action: water climbs up a narrow glass tube above the level in the beaker."),
+ "b115-u02-strider": ("Water strider - surface tension.jpg", "A water strider standing on a creek surface; the water dimples under its feet but does not break."),
+ "b115-u02-methane": ("Figure 02 03 01f.jpg", "Methane drawn with wedge-and-dash bonds showing 109.5 degree angles, and as a ball-and-stick tetrahedral model."),
+ "b115-u02-shapes": ("Figure 02 03 02.jpg", "OpenStax models of methane and ethane (tetrahedral carbons, single bonds) and ethene (planar, double bond)."),
+ "b115-u02-rings": ("Figure 02 03 03.jpg", "OpenStax ring structures: cyclopentane, cyclohexane, benzene and pyridine."),
+ "b115-u02-cis-trans": ("Figure 02 03 05.jpg", "Space-filling models of elaidic acid (trans double bond, nearly straight chain) and oleic acid (cis double bond, kinked chain)."),
+ "b115-u02-alanine": ("Figure 02 03 06.jpg", "Ball-and-stick models of D-alanine and L-alanine, mirror-image forms of the same amino acid."),
+ "b115-u02-smoker": ("Blacksmoker in Atlantic Ocean.jpg", "A black smoker hydrothermal vent on a mid-ocean ridge in the Atlantic, pouring out hot, mineral-rich water."),
+ "b115-u02-murchison": ("Murchison meteorite.jpg", "A specimen of the Murchison meteorite, a carbonaceous chondrite that fell in Australia in 1969 and contains amino acids."),
+}

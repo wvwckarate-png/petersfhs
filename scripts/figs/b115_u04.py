@@ -1,0 +1,16 @@
+FIGS = {
+    "b115-u04-dna-atoms": ("DNA Structure+Key+Labelled.pn NoBB.png", "Space-filling model of the DNA double helix with the major and minor grooves labeled, and close-ups of an A-T pair and a G-C pair showing hydrogen bonds between a pyrimidine and a purine"),
+    "b115-u04-franklin": ("Rosalind Franklin.jpg", "Rosalind Franklin at a microscope in 1955"),
+    "b115-u04-trna": ("TRNA-Phe yeast 1ehz.png", "X-ray crystal structure of yeast phenylalanine tRNA, a single RNA strand folded into an L shape"),
+    "b115-u04-ribosome-shape": ("Ribosome shape.png", "Structure of the E. coli 70S ribosome, with the large 50S subunit and the small 30S subunit"),
+    "b115-u04-os-ribosome": ("Figure 03 05 04.jpg", "OpenStax diagram of a ribosome translating mRNA: tRNAs bring amino acids, and the large subunit links them into a growing peptide chain"),
+    "b115-u04-hammerhead": ("Hammerhead ribozyme ribbons.png", "Stick model of the full-length hammerhead ribozyme, a small self-cleaving RNA, with its helical stems in different colors"),
+    "b115-u04-tetrahymena": ("Tetrahymena thermophila.png", "Micrograph of the single-celled ciliate Tetrahymena thermophila, covered in cilia"),
+    "b115-u04-os-starch": ("Figure 03 02 06.jpg", "OpenStax figure of amylose, an unbranched helix of alpha-1,4-linked glucose, and amylopectin, a branched helix with alpha-1,6 branch points"),
+    "b115-u04-os-cellulose": ("Figure 03 02 07.jpg", "OpenStax figure of cellulose fibers and the cellulose chain, in which beta-1,4-linked glucose units alternate in orientation"),
+    "b115-u04-amylose3d": ("Amylose 3Dprojection.corrected.png", "Chair-conformation structural formula of amylose, alpha-1,4-linked glucose units"),
+    "b115-u04-glycogen": ("Glycogen structure.svg", "Cross-sectional diagram of a glycogen granule: a central glycogenin protein with highly branched glucose chains radiating outward"),
+    "b115-u04-cellwall": ("Plant cell wall diagram-en.svg", "Diagram of a plant cell wall section: cellulose microfibrils embedded in a matrix of hemicellulose, pectin and proteins, outside the plasma membrane"),
+    "b115-u04-cicada": ("Cicada exuvia.jpg", "The empty shed exoskeleton of a cicada, made largely of chitin"),
+    "b115-u04-abo": ("ABO blood type.svg", "Diagram of ABO blood groups: the antigens on red blood cells of types A, B, AB and O, and the antibodies present in each person's plasma"),
+}
