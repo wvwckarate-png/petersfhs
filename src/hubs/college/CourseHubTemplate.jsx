@@ -77,6 +77,17 @@ function ModeIcon({ id, size = 16 }) {
 
 // Extra study-guide styles: word-part tables and callouts specific to the College Hub.
 const EXTRA_CSS = `
+  /* Flashcard flip: both faces share one grid cell, so the card is as tall as its taller side. */
+  .cflip{perspective:1600px; animation:cflip-in .32s ease-out both; -webkit-tap-highlight-color:transparent;}
+  .cflip-inner{display:grid; position:relative; transform-style:preserve-3d; transition:transform .65s cubic-bezier(.3,.15,.15,1);}
+  .cflip.is-flipped .cflip-inner{transform:rotateY(180deg);}
+  .cflip-face{grid-area:1/1; backface-visibility:hidden; -webkit-backface-visibility:hidden; transition:box-shadow .2s ease, transform .2s ease;}
+  .cflip-back{transform:rotateY(180deg);}
+  .cflip:hover .cflip-face{box-shadow:0 14px 32px rgba(0,40,85,0.15) !important;}
+  .cflip:focus-visible{outline:none;}
+  .cflip:focus-visible .cflip-face{outline:3px solid #EAAA00; outline-offset:3px;}
+  @keyframes cflip-in{from{opacity:0; transform:translateY(10px) scale(.98);} to{opacity:1; transform:none;}}
+  @media (prefers-reduced-motion: reduce){ .cflip{animation:none;} .cflip-inner{transition:none;} }
   .companion{background:#fff; border:1px solid var(--border); border-left:5px solid #EAAA00; border-radius:14px; padding:16px 20px; margin:18px 0;}
   .companion-label{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#8a6a00; margin-bottom:10px;}
   .companion-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px 24px;}
@@ -541,13 +552,24 @@ export default function CourseHubTemplate({ course, content }) {
                       <button style={{ ...S.qNavBtn, ...(safeIndex === deck.length - 1 ? S.qNavBtnDisabled : {}) }} disabled={safeIndex === deck.length - 1} onClick={() => { setCardIndex(safeIndex + 1); setFlipped(false); }}>Next →</button>
                     </div>
 
-                    <button style={{ ...F.card, ...(flipped ? F.cardBack : {}) }} onClick={() => setFlipped(!flipped)} aria-label={flipped ? "Show term" : "Show meaning"}>
-                      <div style={F.cardSide}>{flipped ? "Meaning" : "Term"}</div>
-                      <div style={flipped ? F.cardMeaning : F.cardTerm}><RichText text={flipped ? card.meaning : card.term} /></div>
-                      {flipped && card.note && <div style={F.cardNote}>{card.note}</div>}
-                      {flipped && card.ex && <div style={F.cardEx}><div style={F.cardExLabel}>Example</div><CardExample text={card.ex} structs={STRUCTS} RichText={RichText} /></div>}
-                      <div style={F.cardHint}>{flipped ? "Tap to flip back" : "Tap to reveal the meaning"}</div>
-                      {mark === "know" && <div style={F.knownBadge}>✓ known</div>}
+                    {/* key = card index: a new card mounts face-up instead of spinning back and flashing the next answer */}
+                    <button key={ci} type="button" className={`cflip${flipped ? " is-flipped" : ""}`} style={F.flipBtn} onClick={() => setFlipped(!flipped)} aria-label={flipped ? "Show term" : "Show meaning"} aria-pressed={flipped}>
+                      <div className="cflip-inner">
+                        <div className="cflip-face" style={F.card} aria-hidden={flipped}>
+                          <div style={F.cardSide}>Term</div>
+                          <div style={F.cardTerm}><RichText text={card.term} /></div>
+                          <div style={F.cardHint}>Tap to flip</div>
+                          {mark === "know" && <div style={F.knownBadge}>✓ known</div>}
+                        </div>
+                        <div className="cflip-face cflip-back" style={{ ...F.card, ...F.cardBack }} aria-hidden={!flipped}>
+                          <div style={F.cardSide}>Meaning</div>
+                          <div style={F.cardMeaning}><RichText text={card.meaning} /></div>
+                          {card.note && <div style={F.cardNote}>{card.note}</div>}
+                          {card.ex && <div style={F.cardEx}><div style={F.cardExLabel}>Example</div><CardExample text={card.ex} structs={STRUCTS} RichText={RichText} /></div>}
+                          <div style={F.cardHint}>Tap to flip back</div>
+                          {mark === "know" && <div style={F.knownBadge}>✓ known</div>}
+                        </div>
+                      </div>
                     </button>
 
                     <div style={F.actions}>
@@ -844,7 +866,8 @@ export default function CourseHubTemplate({ course, content }) {
 // ---------- Styles ----------
 
 const F = {
-  card: { width: "100%", maxWidth: 460, margin: "0 auto", minHeight: 300, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 12, textAlign: "center", background: "#FFFFFF", border: "1px solid #ECEAE3", borderTop: "5px solid #EAAA00", borderRadius: 20, padding: "34px 28px", boxShadow: "0 4px 14px rgba(0,40,85,0.08)", cursor: "pointer", position: "relative", fontFamily: "inherit", color: "#2E332E" },
+  flipBtn: { display: "block", width: "100%", maxWidth: 460, margin: "0 auto", padding: 0, border: "none", background: "none", cursor: "pointer", fontFamily: "inherit", color: "#2E332E" },
+  card: { boxSizing: "border-box", width: "100%", minHeight: 300, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 12, textAlign: "center", background: "#FFFFFF", border: "1px solid #ECEAE3", borderTop: "5px solid #EAAA00", borderRadius: 20, padding: "34px 28px", boxShadow: "0 4px 14px rgba(0,40,85,0.08)", position: "relative", fontFamily: "inherit", color: "#2E332E" },
   cardBack: { background: "#E6EBF3", borderTop: "5px solid #002855" },
   cardSide: { fontFamily: "'IBM Plex Mono',monospace", fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: "#8A6500", fontWeight: 700 },
   cardTerm: { fontFamily: "'Manrope',sans-serif", fontWeight: 800, fontSize: 30, color: "#002855", lineHeight: 1.2 },
