@@ -10,9 +10,9 @@ import React, { useRef, useState } from "react";
     answered  – { [questionId]: { correct } }
     index     – position of the current question in `questions`
     onJump    – (index) => void
-    accent    – the subject's color (used for "correct")
+    accent    – the subject's color (accepted for compatibility; correct/missed always use a clear green/red)
 */
-const MISSED = "#D4675A", BLANK = "#E4E2D9", INK = "#2E332E";
+const CORRECT = "#2E9E4F", MISSED = "#D93636", BLANK = "#E4E2D9", INK = "#2E332E";
 
 export default function QuestionScrubber({ questions, answered, index, onJump, accent = "#7C9B72" }) {
   const ref = useRef(null);
@@ -53,7 +53,7 @@ export default function QuestionScrubber({ questions, answered, index, onJump, a
         <div style={{ display: "flex", width: "100%", height: 12, borderRadius: 6, overflow: "hidden", background: BLANK }}>
           {questions.map((q, i) => {
             const s = status(q);
-            return <span key={q.id} style={{ flex: 1, minWidth: 0, background: s === "correct" ? accent : s === "missed" ? MISSED : BLANK, boxShadow: n <= 140 && i ? "inset 1px 0 0 rgba(255,255,255,.7)" : "none" }} />;
+            return <span key={q.id} style={{ flex: 1, minWidth: 0, background: s === "correct" ? CORRECT : s === "missed" ? MISSED : BLANK, boxShadow: n <= 140 && i ? "inset 1px 0 0 rgba(255,255,255,.7)" : "none" }} />;
           })}
         </div>
         {/* current question */}
@@ -65,7 +65,7 @@ export default function QuestionScrubber({ questions, answered, index, onJump, a
         )}
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 14px", marginTop: 4, fontFamily: "'Nunito',sans-serif", fontSize: 12, color: "#767F73" }}>
-        <Key color={accent} text="Correct" /><Key color={MISSED} text="Missed" /><Key color={BLANK} text="Not answered" />
+        <Key color={CORRECT} text="Correct" /><Key color={MISSED} text="Missed" /><Key color={BLANK} text="Not answered" />
         <span style={{ marginLeft: "auto" }}>Tap or drag the bar to jump to any question</span>
       </div>
     </div>
