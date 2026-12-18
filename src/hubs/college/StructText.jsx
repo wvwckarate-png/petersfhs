@@ -16,7 +16,8 @@ export const WordParts = ({ spec }) => (
   </span>
 );
 
-const TOKEN = /\{\{(mol|rxn|svg|fig|wp):([\s\S]+?)\}\}/g;
+const TOKEN = /\{\{(mol|rxn|svg|fig|wp|html):([\s\S]+?)\}\}/g;
+const shortCredit = (f) => `${f.author || "Wikimedia Commons"} (${f.license})`;
 
 export default function StructText({ text, structs }) {
   if (typeof text !== "string" || !text.includes("{{")) return <RichText text={text} />;
@@ -28,7 +29,17 @@ export default function StructText({ text, structs }) {
     if (m[1] === "wp") { parts.push(<WordParts key={`w${m.index}`} spec={m[2]} />); last = m.index + m[0].length; continue; }
     if (m[1] === "fig") {
       const f = FIGS[m[2]];
-      parts.push(f ? <img key={`f${m.index}`} className="inline-fig" src={f.src} alt={f.alt} loading="lazy" /> : <span key={`f${m.index}`} className="mol-missing">[figure]</span>);
+      parts.push(f
+        ? <span key={`f${m.index}`} className="inline-fig-wrap"><img className="inline-fig" src={f.src} alt={f.alt} loading="lazy" /><span className="inline-credit">Source: {shortCredit(f)}</span></span>
+        : <span key={`f${m.index}`} className="mol-missing">[figure]</span>);
+      last = m.index + m[0].length; continue;
+    }
+    if (m[1] === "html") {
+      // a unit's own diagram or step-by-step walkthrough (unit.figs), merged into structs by buildCourseContent
+      const h = structs?.[`html:${m[2]}`];
+      parts.push(h
+        ? <span key={`h${m.index}`} className="html-fig" dangerouslySetInnerHTML={{ __html: h }} />
+        : <span key={`h${m.index}`} className="mol-missing">[figure]</span>);
       last = m.index + m[0].length; continue;
     }
     const svg = structs?.[`${m[1]}:${m[2]}`];

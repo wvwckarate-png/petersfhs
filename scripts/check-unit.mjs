@@ -10,7 +10,7 @@ import { execSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { molSvg, rxnSvg } from "./lib/structures.mjs";
 import { handSvg } from "./lib/handdrawn.mjs";
-import { buildCourseContent } from "../src/hubs/college/builders.js";
+import { buildCourseContent, expandStructs } from "../src/hubs/college/builders.js";
 import { getEngineCSS } from "../src/hubs/shared/engineStyles.js";
 
 const [course, nn, outDir] = process.argv.slice(2);
@@ -38,7 +38,11 @@ walk(unit, (s) => { for (const [, kind, spec] of s.matchAll(TOKEN)) { const k = 
   catch (e) { problems.push(`structure ${k.slice(0, 90)} -> ${e.message}`); } } });
 
 // tokens with an unknown prefix (e.g. {{CCO}} missing "mol:") would show as raw text
-walk(unit, (str) => { for (const m of str.matchAll(/\{\{([^}:]*?)(:|\}\})/g)) { if (!["mol", "rxn", "svg", "fig", "wp"].includes(m[1])) problems.push(`token without a known prefix: {{${m[1].slice(0, 40)}...`); } });
+walk(unit, (str) => { for (const m of str.matchAll(/\{\{([^}:]*?)(:|\}\})/g)) { if (!["mol", "rxn", "svg", "fig", "wp", "html"].includes(m[1])) problems.push(`token without a known prefix: {{${m[1].slice(0, 40)}...`); } });
+
+// {{html:id}} must name one of this unit's own figures (unit.figs)
+walk({ ...unit, figs: undefined }, (str) => { for (const m of str.matchAll(/\{\{html:([^}]+)\}\}/g)) { if (!unit.figs || !unit.figs[m[1]]) problems.push(`{{html:${m[1]}}} has no entry in unit.figs`); } });
+if (unit.figs) Object.entries(unit.figs).forEach(([id, h]) => { if (typeof h !== "string" || !h.trim().startsWith("<")) problems.push(`unit.figs.${id} is not an HTML string`); });
 
 // append-only check against git HEAD
 let old = null;
@@ -76,7 +80,7 @@ unit.questions.forEach((q, i) => {
   if (Array.isArray(ch)) {
     const norm = ch.map((c) => String(c).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").replace(/[.\s]+$/, "").trim());
     if (new Set(norm).size !== norm.length) problems.push(`question ${i + 1} has two identical choices`);
-    if (/\b(first|second|third|fourth|last) (choice|option|answer)\b/i.test(ex)) problems.push(`question ${i + 1} explanation refers to a choice by position`);
+    if (/\b(first|second|third|fourth|last|final|top|bottom) (choice|option|answer|setup|pairing|statement|value|expression|listed)s?\b/i.test(ex)) problems.push(`question ${i + 1} explanation refers to a choice by position`);
   }
   const L = ch.map((c) => c.replace(/<[^>]+>|\{\{[^}]+\}\}/g, "").length);
   if (L[0] > Math.max(...L.slice(1))) longest++;
@@ -95,7 +99,10 @@ try {
     const colors = { sage: "#002855", sageDeep: "#001B3A", sagePale: "#E8EEF6", sagePill: "#C9D6E8", sky: "#3E7CB1", skyPale: "#EAF2F9", violet: "#6B4FA0", violetPale: "#F1ECF8" };
     fs.mkdirSync(outDir, { recursive: true });
     const out = path.join(outDir, `${course}-unit${nn}.html`);
-    fs.writeFileSync(out, `<!doctype html><meta charset=utf-8><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Manrope:wght@600;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet"><style>${getEngineCSS(colors)}${extra} body{max-width:900px;margin:0 auto;padding:20px;font-family:Nunito,sans-serif;background:#fffdf8} details{display:block} details>.sol-content,details .a-content{display:block}</style><div data-study-pane>${html.replace(/<details/g, "<details open")}</div>`);
+    // questions that carry a picture or walkthrough, rendered so they can be screenshotted
+    const qv = unit.questions.map((q, i) => [i, q]).filter(([, q]) => /\{\{(html|fig|svg|mol|rxn):/.test(q[1] + q[3]));
+    const qHtml = qv.length ? `<h2>Questions with visuals (preview only)</h2>` + qv.map(([i, q]) => `<div style="border:1px solid #ddd;border-radius:12px;padding:12px;margin:14px 0"><b>Q${i + 1}.</b> ${expandStructs(q[1], C.STRUCTS)}<ol type="a">${q[2].map((c) => `<li>${expandStructs(c, C.STRUCTS)}</li>`).join("")}</ol><div style="white-space:pre-line;background:#f6f8fc;padding:8px;border-radius:8px">${expandStructs(q[3], C.STRUCTS)}</div></div>`).join("") : "";
+    fs.writeFileSync(out, `<!doctype html><meta charset=utf-8><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Manrope:wght@600;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet"><style>${getEngineCSS(colors)}${extra} body{max-width:900px;margin:0 auto;padding:20px;font-family:Nunito,sans-serif;background:#fffdf8} details{display:block} details>.sol-content,details .a-content{display:block}</style><div data-study-pane>${html.replace(/<details/g, "<details open")}${qHtml}</div>`);
     notes.push(`preview: ${out}`);
   }
 } catch (e) { problems.push(`build failed: ${e.message}`); }

@@ -4255,5 +4255,1104 @@ export const FIGS = {
   "license": "CC BY 4.0",
   "author": "CNX OpenStax",
   "page": "https://commons.wikimedia.org/wiki/File:Figure_11_02_01.jpg"
+ },
+ "c115-u01-sci-method": {
+  "src": "/college-figs/c115-u01-sci-method.jpg",
+  "alt": "OpenStax flow chart of the scientific method: observations lead to a question, a hypothesis, experiments, and then a theory or law.",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_01_01_SciMethod.jpg"
+ },
+ "c115-u01-decomp": {
+  "src": "/college-figs/c115-u01-decomp.jpg",
+  "alt": "OpenStax photos of a compound being broken down into its elements.",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_01_02_decomp.jpg"
+ },
+ "c115-u01-cons-matter": {
+  "src": "/college-figs/c115-u01-cons-matter.jpg",
+  "alt": "OpenStax photos showing that mass is conserved during a chemical change in a closed container.",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_01_02_ConsMatter.jpg"
+ },
+ "c115-u01-sigdig1": {
+  "src": "/college-figs/c115-u01-sigdig1.jpg",
+  "alt": "OpenStax image of reading a measurement scale and estimating the last digit.",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_01_05_SigDigits1_img.jpg"
+ },
+ "c115-u01-sigdig4": {
+  "src": "/college-figs/c115-u01-sigdig4.jpg",
+  "alt": "OpenStax image related to significant figures in a measurement.",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_01_05_SigDigits4_img.jpg"
+ },
+ "c115-u01-ipk": {
+  "src": "/college-figs/c115-u01-ipk.jpg",
+  "alt": "The International Prototype of the Kilogram, a platinum-iridium cylinder under glass bell jars.",
+  "license": "CC BY-SA 3.0 igo",
+  "author": "BIPM",
+  "page": "https://commons.wikimedia.org/wiki/File:International_prototype_of_the_kilogram_aka_Le_Grand_K.jpg"
+ },
+ "c115-u01-rust": {
+  "src": "/college-figs/c115-u01-rust.jpg",
+  "alt": "A heavily rusted iron chain, orange-brown with iron oxide.",
+  "license": "CC0",
+  "author": "W.carter",
+  "page": "https://commons.wikimedia.org/wiki/File:Very_rusty_chain.jpg"
+ },
+ "c115-u01-mg-burn": {
+  "src": "/college-figs/c115-u01-mg-burn.jpg",
+  "alt": "A strip of magnesium ribbon burning with a brilliant white flame.",
+  "license": "CC BY-SA 3.0",
+  "author": "Capt. John Yossarian",
+  "page": "https://commons.wikimedia.org/wiki/File:Magnesium_ribbon_burning.jpg"
+ },
+ "c115-u01-filtration": {
+  "src": "/college-figs/c115-u01-filtration.jpg",
+  "alt": "Gravity filtration in a teaching lab: a funnel with filter paper over a flask.",
+  "license": "CC BY-SA 4.0",
+  "author": "Suman6395",
+  "page": "https://commons.wikimedia.org/wiki/File:Gravity_Filtration.jpg"
+ },
+ "c115-u01-mco": {
+  "src": "/college-figs/c115-u01-mco.jpg",
+  "alt": "Artist's depiction of NASA's Mars Climate Orbiter spacecraft.",
+  "license": "Public domain",
+  "author": "NASA/JPL",
+  "page": "https://commons.wikimedia.org/wiki/File:Mars_Climate_Orbiter_-_artist_depiction_-_climate-orbiter-browse.jpg"
+ },
+ "c115-u01-density-col": {
+  "src": "/college-figs/c115-u01-density-col.jpg",
+  "alt": "A tall cylinder holding layers of different colored liquids stacked by density.",
+  "license": "CC BY-SA 3.0",
+  "author": "PRHaney",
+  "page": "https://commons.wikimedia.org/wiki/File:Density_column.JPG"
+ },
+ "c115-u01-fe-s": {
+  "src": "/college-figs/c115-u01-fe-s.jpg",
+  "alt": "A mixture of iron filings and sulfur powder.",
+  "license": "CC BY 4.0",
+  "author": "Asoult",
+  "page": "https://commons.wikimedia.org/wiki/File:Fe-S_mixture_02.jpg"
+ },
+ "c115-u01-balance": {
+  "src": "/college-figs/c115-u01-balance.jpg",
+  "alt": "An electronic analytical balance with a glass draft shield.",
+  "license": "Public domain",
+  "author": "US DEA",
+  "page": "https://commons.wikimedia.org/wiki/File:Analytical_balance_mettler_ae-260.jpg"
+ },
+ "c115-u01-meniscus": {
+  "src": "/college-figs/c115-u01-meniscus.jpg",
+  "alt": "Close-up of a liquid meniscus in a graduated cylinder.",
+  "license": "CC BY-SA 4.0",
+  "author": "Milda 444",
+  "page": "https://commons.wikimedia.org/wiki/File:Meniskus.jpg"
+ },
+ "c115-u01-distill": {
+  "src": "/college-figs/c115-u01-distill.png",
+  "alt": "Labeled diagram of a simple distillation apparatus: heated flask, thermometer, condenser with cooling water, and receiving flask.",
+  "license": "CC0",
+  "author": "Fadingblitz",
+  "page": "https://commons.wikimedia.org/wiki/File:Simple_distillation_apparatus_labelled.svg"
+ },
+ "c115-u10-halite": {
+  "src": "/college-figs/c115-u10-halite.jpg",
+  "alt": "A natural crystal of halite (rock salt, sodium chloride) with flat faces meeting at right angles",
+  "license": "Public domain",
+  "author": "Aram Dulyan (User:Aramgutang)",
+  "page": "https://commons.wikimedia.org/wiki/File:Halite_crystal.jpg"
+ },
+ "c115-u10-nacl-model": {
+  "src": "/college-figs/c115-u10-nacl-model.png",
+  "alt": "Space-filling model of the sodium chloride lattice: small purple sodium ions and large green chloride ions alternating in a cube",
+  "license": "Public domain",
+  "author": "Benjah-bmm27 (talk · contribs)",
+  "page": "https://commons.wikimedia.org/wiki/File:Sodium-chloride-3D-ionic.png"
+ },
+ "c115-u10-no2-temps": {
+  "src": "/college-figs/c115-u10-no2-temps.jpg",
+  "alt": "Three sealed tubes of nitrogen dioxide gas at different temperatures: nearly colorless when cold, deep brown when hot",
+  "license": "CC BY-SA 3.0",
+  "author": "Eframgoldberg",
+  "page": "https://commons.wikimedia.org/wiki/File:Nitrogen_dioxide_at_different_temperatures.jpg"
+ },
+ "c115-u10-lox-magnet": {
+  "src": "/college-figs/c115-u10-lox-magnet.jpg",
+  "alt": "Pale blue liquid oxygen held between the poles of a strong magnet",
+  "license": "Public domain",
+  "author": "Pieter Kuiper",
+  "page": "https://commons.wikimedia.org/wiki/File:Paramagnetism_of_liquid_oxygen.jpeg"
+ },
+ "c115-u04-h2cl2": {
+  "src": "/college-figs/c115-u04-h2cl2.jpg",
+  "alt": "Space-filling models: 6 H2 and 4 Cl2 molecules before reaction; 8 HCl and 2 H2 after",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_04_04_limiting.jpg"
+ },
+ "c115-u04-mg-burn": {
+  "src": "/college-figs/c115-u04-mg-burn.jpg",
+  "alt": "A coil of magnesium ribbon burning with a brilliant white flame, leaving white magnesium oxide",
+  "license": "CC BY-SA 3.0",
+  "author": "Capt. John Yossarian",
+  "page": "https://commons.wikimedia.org/wiki/File:Magnesium_ribbon_burning.jpg"
+ },
+ "c115-u04-pbi2": {
+  "src": "/college-figs/c115-u04-pbi2.jpg",
+  "alt": "Bright yellow lead(II) iodide precipitate forming as two colorless solutions are mixed",
+  "license": "CC BY-SA 3.0",
+  "author": "PRHaney",
+  "page": "https://commons.wikimedia.org/wiki/File:Lead_(II)_iodide_precipitating_out_of_solution.JPG"
+ },
+ "c115-u04-stove": {
+  "src": "/college-figs/c115-u04-stove.jpg",
+  "alt": "Blue flames of a natural gas stove burner",
+  "license": "CC BY-SA 2.0",
+  "author": "Marina Burity from Santo André, Brazil",
+  "page": "https://commons.wikimedia.org/wiki/File:Gas_stove_blue_flames.jpg"
+ },
+ "c115-u04-thermite": {
+  "src": "/college-figs/c115-u04-thermite.jpg",
+  "alt": "The thermite reaction: aluminum reducing iron(III) oxide with a shower of molten iron",
+  "license": "CC BY-SA 3.0",
+  "author": "User:Nikthestunned (Wikipedia)",
+  "page": "https://commons.wikimedia.org/wiki/File:ThermiteReaction.jpg"
+ },
+ "c115-u01-os-water-density": {
+  "src": "/college-figs/c115-u01-os-water-density.jpg",
+  "alt": "OpenStax appendix graph of the density of liquid water versus temperature.",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_00_EE_Density_img.jpg"
+ },
+ "c115-u01-os-thermom": {
+  "src": "/college-figs/c115-u01-os-thermom.jpg",
+  "alt": "OpenStax image of a thermometer.",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_05_01_Thermom.jpg"
+ },
+ "c115-u10-os-nacl": {
+  "src": "/college-figs/c115-u10-os-nacl.png",
+  "alt": "OpenStax figure of the sodium chloride structure: chloride ions in a face-centered cubic arrangement with sodium ions in the octahedral holes, each ion surrounded by six of the opposite charge",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_10_07_NaClStrctr.png"
+ },
+ "c115-u10-os-cscl": {
+  "src": "/college-figs/c115-u10-os-cscl.png",
+  "alt": "OpenStax figure of the cesium chloride structure: each cesium ion at the center of a cube of eight chloride ions",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_10_07_CsClStrctr.png"
+ },
+ "c115-u04-greenchem": {
+  "src": "/college-figs/c115-u04-greenchem.jpg",
+  "alt": "OpenStax figure on green chemistry and reaction yields",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_04_04_GreenChem.jpg"
+ },
+ "c115-u04-filter": {
+  "src": "/college-figs/c115-u04-filter.jpg",
+  "alt": "OpenStax photograph of a precipitate being collected by filtration",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_04_05_filter.jpg"
+ },
+ "c115-u06-cuag": {
+  "src": "/college-figs/c115-u06-cuag.jpg",
+  "alt": "OpenStax photograph: a coil of copper wire in colorless silver nitrate solution grows silver crystals while the solution turns blue",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_17_02_CuAg.jpg"
+ },
+ "c115-u06-zncu": {
+  "src": "/college-figs/c115-u06-zncu.jpg",
+  "alt": "Zinc metal in blue copper(II) sulfate solution becoming coated with reddish copper",
+  "license": "CC BY-SA 4.0",
+  "author": "Luyao",
+  "page": "https://commons.wikimedia.org/wiki/File:Reaction_of_zinc_metal_and_copper(II)_sulfate.jpg"
+ },
+ "c115-u06-agcu": {
+  "src": "/college-figs/c115-u06-agcu.jpg",
+  "alt": "Silver crystals growing on copper in silver nitrate solution",
+  "license": "CC BY-SA 3.0 au",
+  "author": "Toby Hudson",
+  "page": "https://commons.wikimedia.org/wiki/File:Precipitation_of_Silver_on_Copper_2.jpg"
+ },
+ "c115-u06-rust": {
+  "src": "/college-figs/c115-u06-rust.png",
+  "alt": "OpenStax diagram of iron corrosion: anodic and cathodic regions on an iron surface under a water drop",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_17_06_Rust.png"
+ },
+ "c115-u06-protect": {
+  "src": "/college-figs/c115-u06-protect.png",
+  "alt": "OpenStax diagram of cathodic protection: a magnesium sacrificial anode wired to a buried iron pipe",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_17_06_Protect.png"
+ },
+ "c115-u06-statue": {
+  "src": "/college-figs/c115-u06-statue.jpg",
+  "alt": "OpenStax photograph of the Statue of Liberty with its green copper patina",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_17_06_Statue.jpg"
+ },
+ "c115-u06-alkaline": {
+  "src": "/college-figs/c115-u06-alkaline.png",
+  "alt": "OpenStax cutaway diagram of an alkaline battery: zinc anode, manganese dioxide cathode",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_17_05_AlkalineBat.png"
+ },
+ "c115-u06-mg-burn": {
+  "src": "/college-figs/c115-u06-mg-burn.jpg",
+  "alt": "A coil of magnesium ribbon burning with a brilliant white flame",
+  "license": "CC BY-SA 3.0",
+  "author": "Capt. John Yossarian",
+  "page": "https://commons.wikimedia.org/wiki/File:Magnesium_ribbon_burning.jpg"
+ },
+ "c115-u06-thermite": {
+  "src": "/college-figs/c115-u06-thermite.jpg",
+  "alt": "The thermite reaction: aluminum reducing iron(III) oxide with a shower of molten iron",
+  "license": "CC BY-SA 3.0",
+  "author": "User:Nikthestunned (Wikipedia)",
+  "page": "https://commons.wikimedia.org/wiki/File:ThermiteReaction.jpg"
+ },
+ "c115-u06-daniell": {
+  "src": "/college-figs/c115-u06-daniell.jpg",
+  "alt": "A Daniell cell demonstration: zinc and copper electrodes in separate solutions connected by a wire",
+  "license": "CC BY-SA 4.0",
+  "author": "Taweetham",
+  "page": "https://commons.wikimedia.org/wiki/File:Daniell_cell_demonstration.jpg"
+ },
+ "c115-u07-thermom": {
+  "src": "/college-figs/c115-u07-thermom.jpg",
+  "alt": "OpenStax figure: a mercury or alcohol thermometer and how its liquid column expands as it is heated",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_05_01_Thermom.jpg"
+ },
+ "c115-u07-heattrans": {
+  "src": "/college-figs/c115-u07-heattrans.jpg",
+  "alt": "OpenStax figure: a hot metal and cold metal in contact; faster atoms in the hot metal transfer energy to the slower atoms of the cold metal",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_05_01_HeatTrans1.jpg"
+ },
+ "c115-u07-soltherm1": {
+  "src": "/college-figs/c115-u07-soltherm1.jpg",
+  "alt": "OpenStax figure: a solar thermal power plant using mirrors to concentrate sunlight",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_05_01_SolTherm1.jpg"
+ },
+ "c115-u07-calorim": {
+  "src": "/college-figs/c115-u07-calorim.png",
+  "alt": "OpenStax figure: a calorimeter as a system and surroundings that exchange heat",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_05_02_Calorim.png"
+ },
+ "c115-u07-bomb": {
+  "src": "/college-figs/c115-u07-bomb.jpg",
+  "alt": "OpenStax figure: a bomb calorimeter, with the sealed steel bomb in a water bath, ignition wires, stirrer and thermometer",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_05_02_BombCalor.jpg"
+ },
+ "c115-u07-thermite": {
+  "src": "/college-figs/c115-u07-thermite.jpg",
+  "alt": "The thermite reaction: aluminum reducing iron(III) oxide with a shower of molten iron",
+  "license": "CC BY-SA 3.0",
+  "author": "User:Nikthestunned (Wikipedia)",
+  "page": "https://commons.wikimedia.org/wiki/File:ThermiteReaction.jpg"
+ },
+ "c115-u07-stove": {
+  "src": "/college-figs/c115-u07-stove.jpg",
+  "alt": "Blue flames of a natural gas stove burner",
+  "license": "CC BY-SA 2.0",
+  "author": "Marina Burity from Santo André, Brazil",
+  "page": "https://commons.wikimedia.org/wiki/File:Gas_stove_blue_flames.jpg"
+ },
+ "c115-u05-electrolyt": {
+  "src": "/college-figs/c115-u05-electrolyt.png",
+  "alt": "OpenStax conductivity apparatus: distilled water, a sugar solution and a salt solution; only the salt solution lights the bulb",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_11_02_electrolyt.png"
+ },
+ "c115-u05-waterions": {
+  "src": "/college-figs/c115-u05-waterions.png",
+  "alt": "OpenStax particle picture of sodium chloride dissolving: water molecules surround and pull away Na+ and Cl- ions",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_11_02_waterions.png"
+ },
+ "c115-u05-solution": {
+  "src": "/college-figs/c115-u05-solution.jpg",
+  "alt": "OpenStax photographs of preparing a solution of known concentration in a volumetric flask",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_03_04_solution.jpg"
+ },
+ "c115-u05-solubility": {
+  "src": "/college-figs/c115-u05-solubility.png",
+  "alt": "OpenStax solubility curves: grams of solute per 100 g water versus temperature for several salts",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_11_03_solubility.png"
+ },
+ "c115-u05-filter": {
+  "src": "/college-figs/c115-u05-filter.jpg",
+  "alt": "OpenStax photograph of a precipitate being collected by filtration for gravimetric analysis",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_04_05_filter.jpg"
+ },
+ "c115-u05-pbi2": {
+  "src": "/college-figs/c115-u05-pbi2.jpg",
+  "alt": "Bright yellow lead(II) iodide precipitate forming as two colorless solutions are mixed",
+  "license": "CC BY-SA 3.0",
+  "author": "PRHaney",
+  "page": "https://commons.wikimedia.org/wiki/File:Lead_(II)_iodide_precipitating_out_of_solution.JPG"
+ },
+ "c115-u05-agcl": {
+  "src": "/college-figs/c115-u05-agcl.jpg",
+  "alt": "White silver chloride precipitate in a test tube",
+  "license": "CC BY-SA 3.0",
+  "author": "Dr.T",
+  "page": "https://commons.wikimedia.org/wiki/File:AgCl-neerslag.jpg"
+ },
+ "c115-u05-cuso4-flask": {
+  "src": "/college-figs/c115-u05-cuso4-flask.jpg",
+  "alt": "Blue copper(II) sulfate solution in a volumetric flask filled to the mark",
+  "license": "CC BY 4.0",
+  "author": "Alessandro e Damiano",
+  "page": "https://commons.wikimedia.org/wiki/File:Solution_of_CuSO4_in_a_volumetric_flask.jpg"
+ },
+ "c115-u05-pink": {
+  "src": "/college-figs/c115-u05-pink.jpg",
+  "alt": "Faint pink phenolphthalein end point in a titration flask",
+  "license": "CC BY-SA 4.0",
+  "author": "آية تاج الدين",
+  "page": "https://commons.wikimedia.org/wiki/File:Pink_colour_in_a_titration_conical_flask.jpg"
+ },
+ "c115-u05-titration-setup": {
+  "src": "/college-figs/c115-u05-titration-setup.png",
+  "alt": "Labeled titration setup: burette with titrant above a flask with analyte and indicator",
+  "license": "CC BY-SA 3.0",
+  "author": "https://commons.wikimedia.org/wiki/User:Muskid",
+  "page": "https://commons.wikimedia.org/wiki/File:Titration-setup-eng.png"
+ },
+ "c115-u05-iv": {
+  "src": "/college-figs/c115-u05-iv.jpg",
+  "alt": "An intravenous fluid bag hanging on a stand",
+  "license": "CC BY-SA 3.0",
+  "author": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Iv1-07_014.jpg"
+ },
+ "c115-u03-cuso4-anhydrous": {
+  "src": "/college-figs/c115-u03-cuso4-anhydrous.jpg",
+  "alt": "Grayish-white powder of anhydrous copper(II) sulfate",
+  "license": "CC BY-SA 3.0",
+  "author": "W. Oelen",
+  "page": "https://commons.wikimedia.org/wiki/File:Copper_sulfate_anhydrous.jpg"
+ },
+ "c115-u03-cuso4-penta": {
+  "src": "/college-figs/c115-u03-cuso4-penta.jpg",
+  "alt": "Bright blue crystals of copper(II) sulfate pentahydrate",
+  "license": "Public domain",
+  "author": "Benjah-bmm27",
+  "page": "https://commons.wikimedia.org/wiki/File:Copper(II)-sulfate-pentahydrate-sample.jpg"
+ },
+ "c115-u03-heme": {
+  "src": "/college-figs/c115-u03-heme.png",
+  "alt": "Ball-and-stick model of heme b with a single iron atom at the center of a porphyrin ring",
+  "license": "CC0",
+  "author": "Jynto (talk)",
+  "page": "https://commons.wikimedia.org/wiki/File:Heme_B_3D_ball.png"
+ },
+ "c115-u03-hemoglobin": {
+  "src": "/college-figs/c115-u03-hemoglobin.png",
+  "alt": "Ribbon model of human oxyhemoglobin showing four protein chains, each holding a heme group",
+  "license": "CC0",
+  "author": "PDB code 2DN1\n1.25 a resolution crystal structures of human haemoglobi",
+  "page": "https://commons.wikimedia.org/wiki/File:Crystal_structure_of_human_hemoglobin_in_the_oxy_form.png"
+ },
+ "c115-u03-avogadro": {
+  "src": "/college-figs/c115-u03-avogadro.png",
+  "alt": "Portrait of Amedeo Avogadro",
+  "license": "Public domain",
+  "author": "The original uploader was Anton at German Wikipedia.",
+  "page": "https://commons.wikimedia.org/wiki/File:Amadeo_Avogadro.png"
+ },
+ "c115-u03-hematite": {
+  "src": "/college-figs/c115-u03-hematite.jpg",
+  "alt": "A specimen of hematite, the iron ore Fe2O3",
+  "license": "CC BY-SA 3.0",
+  "author": "DanielCD~commonswiki",
+  "page": "https://commons.wikimedia.org/wiki/File:Hematite.jpg"
+ },
+ "c115-u03-vitc": {
+  "src": "/college-figs/c115-u03-vitc.jpg",
+  "alt": "OpenStax figure about vitamin C",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_03_02_vitC_img.jpg"
+ },
+ "c115-u03-cuso4-hydrating": {
+  "src": "/college-figs/c115-u03-cuso4-hydrating.jpg",
+  "alt": "White anhydrous copper(II) sulfate turning blue where water is added",
+  "license": "Public domain",
+  "author": "Benjah-bmm27",
+  "page": "https://commons.wikimedia.org/wiki/File:Hydrating-copper(II)-sulfate_(cropped).jpg"
+ },
+ "c115-u08-em-props": {
+  "src": "/college-figs/c115-u08-em-props.png",
+  "alt": "The electromagnetic spectrum from radio waves to gamma rays, with wavelength, frequency, the size of objects of that wavelength, and the temperature of bodies that emit it most strongly.",
+  "license": "CC BY-SA 3.0",
+  "author": "Inductiveload, NASA",
+  "page": "https://commons.wikimedia.org/wiki/File:EM_Spectrum_Properties_edit.svg"
+ },
+ "c115-u08-os-visible": {
+  "src": "/college-figs/c115-u08-os-visible.jpg",
+  "alt": "OpenStax figure of the electromagnetic spectrum with the visible band expanded from about 400 nm (violet) to 700 nm (red).",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_08_02_04.jpg"
+ },
+ "c115-u08-blackbody": {
+  "src": "/college-figs/c115-u08-blackbody.png",
+  "alt": "Blackbody radiation curves: intensity versus wavelength at 3000, 4000 and 5000 K.",
+  "license": "CC BY-SA 3.0",
+  "author": "Brews ohare",
+  "page": "https://commons.wikimedia.org/wiki/File:Black-body_radiation_vs_wavelength.png"
+ },
+ "c115-u08-h-emission": {
+  "src": "/college-figs/c115-u08-h-emission.png",
+  "alt": "The visible emission spectrum of hydrogen: four bright lines at 410, 434, 486 and 656 nm on a black background.",
+  "license": "CC0",
+  "author": "Original:  Merikanto\nVectorization:  Adrignola",
+  "page": "https://commons.wikimedia.org/wiki/File:Emission_spectrum-H_labeled.svg"
+ },
+ "c115-u08-fraunhofer": {
+  "src": "/college-figs/c115-u08-fraunhofer.png",
+  "alt": "The solar spectrum crossed by dark Fraunhofer absorption lines, labeled with their letters.",
+  "license": "Public domain",
+  "author": "Fraunhofer_lines.jpg: nl:Gebruiker:MaureenV\nSpectrum-sRGB.svg: Phrood~",
+  "page": "https://commons.wikimedia.org/wiki/File:Fraunhofer_lines.svg"
+ },
+ "c115-u08-flame-li": {
+  "src": "/college-figs/c115-u08-flame-li.jpg",
+  "alt": "Flame test: a lithium salt colors a burner flame crimson red.",
+  "license": "CC BY 4.0",
+  "author": "Commons user “S k y r”",
+  "page": "https://commons.wikimedia.org/wiki/File:Flammenf%C3%A4rbung_Lithium_(Li).jpg"
+ },
+ "c115-u08-flame-na": {
+  "src": "/college-figs/c115-u08-flame-na.jpg",
+  "alt": "Flame test: a sodium salt colors a burner flame bright yellow-orange.",
+  "license": "CC BY 4.0",
+  "author": "Commons user “S k y r”",
+  "page": "https://commons.wikimedia.org/wiki/File:Flammenf%C3%A4rbung_Natrium_(Na).jpg"
+ },
+ "c115-u08-flame-k": {
+  "src": "/college-figs/c115-u08-flame-k.jpg",
+  "alt": "Flame test: a potassium salt colors a burner flame lilac.",
+  "license": "CC BY 4.0",
+  "author": "Commons user “S k y r”",
+  "page": "https://commons.wikimedia.org/wiki/File:Flammenf%C3%A4rbung_Kalium_(K).jpg"
+ },
+ "c115-u08-flame-sr": {
+  "src": "/college-figs/c115-u08-flame-sr.jpg",
+  "alt": "Flame test: a strontium salt colors a burner flame deep red.",
+  "license": "CC BY 4.0",
+  "author": "Commons user “S k y r”",
+  "page": "https://commons.wikimedia.org/wiki/File:Flammenf%C3%A4rbung_Strontium_(Sr).jpg"
+ },
+ "c115-u08-flame-cu": {
+  "src": "/college-figs/c115-u08-flame-cu.jpg",
+  "alt": "Flame test: a copper salt colors a burner flame green.",
+  "license": "CC BY 4.0",
+  "author": "Commons user “S k y r”",
+  "page": "https://commons.wikimedia.org/wiki/File:Flammenf%C3%A4rbung_Kupfer_(Cu)_ohne_Halogene.jpg"
+ },
+ "c115-u08-os-dorb": {
+  "src": "/college-figs/c115-u08-os-dorb.png",
+  "alt": "OpenStax drawing of the five d orbitals: four cloverleaf shapes and the dz2 orbital with a doughnut around its middle.",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_19_03_Dorbital.png"
+ },
+ "c115-u08-orb-chart": {
+  "src": "/college-figs/c115-u08-orb-chart.png",
+  "alt": "Computed probability-density plots of hydrogen orbitals for n = 1, 2 and 3: s, p and d orbitals.",
+  "license": "CC BY-SA 4.0",
+  "author": "Geek3",
+  "page": "https://commons.wikimedia.org/wiki/File:Atomic_orbitals_n123_m-eigenstates.png"
+ },
+ "c115-u08-os-orbitals": {
+  "src": "/college-figs/c115-u08-os-orbitals.jpg",
+  "alt": "OpenStax drawing of a spherical 1s and 2s orbital and three dumbbell-shaped 2p orbitals along the x, y and z axes.",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_02_01_07.jpg"
+ },
+ "c115-u08-dna-damage": {
+  "src": "/college-figs/c115-u08-dna-damage.png",
+  "alt": "Ultraviolet light joining two adjacent thymine bases in DNA into a thymine dimer that kinks the helix.",
+  "license": "Public domain",
+  "author": "Gerriet41",
+  "page": "https://commons.wikimedia.org/wiki/File:Direct_DNA_damage.png"
+ },
+ "c115-u08-electron-ds": {
+  "src": "/college-figs/c115-u08-electron-ds.jpg",
+  "alt": "Electrons sent one at a time through a double slit build up an interference pattern of light and dark bands.",
+  "license": "CC BY 3.0",
+  "author": "Roger Bach et al., New J. Phys. 15, 033018 (2013), doi:10.1088/1367-2630/15/3/033018",
+  "page": "https://commons.wikimedia.org/wiki/File:Roger_Bach_et_al_2013_New_J._Phys._15_033018_Figure_3.jpg"
+ },
+ "c115-u02-dalton1": {
+  "src": "/college-figs/c115-u02-dalton1.jpg",
+  "alt": "OpenStax Chemistry 2e figure for Dalton's atomic theory",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_02_01_Dalton1.jpg"
+ },
+ "c115-u02-dalton2": {
+  "src": "/college-figs/c115-u02-dalton2.jpg",
+  "alt": "OpenStax Chemistry 2e figure for Dalton's atomic theory",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_02_01_Dalton2.jpg"
+ },
+ "c115-u02-hydrogen": {
+  "src": "/college-figs/c115-u02-hydrogen.jpg",
+  "alt": "OpenStax Chemistry 2e figure about hydrogen",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_02_04_Hydrogen.jpg"
+ },
+ "c115-u02-pertable": {
+  "src": "/college-figs/c115-u02-pertable.jpg",
+  "alt": "OpenStax Chemistry 2e periodic table",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_02_05_PerTable1.jpg"
+ },
+ "c115-u02-mendeleev": {
+  "src": "/college-figs/c115-u02-mendeleev.jpg",
+  "alt": "OpenStax Chemistry 2e figure on Mendeleev and his periodic table",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_02_05_Mendeleev.jpg"
+ },
+ "c115-u02-millikan-app": {
+  "src": "/college-figs/c115-u02-millikan-app.jpg",
+  "alt": "Millikan's brass oil drop apparatus on display in a museum",
+  "license": "CC0",
+  "author": "Daderot",
+  "page": "https://commons.wikimedia.org/wiki/File:Millikan%27s_Oil_Drop_apparatus,_c._1916,_used_by_Robert_Millikan_and_Harvey_Fletcher_in_several_experiments_to_measure_an_electron%27s_charge_-_Museum_of_Science_and_Industry_(Chicago)_-_DSC06505.JPG"
+ },
+ "c115-u02-crookes": {
+  "src": "/college-figs/c115-u02-crookes.jpg",
+  "alt": "A Crookes tube in operation, glowing green with the shadow of a metal cross",
+  "license": "CC BY-SA 3.0 at",
+  "author": "D-Kuru",
+  "page": "https://commons.wikimedia.org/wiki/File:Crookes_tube-in_use-lateral_view-standing_cross_prPNr%C2%B011.jpg"
+ },
+ "c115-u02-cuso4-penta": {
+  "src": "/college-figs/c115-u02-cuso4-penta.jpg",
+  "alt": "Bright blue crystals of copper(II) sulfate pentahydrate",
+  "license": "Public domain",
+  "author": "Benjah-bmm27",
+  "page": "https://commons.wikimedia.org/wiki/File:Copper(II)-sulfate-pentahydrate-sample.jpg"
+ },
+ "c115-u02-cuso4-anhydrous": {
+  "src": "/college-figs/c115-u02-cuso4-anhydrous.jpg",
+  "alt": "Grayish-white powder of anhydrous copper(II) sulfate",
+  "license": "CC BY-SA 3.0",
+  "author": "W. Oelen",
+  "page": "https://commons.wikimedia.org/wiki/File:Copper_sulfate_anhydrous.jpg"
+ },
+ "c115-u02-k2cr2o7": {
+  "src": "/college-figs/c115-u02-k2cr2o7.jpg",
+  "alt": "Orange crystals of potassium dichromate",
+  "license": "CC BY-SA 3.0",
+  "author": "BXXXD at German Wikipedia",
+  "page": "https://commons.wikimedia.org/wiki/File:Kaliumdichromat.JPG"
+ },
+ "c115-u09-aufbau": {
+  "src": "/college-figs/c115-u09-aufbau.png",
+  "alt": "The diagonal (n + l) rule: subshells written in rows 1s; 2s 2p; 3s 3p 3d; ... with diagonal arrows giving the filling order",
+  "license": "CC0",
+  "author": "Д.Ильин: vectorization",
+  "page": "https://commons.wikimedia.org/wiki/File:Aufbau_Principle-en.svg"
+ },
+ "c115-u09-blocks": {
+  "src": "/college-figs/c115-u09-blocks.png",
+  "alt": "The periodic table divided into s, p, d and f blocks, with the subshell being filled marked on each row",
+  "license": "CC BY-SA 3.0",
+  "author": "User:DePiep",
+  "page": "https://commons.wikimedia.org/wiki/File:Periodic_table_blocks_spdf_(32_column).svg"
+ },
+ "c115-u09-os-pertable": {
+  "src": "/college-figs/c115-u09-os-pertable.png",
+  "alt": "OpenStax periodic table color-coded into representative metals, transition and inner transition metals, metalloids and nonmetals",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_18_01_PeriodicPU3.png"
+ },
+ "c115-u09-os-pertable1": {
+  "src": "/college-figs/c115-u09-os-pertable1.jpg",
+  "alt": "OpenStax periodic table showing groups 1 to 18, periods 1 to 7, and the lanthanide and actinide rows",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_02_05_PerTable1.jpg"
+ },
+ "c115-u09-os-cawater": {
+  "src": "/college-figs/c115-u09-os-cawater.jpg",
+  "alt": "Calcium metal added to water containing phenolphthalein gives a pink solution of calcium hydroxide",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_18_01_CalciWater.jpg"
+ },
+ "c115-u09-os-znhcl": {
+  "src": "/college-figs/c115-u09-os-znhcl.jpg",
+  "alt": "Zinc metal bubbling in hydrochloric acid as hydrogen gas is released",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_18_01_ZincHCl.jpg"
+ },
+ "c115-u09-os-znoh": {
+  "src": "/college-figs/c115-u09-os-znoh.jpg",
+  "alt": "(a) a white zinc hydroxide precipitate; (b) the same tube clear after excess sodium hydroxide is added",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_18_09_ZnHydroxid.jpg"
+ },
+ "c115-u09-sodium": {
+  "src": "/college-figs/c115-u09-sodium.jpg",
+  "alt": "Freshly cut pieces of sodium metal with a shiny silvery surface",
+  "license": "CC BY-SA 3.0",
+  "author": "The original uploader was Dnn87 at English Wikipedia.",
+  "page": "https://commons.wikimedia.org/wiki/File:Na_(Sodium).jpg"
+ },
+ "c115-u09-sulfur": {
+  "src": "/college-figs/c115-u09-sulfur.jpg",
+  "alt": "Brittle, dull yellow lumps of solid sulfur",
+  "license": "Public domain",
+  "author": "Ben Mills",
+  "page": "https://commons.wikimedia.org/wiki/File:Sulfur-sample.jpg"
+ },
+ "c115-u09-bromine": {
+  "src": "/college-figs/c115-u09-bromine.jpg",
+  "alt": "A sealed vial of red-brown liquid bromine with bromine vapor above it",
+  "license": "CC BY-SA 3.0 de",
+  "author": "Alchemist-hp (pse-mendelejew.de)",
+  "page": "https://commons.wikimedia.org/wiki/File:Bromine_vial_in_acrylic_cube.jpg"
+ },
+ "c115-u09-silicon": {
+  "src": "/college-figs/c115-u09-silicon.jpg",
+  "alt": "A lump of pure silicon with a shiny, metallic-looking gray luster",
+  "license": "Public domain",
+  "author": "Enricoros at English Wikipedia",
+  "page": "https://commons.wikimedia.org/wiki/File:SiliconCroda.jpg"
+ },
+ "c115-u09-germanium": {
+  "src": "/college-figs/c115-u09-germanium.jpg",
+  "alt": "A chunk of polycrystalline germanium, shiny and gray",
+  "license": "CC BY 3.0",
+  "author": "Jurii",
+  "page": "https://commons.wikimedia.org/wiki/File:Polycrystalline-germanium.jpg"
+ },
+ "c115-u09-wafer": {
+  "src": "/college-figs/c115-u09-wafer.jpg",
+  "alt": "A silicon wafer patterned with many integrated-circuit chips",
+  "license": "CC BY-SA 2.0",
+  "author": "Sangitiana Fararano",
+  "page": "https://commons.wikimedia.org/wiki/File:Wafer_20110212.jpg"
+ },
+ "c115-u09-copper": {
+  "src": "/college-figs/c115-u09-copper.jpg",
+  "alt": "Crystals of native copper metal with its reddish-orange color",
+  "license": "CC BY 3.0",
+  "author": "Hi-Res Images of\n\nChemical Elements",
+  "page": "https://commons.wikimedia.org/wiki/File:Copper_crystals.jpg"
+ },
+ "c115-u11-methane": {
+  "src": "/college-figs/c115-u11-methane.png",
+  "alt": "Ball-and-stick model of methane, CH4: a carbon atom with four hydrogens at the corners of a tetrahedron",
+  "license": "Public domain",
+  "author": "Ben Mills",
+  "page": "https://commons.wikimedia.org/wiki/File:Methane-CRC-MW-3D-balls.png"
+ },
+ "c115-u11-ammonia": {
+  "src": "/college-figs/c115-u11-ammonia.png",
+  "alt": "Ball-and-stick model of ammonia, NH3: a nitrogen atom at the top of a low pyramid of three hydrogens",
+  "license": "Public domain",
+  "author": "Ben Mills",
+  "page": "https://commons.wikimedia.org/wiki/File:Ammonia-3D-balls-A.png"
+ },
+ "c115-u11-water": {
+  "src": "/college-figs/c115-u11-water.png",
+  "alt": "Ball-and-stick model of a water molecule, bent at the oxygen atom",
+  "license": "Public domain",
+  "author": "Ben Mills",
+  "page": "https://commons.wikimedia.org/wiki/File:Water-3D-balls-A.png"
+ },
+ "c115-u11-bf3": {
+  "src": "/college-figs/c115-u11-bf3.png",
+  "alt": "Ball-and-stick model of boron trifluoride: three fluorines around boron in a flat triangle",
+  "license": "Public domain",
+  "author": "Benjah-bmm27",
+  "page": "https://commons.wikimedia.org/wiki/File:Boron-trifluoride-3D-balls.png"
+ },
+ "c115-u11-co2": {
+  "src": "/college-figs/c115-u11-co2.png",
+  "alt": "Ball-and-stick model of carbon dioxide: a straight O=C=O molecule",
+  "license": "Public domain",
+  "author": "Benjah-bmm27",
+  "page": "https://commons.wikimedia.org/wiki/File:Carbon-dioxide-3D-balls.png"
+ },
+ "c115-u11-so2": {
+  "src": "/college-figs/c115-u11-so2.png",
+  "alt": "Ball-and-stick model of sulfur dioxide, bent at the sulfur atom",
+  "license": "Public domain",
+  "author": "Ben Mills",
+  "page": "https://commons.wikimedia.org/wiki/File:Sulfur-dioxide-3D-balls.png"
+ },
+ "c115-u11-pcl5": {
+  "src": "/college-figs/c115-u11-pcl5.png",
+  "alt": "Ball-and-stick model of phosphorus pentachloride, a trigonal bipyramid",
+  "license": "Public domain",
+  "author": "Benjah-bmm27",
+  "page": "https://commons.wikimedia.org/wiki/File:Phosphorus-pentachloride-3D-balls.png"
+ },
+ "c115-u11-sf4": {
+  "src": "/college-figs/c115-u11-sf4.png",
+  "alt": "Ball-and-stick model of sulfur tetrafluoride, a seesaw shape",
+  "license": "Public domain",
+  "author": "Ben Mills (Benjah-bmm27)",
+  "page": "https://commons.wikimedia.org/wiki/File:Sulfur-tetrafluoride-3D-balls.png"
+ },
+ "c115-u11-clf3": {
+  "src": "/college-figs/c115-u11-clf3.png",
+  "alt": "Ball-and-stick model of chlorine trifluoride, a T shape",
+  "license": "Public domain",
+  "author": "Benjah-bmm27",
+  "page": "https://commons.wikimedia.org/wiki/File:Chlorine-trifluoride-3D-balls.png"
+ },
+ "c115-u11-xef4": {
+  "src": "/college-figs/c115-u11-xef4.png",
+  "alt": "Ball-and-stick model of xenon tetrafluoride: four fluorines around xenon in a flat square",
+  "license": "Public domain",
+  "author": "Ben Mills",
+  "page": "https://commons.wikimedia.org/wiki/File:Xenon-tetrafluoride-3D-balls.png"
+ },
+ "c115-u11-brf5": {
+  "src": "/college-figs/c115-u11-brf5.png",
+  "alt": "Ball-and-stick model of bromine pentafluoride, a square pyramid",
+  "license": "Public domain",
+  "author": "Ben Mills",
+  "page": "https://commons.wikimedia.org/wiki/File:Bromine-pentafluoride-3D-balls.png"
+ },
+ "c115-u11-sf6": {
+  "src": "/college-figs/c115-u11-sf6.png",
+  "alt": "Ball-and-stick model of sulfur hexafluoride, an octahedron",
+  "license": "Public domain",
+  "author": "Ben Mills (Benjah-bmm27)",
+  "page": "https://commons.wikimedia.org/wiki/File:Sulfur-hexafluoride-3D-balls.png"
+ },
+ "c115-u11-ethylene": {
+  "src": "/college-figs/c115-u11-ethylene.png",
+  "alt": "Ball-and-stick model of ethylene, a flat molecule with a carbon-carbon double bond",
+  "license": "Public domain",
+  "author": "Ben Mills",
+  "page": "https://commons.wikimedia.org/wiki/File:Ethylene-CRC-MW-3D-balls.png"
+ },
+ "c115-u11-acetylene": {
+  "src": "/college-figs/c115-u11-acetylene.png",
+  "alt": "Ball-and-stick model of acetylene, a straight H-C-C-H molecule with a triple bond",
+  "license": "Public domain",
+  "author": "Ben Mills",
+  "page": "https://commons.wikimedia.org/wiki/File:Acetylene-CRC-IR-3D-balls.png"
+ },
+ "c115-u11-formaldehyde": {
+  "src": "/college-figs/c115-u11-formaldehyde.png",
+  "alt": "Ball-and-stick model of formaldehyde, a flat triangle around carbon",
+  "license": "Public domain",
+  "author": "Benjah-bmm27",
+  "page": "https://commons.wikimedia.org/wiki/File:Formaldehyde-3D-balls.png"
+ },
+ "c115-u11-hcn": {
+  "src": "/college-figs/c115-u11-hcn.png",
+  "alt": "Ball-and-stick model of hydrogen cyanide, a straight molecule",
+  "license": "Public domain",
+  "author": "Ben Mills (Benjah-bmm27)",
+  "page": "https://commons.wikimedia.org/wiki/File:Hydrogen-cyanide-3D-balls.png"
+ },
+ "c115-u11-chcl3": {
+  "src": "/college-figs/c115-u11-chcl3.png",
+  "alt": "Ball-and-stick model of chloroform, CHCl3, a tetrahedron with one hydrogen and three chlorines",
+  "license": "Public domain",
+  "author": "Ben Mills",
+  "page": "https://commons.wikimedia.org/wiki/File:Chloroform-3D-balls.png"
+ },
+ "c115-u11-ccl4": {
+  "src": "/college-figs/c115-u11-ccl4.png",
+  "alt": "Ball-and-stick model of carbon tetrachloride, a tetrahedron of four chlorines",
+  "license": "Public domain",
+  "author": "Ben Mills (Benjah-bmm27)",
+  "page": "https://commons.wikimedia.org/wiki/File:Carbon-tetrachloride-3D-balls.png"
+ },
+ "c115-u12-os-dispforces": {
+  "src": "/college-figs/c115-u12-os-dispforces.png",
+  "alt": "OpenStax figure: an instantaneous dipole in one atom induces a dipole in a neighboring atom, producing a London dispersion attraction",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_10_01_DispForces.png"
+ },
+ "c115-u12-os-hydridebp": {
+  "src": "/college-figs/c115-u12-os-hydridebp.png",
+  "alt": "OpenStax graph of boiling points of the group 14, 15, 16 and 17 hydrides versus period, with H2O, HF and NH3 far above the trend",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_10_01_HydrideBP1.png"
+ },
+ "c115-u12-os-pentiso": {
+  "src": "/college-figs/c115-u12-os-pentiso.png",
+  "alt": "OpenStax figure comparing n-pentane and neopentane: the long chain touches its neighbors along its length, the compact sphere touches less",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_10_01_PentIso.png"
+ },
+ "c115-u12-os-aminoacid": {
+  "src": "/college-figs/c115-u12-os-aminoacid.png",
+  "alt": "OpenStax figure of two amino acid chains held together by a hydrogen bond",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_10_01_Aminacidch_img.png"
+ },
+ "c115-u12-os-caprise": {
+  "src": "/college-figs/c115-u12-os-caprise.png",
+  "alt": "OpenStax figure of capillary action: water rising in narrow glass tubes, higher in the narrower tube",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_10_02_CapRise.png"
+ },
+ "c115-u12-os-droplet": {
+  "src": "/college-figs/c115-u12-os-droplet.png",
+  "alt": "OpenStax figure of surface tension: a molecule inside a liquid is attracted equally in all directions, a surface molecule only inward and sideways",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_10_02_Droplet.png"
+ },
+ "c115-u12-os-viscosity": {
+  "src": "/college-figs/c115-u12-os-viscosity.png",
+  "alt": "OpenStax figure: steel balls falling through motor oils of SAE grade 20, 30, 40 and 50; the ball falls more slowly through the more viscous oil",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_10_02_Testtubeoi_img.png"
+ },
+ "c115-u12-os-stvisc": {
+  "src": "/college-figs/c115-u12-os-stvisc.png",
+  "alt": "OpenStax table of surface tension (mN/m) and viscosity (mPa·s): diethyl ether 17 and 0.22, acetone 23 and 0.31, ethanol 22 and 1.07, ethylene glycol 48 and 16.1",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_10_02_Question4_img.png"
+ },
+ "c115-u12-os-sc1": {
+  "src": "/college-figs/c115-u12-os-sc1.png",
+  "alt": "OpenStax figure of a simple cubic lattice: a cube of lattice points and the unit cell repeated in three dimensions",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_10_06_SimpleCub1.png"
+ },
+ "c115-u12-os-sc2": {
+  "src": "/college-figs/c115-u12-os-sc2.png",
+  "alt": "OpenStax figure of coordination in a simple cubic lattice: the central atom touches six neighbors, numbered 1 to 6",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_10_06_SimpleCub2.png"
+ },
+ "c115-u12-os-sc3": {
+  "src": "/college-figs/c115-u12-os-sc3.png",
+  "alt": "OpenStax figure of a simple cubic unit cell: atoms at the eight corners, with only one-eighth of each corner atom inside the cell",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_10_06_SimpleCub3.png"
+ },
+ "c115-u12-os-unitcell": {
+  "src": "/college-figs/c115-u12-os-unitcell.png",
+  "alt": "OpenStax figure of a unit cell repeated in three dimensions to build a crystal lattice",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_10_06_UnitCell1.png"
+ },
+ "c115-u12-os-xrd1": {
+  "src": "/college-figs/c115-u12-os-xrd1.png",
+  "alt": "OpenStax figure of X-ray diffraction from planes of atoms in a crystal",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_10_06_XRyDiff1.png"
+ },
+ "c115-u12-os-xrd2": {
+  "src": "/college-figs/c115-u12-os-xrd2.png",
+  "alt": "OpenStax figure of a diffractometer: an X-ray beam, a crystal and a detector",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_10_07_XRyDiff2.png"
+ },
+ "c115-u12-os-franklin": {
+  "src": "/college-figs/c115-u12-os-franklin.jpg",
+  "alt": "OpenStax figure of Rosalind Franklin and her X-ray diffraction image of DNA, Photo 51",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_10_06_RFranklin.jpg"
+ },
+ "c115-u12-dryice": {
+  "src": "/college-figs/c115-u12-dryice.jpg",
+  "alt": "Pellets of dry ice (solid carbon dioxide) giving off a white fog as they sublime",
+  "license": "CC BY 4.0",
+  "author": "Ибрагим Хаётов",
+  "page": "https://commons.wikimedia.org/wiki/File:Dry_ice_sublimation.jpg"
+ },
+ "c115-u12-iodine": {
+  "src": "/college-figs/c115-u12-iodine.jpg",
+  "alt": "Purple-black iodine crystals deposited from iodine vapor on a cold surface",
+  "license": "CC0",
+  "author": "Kate7234",
+  "page": "https://commons.wikimedia.org/wiki/File:Iodine_sublimation-_final_product.jpg"
+ },
+ "c115-u12-quartz": {
+  "src": "/college-figs/c115-u12-quartz.jpg",
+  "alt": "A cluster of clear six-sided quartz crystals",
+  "license": "CC BY-SA 2.5",
+  "author": "JJ Harrison (https://www.jjharrison.com.au/)",
+  "page": "https://commons.wikimedia.org/wiki/File:Quartz,_Tibet.jpg"
+ },
+ "c115-u12-obsidian": {
+  "src": "/college-figs/c115-u12-obsidian.jpg",
+  "alt": "A piece of black obsidian, a volcanic glass, with smooth curved fracture surfaces",
+  "license": "Public domain",
+  "author": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Obsidian.jpg"
+ },
+ "c115-u12-diamond-graphite": {
+  "src": "/college-figs/c115-u12-diamond-graphite.jpg",
+  "alt": "A piece of dark gray graphite next to a small cut diamond, with a scale bar",
+  "license": "CC BY-SA 3.0",
+  "author": "Robert M. Lavinsky",
+  "page": "https://commons.wikimedia.org/wiki/File:Graphite-and-diamond-with-scale.jpg"
+ },
+ "c115-u12-gallium": {
+  "src": "/college-figs/c115-u12-gallium.jpg",
+  "alt": "Silvery crystals of gallium metal",
+  "license": "CC BY-SA 3.0",
+  "author": "en:user:foobar",
+  "page": "https://commons.wikimedia.org/wiki/File:Gallium_crystals.jpg"
+ },
+ "c115-u12-cooker": {
+  "src": "/college-figs/c115-u12-cooker.jpg",
+  "alt": "A stainless steel pressure cooker with a locking lid and pressure valve",
+  "license": "CC BY-SA 3.0",
+  "author": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Pressure_cooker.jpg"
+ },
+ "c115-u13-kmt": {
+  "src": "/college-figs/c115-u13-kmt.png",
+  "alt": "OpenStax figure: gas molecules in a container moving in straight lines and colliding elastically with each other and the walls",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_09_05_KMT2.png"
+ },
+ "c115-u13-zvsp": {
+  "src": "/college-figs/c115-u13-zvsp.png",
+  "alt": "OpenStax graph of compressibility factor Z versus pressure for several real gases compared with an ideal gas",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_09_06_ZvsPgraph.png"
+ },
+ "c115-u13-realgas": {
+  "src": "/college-figs/c115-u13-realgas.png",
+  "alt": "OpenStax figure: at high pressure gas molecules take up a significant fraction of the container volume",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_09_06_RealGas1.png"
+ },
+ "c115-u13-boyle-lungs": {
+  "src": "/college-figs/c115-u13-boyle-lungs.jpg",
+  "alt": "OpenStax Anatomy and Physiology figure of Boyle's law: a smaller container volume gives a higher pressure",
+  "license": "CC BY 3.0",
+  "author": "OpenStax College",
+  "page": "https://commons.wikimedia.org/wiki/File:2314_Boyles_Law.jpg"
+ },
+ "c115-u13-partial": {
+  "src": "/college-figs/c115-u13-partial.jpg",
+  "alt": "OpenStax Anatomy and Physiology figure: partial pressures of individual gases add up to the total pressure of a mixture",
+  "license": "CC BY 3.0",
+  "author": "OpenStax College",
+  "page": "https://commons.wikimedia.org/wiki/File:2318_Partial_and_Total_Pressure_of_a_Gas.jpg"
+ },
+ "c115-u13-hg-barometer": {
+  "src": "/college-figs/c115-u13-hg-barometer.png",
+  "alt": "Diagram of a mercury barometer: an inverted tube of mercury in a dish, the column held up by atmospheric pressure",
+  "license": "CC0",
+  "author": "Д.Ильин: vectorization",
+  "page": "https://commons.wikimedia.org/wiki/File:HgBarometer.svg"
+ },
+ "c115-u13-sphyg": {
+  "src": "/college-figs/c115-u13-sphyg.jpg",
+  "alt": "An aneroid sphygmomanometer (blood pressure cuff) with a dial reading in millimeters of mercury",
+  "license": "CC BY-SA 3.0",
+  "author": "Parvathisri",
+  "page": "https://commons.wikimedia.org/wiki/File:1-Sphygmomanometer-aniroid_type.jpg"
+ },
+ "c115-u13-ln2-balloon": {
+  "src": "/college-figs/c115-u13-ln2-balloon.jpg",
+  "alt": "A physicist pours liquid nitrogen over balloons, which shrink as the air inside cools",
+  "license": "Public domain",
+  "author": "U.S. Navy photo by John F. Williams",
+  "page": "https://commons.wikimedia.org/wiki/File:US_Navy_090519-N-7676W-106_Dr._William_D._Phillips,_from_the_National_Institute_of_Standards_and_Technology_and_recipient_of_the_1997_Nobel_Prize_in_physics,_demonstrates_the_effects_of_liquid_nitrogen_on_balloons.jpg"
+ },
+ "c115-u13-hotair": {
+  "src": "/college-figs/c115-u13-hotair.jpg",
+  "alt": "A hot air balloon being inflated with a burner heating the air inside the envelope",
+  "license": "CC BY-SA 3.0",
+  "author": "Benh LIEU SONG (Flickr)",
+  "page": "https://commons.wikimedia.org/wiki/File:Cappadocia_Balloon_Inflating_Wikimedia_Commons.JPG"
+ },
+ "c115-u13-hyperbaric": {
+  "src": "/college-figs/c115-u13-hyperbaric.jpg",
+  "alt": "A monoplace hyperbaric oxygen chamber, a clear tube in which a patient breathes oxygen at raised pressure",
+  "license": "CC BY-SA 3.0 rs",
+  "author": "Intermedichbo at Serbian Wikipedia",
+  "page": "https://commons.wikimedia.org/wiki/File:Monoplace_hyperbaric_chamber.jpg"
+ },
+ "c115-u13-scuba": {
+  "src": "/college-figs/c115-u13-scuba.jpg",
+  "alt": "A scuba diver underwater with a regulator and tank",
+  "license": "CC BY-SA 2.0",
+  "author": "Yu Diving",
+  "page": "https://commons.wikimedia.org/wiki/File:Scuba_diver_practising_regulator_recovery.jpg"
+ },
+ "c115-u13-anesthesia": {
+  "src": "/college-figs/c115-u13-anesthesia.png",
+  "alt": "Simplified schematic of an anesthesia machine: gas supplies, flowmeters, vaporizer and breathing circuit",
+  "license": "CC BY-SA 3.0",
+  "author": "TwoOneTwo",
+  "page": "https://commons.wikimedia.org/wiki/File:Anesthesia_machine_simple_schm.png"
  }
 };

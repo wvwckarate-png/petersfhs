@@ -86,7 +86,7 @@ export default function CourseIcon({ id, color = "#002855", accent = "#EAAA00", 
       </svg>
     );
   }
-  if (id === "chemistry") {
+  if (id === "chemistry" || id === "fundamentals-of-chemistry-1") {
     return (
       <svg {...c}>
         <path d="M9 3H15" {...stroke} />

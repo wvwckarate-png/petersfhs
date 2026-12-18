@@ -1,0 +1,17 @@
+FIGS = {
+ "c115-u08-em-props": ("EM Spectrum Properties edit.svg", "The electromagnetic spectrum from radio waves to gamma rays, with wavelength, frequency, the size of objects of that wavelength, and the temperature of bodies that emit it most strongly."),
+ "c115-u08-os-visible": ("Figure_08_02_04.jpg", "OpenStax figure of the electromagnetic spectrum with the visible band expanded from about 400 nm (violet) to 700 nm (red)."),
+ "c115-u08-blackbody": ("Black-body radiation vs wavelength.png", "Blackbody radiation curves: intensity versus wavelength at 3000, 4000 and 5000 K."),
+ "c115-u08-h-emission": ("Emission spectrum-H labeled.svg", "The visible emission spectrum of hydrogen: four bright lines at 410, 434, 486 and 656 nm on a black background."),
+ "c115-u08-fraunhofer": ("Fraunhofer lines.svg", "The solar spectrum crossed by dark Fraunhofer absorption lines, labeled with their letters."),
+ "c115-u08-flame-li": ("Flammenfärbung Lithium (Li).jpg", "Flame test: a lithium salt colors a burner flame crimson red."),
+ "c115-u08-flame-na": ("Flammenfärbung Natrium (Na).jpg", "Flame test: a sodium salt colors a burner flame bright yellow-orange."),
+ "c115-u08-flame-k": ("Flammenfärbung Kalium (K).jpg", "Flame test: a potassium salt colors a burner flame lilac."),
+ "c115-u08-flame-sr": ("Flammenfärbung Strontium (Sr).jpg", "Flame test: a strontium salt colors a burner flame deep red."),
+ "c115-u08-flame-cu": ("Flammenfärbung Kupfer (Cu) ohne Halogene.jpg", "Flame test: a copper salt colors a burner flame green."),
+ "c115-u08-os-dorb": ("CNX Chem 19 03 Dorbital.png", "OpenStax drawing of the five d orbitals: four cloverleaf shapes and the dz2 orbital with a doughnut around its middle."),
+ "c115-u08-orb-chart": ("Atomic orbitals n123 m-eigenstates.png", "Computed probability-density plots of hydrogen orbitals for n = 1, 2 and 3: s, p and d orbitals."),
+ "c115-u08-os-orbitals": ("Figure_02_01_07.jpg", "OpenStax drawing of a spherical 1s and 2s orbital and three dumbbell-shaped 2p orbitals along the x, y and z axes."),
+ "c115-u08-dna-damage": ("Direct DNA damage.png", "Ultraviolet light joining two adjacent thymine bases in DNA into a thymine dimer that kinks the helix."),
+ "c115-u08-electron-ds": ("Roger Bach et al 2013 New J. Phys. 15 033018 Figure 3.jpg", "Electrons sent one at a time through a double slit build up an interference pattern of light and dark bands."),
+}

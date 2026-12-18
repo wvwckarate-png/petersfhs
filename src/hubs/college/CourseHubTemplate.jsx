@@ -77,6 +77,61 @@ function ModeIcon({ id, size = 16 }) {
 
 // Extra study-guide styles: word-part tables and callouts specific to the College Hub.
 const EXTRA_CSS = `
+/* triple-bond and proportional-to signs: the web fonts lack clear U+2261/U+221D, so a two-glyph subset of Noto Sans Math (SIL OFL) is self-hosted and listed first */
+@font-face{font-family:'ChemSym';src:url('/fonts/chemsym.woff2') format('woff2');unicode-range:U+2261,U+221D;font-display:swap;}
+svg [font-family^="'Nunito'"],svg [font-family^="Nunito"],svg[font-family^="'Nunito'"],svg[font-family^="Nunito"]{font-family:'ChemSym','Nunito','Helvetica Neue',Arial,sans-serif;}
+svg[style*="font-family:'Nunito'"],svg[style*="font-family:Nunito"],svg [style*="font-family:'Nunito'"],svg [style*="font-family:Nunito"]{font-family:'ChemSym','Nunito','Helvetica Neue',Arial,sans-serif !important;}
+
+  /* Step-by-step visual walkthroughs (built by scripts/lib/steps.py). k1-k5 color-match a number
+     from where it is given to where it is plugged in; sw-x strikes a cancelled unit. */
+  .sw{margin:22px auto; max-width:780px; background:#fff; border:1px solid #E3E1DA; border-radius:16px; padding:16px 18px 14px; box-shadow:0 2px 12px rgba(0,40,85,0.07); color:#2E332E; text-align:left; white-space:normal;}
+  .sw-title{font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.04em; color:#8A6500; font-weight:700; margin-bottom:6px;}
+  .sw-prob{font-size:15.5px; line-height:1.5; margin:0 0 10px; font-weight:600;}
+  .sw-given{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 12px; font-size:14px; font-weight:700; color:#5A6B80;}
+  .sw-step{display:grid; grid-template-columns:32px 1fr; gap:12px; background:#F6F8FC; border:1px solid #DCE4F0; border-radius:12px; padding:12px 14px;}
+  .sw-n{width:30px; height:30px; border-radius:50%; background:#002855; color:#fff; font-family:'Manrope',sans-serif; font-weight:800; font-size:15px; display:flex; align-items:center; justify-content:center;}
+  .sw-h{font-weight:800; color:#002855; font-size:15.5px; line-height:1.35;}
+  .sw-row{display:flex; flex-wrap:wrap; align-items:center; gap:30px 7px; font-size:16px; line-height:1.3; margin:10px 0 2px;}
+  .sw-t{display:inline-block;}
+  .sw-f{display:inline-flex;}
+  .sw-t,.sw-f{background:#fff; border:1.5px solid #C9D6E8; border-radius:8px; font-weight:700; white-space:nowrap;}
+  .sw-t{padding:5px 10px;}
+  .sw-f{flex-direction:column; align-items:center; padding:3px 8px;}
+  .sw-f>span{display:block; padding:2px 4px; text-align:center;}
+  .sw-f>span+span{border-top:2px solid currentColor;}
+  .sw-g{display:inline-flex; align-items:center; gap:7px; white-space:nowrap;}
+  .sw-op{font-weight:800; color:#5A6B80; font-size:19px; padding:0 1px; align-self:center;}
+  .sw-txt{font-size:14.5px; color:#2E332E; align-self:center;}
+  .sw-x{text-decoration:line-through; text-decoration-color:#D2451E; text-decoration-thickness:2.5px; opacity:.75;}
+  .sw-k1{border-color:#2B6CB0; background:#EBF4FF; color:#1A4E8A;}
+  .sw-k2{border-color:#B7791F; background:#FFF5DB; color:#744C00;}
+  .sw-k3{border-color:#6B46C1; background:#F2EDFC; color:#4C2F91;}
+  .sw-k4{border-color:#C05621; background:#FDEDE4; color:#8C3A12;}
+  .sw-k5{border-color:#0F7C86; background:#E4F5F6; color:#0B5C63;}
+  .sw-ans{border:2px solid #2F855A; background:#E6F6EC; color:#1E5E3E; font-weight:800;}
+  .sw-c{position:relative; display:inline-flex;}
+  .sw-row:has(.sw-c:not(.below)){padding-top:26px;}
+  .sw-row:has(.sw-c.below){padding-bottom:26px;}
+  .sw-tag{position:absolute; left:50%; bottom:100%; transform:translateX(-50%); font-size:11.5px; font-weight:800; letter-spacing:.02em; color:#D2451E; white-space:nowrap; padding-bottom:10px; margin-bottom:2px;}
+  .sw-tag::after{content:""; position:absolute; left:50%; bottom:0; transform:translateX(-50%); border-left:6px solid transparent; border-right:6px solid transparent; border-top:8px solid currentColor;}
+  .sw-c.below .sw-tag{bottom:auto; top:100%; padding:10px 0 0; margin:2px 0 0;}
+  .sw-c.below .sw-tag::after{top:0; bottom:auto; border-top:0; border-bottom:8px solid currentColor;}
+  .sw-note{font-size:13.5px; color:#5A6B80; line-height:1.5; margin-top:8px;}
+  .sw-next{display:flex; align-items:center; gap:10px; margin:4px 0 4px 8px; color:#5A6B80; font-size:13.5px; font-weight:700;}
+  .sw-next::before{content:"\\2193"; font-size:24px; line-height:1; color:#EAAA00; font-weight:800;}
+  .sw-final{margin-top:12px; border-radius:12px; padding:10px 14px; background:#002855; color:#fff; font-weight:800; font-size:15.5px;}
+  .sw-check{margin-top:8px; font-size:13.5px; line-height:1.5; background:#FFF8E1; border-left:4px solid #EAAA00; padding:8px 12px; border-radius:8px;}
+  .sw table{border-collapse:collapse; margin:8px 0; font-size:14.5px; background:#fff;}
+  .sw th,.sw td{border:1px solid #C9D6E8; padding:5px 12px; text-align:center;}
+  .sw th{background:#E8EEF6; color:#002855;}
+  .sw-ann-box{position:relative; display:inline-block; max-width:100%;}
+  .sw-ann-box img{display:block; max-width:100%; height:auto;}
+  .sw-ann-box svg{position:absolute; inset:0; width:100%; height:100%; pointer-events:none;}
+  .html-fig{display:block; margin:10px 0;}
+  .html-fig .sw{margin:10px 0;}
+  .inline-fig-wrap{display:inline-flex; flex-direction:column; align-items:center; max-width:100%; vertical-align:middle;}
+  .inline-credit{display:block; font-size:10.5px; color:#8A8F86; line-height:1.3; margin-top:2px; text-align:center;}
+  @media (max-width:600px){ .sw{padding:12px;} .sw-step{grid-template-columns:26px 1fr; gap:8px; padding:10px;} .sw-n{width:26px; height:26px; font-size:13px;} .sw-row{font-size:14.5px;} }
   /* Flashcard flip: both faces share one grid cell, so the card is as tall as its taller side. */
   .cflip{perspective:1600px; animation:cflip-in .32s ease-out both; -webkit-tap-highlight-color:transparent;}
   .cflip-inner{display:grid; position:relative; transform-style:preserve-3d; transition:transform .65s cubic-bezier(.3,.15,.15,1);}
@@ -870,8 +925,8 @@ const F = {
   card: { boxSizing: "border-box", width: "100%", minHeight: 300, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 12, textAlign: "center", background: "#FFFFFF", border: "1px solid #ECEAE3", borderTop: "5px solid #EAAA00", borderRadius: 20, padding: "34px 28px", boxShadow: "0 4px 14px rgba(0,40,85,0.08)", position: "relative", fontFamily: "inherit", color: "#2E332E" },
   cardBack: { background: "#E6EBF3", borderTop: "5px solid #002855" },
   cardSide: { fontFamily: "'IBM Plex Mono',monospace", fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: "#8A6500", fontWeight: 700 },
-  cardTerm: { fontFamily: "'Manrope',sans-serif", fontWeight: 800, fontSize: 30, color: "#002855", lineHeight: 1.2 },
-  cardMeaning: { fontFamily: "'Manrope',sans-serif", fontWeight: 700, fontSize: 20, color: "#2E332E", lineHeight: 1.4, maxWidth: 380 },
+  cardTerm: { fontFamily: "'ChemSym','Manrope',sans-serif", fontWeight: 800, fontSize: 30, color: "#002855", lineHeight: 1.2 },
+  cardMeaning: { fontFamily: "'ChemSym','Manrope',sans-serif", fontWeight: 700, fontSize: 20, color: "#2E332E", lineHeight: 1.4, maxWidth: 380 },
   cardNote: { fontSize: 14.5, color: "#5A6B80", maxWidth: 380, lineHeight: 1.5 },
   cardEx: { width: "100%", maxWidth: 400, textAlign: "center", background: "#FFFFFF", border: "1px solid #D5DEEC", borderRadius: 14, padding: "10px 14px 12px", fontSize: 14, color: "#2E332E", lineHeight: 1.5, fontFamily: "'Nunito',sans-serif", fontWeight: 600 },
   cardExLabel: { fontSize: 10.5, letterSpacing: "0.12em", textTransform: "uppercase", color: "#8A6500", fontWeight: 800, marginBottom: 4, fontFamily: "'IBM Plex Mono',monospace" },
@@ -883,7 +938,7 @@ const F = {
 };
 
 const S = {
-  page: { height: "100dvh", background: "#FAFAF7", color: "#2E332E", fontFamily: "'Nunito', sans-serif", fontSize: 16.5, lineHeight: 1.6, display: "flex", flexDirection: "column", overflow: "hidden" },
+  page: { height: "100dvh", background: "#FAFAF7", color: "#2E332E", fontFamily: "'ChemSym', 'Nunito', sans-serif", fontSize: 16.5, lineHeight: 1.6, display: "flex", flexDirection: "column", overflow: "hidden" },
 
   topbar: { background: "#FFFFFF", borderBottom: "1px solid #ECEAE3", padding: "14px 24px" },
   topbarInner: { maxWidth: 1040, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between" },

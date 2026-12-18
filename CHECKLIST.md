@@ -73,7 +73,7 @@ The College Board publishes a free Course and Exam Description for each AP subje
 
 - [ ] E3. Freshman foundation courses as full College courses (replace the AP links), built from the WVU syllabi in ~/Desktop/petersfhs-syllabi: BIOL 115 (Coltogirone), CHEM 115 (Mersing), BIOL 117 (Stewart/Cunningham, Freeman 7e), CHEM 116 (Tinsley). One at a time, unit map approved first.
   - [x] BIOL 115 Principles of Biology: 17 units, 148 sections, 1,276 questions, 1,903 flashcards (v8.11.0, 2026-12-11).
-  - [ ] CHEM 115 (Mersing): unit map first.
+  - [x] CHEM 115 (Mersing): done in v8.12.0 (14 units, visual step-by-step walkthroughs, OpenStax values course-wide).
   - [ ] BIOL 117 (Stewart/Cunningham, Freeman 7e).
   - [ ] CHEM 116 (Tinsley).
 - [ ] E4. LATER (orgo is sophomore year): update Organic Chemistry 1 and 2 for WVU's 2024 switch to Karty, Organic Chemistry: Principles and Mechanisms 3e (Perrone, Richards-Babb, Osbourn): Game Plan sections, companion McMurry/Karty chapter lines, exam-block statements in On the Exam boxes; NMR/IR/MS now in CHEM 234 Exam 1; ACS standardized final confirmed (CHEM 234 covers both semesters).

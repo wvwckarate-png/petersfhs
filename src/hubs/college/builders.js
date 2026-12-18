@@ -56,12 +56,13 @@ export function buildQuestions(unitId, tuples) {
 import { FIGS } from "./figures";
 import { wpHtml } from "./wordparts";
 
-const STRUCT_TOKEN = /\{\{(mol|rxn|svg|fig|wp):([\s\S]+?)\}\}/g;
+const STRUCT_TOKEN = /\{\{(mol|rxn|svg|fig|wp|html):([\s\S]+?)\}\}/g;
 export const figCredit = (f) => `Source: ${f.author || "Wikimedia Commons"} (${f.license}), via <a href='${f.page}' target='_blank' rel='noopener noreferrer'>Wikimedia Commons</a>.`;
 /** Replace {{mol:...}} / {{rxn:...}} tokens in HTML with their pre-rendered SVG. */
 export function expandStructs(html, structs) {
   return html.replace(STRUCT_TOKEN, (all, kind, spec) => {
     if (kind === "wp") return wpHtml(spec);
+    if (kind === "html") return structs?.[`html:${spec}`] || `<span class="mol-missing">[figure missing]</span>`;
     if (kind === "fig") { const f = FIGS[spec]; return f ? `<img class="inline-fig" src="${f.src}" alt="${esc(f.alt)}" loading="lazy" />` : `<span class="mol-missing">[figure missing]</span>`; }
     return structs?.[`${kind}:${spec}`] || `<span class="mol-missing">[structure missing]</span>`;
   });
@@ -154,8 +155,12 @@ ${answers}
 }
 
 /** Assemble the content bundle the generic course page expects. */
-export function buildCourseContent(courseLabel, units, structs = {}) {
+export function buildCourseContent(courseLabel, units, baseStructs = {}) {
   const UNITS = [], STUDY_CONTENT = {}, QUESTIONS = {}, FLASHCARDS = {};
+  // A unit's own diagrams and step-by-step walkthroughs (unit.figs = { id: html }) are shared through the
+  // structure map, so {{html:id}} works in study guides, question stems, explanations and flashcards.
+  const structs = { ...baseStructs };
+  units.forEach((u) => Object.entries(u.figs || {}).forEach(([id, h]) => { structs[`html:${id}`] = h; }));
   units.forEach((u) => {
     const qs = buildQuestions(u.id, u.questions);
     UNITS.push({ id: u.id, name: u.name, tag: `${u.cards.length} cards` });
