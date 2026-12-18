@@ -52,18 +52,21 @@ try {
   fs.writeFileSync(tmp, src); old = (await import(pathToFileURL(tmp).href + "?t=" + Date.now())).default; fs.unlinkSync(tmp);
 } catch { notes.push("no committed version (new unit)"); }
 if (old) {
+  // null = retired on purpose (keeps later positions); only a shortened array is a real removal
   old.questions.forEach((q, i) => { const n = unit.questions[i];
+    if (!q || n === null) return;
     if (!n) problems.push(`question ${i + 1} removed`);
     else { if (n[1] !== q[1]) problems.push(`question ${i + 1} stem changed`);
       if (JSON.stringify(n[2]) !== JSON.stringify(q[2])) problems.push(`question ${i + 1} choices changed`); } });
   old.cards.forEach((c, i) => { const n = unit.cards[i];
+    if (!c || n === null) return;
     if (!n) problems.push(`card ${i + 1} removed`); else if (n[0] !== c[0]) problems.push(`card ${i + 1} term changed`);
     else if (c[3] && !n[3]) problems.push(`card ${i + 1} example (4th element) dropped`); else if (c[3] && n[3] !== c[3]) notes.push(`card ${i + 1} example text edited (fine if it fixes an error)`); });
-  { const ed = []; old.cards.forEach((c, i) => { const n = unit.cards[i]; if (n && c[2] && n[2] !== c[2]) ed.push(i + 1); });
+  { const ed = []; old.cards.forEach((c, i) => { const n = unit.cards[i]; if (n && c && c[2] && n[2] !== c[2]) ed.push(i + 1); });
     if (ed.length) notes.push(`card notes edited (check each still belongs to its own card): ${ed.join(", ")}`);
-    const shifted = old.cards.filter((c, i) => c[2] && unit.cards[i + 1] && unit.cards[i + 1][2] === c[2]).length;
+    const shifted = old.cards.filter((c, i) => c && c[2] && unit.cards[i + 1] && unit.cards[i + 1][2] === c[2]).length;
     if (shifted >= 2) problems.push(`${shifted} card notes appear shifted to the next card`); 
-    const mshift = old.cards.filter((c, i) => unit.cards[i + 1] && unit.cards[i + 1][1] === c[1] && unit.cards[i] && unit.cards[i][1] !== c[1]).length;
+    const mshift = old.cards.filter((c, i) => c && unit.cards[i + 1] && unit.cards[i + 1][1] === c[1] && unit.cards[i] && unit.cards[i][1] !== c[1]).length;
     if (mshift >= 2) problems.push(`${mshift} card meanings appear shifted to the next card`); }
   const oldIds = old.sections.map((s) => s.id), newIds = unit.sections.map((s) => s.id);
   oldIds.forEach((id) => { if (!newIds.includes(id)) problems.push(`section ${id} removed`); });
@@ -72,6 +75,7 @@ if (old) {
 // quality
 const stems = new Set(); let longest = 0;
 unit.questions.forEach((q, i) => {
+  if (q === null) return;
   const [topic, stem, ch, ex] = q;
   if (!topic || !stem || !Array.isArray(ch) || ch.length !== 4 || !ex) problems.push(`question ${i + 1} malformed`);
   if (stems.has(stem)) problems.push(`question ${i + 1} duplicate stem`); stems.add(stem);
@@ -85,9 +89,10 @@ unit.questions.forEach((q, i) => {
   const L = ch.map((c) => c.replace(/<[^>]+>|\{\{[^}]+\}\}/g, "").length);
   if (L[0] > Math.max(...L.slice(1))) longest++;
 });
-const share = unit.questions.length ? longest / unit.questions.length : 0;
+const liveQ = unit.questions.filter(Boolean).length;
+const share = liveQ ? longest / liveQ : 0;
 if (share > 0.3) problems.push(`correct answer strictly longest in ${(share * 100).toFixed(0)}% of questions (keep under 30%)`);
-unit.cards.forEach((c, i) => { if (!c[0] || !c[1]) problems.push(`card ${i + 1} malformed`); });
+unit.cards.forEach((c, i) => { if (c === null) return; if (!c[0] || !c[1]) problems.push(`card ${i + 1} malformed`); });
 // build + preview
 try {
   const C = buildCourseContent({ orgchem1: "Organic Chemistry 1", orgchem2: "Organic Chemistry 2", bio115: "Principles of Biology", bio117: "Introductory Physiology", chem115: "Fundamentals of Chemistry 1", chem116: "Fundamentals of Chemistry 2" }[course] || course, [unit], structs);
@@ -100,12 +105,12 @@ try {
     fs.mkdirSync(outDir, { recursive: true });
     const out = path.join(outDir, `${course}-unit${nn}.html`);
     // questions that carry a picture or walkthrough, rendered so they can be screenshotted
-    const qv = unit.questions.map((q, i) => [i, q]).filter(([, q]) => /\{\{(html|fig|svg|mol|rxn):/.test(q[1] + q[3]));
+    const qv = unit.questions.map((q, i) => [i, q]).filter(([, q]) => q && /\{\{(html|fig|svg|mol|rxn):/.test(q[1] + q[3]));
     const qHtml = qv.length ? `<h2>Questions with visuals (preview only)</h2>` + qv.map(([i, q]) => `<div style="border:1px solid #ddd;border-radius:12px;padding:12px;margin:14px 0"><b>Q${i + 1}.</b> ${expandStructs(q[1], C.STRUCTS)}<ol type="a">${q[2].map((c) => `<li>${expandStructs(c, C.STRUCTS)}</li>`).join("")}</ol><div style="white-space:pre-line;background:#f6f8fc;padding:8px;border-radius:8px">${expandStructs(q[3], C.STRUCTS)}</div></div>`).join("") : "";
     fs.writeFileSync(out, `<!doctype html><meta charset=utf-8><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Manrope:wght@600;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet"><style>${getEngineCSS(colors)}${extra} body{max-width:900px;margin:0 auto;padding:20px;font-family:Nunito,sans-serif;background:#fffdf8} details{display:block} details>.sol-content,details .a-content{display:block}</style><div data-study-pane>${html.replace(/<details/g, "<details open")}${qHtml}</div>`);
     notes.push(`preview: ${out}`);
   }
 } catch (e) { problems.push(`build failed: ${e.message}`); }
-console.log(`${course} unit ${nn}: ${unit.sections.length} sections, ${unit.questions.length} questions, ${unit.cards.length} cards, ${Object.keys(structs).length} structures`);
+console.log(`${course} unit ${nn}: ${unit.sections.length} sections, ${unit.questions.filter(Boolean).length} questions, ${unit.cards.filter(Boolean).length} cards, ${Object.keys(structs).length} structures`);
 notes.forEach((n) => console.log("  - " + n));
 console.log(problems.length ? `${problems.length} PROBLEMS:\n` + problems.map((p) => "  ! " + p).join("\n") : "OK: no problems");

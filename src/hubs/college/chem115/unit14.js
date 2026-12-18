@@ -644,10 +644,10 @@ export default {
     ["(Unit 13) Compare the ideal-gas pressure with the van der Waals pressure for 1.00 mol of CO₂ in 0.500 L at 300. K (a = 3.59 L²·atm/mol², b = 0.0427 L/mol, given). Explain the difference.", "Ideal: P = nRT/V = (1.00)(0.08206)(300.) ÷ 0.500 = <b>49.2 atm</b>. Van der Waals: P = nRT/(V − nb) − an²/V² = 24.62 ÷ (0.4573) − 3.59 ÷ 0.250 = 53.83 − 14.36 = <b>39.5 atm</b>. The molecules' own volume (b) raises the pressure a little, but attractions between CO₂ molecules (a) lower it much more, so the real pressure is about 20% below ideal. High pressure and a strongly attracting gas are exactly the conditions where ideality fails."]
   ],
   "cards": [
-    ["Final exam facts", "25% of the CHEM 115 grade; cumulative; taken at the WVU Testing Center; the only exam that tests gases", "Format is our estimate (mostly multiple choice). Our estimate from the syllabus: a periodic table and constants are usually provided — confirm with your instructor."],
-    ["Retrieval practice", "Producing an answer from memory, then checking it", "Beats rereading, which only builds familiarity"],
-    ["Interleaving", "Mixing problem types in one practice session", "Trains choosing the method, which a cumulative final tests"],
-    ["Error log", "One line per miss: problem, what I did, slip category, fix written as a rule", "Reread only the fix column on days 3, 2 and 1"],
+    null, // retired: course logistics / study habits, not chemistry (null keeps later cards' saved progress)
+    null,
+    null,
+    null,
     ["Mole map", "Grams, particles, liters of solution, liters of gas and heat all convert through moles", "Coefficient ratio is the only bridge between substances"],
     ["n = m ÷ ℳ", "Moles from mass and molar mass (ℳ)", "ℳ in g/mol, from the periodic table (H 1.008); M is reserved for molarity"],
     ["Avogadro's number", "6.022 × 10²³ particles per mole", "Particles = n × N<sub>A</sub>"],
@@ -741,7 +741,7 @@ export default {
     ["Graham's law", "rate₁/rate₂ = √(ℳ₂/ℳ₁)", "Lighter gases effuse faster"],
     ["Real gases", "Deviate from ideal at high pressure and low temperature", "van der Waals a: attractions; b: molecular volume"],
     ["Pressure units", "1 atm = 760 mmHg = 760 torr = 101.325 kPa", "Convert mmHg to atm before PV = nRT"],
-    ["Two-pass exam method", "Pass 1: answer quick items, flag long ones; pass 2: flagged chains; then check", "Never leave a blank"],
+    null,
     ["Estimate before computing", "Round inputs to one or two digits and predict the size of the answer", "RT ≈ 25 L·atm/mol near room temperature"]
   ],
   "questions": [

@@ -30,7 +30,9 @@ export function buildQuestions(unitId, tuples) {
   // position is used about equally often; the wrong answers are then shuffled around it.
   const blockRand = mulberry32(hashSeed(`pos:${unitId}`));
   let block = [];
-  return tuples.map(([topic, stem, choices, explanation], i) => {
+  // A retired question is left in the unit as null: it still takes its turn in the A-D cycle and keeps
+  // its number, so every later question keeps its id, answer position and saved progress.
+  return tuples.map((tuple, i) => {
     const id = `${unitId}-${i + 1}`;
     if (block.length === 0) {
       block = [0, 1, 2, 3];
@@ -40,6 +42,8 @@ export function buildQuestions(unitId, tuples) {
       }
     }
     const correctPos = block.pop();
+    if (!tuple) return null;
+    const [topic, stem, choices, explanation] = tuple;
     const rand = mulberry32(hashSeed(`${unitId}:${i}:${stem}`));
     const wrong = choices.slice(1);
     for (let k = wrong.length - 1; k > 0; k--) {
@@ -50,7 +54,7 @@ export function buildQuestions(unitId, tuples) {
     let w = 0;
     for (let pos = 0; pos < choices.length; pos++) out.push(pos === correctPos ? choices[0] : wrong[w++]);
     return { id, topic, stem, choices: out, correct: correctPos, explanation };
-  });
+  }).filter(Boolean);
 }
 
 import { FIGS } from "./figures";
@@ -109,7 +113,7 @@ export function buildStudyHtml(courseLabel, unit, qCount) {
   <p class="sub">${unit.intro}</p>
   <div class="hero-pills">
     <span class="pill">${unit.sections.length} topics</span>
-    <span class="pill">${unit.cards.length} flashcards</span>
+    <span class="pill">${unit.cards.filter(Boolean).length} flashcards</span>
     <span class="pill">${qCount} practice questions</span>
   </div>
 </div>
@@ -163,9 +167,13 @@ export function buildCourseContent(courseLabel, units, baseStructs = {}) {
   units.forEach((u) => Object.entries(u.figs || {}).forEach(([id, h]) => { structs[`html:${id}`] = h; }));
   units.forEach((u) => {
     const qs = buildQuestions(u.id, u.questions);
-    UNITS.push({ id: u.id, name: u.name, tag: `${u.cards.length} cards` });
+    // A retired card is left in the unit as null; k keeps each card's original position, which is its
+    // saved-progress key, so retiring one card never moves another card's "known" mark.
+    const cards = u.cards.map((c, k) => (c ? { c, k } : null)).filter(Boolean)
+      .map(({ c: [term, meaning, note, ex], k }) => ({ term, meaning, k, ...(note ? { note } : {}), ...(ex ? { ex } : {}) }));
+    UNITS.push({ id: u.id, name: u.name, tag: `${cards.length} cards` });
     QUESTIONS[u.id] = qs;
-    FLASHCARDS[u.id] = u.cards.map(([term, meaning, note, ex]) => ({ term, meaning, ...(note ? { note } : {}), ...(ex ? { ex } : {}) }));
+    FLASHCARDS[u.id] = cards;
     STUDY_CONTENT[u.id] = expandStructs(buildStudyHtml(courseLabel, u, qs.length), structs);
   });
   return { UNITS, STUDY_CONTENT, QUESTIONS, FLASHCARDS, STRUCTS: structs };

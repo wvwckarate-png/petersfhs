@@ -390,7 +390,7 @@ export default function CourseHubTemplate({ course, content }) {
 
   const cardStatsFor = useCallback((id) => {
     const list = FLASHCARDS[id] || [];
-    const known = list.filter((_, i) => cardMarks[`${id}-${i}`] === "know").length;
+    const known = list.filter((c, i) => cardMarks[`${id}-${c.k ?? i}`] === "know").length;
     return { total: list.length, known };
   }, [cardMarks, FLASHCARDS]);
 
@@ -429,7 +429,7 @@ export default function CourseHubTemplate({ course, content }) {
   // Flashcard deck for the current unit (filtered, optionally shuffled)
   const deck = useMemo(() => {
     let idxs = cards.map((_, i) => i);
-    if (cardFilter === "learning") idxs = idxs.filter((i) => cardMarks[`${unitId}-${i}`] !== "know");
+    if (cardFilter === "learning") idxs = idxs.filter((i) => cardMarks[`${unitId}-${cards[i].k ?? i}`] !== "know");
     if (cardOrder) {
       const set = new Set(idxs);
       const ordered = cardOrder.filter((i) => set.has(i));
@@ -439,7 +439,7 @@ export default function CourseHubTemplate({ course, content }) {
   }, [cards, cardFilter, cardMarks, unitId, cardOrder]);
 
   function markCard(i, value) {
-    const key = `${unitId}-${i}`;
+    const key = `${unitId}-${cards[i]?.k ?? i}`;
     const next = { ...cardMarks, [key]: value };
     setCardMarks(next);
     persistCards(next);
@@ -563,7 +563,7 @@ export default function CourseHubTemplate({ course, content }) {
             const safeIndex = deck.length ? Math.min(cardIndex, deck.length - 1) : 0;
             const ci = deck[safeIndex];
             const card = cards[ci];
-            const mark = card ? cardMarks[`${unitId}-${ci}`] : null;
+            const mark = card ? cardMarks[`${unitId}-${card.k ?? ci}`] : null;
             return (
               <>
                 <div style={S.progressBar}>
