@@ -22,4 +22,6 @@ export const COURSE_PAGES = {
   "organic-chemistry-2": lazy(() => import("./orgchem2/OrgChem2Page")),
   "principles-of-biology": lazy(() => import("./bio115/Bio115Page")),
   "fundamentals-of-chemistry-1": lazy(() => import("./chem115/Chem115Page")),
+  "principles-of-accounting-1": lazy(() => import("./acct201/Acct201Page")),
+  "survey-of-economics": lazy(() => import("./econ200/Econ200Page")),
 };

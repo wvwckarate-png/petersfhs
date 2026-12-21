@@ -15,7 +15,7 @@ export const COURSES = [
   // Freshman foundation sciences, built as full College courses (WVU instructors' syllabi).
   { id: "principles-of-biology", section: "foundation", kind: "new", name: "Principles of Biology", code: "BIOL 115", description: "Molecules, cells, energy, and genetics: the first-semester majors biology course." },
   { id: "fundamentals-of-chemistry-1", section: "foundation", kind: "new", name: "Fundamentals of Chemistry 1", code: "CHEM 115", description: "Measurement, the mole, reactions, energy, atomic structure, bonding, and gases: the first semester of general chemistry." },
-  // Business and economics (online, next semester). Placeholders until content is built ("Coming soon").
+  // Business and economics (online, next semester). Small starter courses; grown from his real course materials.
   { id: "principles-of-accounting-1", section: "business", kind: "new", name: "Principles of Accounting 1", code: "ACCT 201", description: "Financial statements, accrual accounting, costs, business decisions, and budgeting." },
   { id: "survey-of-economics", section: "business", kind: "new", name: "Survey of Economics", code: "ECON 200", description: "Trade, supply and demand, markets, and how the whole economy is measured and managed." },
   { id: "elementary-physiology", kind: "new", name: "Elementary Physiology", code: "PSIO 241", description: "How the major organ systems of the human body work together." },
