@@ -13,7 +13,7 @@ export default function HubTopBar({ title, tag = "Peters Family Homeschool", ico
       <div className="hub-bar-inner" style={{ maxWidth: 1040, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0 }}>
           <BrandLogo height={42} divider />
-          {icon && <div style={{ width: 36, height: 36, borderRadius: 11, background: pillBg, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>{icon}</div>}
+          {icon && <div className="hub-bar-icon" style={{ width: 36, height: 36, borderRadius: 11, background: pillBg, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>{icon}</div>}
           <div>
             <h1 style={{ margin: 0, fontFamily: "'Manrope',sans-serif", fontWeight: 800, fontSize: 17, color: titleColor }}>{title}</h1>
             <div className="topbar-tag" style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: 10, letterSpacing: "0.1em", color: tagColor, textTransform: "uppercase" }}>{tag}</div>

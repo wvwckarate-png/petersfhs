@@ -6,6 +6,8 @@ import SubjectIcon, { SUBJECT_COLORS, SUBJECT_DEEP } from "./components/SubjectI
 import CourseIcon from "./hubs/college/CourseIcon";
 import { COURSES } from "./hubs/college/courses";
 import { COURSE_PAGES } from "./hubs/college/courseContent";
+import LanguageArtsIcon from "./hubs/highschool/LanguageArtsIcon";
+import { HS_COURSES, HS_COLOR } from "./hubs/highschool/courses";
 import { SankakuMark } from "./hubs/jiujitsu/Mark";
 import { BELT_STOPS } from "./hubs/jiujitsu/Enso";
 import { getSession, onSession, legacyEntries, downloadBackup } from "./lib/cloud";
@@ -19,7 +21,7 @@ import { AP, SAT_TOTALS, MODE_LABELS, loadApProgress, loadOtherProgress, pct, ti
 // (Before v8.5 this page was four hub cards; that version is kept at the git tag v8.4.26-before-redesign.)
 
 // Home sections in their default order. Each student can reorder and hide them ("Customize").
-const SECTIONS = ["ap", "sat", "college", "jj", "recipes"];
+const SECTIONS = ["ap", "sat", "hs", "college", "jj", "recipes"];
 
 const SAT_COLOR = "#3D3470", SAT_DEEP = "#2A2350";
 const NAVY = "#002855", GOLD_DEEP = "#8A6500";
@@ -170,7 +172,7 @@ export default function HomePage() {
 
         {edit && (
           <div className="edit-bar" role="region" aria-label="Customize this page">
-            <div><b>Customizing your home page.</b> Drag cards to put them in the order you want, move sections up or down, and hide anything you don't use. Hidden subjects stay available on the AP, SAT, and College hub pages, and nothing is deleted.</div>
+            <div><b>Customizing your home page.</b> Drag cards to put them in the order you want, move sections up or down, and hide anything you don't use. Hidden subjects are not deleted: come back here any time to show them again.</div>
             <div className="edit-bar-btns">
               {layout.customized && <button className="btn-ghost" onClick={layout.reset}>Reset to default</button>}
               <button className="btn-dark" onClick={() => setEdit(false)}>Done</button>
@@ -233,6 +235,22 @@ export default function HomePage() {
                   </>
                 ) },
               ]} />
+            </SectionShell>
+          );
+          if (sec === "hs") return (
+            <SectionShell key={sec} {...shell} title="High School" sub="Study guides and flashcards for exams"
+              empty={HS_COURSES.every((c) => layout.isHidden(`hs:${c.id}`))}>
+              <TileGrid group="hs" edit={edit} layout={layout} items={HS_COURSES.map((c) => ({
+                id: `hs:${c.id}`, to: `/high-school/${c.id}`, style: { "--accent": HS_COLOR }, body: (
+                  <>
+                    <span className="tile-icon"><LanguageArtsIcon size={24} /></span>
+                    <span className="tile-main">
+                      <span className="tile-name">{c.name}</span>
+                      {!c.ready && <span className="tile-meta">Coming soon</span>}
+                    </span>
+                  </>
+                ),
+              }))} />
             </SectionShell>
           );
           if (sec === "college") {

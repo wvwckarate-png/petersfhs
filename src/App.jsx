@@ -16,6 +16,7 @@ const EnglishLangPage = lazy(() => import("./hubs/englang/EnglishLangPage"));
 const EngLitPage = lazy(() => import("./hubs/aplit/EngLitPage"));
 const CollegeHubPage = lazy(() => import("./hubs/college/CollegeHubPage"));
 const CollegeCoursePage = lazy(() => import("./hubs/college/CollegeCoursePage"));
+const HighSchoolCoursePage = lazy(() => import("./hubs/highschool/HighSchoolCoursePage"));
 const JiuJitsuPage = lazy(() => import("./hubs/jiujitsu/JiuJitsuPage"));
 const RecipesPage = lazy(() => import("./hubs/recipes/RecipesPage"));
 const SatHubPage = lazy(() => import("./hubs/sat/SatHubPage"));
@@ -52,6 +53,7 @@ export default function App() {
         <Route path="/ap/englit" element={<EngLitPage />} />
         <Route path="/college" element={<CollegeHubPage />} />
         <Route path="/college/:courseId" element={<CollegeCoursePage />} />
+        <Route path="/high-school/:courseId" element={<HighSchoolCoursePage />} />
         <Route path="/jiujitsu" element={<JiuJitsuPage />} />
         <Route path="/recipes" element={<RecipesPage />} />
         <Route path="/recipes/:slug" element={<RecipesPage />} />
