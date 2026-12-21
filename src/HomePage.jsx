@@ -119,7 +119,7 @@ export default function HomePage() {
       items.push({
         key: `hs-${c.id}`, lid: `hs:${c.id}`, sec: "hs", to: `/high-school/${c.id}`, title: c.name, accent: HS_COLOR, deep: HS_DEEP,
         icon: <LanguageArtsIcon size={26} />, last: p.lastActive, weight: p.done,
-        where: <>High School</>, mode: p.nav && MODE_LABELS[p.nav.mode], bar: null,
+        where: <>High School</>, mode: null, bar: null,
         note: p.done ? <><b>{p.done}</b> questions answered · <b>{pct(p.correct, p.done)}%</b> correct</> : <>Study guide in progress</>,
       });
     }

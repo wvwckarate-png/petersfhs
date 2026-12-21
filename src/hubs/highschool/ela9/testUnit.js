@@ -31,7 +31,7 @@ export function testUnit({ id, label = `Test ${id}`, name, words, ideas, facts =
   ].filter(Boolean);
   return {
     id, label, name,
-    intro: "Everything to memorize for this test. Start with the flashcards, then check yourself with the practice questions.",
+    intro: "Everything to memorize for this test. Read it through, learn it with the flashcards, then check yourself with the practice questions.",
     sections: parts.map(([title, items, headers], i) => ({
       id: `s${id}${i + 1}`, num: `${id}.${i + 1}`, title,
       blocks: [{ table: { headers, rows: items.map(([a, b]) => [a, b]) } }],

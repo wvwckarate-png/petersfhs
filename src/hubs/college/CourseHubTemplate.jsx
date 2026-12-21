@@ -264,7 +264,7 @@ export default function CourseHubTemplate({ course, content, brand }) {
   const NAV_STORAGE_KEY = `${hubKey}-last-nav-v1`;
   const CARD_STORAGE_KEY = `${hubKey}-cards-v1`;
 
-  const [mode, setMode] = useState(brand?.startMode || "study");
+  const [mode, setMode] = useState("study");
   const [unitId, setUnitId] = useState(UNITS[0].id);
   const [answered, setAnswered] = useState({});
   const [cardMarks, setCardMarks] = useState({});
@@ -298,7 +298,7 @@ export default function CourseHubTemplate({ course, content, brand }) {
         const r = await storage.get(NAV_STORAGE_KEY, false);
         if (r && r.value) {
           const nav = JSON.parse(r.value);
-          if (nav.mode && MODES.some((m) => m.id === nav.mode)) setMode(nav.mode);
+          if (!brand?.alwaysOpenStudy && nav.mode && MODES.some((m) => m.id === nav.mode)) setMode(nav.mode);
           if (nav.unitId && UNITS.some((u) => u.id === nav.unitId)) setUnitId(nav.unitId);
         }
       } catch { /* storage unavailable or unreadable — ignore */ }

@@ -8,7 +8,7 @@ export const HS_COURSES = [
 
 // Look and saved-progress prefix for the shared course page (hubs/college/CourseHubTemplate).
 export const HS_BRAND = {
-  keyPrefix: "highschool", tag: "High School", startMode: "cards", unitsLabel: "Tests",
+  keyPrefix: "highschool", tag: "High School", alwaysOpenStudy: true, unitsLabel: "Tests",
   css: `
     .wp-table td:first-child{font-family:inherit; font-weight:700; white-space:normal; width:38%;}
     .topbar-back{background:${HS_PALE} !important; color:${HS_DEEP} !important;}
