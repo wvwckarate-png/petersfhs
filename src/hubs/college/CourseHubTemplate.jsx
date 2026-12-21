@@ -20,6 +20,7 @@ import { useSectionProgress } from "../shared/useSectionProgress";
 import { useMcqPosition } from "../shared/useMcqPosition";
 import QuestionScrubber from "../shared/QuestionScrubber";
 import ChoiceHotkeys from "../shared/ChoiceHotkeys";
+import { StudyLink, StudyBackBar, useStudyReturn } from "../shared/studyLinks";
 import CourseIcon from "./CourseIcon";
 import BrandLogo from "../../components/BrandLogo";
 import ProfileSlot from "../../components/ProfileSlot";
@@ -427,6 +428,24 @@ export default function CourseHubTemplate({ course, content }) {
     setCardOrder(null);
   }
 
+  // "Study this" links: from a question to the study-guide section that teaches it, and back again
+  const studyReturn = useStudyReturn(mode);
+  function openStudy(uid, sid, label) {
+    studyReturn.leave({ mode, globalReview, unitId, qIndex, activeQ }, label);
+    const u = UNITS.find((x) => String(x.id) === String(uid));
+    sectionProgress.jumpTo(sid);
+    setGlobalReview(false);
+    setMode("study");
+    setUnitId(u ? u.id : uid);
+  }
+  function returnFromStudy(saved) {
+    setMode(saved.mode);
+    setGlobalReview(saved.globalReview);
+    setUnitId(saved.unitId);
+    setQIndex(saved.qIndex);
+    setActiveQ(saved.activeQ);
+  }
+
   // Flashcard deck for the current unit (filtered, optionally shuffled)
   const deck = useMemo(() => {
     let idxs = cards.map((_, i) => i);
@@ -546,6 +565,7 @@ export default function CourseHubTemplate({ course, content }) {
         )}
 
         <main style={S.main}>
+          <StudyBackBar jump={studyReturn} onBack={returnFromStudy} />
           {mode === "study" && (
             <div data-study-pane style={S.studyPane} dangerouslySetInnerHTML={{ __html: STUDY_CONTENT[unitId] || "<p>Content not found.</p>" }} />
           )}
@@ -701,6 +721,7 @@ export default function CourseHubTemplate({ course, content }) {
                               <div style={S.explanation}>
                                 <div style={S.explanationLabel}>Discussion</div>
                                 <p style={S.explanationText}><RichText text={q.explanation} /></p>
+                                <StudyLink content={STUDY_CONTENT} questions={QUESTIONS} q={q} unitId={qUnitId} onStudy={(u, sid) => openStudy(u, sid, "your missed questions")} />
                               </div>
                             )}
                           </div>
@@ -813,6 +834,7 @@ export default function CourseHubTemplate({ course, content }) {
                           <div style={S.explanation}>
                             <div style={S.explanationLabel}>Discussion</div>
                             <p style={S.explanationText}><RichText text={q.explanation} /></p>
+                            <StudyLink content={STUDY_CONTENT} questions={QUESTIONS} q={q} unitId={unitId} onStudy={(u, sid) => openStudy(u, sid, "the question")} />
                           </div>
                         )}
                       </div>

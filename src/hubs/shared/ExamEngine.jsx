@@ -3,6 +3,7 @@ import { storage } from "../../lib/storage";
 import { logAttempt } from "../../lib/cloud";
 import RichText from "./RichText";
 import { choiceIndexForKey } from "./ChoiceHotkeys";
+import { StudyLink } from "./studyLinks";
 
 /*
   Full-length MCQ exam mode, shared by every hub.
@@ -16,6 +17,8 @@ import { choiceIndexForKey } from "./ChoiceHotkeys";
     units    – [{ id, name, weight }]
     colors   – { accent, accentDeep, pale, pill }
     reference – optional [{ title, html }] reference sheets shown in a pop-up during the exam
+    studyContent, studyQuestions, onStudy(unitId, sectionId) – optional: the hub's study guides and practice
+               bank; each reviewed question in the score report then links to the guide section that teaches it
 
   Exams may also define `sets`: { [setId]: { text, figures } } — a shared stimulus shown with every
   question whose `setId` matches (questions of a set are consecutive). A question may carry its own
@@ -141,7 +144,7 @@ function QuestionFigures({ q, S }) {
   return <>{q.figures.map((f, i) => <Figure key={i} fig={f} S={S} />)}</>;
 }
 
-export default function ExamEngine({ hubKey, format, exams, units, colors, reference }) {
+export default function ExamEngine({ hubKey, format, exams, units, colors, reference, studyContent, studyQuestions, onStudy }) {
   const STORE_KEY = `${hubKey}-exams-v1`;
   const [store, setStore] = useState({}); // { [examId]: record }
   const [loaded, setLoaded] = useState(false);
@@ -686,6 +689,7 @@ export default function ExamEngine({ hubKey, format, exams, units, colors, refer
           <div style={S.explain}>
             <div style={S.explainLabel}>Explanation</div>
             <p style={S.explainText}><RichText text={q.explanation} /></p>
+            <StudyLink content={studyContent} questions={studyQuestions} q={q} unitId={q.unit} onStudy={onStudy} accent={C.accentDeep} />
           </div>
         </div>
       ))}

@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { STUDY_CONTENT, UNITS, QUESTIONS, FRQ_CONTENT } from "./content";
 import RichText from "../shared/RichText";
 import ChoiceHotkeys from "../shared/ChoiceHotkeys";
+import { StudyLink, StudyBackBar, useStudyReturn } from "../shared/studyLinks";
 import ExamEngine from "../shared/ExamEngine";
 import { EXAM_FORMAT, EXAMS } from "./exams";
 import { getEngineCSS } from "../shared/engineStyles";
@@ -238,6 +239,24 @@ export default function Physics1Page() {
     setQIndex(0);
   }
 
+  // "Study this" links: from a question to the study-guide section that teaches it, and back again
+  const studyReturn = useStudyReturn(mode);
+  function openStudy(uid, sid, label) {
+    studyReturn.leave({ mode, globalReview, unitId, qIndex, activeQ }, label);
+    const u = UNITS.find((x) => String(x.id) === String(uid));
+    sectionProgress.jumpTo(sid);
+    setGlobalReview(false);
+    setMode("study");
+    setUnitId(u ? u.id : uid);
+  }
+  function returnFromStudy(saved) {
+    setMode(saved.mode);
+    setGlobalReview(saved.globalReview);
+    setUnitId(saved.unitId);
+    setQIndex(saved.qIndex);
+    setActiveQ(saved.activeQ);
+  }
+
   return (
     <div style={S.page}>
       <style>{getEngineCSS(PHYSICS1_COLORS)}</style>
@@ -342,6 +361,7 @@ export default function Physics1Page() {
         )}
 
         <main style={S.main}>
+          <StudyBackBar jump={studyReturn} onBack={returnFromStudy} />
           {mode === "study" && (
             <div
               data-study-pane
@@ -423,6 +443,7 @@ export default function Physics1Page() {
                               <div style={S.explanation}>
                                 <div style={S.explanationLabel}>Discussion</div>
                                 <p style={S.explanationText}><RichText text={q.explanation} /></p>
+                                <StudyLink content={STUDY_CONTENT} questions={QUESTIONS} q={q} unitId={qUnitId} onStudy={(u, sid) => openStudy(u, sid, "your missed questions")} />
                               </div>
                             )}
                           </div>
@@ -580,6 +601,7 @@ export default function Physics1Page() {
                           <div style={S.explanation}>
                             <div style={S.explanationLabel}>Discussion</div>
                             <p style={S.explanationText}><RichText text={q.explanation} /></p>
+                            <StudyLink content={STUDY_CONTENT} questions={QUESTIONS} q={q} unitId={unitId} onStudy={(u, sid) => openStudy(u, sid, "the question")} />
                           </div>
                         )}
                       </div>
@@ -684,8 +706,11 @@ export default function Physics1Page() {
             </div>
           )}
 
-          {mode === "exams" && (
-            <ExamEngine hubKey="physics1" format={EXAM_FORMAT} exams={EXAMS} units={UNITS} colors={EXAM_COLORS} />
+          {(mode === "exams" || studyReturn.from === "exams") && (
+            <div style={mode === "exams" ? undefined : { display: "none" }}>
+              <ExamEngine hubKey="physics1" format={EXAM_FORMAT} exams={EXAMS} units={UNITS} colors={EXAM_COLORS}
+                studyContent={STUDY_CONTENT} studyQuestions={QUESTIONS} onStudy={(u, sid) => openStudy(u, sid, "your exam report")} />
+            </div>
           )}
 
           {mode === "dashboard" && (
