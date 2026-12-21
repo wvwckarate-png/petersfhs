@@ -134,6 +134,27 @@ export default function CourseIcon({ id, color = "#002855", accent = "#EAAA00", 
       </svg>
     );
   }
+  if (id === "principles-of-accounting-1") {
+    // ledger page: two columns over a total line
+    return (
+      <svg {...c}>
+        <rect x="4.5" y="3.5" width="15" height="17" rx="2.2" {...stroke} />
+        <path d="M4.5 8H19.5M12 8V16" {...stroke} />
+        <path d="M7 11H9.5M7 13.5H9.5M14.5 11H17" {...stroke} strokeWidth="1.5" />
+        <path d="M7 17.5H17" stroke={accent} strokeWidth="2" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (id === "survey-of-economics") {
+    // supply and demand curves crossing at equilibrium
+    return (
+      <svg {...c}>
+        <path d="M4 3.5V20H20.5" {...stroke} />
+        <path d="M7 6L18 17M7 17L18 6" {...stroke} />
+        <circle cx="12.5" cy="11.5" r="2.3" fill={accent} />
+      </svg>
+    );
+  }
   // Fallback: open book
   return (
     <svg {...c}>

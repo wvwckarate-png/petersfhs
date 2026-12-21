@@ -15,6 +15,7 @@ export default function CollegeHubPage() {
 
       {[
         ["Freshman foundation courses", (c) => c.section === "foundation"],
+        ["Business and economics", (c) => c.section === "business"],
         ["Courses", (c) => !c.section],
         ["More Exercise Physiology courses", (c) => c.section === "exph"],
         ["Science and supporting courses", (c) => c.section === "support"],
