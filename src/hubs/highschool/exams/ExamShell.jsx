@@ -4,7 +4,7 @@ import { openProfilePanel } from "../../../lib/profileSlot";
 import { HS_DEEP, HS_PALE } from "../courses";
 
 const CSS = `
-  .hx{min-height:100vh; box-sizing:border-box; width:100%; background:#FAF9F5; padding:40px 24px 96px; font-family:'Nunito',sans-serif; color:#2E332E; text-align:left;}
+  .hx{overflow-x:clip; min-height:100vh; box-sizing:border-box; width:100%; background:#FAF9F5; padding:40px 24px 96px; font-family:'Nunito',sans-serif; color:#2E332E; text-align:left;}
   .hx *{box-sizing:border-box;}
   .hx main{max-width:1060px; margin:0 auto;}
   .hx h2{font-family:'Manrope',sans-serif; font-weight:800; font-size:26px; line-height:1.25; color:${HS_DEEP}; margin:0 0 6px;}
