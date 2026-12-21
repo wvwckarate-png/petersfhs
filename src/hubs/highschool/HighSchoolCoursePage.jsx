@@ -1,5 +1,5 @@
 import { lazy } from "react";
-import { useParams } from "react-router-dom";
+import { Navigate, useParams } from "react-router-dom";
 import HubTopBar from "../../components/HubTopBar";
 import NotFoundPage from "../../NotFoundPage";
 import LanguageArtsIcon from "./LanguageArtsIcon";
@@ -15,11 +15,12 @@ const PARTS = [
 ];
 
 export default function HighSchoolCoursePage() {
-  const { courseId } = useParams();
+  const { courseId, bookId } = useParams();
   const course = HS_COURSES.find((c) => c.id === courseId);
   if (!course) return <NotFoundPage />;
   const Page = PAGES[course.id];
-  if (Page) return <Page course={course} />;
+  if (Page) return <Page course={course} bookId={bookId} />;
+  if (bookId) return <Navigate to={`/high-school/${course.id}`} replace />;
   return (
     <div style={{ minHeight: "100vh", boxSizing: "border-box", width: "100%", background: "#FAF9F5", padding: "40px 24px 80px", fontFamily: "'Nunito',sans-serif", color: "#2E332E", textAlign: "left" }}>
       {/* The long title needs the icon's space on phones. */}

@@ -1,5 +1,5 @@
 // The items on each test, from the teacher's guide. Unit id = test number; the Final Exam is 10.
-import { testUnit } from "./testUnit";
+import { testUnit } from "../testUnit";
 
 export const TESTS = [
   testUnit({

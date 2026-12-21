@@ -7,7 +7,7 @@ import CourseIcon from "./hubs/college/CourseIcon";
 import { COURSES } from "./hubs/college/courses";
 import { COURSE_PAGES } from "./hubs/college/courseContent";
 import LanguageArtsIcon from "./hubs/highschool/LanguageArtsIcon";
-import { HS_COURSES, HS_COLOR, HS_DEEP } from "./hubs/highschool/courses";
+import { HS_COURSES, HS_COLOR, HS_DEEP, bookPath } from "./hubs/highschool/courses";
 import { SankakuMark } from "./hubs/jiujitsu/Mark";
 import { BELT_STOPS } from "./hubs/jiujitsu/Enso";
 import { getSession, onSession, legacyEntries, downloadBackup } from "./lib/cloud";
@@ -116,11 +116,13 @@ export default function HomePage() {
     for (const c of HS_COURSES) {
       const p = other.highschool[c.id];
       if (!c.ready || !p || (!p.started && !p.lastActive)) continue;
+      const cur = p.current; // the book used most recently
+      const n = cur || p;
       items.push({
-        key: `hs-${c.id}`, lid: `hs:${c.id}`, sec: "hs", to: `/high-school/${c.id}`, title: c.name, accent: HS_COLOR, deep: HS_DEEP,
+        key: `hs-${c.id}`, lid: `hs:${c.id}`, sec: "hs", to: cur ? bookPath(c, cur.book) : `/high-school/${c.id}`, title: cur ? cur.book.name : c.name, accent: HS_COLOR, deep: HS_DEEP,
         icon: <LanguageArtsIcon size={26} />, last: p.lastActive, weight: p.done,
-        where: <>High School</>, mode: null, bar: null,
-        note: p.done ? <><b>{p.done}</b> questions answered · <b>{pct(p.correct, p.done)}%</b> correct</> : <>Study guide in progress</>,
+        where: <>{cur ? c.name : "High School"}</>, mode: null, bar: null,
+        note: n.done ? <><b>{n.done}</b> questions answered · <b>{pct(n.correct, n.done)}%</b> correct</> : <>Study guide in progress</>,
       });
     }
     const sat = other.sat;

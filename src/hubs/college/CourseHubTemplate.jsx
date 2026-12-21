@@ -486,6 +486,7 @@ export default function CourseHubTemplate({ course, content, brand }) {
             </div>
           </div>
           <div className="topbar-actions">
+            {brand?.back && <Link to={brand.back.to} style={S.backToHubPill} className="mode-pill-hover topbar-back">{brand.back.label}</Link>}
             <Link to="/" style={S.backToHubPill} className="mode-pill-hover topbar-back">← Home</Link>
             <ProfileSlot />
           </div>

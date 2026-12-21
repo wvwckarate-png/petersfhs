@@ -6,7 +6,7 @@
 import { storage } from "./storage";
 import manifest from "../hubs/manifest.json";
 import { COURSES } from "../hubs/college/courses";
-import { HS_COURSES } from "../hubs/highschool/courses";
+import { HS_COURSES, bookPath } from "../hubs/highschool/courses";
 
 export const AP = manifest.ap;
 export const SAT_TOTALS = manifest.sat;
@@ -75,6 +75,25 @@ export async function loadApProgress() {
   return out;
 }
 
+// A High School course can be split into books, each with its own saved progress. The course adds them up, and
+// `current` is the book opened most recently (none until a book page has been opened).
+async function highSchoolProgress(courseProgress, recent) {
+  const out = {};
+  for (const c of HS_COURSES) {
+    const books = c.books || [{ ...c, key: c.id }];
+    const per = await courseProgress(books.map((b) => ({ id: b.key, route: c.books && bookPath(c, b) })), "highschool", "/high-school");
+    const all = books.map((b) => ({ book: b, ...per[b.key] }));
+    const sum = (k) => all.reduce((n, p) => n + p[k], 0);
+    const opened = (p) => recent[bookPath(c, p.book)] || 0;
+    const used = c.books && all.filter(opened).sort((a, b) => opened(b) - opened(a))[0];
+    out[c.id] = {
+      done: sum("done"), correct: sum("correct"), sectionsDone: sum("sectionsDone"), cardsKnown: sum("cardsKnown"),
+      started: all.some((p) => p.started), lastActive: Math.max(recent[`/high-school/${c.id}`] || 0, ...all.map((p) => p.lastActive)), current: used || null, books: per,
+    };
+  }
+  return out;
+}
+
 /** Progress outside the AP subjects (SAT vocabulary, college courses, jiu-jitsu). */
 export async function loadOtherProgress() {
   const recent = (await read(RECENT_KEY)) || {};
@@ -93,11 +112,11 @@ export async function loadOtherProgress() {
     return [c.id, {
       done: vals.length, correct: vals.filter((a) => a.correct).length, sectionsDone, nav,
       cardsKnown: Object.values(cards || {}).filter((v) => v === "know").length,
-      started: vals.length > 0 || sectionsDone > 0, lastActive: Math.max(recent[`${route}/${c.id}`] || 0, lastTs),
+      started: vals.length > 0 || sectionsDone > 0, lastActive: Math.max(recent[c.route || `${route}/${c.id}`] || 0, lastTs),
     }];
   })));
   const [college, highschool] = await Promise.all([
-    courseProgress(COURSES, "college", "/college"), courseProgress(HS_COURSES, "highschool", "/high-school"),
+    courseProgress(COURSES, "college", "/college"), highSchoolProgress(courseProgress, recent),
   ]);
   return {
     sat: {
@@ -112,12 +131,14 @@ export async function loadOtherProgress() {
 }
 
 // Remember when a study page was last opened, so the home page can offer "pick up where you left off".
-const TRACKED = /^\/(ap\/[\w-]+|college\/[\w-]+|high-school\/[\w-]+|sat\/vocab|sat\/vocab-questions|jiujitsu)$/;
+const TRACKED = /^\/(ap\/[\w-]+|college\/[\w-]+|high-school\/[\w-]+(?:\/(?!books$)[\w-]+)?|sat\/vocab|sat\/vocab-questions|jiujitsu)$/;
 export async function noteVisit(pathname) {
   const path = pathname.replace(/\/+$/, "");
   if (!TRACKED.test(path)) return;
   const cur = (await read(RECENT_KEY)) || {};
-  if (Date.now() - (cur[path] || 0) < 5 * 60 * 1000) return; // at most one write every five minutes per page
+  // At most one write every five minutes while staying on the same page.
+  const last = cur[path] || 0;
+  if (Date.now() - last < 5 * 60 * 1000 && Object.values(cur).every((t) => t <= last)) return;
   cur[path] = Date.now();
   storage.set(RECENT_KEY, JSON.stringify(cur), false).catch(() => {});
 }
