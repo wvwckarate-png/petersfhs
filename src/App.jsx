@@ -55,6 +55,7 @@ export default function App() {
         <Route path="/college/:courseId" element={<CollegeCoursePage />} />
         <Route path="/high-school/:courseId" element={<HighSchoolCoursePage />} />
         <Route path="/high-school/:courseId/:bookId" element={<HighSchoolCoursePage />} />
+        <Route path="/high-school/:courseId/:bookId/exam/:examId" element={<HighSchoolCoursePage />} />
         <Route path="/jiujitsu" element={<JiuJitsuPage />} />
         <Route path="/recipes" element={<RecipesPage />} />
         <Route path="/recipes/:slug" element={<RecipesPage />} />

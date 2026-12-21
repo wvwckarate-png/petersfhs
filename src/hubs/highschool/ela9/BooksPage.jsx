@@ -24,6 +24,8 @@ const CSS = `
   .hsb-fill{height:100%; background:var(--book); border-radius:7px;}
   .hsb-nums{font-size:13.5px; line-height:1.45; margin-top:8px; color:#4D564E;}
   .hsb-tag{align-self:flex-start; font-weight:800; font-size:12.5px; background:${HS_PALE}; color:${HS_DEEP}; border-radius:100px; padding:2px 11px; margin-bottom:9px;}
+  .hsb-gb{display:flex; align-items:center; justify-content:space-between; gap:16px; background:${HS_DEEP}; color:#fff; border-radius:16px; padding:16px 22px; margin:0 0 24px; text-decoration:none; font-size:15.5px; line-height:1.5;}
+  .hsb-gb b{font-family:'Manrope',sans-serif; font-size:18px;} .hsb-gb:hover{background:#1F6470;} .hsb-gb:focus-visible{outline:3px solid #E9A04F; outline-offset:2px;}
   @media (max-width:560px){ .hub-bar-icon{display:none !important;} .hub-bar-inner h1{font-size:15px !important; line-height:1.3;} }
   @media (prefers-reduced-motion:reduce){ .hsb-book{transition:none;} .hsb-book:hover{transform:none;} }`;
 
@@ -67,6 +69,9 @@ export default function BooksPage({ course, progress }) {
       <main className="hsb-main">
         <h2>Choose a book</h2>
         <p className="hsb-sub">Each book has its own tests, with a study guide, flashcards and practice questions for every one.</p>
+        <Link to={`/high-school/${course.id}/gradebook`} className="hsb-gb">
+          <span><b>Exams & Grade Book</b><br />Ready for the real test? Take it here. Every grade is saved.</span><span aria-hidden="true">→</span>
+        </Link>
         {active.length > 0 && group(active)}
         {finished.length > 0 && <><h3 className="hsb-h3">Finished</h3>{group(finished)}</>}
       </main>

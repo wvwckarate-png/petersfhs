@@ -131,7 +131,7 @@ export async function loadOtherProgress() {
 }
 
 // Remember when a study page was last opened, so the home page can offer "pick up where you left off".
-const TRACKED = /^\/(ap\/[\w-]+|college\/[\w-]+|high-school\/[\w-]+(?:\/(?!books$)[\w-]+)?|sat\/vocab|sat\/vocab-questions|jiujitsu)$/;
+const TRACKED = /^\/(ap\/[\w-]+|college\/[\w-]+|high-school\/[\w-]+(?:\/(?!books$|gradebook$)[\w-]+)?|sat\/vocab|sat\/vocab-questions|jiujitsu)$/;
 export async function noteVisit(pathname) {
   const path = pathname.replace(/\/+$/, "");
   if (!TRACKED.test(path)) return;

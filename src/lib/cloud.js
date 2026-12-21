@@ -63,6 +63,15 @@ const authed = (fn, args, opts) => {
   return rpc(fn, { p_token: s.token, ...args }, opts);
 };
 
+// Exams and grade book (supabase/005_exams.sql): always live from the server, never stored on the device.
+export async function examCall(fn, args = {}) {
+  try { return await authed(`pfhs_exam_${fn}`, args); } catch (e) {
+    const s = getSession();
+    if (e.notSignedIn && s && !s.expired) setSession({ ...s, expired: true });
+    throw e;
+  }
+}
+
 export const listProfiles = () => rpc("pfhs_list_profiles");
 
 export async function createProfile(name, pin, familyCode) {

@@ -15,11 +15,11 @@ const PARTS = [
 ];
 
 export default function HighSchoolCoursePage() {
-  const { courseId, bookId } = useParams();
+  const { courseId, bookId, examId } = useParams();
   const course = HS_COURSES.find((c) => c.id === courseId);
   if (!course) return <NotFoundPage />;
   const Page = PAGES[course.id];
-  if (Page) return <Page course={course} bookId={bookId} />;
+  if (Page) return <Page course={course} bookId={bookId} examId={examId} />;
   if (bookId) return <Navigate to={`/high-school/${course.id}`} replace />;
   return (
     <div style={{ minHeight: "100vh", boxSizing: "border-box", width: "100%", background: "#FAF9F5", padding: "40px 24px 80px", fontFamily: "'Nunito',sans-serif", color: "#2E332E", textAlign: "left" }}>

@@ -505,6 +505,13 @@ export default function CourseHubTemplate({ course, content, brand }) {
               <span style={S.modePillIcon}><ModeIcon id={m.id} /></span>{m.label}
             </button>
           ))}
+          {brand?.navLinks?.map((l) => (
+            <Link key={l.to} to={l.to} style={{ ...S.modePill, textDecoration: "none" }} className="mode-pill-hover">
+              <span style={S.modePillIcon}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z" /><path d="M9.5 13.5l2 2 4-4.5" /></svg>
+              </span>{l.label}
+            </Link>
+          ))}
         </div>
       </div>
 
