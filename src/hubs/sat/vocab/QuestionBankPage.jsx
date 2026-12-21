@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { DIFFICULTIES, DECKS, QUESTIONS } from "./content";
 import BrandLogo from "../../../components/BrandLogo";
 import ProfileSlot from "../../../components/ProfileSlot";
+import ChoiceHotkeys from "../../shared/ChoiceHotkeys";
 
 const PROGRESS_KEY = "vocab-question-progress-v1";
 const NAV_KEY = "vocab-question-nav-v1";
@@ -330,6 +331,7 @@ function QuestionRunner({ title, questions, deckLabels, answered, qIndex, setQIn
           </span>
         </div>
         <p style={S.qPassage}>{q.passage}</p>
+        <ChoiceHotkeys q={q} onPick={selectChoice} />
         <div style={S.choices}>
           {q.choices.map((c, idx) => {
             const chosen = a && a.selected === idx;

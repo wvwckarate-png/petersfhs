@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback, useMemo } from "react"
 import { storage } from "../../lib/storage";
 import { logAttempt } from "../../lib/cloud";
 import RichText from "./RichText";
+import { choiceIndexForKey } from "./ChoiceHotkeys";
 
 /*
   Full-length MCQ exam mode, shared by every hub.
@@ -284,8 +285,8 @@ export default function ExamEngine({ hubKey, format, exams, units, colors, refer
       const i = r.index || 0;
       if (e.key === "ArrowRight" && i < exam.questions.length - 1) patch(view.examId, { index: i + 1 });
       else if (e.key === "ArrowLeft" && i > 0) patch(view.examId, { index: i - 1 });
-      else if (/^[a-eA-E]$/.test(e.key)) {
-        const idx = e.key.toUpperCase().charCodeAt(0) - 65;
+      else if (choiceIndexForKey(e.key) >= 0) {
+        const idx = choiceIndexForKey(e.key);
         if (idx < exam.questions[i].choices.length) choose(exam, exam.questions[i], idx);
       } else if (e.key === "f" || e.key === "F") toggleFlag(exam.questions[i].id);
     }
@@ -502,7 +503,7 @@ export default function ExamEngine({ hubKey, format, exams, units, colors, refer
                 <button style={S.primaryBtn} onClick={() => setModal({ kind: "submit", examId: exam.id })}>Review &amp; submit</button>
               )}
             </div>
-            <div style={S.keyHint}>Shortcuts: ← → move · A–D answer · F flag</div>
+            <div style={S.keyHint}>Shortcuts: ← → move · A–D or 1–4 answer · F flag</div>
           </div>
 
           <aside style={S.navPanel}>
@@ -551,15 +552,23 @@ export default function ExamEngine({ hubKey, format, exams, units, colors, refer
   const ap = estimateAp(pct, format.bands);
   const missed = sc.items.filter((x) => x.answered && !x.ok);
   const blank = sc.items.filter((x) => !x.answered);
-  const flaggedItems = sc.items.filter((x) => (rec.flags || {})[x.q.id]);
+  const flags = rec.flags || {};
+  const flaggedItems = sc.items.filter((x) => flags[x.q.id]);
+  const luckyItems = flaggedItems.filter((x) => x.ok); // right, but flagged as unsure: maybe a guess
   const shown =
     reportFilter === "missed" ? sc.items.filter((x) => !x.ok)
     : reportFilter === "flagged" ? flaggedItems
     : sc.items;
   const unitRows = units
-    .map((u) => ({ u, ...(sc.perUnit[u.id] || { correct: 0, total: 0 }) }))
+    .map((u) => ({
+      u, ...(sc.perUnit[u.id] || { correct: 0, total: 0 }),
+      flagged: flaggedItems.filter((x) => x.q.unit === u.id).length,
+      lucky: luckyItems.filter((x) => x.q.unit === u.id).length,
+    }))
     .filter((r) => r.total > 0);
-  const weakest = [...unitRows].sort((a, b) => a.correct / a.total - b.correct / b.total)[0];
+  // A correct answer that was flagged as unsure doesn't count as solid when choosing where to focus.
+  const solid = (r) => (r.correct - r.lucky) / r.total;
+  const weakest = [...unitRows].sort((a, b) => solid(a) - solid(b))[0];
   const bandIdx = [...format.bands].sort((a, b) => b.min - a.min);
   const nextBand = bandIdx.slice().reverse().find((b) => b.min > pct);
 
@@ -575,6 +584,7 @@ export default function ExamEngine({ hubKey, format, exams, units, colors, refer
           <div style={S.reportPct}>{pct}% correct{rec.elapsed ? ` · ${fmtClock(rec.elapsed)} used` : ""}</div>
           <div style={S.reportCounts}>
             {missed.length} incorrect · {blank.length} unanswered
+            {flaggedItems.length > 0 && ` · ${flaggedItems.length} flagged`}
           </div>
         </div>
         <div style={S.apBig}>
@@ -601,7 +611,10 @@ export default function ExamEngine({ hubKey, format, exams, units, colors, refer
                   <b>Unit {r.u.id}</b> · {r.u.name}
                   {isWeak && <span style={S.weakTag}>Focus here</span>}
                 </span>
-                <span style={S.unitRowScore}>{r.correct}/{r.total} · {p}%</span>
+                <span style={S.unitRowScore}>
+                  {r.correct}/{r.total} · {p}%
+                  {r.flagged > 0 && <span style={S.unitFlag}> · ⚑ {r.flagged} flagged</span>}
+                </span>
               </div>
               <div style={S.track}><div style={{ ...S.fill, width: `${p}%`, background: p >= 70 ? "#6FA06A" : p >= 50 ? "#E3A857" : "#D98B7B" }} /></div>
             </div>
@@ -612,8 +625,8 @@ export default function ExamEngine({ hubKey, format, exams, units, colors, refer
       <h3 style={S.sectionH}>Review your answers</h3>
       <div style={S.filters}>
         {[
-          { id: "missed", label: `Missed & blank (${missed.length + blank.length})` },
-          { id: "flagged", label: `Flagged (${flaggedItems.length})` },
+          { id: "missed", label: `Wrong answers (${missed.length + blank.length})` },
+          { id: "flagged", label: `⚑ Flagged (${flaggedItems.length})` },
           { id: "all", label: `All questions (${sc.total})` },
         ].map((f) => (
           <button key={f.id} onClick={() => setReportFilter(f.id)} style={{ ...S.filterBtn, ...(reportFilter === f.id ? S.filterOn : {}) }}>
@@ -622,9 +635,20 @@ export default function ExamEngine({ hubKey, format, exams, units, colors, refer
         ))}
       </div>
 
+      {reportFilter === "flagged" && flaggedItems.length > 0 && (
+        <p style={S.flagNote}>
+          These are the questions you flagged during the exam.
+          {luckyItems.length > 0
+            ? ` You got ${luckyItems.length} of them right, but a flag means you weren't sure, so treat ${luckyItems.length === 1 ? "it" : "them"} as weak spots too: read each explanation and make sure you could get it right again without guessing.`
+            : " Read each explanation and make sure you could answer it confidently next time."}
+        </p>
+      )}
+
       {shown.length === 0 && (
         <div style={S.allGood}>
-          {reportFilter === "missed" ? "Nothing missed — great work!" : "Nothing here."}
+          {reportFilter === "missed" ? "Nothing missed — great work!"
+            : reportFilter === "flagged" ? "You didn't flag any questions on this exam. Next time, press F (or the Flag button) on any question you're unsure of, even if you pick an answer, and it will show up here so a lucky guess doesn't hide a weak spot."
+            : "Nothing here."}
         </div>
       )}
 
@@ -633,8 +657,9 @@ export default function ExamEngine({ hubKey, format, exams, units, colors, refer
           <div style={S.reviewTop}>
             <span style={S.reviewNum}>Q{n}</span>
             <span style={S.reviewUnit}>Unit {q.unit}</span>
-            <span style={{ ...S.verdict, ...(ok ? S.verdictOk : answered ? S.verdictBad : S.verdictBlank) }}>
-              {ok ? "Correct" : answered ? "Incorrect" : "Unanswered"}
+            {flags[q.id] && <span style={S.reviewFlag}>⚑ Flagged</span>}
+            <span style={{ ...S.verdict, ...(ok && flags[q.id] ? S.verdictLucky : ok ? S.verdictOk : answered ? S.verdictBad : S.verdictBlank) }}>
+              {ok && flags[q.id] ? "Correct, but flagged" : ok ? "Correct" : answered ? "Incorrect" : "Unanswered"}
             </span>
           </div>
           <Stimulus exam={exam} q={q} S={S} compact />
@@ -887,6 +912,10 @@ function makeStyles(C) {
     verdictOk: { background: "#E1EEDD", color: "#3F6B3A" },
     verdictBad: { background: "#FBEAE5", color: "#B14D3A" },
     verdictBlank: { background: "#F0EFE9", color: "#5A4E3F" },
+    verdictLucky: { background: "#FBE3B5", color: "#7A5212" },
+    reviewFlag: { fontWeight: 700, fontSize: 12, color: "#7A5212" },
+    unitFlag: { color: "#9A6A1C", fontWeight: 600 },
+    flagNote: { fontSize: 14, lineHeight: 1.55, color: "#5A4E3F", background: "#FDF3E1", border: "1px solid #F1DDB4", borderRadius: 12, padding: "11px 15px", margin: "0 0 14px" },
     reviewChoice: { display: "flex", gap: 12, alignItems: "flex-start", border: "1px solid #E9E7DF", borderRadius: 12, padding: "9px 13px", fontSize: 14.5, lineHeight: 1.5, background: "#fff" },
     revCorrect: { background: "#E1EEDD", border: "1px solid #8DB886" },
     revWrong: { background: "#FBEAE5", border: "1px solid #D98B7B" },

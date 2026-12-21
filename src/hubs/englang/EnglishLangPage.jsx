@@ -5,6 +5,7 @@ import { logAttempt } from "../../lib/cloud";
 import { Link } from "react-router-dom";
 import { STUDY_CONTENT, UNITS, QUESTIONS, FRQ_CONTENT } from "./content";
 import RichText from "../shared/RichText";
+import ChoiceHotkeys from "../shared/ChoiceHotkeys";
 import { getEngineCSS } from "../shared/engineStyles";
 import { useSectionProgress } from "../shared/useSectionProgress";
 import { useMcqPosition } from "../shared/useMcqPosition";
@@ -397,6 +398,7 @@ export default function EnglishLangPage() {
                               You missed this one previously (Unit {qUnitId}: {unitName}). Pick a new answer below to try again.
                             </div>
                             <p style={S.qStem}><RichText text={q.stem} /></p>
+                            <ChoiceHotkeys q={q} onPick={selectChoice} />
                             <div style={S.choices}>
                               {q.choices.map((c, idx) => {
                                 const chosen = a && a.selected === idx;
@@ -564,6 +566,7 @@ export default function EnglishLangPage() {
                           </div>
                         )}
                         <p style={S.qStem}><RichText text={q.stem} /></p>
+                        <ChoiceHotkeys q={q} onPick={selectChoice} />
                         <div style={S.choices}>
                           {q.choices.map((c, idx) => {
                             const chosen = a && a.selected === idx;

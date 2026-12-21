@@ -19,6 +19,7 @@ import { dropOutdatedAnswers } from "../../lib/answerFixes";
 import { useSectionProgress } from "../shared/useSectionProgress";
 import { useMcqPosition } from "../shared/useMcqPosition";
 import QuestionScrubber from "../shared/QuestionScrubber";
+import ChoiceHotkeys from "../shared/ChoiceHotkeys";
 import CourseIcon from "./CourseIcon";
 import BrandLogo from "../../components/BrandLogo";
 import ProfileSlot from "../../components/ProfileSlot";
@@ -677,6 +678,7 @@ export default function CourseHubTemplate({ course, content }) {
                           <div style={S.qBody}>
                             <div style={S.retryNote}>You missed this one previously (Unit {qUnitId}: {unitName}). Pick a new answer below to try again.</div>
                             <p style={S.qStem}><RichText text={q.stem} /></p>
+                            <ChoiceHotkeys q={q} onPick={selectChoice} />
                             <div style={S.choices}>
                               {q.choices.map((c, idx) => {
                                 const chosen = a && a.selected === idx;
@@ -788,6 +790,7 @@ export default function CourseHubTemplate({ course, content }) {
                           <div style={S.retryNote}>You missed this one previously. Pick a new answer below to try again — your explanation from last time is shown after you submit.</div>
                         )}
                         <p style={S.qStem}><RichText text={q.stem} /></p>
+                        <ChoiceHotkeys q={q} onPick={selectChoice} />
                         <div style={S.choices}>
                           {q.choices.map((c, idx) => {
                             const chosen = a && a.selected === idx;
