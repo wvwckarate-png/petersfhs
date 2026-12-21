@@ -134,15 +134,15 @@ ${(unit.companion.items || [
   <div class="toc-label">Jump to a section</div>
   <ol>
 ${toc}
-    <li><a href="#practice">Unit ${unit.id} Practice Set</a></li>
-  </ol>
+${unit.practice.length ? `    <li><a href="#practice">Unit ${unit.id} Practice Set</a></li>
+` : ""}  </ol>
 </div>
 
 <div class="wrap">
 
 ${sections}
 
-  <h2 id="practice"><span class="num">✎</span>Unit ${unit.id} Practice Set</h2>
+${unit.practice.length ? `  <h2 id="practice"><span class="num">✎</span>Unit ${unit.id} Practice Set</h2>
   <p>Work through these before checking the answer key.</p>
 ${practice}
 
@@ -153,7 +153,7 @@ ${answers}
       </div>
     </details>
   </div>
-
+` : ""}
 </div>
 `;
 }
@@ -170,8 +170,8 @@ export function buildCourseContent(courseLabel, units, baseStructs = {}) {
     // A retired card is left in the unit as null; k keeps each card's original position, which is its
     // saved-progress key, so retiring one card never moves another card's "known" mark.
     const cards = u.cards.map((c, k) => (c ? { c, k } : null)).filter(Boolean)
-      .map(({ c: [term, meaning, note, ex], k }) => ({ term, meaning, k, ...(note ? { note } : {}), ...(ex ? { ex } : {}) }));
-    UNITS.push({ id: u.id, name: u.name, tag: `${cards.length} cards` });
+      .map(({ c: [term, meaning, note, ex, sides], k }) => ({ ...(sides ? { sides } : {}), term, meaning, k, ...(note ? { note } : {}), ...(ex ? { ex } : {}) }));
+    UNITS.push({ id: u.id, label: u.label || `Unit ${u.id}`, name: u.name, tag: `${cards.length} cards` });
     QUESTIONS[u.id] = qs;
     FLASHCARDS[u.id] = cards;
     STUDY_CONTENT[u.id] = expandStructs(buildStudyHtml(courseLabel, u, qs.length), structs);

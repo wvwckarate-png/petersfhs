@@ -7,7 +7,7 @@ import CourseIcon from "./hubs/college/CourseIcon";
 import { COURSES } from "./hubs/college/courses";
 import { COURSE_PAGES } from "./hubs/college/courseContent";
 import LanguageArtsIcon from "./hubs/highschool/LanguageArtsIcon";
-import { HS_COURSES, HS_COLOR } from "./hubs/highschool/courses";
+import { HS_COURSES, HS_COLOR, HS_DEEP } from "./hubs/highschool/courses";
 import { SankakuMark } from "./hubs/jiujitsu/Mark";
 import { BELT_STOPS } from "./hubs/jiujitsu/Enso";
 import { getSession, onSession, legacyEntries, downloadBackup } from "./lib/cloud";
@@ -110,6 +110,16 @@ export default function HomePage() {
         key: c.id, lid: `college:${c.id}`, sec: "college", to: `/college/${c.id}`, title: c.name, accent: "#EAAA00", deep: NAVY,
         icon: <CourseIcon id={c.id} size={26} />, last: p.lastActive, weight: p.done,
         where: <>{c.code}</>, mode: p.nav && MODE_LABELS[p.nav.mode], bar: null,
+        note: p.done ? <><b>{p.done}</b> questions answered · <b>{pct(p.correct, p.done)}%</b> correct</> : <>Study guide in progress</>,
+      });
+    }
+    for (const c of HS_COURSES) {
+      const p = other.highschool[c.id];
+      if (!c.ready || !p || (!p.started && !p.lastActive)) continue;
+      items.push({
+        key: `hs-${c.id}`, lid: `hs:${c.id}`, sec: "hs", to: `/high-school/${c.id}`, title: c.name, accent: HS_COLOR, deep: HS_DEEP,
+        icon: <LanguageArtsIcon size={26} />, last: p.lastActive, weight: p.done,
+        where: <>High School</>, mode: p.nav && MODE_LABELS[p.nav.mode], bar: null,
         note: p.done ? <><b>{p.done}</b> questions answered · <b>{pct(p.correct, p.done)}%</b> correct</> : <>Study guide in progress</>,
       });
     }
@@ -246,7 +256,9 @@ export default function HomePage() {
                     <span className="tile-icon"><LanguageArtsIcon size={24} /></span>
                     <span className="tile-main">
                       <span className="tile-name">{c.name}</span>
-                      {!c.ready && <span className="tile-meta">Coming soon</span>}
+                      <span className="tile-meta">{!c.ready ? "Coming soon" : other && other.highschool[c.id].done
+                        ? <><b>{other.highschool[c.id].done}</b> answered · <b>{pct(other.highschool[c.id].correct, other.highschool[c.id].done)}%</b> correct</>
+                        : "Study guides, flashcards and practice"}</span>
                     </span>
                   </>
                 ),

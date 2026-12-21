@@ -1,8 +1,12 @@
+import { lazy } from "react";
 import { useParams } from "react-router-dom";
 import HubTopBar from "../../components/HubTopBar";
 import NotFoundPage from "../../NotFoundPage";
 import LanguageArtsIcon from "./LanguageArtsIcon";
 import { HS_COURSES, HS_COLOR, HS_DEEP, HS_PALE } from "./courses";
+
+// Courses with content; the rest show "Coming soon".
+const PAGES = { ela9: lazy(() => import("./ela9/Ela9Page")) };
 
 const PARTS = [
   ["Study guides", "The main ideas from each unit, explained clearly with examples."],
@@ -14,6 +18,8 @@ export default function HighSchoolCoursePage() {
   const { courseId } = useParams();
   const course = HS_COURSES.find((c) => c.id === courseId);
   if (!course) return <NotFoundPage />;
+  const Page = PAGES[course.id];
+  if (Page) return <Page course={course} />;
   return (
     <div style={{ minHeight: "100vh", boxSizing: "border-box", width: "100%", background: "#FAF9F5", padding: "40px 24px 80px", fontFamily: "'Nunito',sans-serif", color: "#2E332E", textAlign: "left" }}>
       {/* The long title needs the icon's space on phones. */}

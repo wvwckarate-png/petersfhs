@@ -6,6 +6,7 @@
 import { storage } from "./storage";
 import manifest from "../hubs/manifest.json";
 import { COURSES } from "../hubs/college/courses";
+import { HS_COURSES } from "../hubs/highschool/courses";
 
 export const AP = manifest.ap;
 export const SAT_TOTALS = manifest.sat;
@@ -80,19 +81,24 @@ export async function loadOtherProgress() {
   const [words, vq, jj] = await Promise.all([read("vocab-word-progress-v1"), read("vocab-question-progress-v1"), read("jj:v2")]);
   const wordVals = Object.values(words || {});
   const vqVals = Object.values(vq || {}).filter(Boolean);
-  const college = {};
-  await Promise.all(COURSES.map(async (c) => {
-    const [answered, sections, nav] = await Promise.all([
-      read(`college-${c.id}-mcq-progress-v1`), read(`college-${c.id}-sections-v1`), read(`college-${c.id}-last-nav-v1`),
+  // College and High School courses save under the same kind of keys, with their own prefix.
+  const courseProgress = async (list, prefix, route) => Object.fromEntries(await Promise.all(list.map(async (c) => {
+    const [answered, sections, nav, cards] = await Promise.all([
+      read(`${prefix}-${c.id}-mcq-progress-v1`), read(`${prefix}-${c.id}-sections-v1`), read(`${prefix}-${c.id}-last-nav-v1`),
+      read(`${prefix}-${c.id}-cards-v1`),
     ]);
     const vals = Object.values(answered || {}).filter(Boolean);
     const sectionsDone = Object.values(sections || {}).reduce((n, d) => n + Object.values(d || {}).filter(Boolean).length, 0);
     const lastTs = vals.reduce((m, a) => Math.max(m, a.ts || 0), 0);
-    college[c.id] = {
+    return [c.id, {
       done: vals.length, correct: vals.filter((a) => a.correct).length, sectionsDone, nav,
-      started: vals.length > 0 || sectionsDone > 0, lastActive: Math.max(recent[`/college/${c.id}`] || 0, lastTs),
-    };
-  }));
+      cardsKnown: Object.values(cards || {}).filter((v) => v === "know").length,
+      started: vals.length > 0 || sectionsDone > 0, lastActive: Math.max(recent[`${route}/${c.id}`] || 0, lastTs),
+    }];
+  })));
+  const [college, highschool] = await Promise.all([
+    courseProgress(COURSES, "college", "/college"), courseProgress(HS_COURSES, "highschool", "/high-school"),
+  ]);
   return {
     sat: {
       wordsKnown: wordVals.filter((v) => v === "got").length, wordsSeen: wordVals.length,
@@ -100,13 +106,13 @@ export async function loadOtherProgress() {
       lastWords: recent["/sat/vocab"] || 0,
       lastQuestions: Math.max(recent["/sat/vocab-questions"] || 0, vqVals.reduce((m, a) => Math.max(m, a.ts || 0), 0)),
     },
-    college,
+    college, highschool,
     jj: { inProgress: Object.values((jj && jj.progress) || {}).filter((n) => n > 0).length, last: recent["/jiujitsu"] || 0 },
   };
 }
 
 // Remember when a study page was last opened, so the home page can offer "pick up where you left off".
-const TRACKED = /^\/(ap\/[\w-]+|college\/[\w-]+|sat\/vocab|sat\/vocab-questions|jiujitsu)$/;
+const TRACKED = /^\/(ap\/[\w-]+|college\/[\w-]+|high-school\/[\w-]+|sat\/vocab|sat\/vocab-questions|jiujitsu)$/;
 export async function noteVisit(pathname) {
   const path = pathname.replace(/\/+$/, "");
   if (!TRACKED.test(path)) return;

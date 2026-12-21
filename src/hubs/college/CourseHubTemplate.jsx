@@ -91,8 +91,8 @@ svg[style*="font-family:'Nunito'"],svg[style*="font-family:Nunito"],svg [style*=
   .sw-prob{font-size:15.5px; line-height:1.5; margin:0 0 10px; font-weight:600;}
   .sw-given{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 12px; font-size:14px; font-weight:700; color:#5A6B80;}
   .sw-step{display:grid; grid-template-columns:32px 1fr; gap:12px; background:#F6F8FC; border:1px solid #DCE4F0; border-radius:12px; padding:12px 14px;}
-  .sw-n{width:30px; height:30px; border-radius:50%; background:#002855; color:#fff; font-family:'Manrope',sans-serif; font-weight:800; font-size:15px; display:flex; align-items:center; justify-content:center;}
-  .sw-h{font-weight:800; color:#002855; font-size:15.5px; line-height:1.35;}
+  .sw-n{width:30px; height:30px; border-radius:50%; background:var(--hub-main,#002855); color:#fff; font-family:'Manrope',sans-serif; font-weight:800; font-size:15px; display:flex; align-items:center; justify-content:center;}
+  .sw-h{font-weight:800; color:var(--hub-main,#002855); font-size:15.5px; line-height:1.35;}
   .sw-row{display:flex; flex-wrap:wrap; align-items:center; gap:30px 7px; font-size:16px; line-height:1.3; margin:10px 0 2px;}
   .sw-t{display:inline-block;}
   .sw-f{display:inline-flex;}
@@ -120,12 +120,12 @@ svg[style*="font-family:'Nunito'"],svg[style*="font-family:Nunito"],svg [style*=
   .sw-c.below .sw-tag::after{top:0; bottom:auto; border-top:0; border-bottom:8px solid currentColor;}
   .sw-note{font-size:13.5px; color:#5A6B80; line-height:1.5; margin-top:8px;}
   .sw-next{display:flex; align-items:center; gap:10px; margin:4px 0 4px 8px; color:#5A6B80; font-size:13.5px; font-weight:700;}
-  .sw-next::before{content:"\\2193"; font-size:24px; line-height:1; color:#EAAA00; font-weight:800;}
-  .sw-final{margin-top:12px; border-radius:12px; padding:10px 14px; background:#002855; color:#fff; font-weight:800; font-size:15.5px;}
-  .sw-check{margin-top:8px; font-size:13.5px; line-height:1.5; background:#FFF8E1; border-left:4px solid #EAAA00; padding:8px 12px; border-radius:8px;}
+  .sw-next::before{content:"\\2193"; font-size:24px; line-height:1; color:var(--hub-accent,#EAAA00); font-weight:800;}
+  .sw-final{margin-top:12px; border-radius:12px; padding:10px 14px; background:var(--hub-main,#002855); color:#fff; font-weight:800; font-size:15.5px;}
+  .sw-check{margin-top:8px; font-size:13.5px; line-height:1.5; background:#FFF8E1; border-left:4px solid var(--hub-accent,#EAAA00); padding:8px 12px; border-radius:8px;}
   .sw table{border-collapse:collapse; margin:8px 0; font-size:14.5px; background:#fff;}
   .sw th,.sw td{border:1px solid #C9D6E8; padding:5px 12px; text-align:center;}
-  .sw th{background:#E8EEF6; color:#002855;}
+  .sw th{background:var(--hub-pale,#E8EEF6); color:var(--hub-main,#002855);}
   .sw-ann-box{position:relative; display:inline-block; max-width:100%;}
   .sw-ann-box img{display:block; max-width:100%; height:auto;}
   .sw-ann-box svg{position:absolute; inset:0; width:100%; height:100%; pointer-events:none;}
@@ -142,35 +142,35 @@ svg[style*="font-family:'Nunito'"],svg[style*="font-family:Nunito"],svg [style*=
   .cflip-back{transform:rotateY(180deg);}
   .cflip:hover .cflip-face{box-shadow:0 14px 32px rgba(0,40,85,0.15) !important;}
   .cflip:focus-visible{outline:none;}
-  .cflip:focus-visible .cflip-face{outline:3px solid #EAAA00; outline-offset:3px;}
+  .cflip:focus-visible .cflip-face{outline:3px solid var(--hub-accent,#EAAA00); outline-offset:3px;}
   @keyframes cflip-in{from{opacity:0; transform:translateY(10px) scale(.98);} to{opacity:1; transform:none;}}
   @media (prefers-reduced-motion: reduce){ .cflip{animation:none;} .cflip-inner{transition:none;} }
-  .companion{background:#fff; border:1px solid var(--border); border-left:5px solid #EAAA00; border-radius:14px; padding:16px 20px; margin:18px 0;}
+  .companion{background:#fff; border:1px solid var(--border); border-left:5px solid var(--hub-accent,#EAAA00); border-radius:14px; padding:16px 20px; margin:18px 0;}
   .companion-label{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#8a6a00; margin-bottom:10px;}
   .companion-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px 24px;}
   .companion-src{display:block; font-size:12.5px; color:#767F73; font-weight:700;}
-  .companion-ref{display:block; font-size:15px; color:#002855; font-weight:700; line-height:1.4;}
+  .companion-ref{display:block; font-size:15px; color:var(--hub-main,#002855); font-weight:700; line-height:1.4;}
   .companion-note{margin:12px 0 0; font-size:14.5px; color:#2E332E;}
   .exam-box, .stick-box, .know-box{position:relative; border-radius:16px; padding:16px 20px 14px; margin:24px 0; box-shadow:0 6px 16px rgba(0,40,85,0.08);}
-  .exam-box{background:#F3F6FB; border:2px solid #002855;}
-  .stick-box{background:#FFF8E1; border:2px dashed #EAAA00;}
-  .know-box{background:#fff; border:1px solid var(--border); border-left:6px solid #002855;}
+  .exam-box{background:#F3F6FB; border:2px solid var(--hub-main,#002855);}
+  .stick-box{background:#FFF8E1; border:2px dashed var(--hub-accent,#EAAA00);}
+  .know-box{background:#fff; border:1px solid var(--border); border-left:6px solid var(--hub-main,#002855);}
   .exam-label, .stick-label, .know-label{display:inline-block; font-family:'Nunito',sans-serif; font-weight:800; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; border-radius:100px; padding:4px 12px; margin-bottom:10px;}
-  .exam-label{background:#002855; color:#EAAA00;}
+  .exam-label{background:var(--hub-main,#002855); color:var(--hub-accent,#EAAA00);}
   .exam-label::before{content:"\\1F3AF  ";}
-  .stick-label{background:#EAAA00; color:#002855;}
+  .stick-label{background:var(--hub-accent,#EAAA00); color:var(--hub-main,#002855);}
   .stick-label::before{content:"\\1F9E0  ";}
-  .know-label{background:#E8EEF6; color:#002855;}
+  .know-label{background:var(--hub-pale,#E8EEF6); color:var(--hub-main,#002855);}
   .exam-box p, .stick-box p{margin:0 0 8px; font-size:15.5px; line-height:1.6;}
   .know-box ul{margin:0; padding-left:20px;} .know-box li{margin:4px 0; font-size:15px;}
   .wp-table{width:100%; border-collapse:separate; border-spacing:0; margin:20px 0; font-size:14.5px; border-radius:16px; overflow:hidden; box-shadow:var(--shadow);}
-  .wp-table th{background:#002855; color:#fff; text-align:left; padding:10px 14px; font-family:'Nunito',sans-serif; font-weight:700; font-size:12px; letter-spacing:0.03em;}
+  .wp-table th{background:var(--hub-main,#002855); color:#fff; text-align:left; padding:10px 14px; font-family:'Nunito',sans-serif; font-weight:700; font-size:12px; letter-spacing:0.03em;}
   .wp-table td{padding:9px 14px; background:#fff; border-bottom:1px solid var(--border); vertical-align:top;}
   .wp-table tr:last-child td{border-bottom:none;}
   .tbl-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:20px 0; border-radius:16px; box-shadow:var(--shadow);}
   .tbl-scroll .wp-table{margin:0; box-shadow:none;}
   .tbl-scroll .wp-table[data-cols="4"]{min-width:500px;} .tbl-scroll .wp-table[data-cols="5"]{min-width:600px;} .tbl-scroll .wp-table[data-cols="6"]{min-width:700px;}
-  .wp-table td:first-child{font-family:'IBM Plex Mono',monospace; font-weight:600; color:#002855; white-space:nowrap;}
+  .wp-table td:first-child{font-family:'IBM Plex Mono',monospace; font-weight:600; color:var(--hub-main,#002855); white-space:nowrap;}
   .wp-table td em{color:#8A6500; font-style:normal; font-weight:700;}
   @media (max-width:520px){ .wp-table{font-size:13.5px;} .wp-table th, .wp-table td{padding:8px 10px;} .wp-table td:first-child{white-space:normal;} }
   .mt-card{perspective:1200px;}
@@ -184,7 +184,7 @@ svg[style*="font-family:'Nunito'"],svg[style*="font-family:Nunito"],svg [style*=
   .wp-chip b{font-family:'Manrope',sans-serif; font-size:15px;}
   .wp-chip b i{font-style:normal; opacity:.55; font-weight:600;}
   .wp-chip small{font-size:11.5px; font-weight:700; opacity:.85;}
-  .wp-chip.prefix{background:#E6EBF3; border-color:#7C93B8; color:#002855;}
+  .wp-chip.prefix{background:var(--hub-pale,#E6EBF3); border-color:#7C93B8; color:var(--hub-main,#002855);}
   .wp-chip.root{background:#E8F1E4; border-color:#7FA874; color:#244A1C;}
   .wp-chip.suffix{background:#FFF1C9; border-color:#E0B03A; color:#6A4A00;}
   .mol-inline{display:inline-block; vertical-align:middle; margin:2px 4px; line-height:0;}
@@ -256,15 +256,15 @@ function CardExample({ text, structs, RichText }) {
   );
 }
 
-export default function CourseHubTemplate({ course, content }) {
+export default function CourseHubTemplate({ course, content, brand }) {
   const { UNITS, STUDY_CONTENT, QUESTIONS, FLASHCARDS, STRUCTS } = content;
   const RichText = useMemo(() => function RichText(props) { return <StructText text={props.text} structs={STRUCTS} />; }, [STRUCTS]);
-  const hubKey = `college-${course.id}`;
+  const hubKey = `${brand?.keyPrefix || "college"}-${course.id}`; // saved-progress prefix: never change it
   const MCQ_STORAGE_KEY = `${hubKey}-mcq-progress-v1`;
   const NAV_STORAGE_KEY = `${hubKey}-last-nav-v1`;
   const CARD_STORAGE_KEY = `${hubKey}-cards-v1`;
 
-  const [mode, setMode] = useState("study");
+  const [mode, setMode] = useState(brand?.startMode || "study");
   const [unitId, setUnitId] = useState(UNITS[0].id);
   const [answered, setAnswered] = useState({});
   const [cardMarks, setCardMarks] = useState({});
@@ -470,19 +470,19 @@ export default function CourseHubTemplate({ course, content }) {
   const showSidebar = mode !== "dashboard" && !globalReview;
 
   return (
-    <div style={S.page}>
-      <style>{getEngineCSS(COLLEGE_COLORS)}</style>
-      <style>{EXTRA_CSS}</style>
+    <div style={brand ? { ...S.page, ...brand.vars } : S.page}>
+      <style>{getEngineCSS(brand?.colors || COLLEGE_COLORS)}</style>
+      <style>{EXTRA_CSS + (brand?.css || "")}</style>
       <div style={S.topbar}>
         <div style={S.topbarInner} className="app-container">
           <div style={S.logoRow} className="topbar-logo-row">
             <BrandLogo height={42} divider />
             <div style={S.logoMark}>
-              <CourseIcon id={course.id} size={24} />
+              {brand?.icon || <CourseIcon id={course.id} size={24} />}
             </div>
             <div>
-              <div style={S.logoText}>{course.name} <span style={S.logoCode}>— {course.code}</span></div>
-              <div style={S.logoTag} className="topbar-tag">College Hub · Peters Family Homeschool</div>
+              <div style={S.logoText}>{course.name}{course.code && <> <span style={S.logoCode}>— {course.code}</span></>}</div>
+              <div style={S.logoTag} className="topbar-tag">{brand?.tag || "College Hub"} · Peters Family Homeschool</div>
             </div>
           </div>
           <div className="topbar-actions">
@@ -511,11 +511,11 @@ export default function CourseHubTemplate({ course, content }) {
         {showSidebar && (
           <button style={S.unitSwitcher} className="mobile-only-switcher" onClick={() => setSidebarOpen(true)} aria-haspopup="dialog" aria-expanded={sidebarOpen}>
             <span style={S.unitSwitcherLeft}>
-              <span style={S.unitSwitcherNum}>Unit {unit.id}</span>
+              <span style={S.unitSwitcherNum}>{unit.label}</span>
               <span style={S.unitSwitcherName}>{unit.name}</span>
             </span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-              <path d="M4 6L12 14L20 6" stroke="#002855" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M4 6L12 14L20 6" style={{ stroke: "var(--hub-main,#002855)" }} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           </button>
         )}
@@ -524,12 +524,12 @@ export default function CourseHubTemplate({ course, content }) {
           <div style={S.drawerBackdrop} className={sidebarOpen ? "app-sidebar-backdrop open" : "app-sidebar-backdrop"} onClick={() => setSidebarOpen(false)}>
             <aside style={S.drawer} className="app-sidebar" onClick={(e) => e.stopPropagation()}>
               <div style={S.drawerHeader} className="mobile-only-flex">
-                <div style={S.sidebarLabel}>Units</div>
+                <div style={S.sidebarLabel}>{brand?.unitsLabel || "Units"}</div>
                 <button style={S.drawerClose} onClick={() => setSidebarOpen(false)} aria-label="Close units menu">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18M6 18L18 6" stroke="#767F73" strokeWidth="2" strokeLinecap="round"/></svg>
                 </button>
               </div>
-              <div style={S.sidebarLabel} className="desktop-only-label">Units</div>
+              <div style={S.sidebarLabel} className="desktop-only-label">{brand?.unitsLabel || "Units"}</div>
               {UNITS.map((u) => {
                 const isActive = u.id === unitId;
                 const uStats = statsFor(u.id);
@@ -540,7 +540,7 @@ export default function CourseHubTemplate({ course, content }) {
                 return (
                   <button key={u.id} onClick={() => { switchUnit(u.id); setSidebarOpen(false); }} style={{ ...S.unitBtn, ...(isActive ? S.unitBtnActive : {}) }}>
                     <div style={S.unitBtnTop}>
-                      <span style={S.unitNum}>Unit {u.id}</span>
+                      <span style={S.unitNum}>{u.label}</span>
                       <span style={S.unitWeight}>{u.tag}</span>
                     </div>
                     <div style={S.unitName}>{u.name}</div>
@@ -589,7 +589,7 @@ export default function CourseHubTemplate({ course, content }) {
               <>
                 <div style={S.progressBar}>
                   <div style={S.progressBarTop}>
-                    <div style={S.progressText}>Unit {unit.id}: {unit.name} — {cStats.known}/{cStats.total} cards known</div>
+                    <div style={S.progressText}>{unit.label}: {unit.name} — {cStats.known}/{cStats.total} cards known</div>
                   </div>
                   <div style={S.progressTrack}><div style={{ ...S.progressFill, width: `${cStats.total ? (cStats.known / cStats.total) * 100 : 0}%` }} /></div>
                 </div>
@@ -632,17 +632,17 @@ export default function CourseHubTemplate({ course, content }) {
                     <button key={ci} type="button" className={`cflip${flipped ? " is-flipped" : ""}`} style={F.flipBtn} onClick={() => setFlipped(!flipped)} aria-label={flipped ? "Show term" : "Show meaning"} aria-pressed={flipped}>
                       <div className="cflip-inner">
                         <div className="cflip-face" style={F.card} aria-hidden={flipped}>
-                          <div style={F.cardSide}>Term</div>
-                          <div style={F.cardTerm}><RichText text={card.term} /></div>
+                          <div style={F.cardSide} className="card-side">{card.sides?.[0] || "Term"}</div>
+                          <div style={{ ...F.cardTerm, ...(brand && card.term.length > 26 ? { fontSize: card.term.length > 70 ? 20 : 24, lineHeight: 1.35 } : {}) }}><RichText text={card.term} /></div>
                           <div style={F.cardHint}>Tap to flip</div>
                           {mark === "know" && <div style={F.knownBadge}>✓ known</div>}
                         </div>
                         <div className="cflip-face cflip-back" style={{ ...F.card, ...F.cardBack }} aria-hidden={!flipped}>
-                          <div style={F.cardSide}>Meaning</div>
-                          <div style={F.cardMeaning}><RichText text={card.meaning} /></div>
+                          <div style={F.cardSide} className="card-side">{card.sides?.[1] || "Meaning"}</div>
+                          <div style={F.cardMeaning} className="card-meaning"><RichText text={card.meaning} /></div>
                           {card.note && <div style={F.cardNote}>{card.note}</div>}
                           {card.ex && <div style={F.cardEx}><div style={F.cardExLabel}>Example</div><CardExample text={card.ex} structs={STRUCTS} RichText={RichText} /></div>}
-                          <div style={F.cardHint}>Tap to flip back</div>
+                          <div style={F.cardHint} className="card-hint">Tap to flip back</div>
                           {mark === "know" && <div style={F.knownBadge}>✓ known</div>}
                         </div>
                       </div>
@@ -689,14 +689,14 @@ export default function CourseHubTemplate({ course, content }) {
                       <div key={q.id} style={S.qCard} className="qbank-hover">
                         <button style={S.qHeader} onClick={() => setActiveQ(isOpen ? null : q.id)} aria-expanded={isOpen}>
                           <div style={S.qHeaderLeft}>
-                            <span style={S.unitBadge}>Unit {qUnitId}</span>
+                            <span style={S.unitBadge}>{UNITS.find((u) => u.id === qUnitId)?.label}</span>
                             <span style={S.qTopic}>{q.topic}</span>
                           </div>
                           <span style={{ ...S.qStatus, ...S.qStatusWrong }}>↻ retry</span>
                         </button>
                         {isOpen && (
                           <div style={S.qBody}>
-                            <div style={S.retryNote}>You missed this one previously (Unit {qUnitId}: {unitName}). Pick a new answer below to try again.</div>
+                            <div style={S.retryNote}>You missed this one previously ({UNITS.find((u) => u.id === qUnitId)?.label}: {unitName}). Pick a new answer below to try again.</div>
                             <p style={S.qStem}><RichText text={q.stem} /></p>
                             <ChoiceHotkeys q={q} onPick={selectChoice} />
                             <div style={S.choices}>
@@ -739,7 +739,7 @@ export default function CourseHubTemplate({ course, content }) {
               <div style={S.progressBar}>
                 <div style={S.progressBarTop}>
                   <div style={S.progressText}>
-                    Unit {unit.id}: {unit.name} — {stats.done}/{stats.total} answered
+                    {unit.label}: {unit.name} — {stats.done}/{stats.total} answered
                     {stats.done > 0 ? ` · ${stats.correct}/${stats.done} correct` : ""}
                   </div>
                   {stats.done > 0 && <button style={S.unitResetBtn} onClick={() => setResetTarget(unitId)}>Reset this unit</button>}
@@ -897,7 +897,7 @@ export default function CourseHubTemplate({ course, content }) {
                   return (
                     <div key={u.id} style={S.dashUnitRow}>
                       <div style={S.dashUnitInfo}>
-                        <div style={S.dashUnitName}>Unit {u.id} — {u.name}</div>
+                        <div style={S.dashUnitName}>{u.label} — {u.name}</div>
                         <div style={S.dashUnitMeta}>
                           {s.total ? `${s.done}/${s.total} answered` : "not built yet"}
                           {uAcc !== null ? ` · ${uAcc}% accuracy` : ""}
@@ -924,11 +924,11 @@ export default function CourseHubTemplate({ course, content }) {
       {resetTarget !== null && (
         <div style={S.modalBackdrop} onClick={() => setResetTarget(null)}>
           <div style={S.modal} onClick={(e) => e.stopPropagation()}>
-            <div style={S.modalTitle}>{resetTarget === "all" ? "Reset all progress?" : `Reset Unit ${resetTarget} progress?`}</div>
+            <div style={S.modalTitle}>{resetTarget === "all" ? "Reset all progress?" : `Reset ${UNITS.find((u) => u.id === resetTarget)?.label} progress?`}</div>
             <p style={S.modalText}>
               {resetTarget === "all"
                 ? "This clears every answered MCQ and every flashcard mark across all units. It can't be undone."
-                : `This clears your MCQ answers for Unit ${resetTarget}: ${UNITS.find((u) => u.id === resetTarget)?.name}. Other units are untouched. It can't be undone.`}
+                : `This clears your MCQ answers for ${UNITS.find((u) => u.id === resetTarget)?.label}: ${UNITS.find((u) => u.id === resetTarget)?.name}. Other units are untouched. It can't be undone.`}
             </p>
             <div style={S.modalActions}>
               <button style={S.modalCancel} onClick={() => setResetTarget(null)}>Cancel</button>
@@ -947,19 +947,19 @@ export default function CourseHubTemplate({ course, content }) {
 
 const F = {
   flipBtn: { display: "block", width: "100%", maxWidth: 460, margin: "0 auto", padding: 0, border: "none", background: "none", cursor: "pointer", fontFamily: "inherit", color: "#2E332E" },
-  card: { boxSizing: "border-box", width: "100%", minHeight: 300, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 12, textAlign: "center", background: "#FFFFFF", border: "1px solid #ECEAE3", borderTop: "5px solid #EAAA00", borderRadius: 20, padding: "34px 28px", boxShadow: "0 4px 14px rgba(0,40,85,0.08)", position: "relative", fontFamily: "inherit", color: "#2E332E" },
-  cardBack: { background: "#E6EBF3", borderTop: "5px solid #002855" },
+  card: { boxSizing: "border-box", width: "100%", minHeight: 300, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 12, textAlign: "center", background: "#FFFFFF", border: "1px solid #ECEAE3", borderTop: "5px solid var(--hub-accent,#EAAA00)", borderRadius: 20, padding: "34px 28px", boxShadow: "0 4px 14px rgba(0,40,85,0.08)", position: "relative", fontFamily: "inherit", color: "#2E332E" },
+  cardBack: { background: "var(--hub-pale,#E6EBF3)", borderTop: "5px solid var(--hub-main,#002855)" },
   cardSide: { fontFamily: "'IBM Plex Mono',monospace", fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: "#8A6500", fontWeight: 700 },
-  cardTerm: { fontFamily: "'ChemSym','Manrope',sans-serif", fontWeight: 800, fontSize: 30, color: "#002855", lineHeight: 1.2 },
+  cardTerm: { fontFamily: "'ChemSym','Manrope',sans-serif", fontWeight: 800, fontSize: 30, color: "var(--hub-main,#002855)", lineHeight: 1.2 },
   cardMeaning: { fontFamily: "'ChemSym','Manrope',sans-serif", fontWeight: 700, fontSize: 20, color: "#2E332E", lineHeight: 1.4, maxWidth: 380 },
   cardNote: { fontSize: 14.5, color: "#5A6B80", maxWidth: 380, lineHeight: 1.5 },
-  cardEx: { width: "100%", maxWidth: 400, textAlign: "center", background: "#FFFFFF", border: "1px solid #D5DEEC", borderRadius: 14, padding: "10px 14px 12px", fontSize: 14, color: "#2E332E", lineHeight: 1.5, fontFamily: "'Nunito',sans-serif", fontWeight: 600 },
+  cardEx: { width: "100%", maxWidth: 400, textAlign: "center", background: "#FFFFFF", border: "1px solid var(--hub-pill,#D5DEEC)", borderRadius: 14, padding: "10px 14px 12px", fontSize: 14, color: "#2E332E", lineHeight: 1.5, fontFamily: "'Nunito',sans-serif", fontWeight: 600 },
   cardExLabel: { fontSize: 10.5, letterSpacing: "0.12em", textTransform: "uppercase", color: "#8A6500", fontWeight: 800, marginBottom: 4, fontFamily: "'IBM Plex Mono',monospace" },
   cardHint: { fontSize: 12, color: "#9AA096", marginTop: 6 },
   knownBadge: { position: "absolute", top: 14, right: 16, fontFamily: "'Nunito',sans-serif", fontWeight: 800, fontSize: 11.5, background: "#E1EEDD", color: "#3D6B34", borderRadius: 100, padding: "4px 10px" },
   actions: { display: "flex", gap: 12, justifyContent: "center", marginTop: 18, flexWrap: "wrap" },
-  learnBtn: { fontFamily: "'Nunito',sans-serif", fontWeight: 800, fontSize: 14, background: "#FFFFFF", color: "#8A6500", border: "1.5px solid #EAAA00", borderRadius: 100, padding: "11px 24px", cursor: "pointer" },
-  knowBtn: { fontFamily: "'Nunito',sans-serif", fontWeight: 800, fontSize: 14, background: "#002855", color: "#FFFFFF", border: "1.5px solid #002855", borderRadius: 100, padding: "11px 28px", cursor: "pointer" },
+  learnBtn: { fontFamily: "'Nunito',sans-serif", fontWeight: 800, fontSize: 14, background: "#FFFFFF", color: "#8A6500", border: "1.5px solid var(--hub-accent,#EAAA00)", borderRadius: 100, padding: "11px 24px", cursor: "pointer" },
+  knowBtn: { fontFamily: "'Nunito',sans-serif", fontWeight: 800, fontSize: 14, background: "var(--hub-main,#002855)", color: "#FFFFFF", border: "1.5px solid var(--hub-main,#002855)", borderRadius: 100, padding: "11px 28px", cursor: "pointer" },
 };
 
 const S = {
@@ -968,7 +968,7 @@ const S = {
   topbar: { background: "#FFFFFF", borderBottom: "1px solid #ECEAE3", padding: "14px 24px" },
   topbarInner: { maxWidth: 1040, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between" },
   logoRow: { display: "flex", alignItems: "center", gap: 12 },
-  logoMark: { width: 36, height: 36, borderRadius: 11, background: "#E6EBF3", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
+  logoMark: { width: 36, height: 36, borderRadius: 11, background: "var(--hub-pale,#E6EBF3)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
   logoCode: { color: "#8A6500", fontWeight: 700, whiteSpace: "nowrap" },
   logoText: { fontFamily: "'Manrope',sans-serif", fontWeight: 800, fontSize: 17, color: "#2E332E" },
   logoTag: { fontFamily: "'IBM Plex Mono',monospace", fontSize: 10, letterSpacing: "0.1em", color: "#767F73", textTransform: "uppercase" },
@@ -976,7 +976,7 @@ const S = {
   modeBar: { background: "#FFFFFF", borderBottom: "1px solid #ECEAE3", padding: "10px 24px", position: "sticky", top: 0, zIndex: 5 },
   modeBarInner: { maxWidth: 1040, margin: "0 auto", display: "flex", gap: 8, flexWrap: "wrap" },
   modePill: { fontFamily: "'Nunito',sans-serif", fontWeight: 700, fontSize: 13.5, background: "#F0EFE9", color: "#5A4E3F", border: "none", padding: "8px 16px", borderRadius: 100, cursor: "pointer", display: "inline-flex", alignItems: "center" },
-  modePillActive: { background: "#002855", color: "white" },
+  modePillActive: { background: "var(--hub-main,#002855)", color: "white" },
   modePillIcon: { display: "inline-flex", marginRight: 7, position: "relative", top: 1 },
   backToHubPill: { fontFamily: "'Nunito',sans-serif", fontWeight: 700, fontSize: 13.5, background: "#FFF6D9", color: "#8A6500", border: "none", padding: "8px 16px", borderRadius: 100, cursor: "pointer", display: "inline-flex", alignItems: "center", textDecoration: "none" },
 
@@ -984,7 +984,7 @@ const S = {
 
   unitSwitcher: { width: "100%", textAlign: "left", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "space-between", background: "#FFFFFF", border: "1px solid #ECEAE3", borderRadius: 14, padding: "12px 16px", marginBottom: 18, cursor: "pointer", boxShadow: "0 2px 8px rgba(70,90,60,0.05)" },
   unitSwitcherLeft: { display: "flex", alignItems: "baseline", gap: 9 },
-  unitSwitcherNum: { whiteSpace: "nowrap", flexShrink: 0, fontFamily: "'IBM Plex Mono',monospace", fontSize: 11.5, color: "#002855", fontWeight: 700 },
+  unitSwitcherNum: { whiteSpace: "nowrap", flexShrink: 0, fontFamily: "'IBM Plex Mono',monospace", fontSize: 11.5, color: "var(--hub-main,#002855)", fontWeight: 700 },
   unitSwitcherName: { fontFamily: "'Manrope',sans-serif", fontWeight: 800, fontSize: 15.5, color: "#2E332E" },
 
   drawerBackdrop: { position: "fixed", inset: 0, background: "rgba(46,51,46,0.35)", zIndex: 20, display: "flex" },
@@ -993,13 +993,13 @@ const S = {
   drawerClose: { background: "#F0EFE9", border: "none", borderRadius: 100, width: 30, height: 30, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" },
   sidebarLabel: { fontFamily: "'IBM Plex Mono',monospace", fontSize: 11, letterSpacing: "0.1em", color: "#767F73", marginBottom: 2, textTransform: "uppercase" },
   unitBtn: { textAlign: "left", background: "#FFFFFF", border: "1px solid #ECEAE3", borderRadius: 14, padding: "11px 13px", fontFamily: "inherit", boxShadow: "0 2px 8px rgba(70,90,60,0.04)", cursor: "pointer" },
-  unitBtnActive: { background: "#E6EBF3", border: "1px solid #B7C5DB" },
+  unitBtnActive: { background: "var(--hub-pale,#E6EBF3)", border: "1px solid #B7C5DB" },
   unitBtnTop: { display: "flex", justifyContent: "space-between", marginBottom: 3 },
-  unitNum: { fontFamily: "'IBM Plex Mono',monospace", fontSize: 10.5, color: "#002855", fontWeight: 700 },
+  unitNum: { fontFamily: "'IBM Plex Mono',monospace", fontSize: 10.5, color: "var(--hub-main,#002855)", fontWeight: 700 },
   unitWeight: { fontFamily: "'IBM Plex Mono',monospace", fontSize: 9.5, color: "#767F73" },
   unitName: { fontSize: 13, fontWeight: 700, lineHeight: 1.3, color: "#2E332E" },
   miniTrack: { height: 5, background: "#E6E9E3", borderRadius: 3, overflow: "hidden", marginTop: 7 },
-  miniFill: { height: "100%", background: "#EAAA00" },
+  miniFill: { height: "100%", background: "var(--hub-accent,#EAAA00)" },
 
   main: { flex: 1, minWidth: 0 },
   studyPane: { background: "transparent" },
@@ -1007,14 +1007,14 @@ const S = {
   progressBar: { marginBottom: 18, background: "#FFFFFF", borderRadius: 16, padding: "14px 18px", boxShadow: "0 2px 8px rgba(70,90,60,0.05)" },
   progressBarTop: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 8 },
   unitResetBtn: { fontFamily: "'Nunito',sans-serif", fontWeight: 700, fontSize: 12, background: "#FBEAE5", color: "#B14D3A", border: "none", borderRadius: 100, padding: "5px 12px", cursor: "pointer", whiteSpace: "nowrap" },
-  progressText: { fontFamily: "'Nunito',sans-serif", fontWeight: 700, fontSize: 13.5, color: "#002855" },
+  progressText: { fontFamily: "'Nunito',sans-serif", fontWeight: 700, fontSize: 13.5, color: "var(--hub-main,#002855)" },
   progressTrack: { height: 7, background: "#E6E9E3", borderRadius: 4, overflow: "hidden" },
-  progressFill: { height: "100%", background: "#EAAA00", transition: "width 0.3s ease" },
+  progressFill: { height: "100%", background: "var(--hub-accent,#EAAA00)", transition: "width 0.3s ease" },
 
   qList: { display: "flex", flexDirection: "column", gap: 10 },
   qNavRow: { display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 14 },
   qNavRowBottom: { display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 16 },
-  qNavBtn: { fontFamily: "'Nunito',sans-serif", fontWeight: 700, fontSize: 13.5, background: "#FFFFFF", color: "#002855", border: "1px solid #ECEAE3", padding: "10px 18px", borderRadius: 100, cursor: "pointer", boxShadow: "0 2px 8px rgba(70,90,60,0.05)" },
+  qNavBtn: { fontFamily: "'Nunito',sans-serif", fontWeight: 700, fontSize: 13.5, background: "#FFFFFF", color: "var(--hub-main,#002855)", border: "1px solid #ECEAE3", padding: "10px 18px", borderRadius: 100, cursor: "pointer", boxShadow: "0 2px 8px rgba(70,90,60,0.05)" },
   qNavBtnDisabled: { opacity: 0.35, cursor: "default", boxShadow: "none" },
   qNavCounter: { fontFamily: "'IBM Plex Mono',monospace", fontSize: 12.5, fontWeight: 600, color: "#767F73" },
   filterRow: { display: "flex", gap: 8, marginBottom: 14 },
@@ -1022,23 +1022,23 @@ const S = {
   globalHeaderTitle: { fontFamily: "'Manrope',sans-serif", fontWeight: 800, fontSize: 17, color: "#2E332E", marginBottom: 3 },
   globalHeaderSub: { fontSize: 13, color: "#767F73" },
   exitGlobalBtn: { fontFamily: "'Nunito',sans-serif", fontWeight: 700, fontSize: 12.5, background: "#F0EFE9", color: "#5A4E3F", border: "none", borderRadius: 100, padding: "7px 15px", cursor: "pointer", flexShrink: 0, whiteSpace: "nowrap" },
-  unitBadge: { fontFamily: "'IBM Plex Mono',monospace", fontSize: 10.5, fontWeight: 700, color: "#002855", background: "#D5DEEC", borderRadius: 8, padding: "4px 8px", whiteSpace: "nowrap" },
+  unitBadge: { fontFamily: "'IBM Plex Mono',monospace", fontSize: 10.5, fontWeight: 700, color: "var(--hub-main,#002855)", background: "var(--hub-pill,#D5DEEC)", borderRadius: 8, padding: "4px 8px", whiteSpace: "nowrap" },
   reviewAllCard: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, background: "#FBEAE5", borderRadius: 18, padding: "18px 22px", marginBottom: 26, flexWrap: "wrap" },
   reviewAllLeft: { display: "flex", alignItems: "center", gap: 14 },
   reviewAllIcon: { width: 44, height: 44, borderRadius: 14, background: "#FFFFFF", color: "#B14D3A", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
   reviewAllTitle: { fontFamily: "'Manrope',sans-serif", fontWeight: 800, fontSize: 15.5, color: "#2E332E", marginBottom: 2 },
   reviewAllSub: { fontSize: 13, color: "#8A6D3B" },
   reviewAllBtn: { fontFamily: "'Nunito',sans-serif", fontWeight: 700, fontSize: 13.5, background: "#B14D3A", color: "white", border: "none", borderRadius: 100, padding: "10px 20px", cursor: "pointer", whiteSpace: "nowrap" },
-  reviewAllCardClear: { background: "#E6EBF3" },
-  reviewAllIconClear: { color: "#002855" },
+  reviewAllCardClear: { background: "var(--hub-pale,#E6EBF3)" },
+  reviewAllIconClear: { color: "var(--hub-main,#002855)" },
   filterPill: { fontFamily: "'Nunito',sans-serif", fontWeight: 700, fontSize: 12.5, background: "#F0EFE9", color: "#5A4E3F", border: "none", padding: "7px 14px", borderRadius: 100, cursor: "pointer" },
-  filterPillActive: { background: "#002855", color: "white" },
-  filterPillMissedActive: { background: "#002855", color: "white" },
+  filterPillActive: { background: "var(--hub-main,#002855)", color: "white" },
+  filterPillMissedActive: { background: "var(--hub-main,#002855)", color: "white" },
   retryNote: { fontSize: 13.5, lineHeight: 1.5, color: "#8A4A38", background: "#FBEAE5", borderRadius: 10, padding: "10px 14px", margin: "16px 0 12px" },
   qCard: { background: "#FFFFFF", border: "1px solid #ECEAE3", borderRadius: 16, overflow: "hidden", boxShadow: "0 2px 8px rgba(70,90,60,0.04)" },
   qHeader: { width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", padding: "14px 16px", background: "transparent", border: "none", cursor: "pointer" },
   qHeaderLeft: { display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" },
-  qNumBadge: { fontFamily: "'IBM Plex Mono',monospace", fontSize: 11.5, fontWeight: 700, color: "#002855", background: "#D5DEEC", borderRadius: 8, padding: "4px 8px" },
+  qNumBadge: { fontFamily: "'IBM Plex Mono',monospace", fontSize: 11.5, fontWeight: 700, color: "var(--hub-main,#002855)", background: "var(--hub-pill,#D5DEEC)", borderRadius: 8, padding: "4px 8px" },
   qTopic: { fontSize: 14.5, fontWeight: 700, color: "#2E332E", textAlign: "left" },
   stretchBadge: { fontFamily: "'IBM Plex Mono',monospace", fontSize: 10, fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase", background: "#FFF6D9", color: "#8A6500", borderRadius: 100, padding: "3px 9px" },
   qStatus: { fontFamily: "'Nunito',sans-serif", fontWeight: 700, fontSize: 11, padding: "4px 10px", borderRadius: 100 },
@@ -1052,16 +1052,16 @@ const S = {
   choices: { display: "flex", flexDirection: "column", gap: 8 },
   choice: { display: "flex", gap: 10, alignItems: "flex-start", textAlign: "left", color: "inherit", padding: "11px 14px", border: "1px solid #ECEAE3", borderRadius: 12, background: "#FCFBF8", fontFamily: "inherit", fontSize: 14.5, lineHeight: 1.45, cursor: "pointer" },
   choiceLetter: { fontFamily: "'IBM Plex Mono',monospace", fontWeight: 700, color: "#767F73", flexShrink: 0 },
-  choiceCorrect: { background: "#E1EEDD", border: "1px solid #002855" },
-  choiceWrong: { background: "#FBEAE5", border: "1px solid #002855" },
+  choiceCorrect: { background: "#E1EEDD", border: "1px solid var(--hub-main,#002855)" },
+  choiceWrong: { background: "#FBEAE5", border: "1px solid var(--hub-main,#002855)" },
   choiceDisabled: { opacity: 0.7, color: "inherit", cursor: "default" },
 
-  explanation: { marginTop: 14, padding: "13px 16px", background: "#E6EBF3", borderRadius: 12 },
-  explanationLabel: { fontFamily: "'Nunito',sans-serif", fontWeight: 700, fontSize: 11, letterSpacing: "0.06em", textTransform: "uppercase", color: "#002855", marginBottom: 6 },
+  explanation: { marginTop: 14, padding: "13px 16px", background: "var(--hub-pale,#E6EBF3)", borderRadius: 12 },
+  explanationLabel: { fontFamily: "'Nunito',sans-serif", fontWeight: 700, fontSize: 11, letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--hub-main,#002855)", marginBottom: 6 },
   explanationText: { fontSize: 14.5, lineHeight: 1.55, margin: 0, color: "#3B4038" },
 
   emptyState: { background: "#FFFFFF", borderRadius: 20, padding: "50px 30px", textAlign: "center", boxShadow: "0 4px 14px rgba(70,90,60,0.06)" },
-  emptyIconBadge: { width: 56, height: 56, borderRadius: 18, background: "#E6EBF3", color: "#002855", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px" },
+  emptyIconBadge: { width: 56, height: 56, borderRadius: 18, background: "var(--hub-pale,#E6EBF3)", color: "var(--hub-main,#002855)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px" },
   emptyTitle: { fontFamily: "'Manrope',sans-serif", fontWeight: 800, fontSize: 19, color: "#2E332E", marginBottom: 10 },
   emptyText: { fontSize: 14.5, color: "#767F73", maxWidth: 400, margin: "0 auto", lineHeight: 1.6 },
 
@@ -1069,7 +1069,7 @@ const S = {
   dashCards: { display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 14, marginBottom: 26 },
   dashCard: { background: "#FFFFFF", borderRadius: 18, padding: "26px 22px", boxShadow: "0 4px 14px rgba(70,90,60,0.06)", display: "flex", flexDirection: "column", justifyContent: "center", aspectRatio: "1.15" },
   dashCardLabel: { fontFamily: "'IBM Plex Mono',monospace", fontSize: 10.5, letterSpacing: "0.08em", textTransform: "uppercase", color: "#767F73", marginBottom: 8 },
-  dashCardValue: { fontFamily: "'Manrope',sans-serif", fontWeight: 800, fontSize: 28, color: "#002855" },
+  dashCardValue: { fontFamily: "'Manrope',sans-serif", fontWeight: 800, fontSize: 28, color: "var(--hub-main,#002855)" },
   dashCardOf: { fontSize: 15, color: "#B4BBAF", fontWeight: 600 },
 
   dashUnitList: {},
@@ -1078,11 +1078,11 @@ const S = {
   dashUnitName: { fontWeight: 700, fontSize: 15, color: "#2E332E" },
   dashUnitMeta: { fontFamily: "'IBM Plex Mono',monospace", fontSize: 11.5, color: "#767F73" },
   dashUnitTrack: { height: 6, background: "#E6E9E3", borderRadius: 4, overflow: "hidden", marginBottom: 10 },
-  dashUnitFill: { height: "100%", background: "#EAAA00" },
+  dashUnitFill: { height: "100%", background: "var(--hub-accent,#EAAA00)" },
   dashUnitActions: { display: "flex", gap: 8, marginTop: "auto" },
-  dashJumpBtn: { fontFamily: "'Nunito',sans-serif", fontWeight: 700, fontSize: 12, background: "#E6EBF3", color: "#002855", border: "none", borderRadius: 100, padding: "6px 14px", cursor: "pointer" },
+  dashJumpBtn: { fontFamily: "'Nunito',sans-serif", fontWeight: 700, fontSize: 12, background: "var(--hub-pale,#E6EBF3)", color: "var(--hub-main,#002855)", border: "none", borderRadius: 100, padding: "6px 14px", cursor: "pointer" },
 
-  resetLink: { marginTop: 26, background: "transparent", border: "none", color: "#002855", fontFamily: "'Nunito',sans-serif", fontWeight: 700, fontSize: 13.5, cursor: "pointer", padding: "10px 0" },
+  resetLink: { marginTop: 26, background: "transparent", border: "none", color: "var(--hub-main,#002855)", fontFamily: "'Nunito',sans-serif", fontWeight: 700, fontSize: 13.5, cursor: "pointer", padding: "10px 0" },
 
   modalBackdrop: { position: "fixed", inset: 0, background: "rgba(46,51,46,0.35)", display: "flex", alignItems: "center", justifyContent: "center", padding: 24, zIndex: 10 },
   modal: { background: "white", borderRadius: 20, padding: "26px 26px 22px", maxWidth: 360, boxShadow: "0 20px 50px rgba(0,0,0,0.2)" },
@@ -1090,5 +1090,5 @@ const S = {
   modalText: { fontSize: 14.5, color: "#767F73", marginBottom: 20 },
   modalActions: { display: "flex", gap: 10, justifyContent: "flex-end" },
   modalCancel: { background: "#F0EFE9", border: "none", borderRadius: 100, padding: "9px 18px", fontWeight: 700, fontSize: 13.5, cursor: "pointer", color: "#2E332E" },
-  modalConfirm: { background: "#002855", border: "none", borderRadius: 100, padding: "9px 18px", fontWeight: 700, fontSize: 13.5, cursor: "pointer", color: "white" },
+  modalConfirm: { background: "var(--hub-main,#002855)", border: "none", borderRadius: 100, padding: "9px 18px", fontWeight: 700, fontSize: 13.5, cursor: "pointer", color: "white" },
 };
