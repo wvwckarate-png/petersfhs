@@ -4,7 +4,7 @@ import BrandLogo from "./components/BrandLogo";
 import ProfileSlot from "./components/ProfileSlot";
 import SubjectIcon, { SUBJECT_COLORS, SUBJECT_DEEP } from "./components/SubjectIcon";
 import CourseIcon from "./hubs/college/CourseIcon";
-import { COURSES } from "./hubs/college/courses";
+import { COURSES, PREP_COURSES } from "./hubs/college/courses";
 import { COURSE_PAGES } from "./hubs/college/courseContent";
 import LanguageArtsIcon from "./hubs/highschool/LanguageArtsIcon";
 import { HS_COURSES, HS_COLOR, HS_DEEP, bookPath } from "./hubs/highschool/courses";
@@ -21,7 +21,8 @@ import { AP, SAT_TOTALS, MODE_LABELS, loadApProgress, loadOtherProgress, pct, ti
 // (Before v8.5 this page was four hub cards; that version is kept at the git tag v8.4.26-before-redesign.)
 
 // Home sections in their default order. Each student can reorder and hide them ("Customize").
-const SECTIONS = ["ap", "sat", "hs", "college", "jj", "recipes"];
+const SECTIONS = ["ap", "sat", "hs", "prep", "college", "jj", "recipes"];
+const PLACE_BEFORE = { prep: "college" }; // added later: sits next to College Companion in saved layouts too
 
 const SAT_COLOR = "#3D3470", SAT_DEEP = "#2A2350";
 const NAVY = "#002855", GOLD_DEEP = "#8A6500";
@@ -66,7 +67,7 @@ export default function HomePage() {
   const [ap, setAp] = useState(null);
   const [other, setOther] = useState(null);
   const [edit, setEdit] = useState(false);
-  const layout = useLayout("home-layout-v1", SECTIONS);
+  const layout = useLayout("home-layout-v1", SECTIONS, PLACE_BEFORE);
   const recipeFavs = useFavorites().favs.length;
   const { isHidden } = layout;
 
@@ -267,10 +268,27 @@ export default function HomePage() {
               }))} />
             </SectionShell>
           );
+          if (sec === "prep") return (
+            <SectionShell key={sec} {...shell} title="College Prep" sub="Short previews before a course starts"
+              empty={PREP_COURSES.every((c) => layout.isHidden(`prep:${c.id}`))}
+              link={<Link to="/college" className="section-link" style={{ color: NAVY }}>College Hub →</Link>}>
+              <TileGrid group="prep" edit={edit} layout={layout} items={PREP_COURSES.map((c) => ({
+                id: `prep:${c.id}`, to: "/college", style: { "--accent": "#EAAA00" }, body: (
+                  <>
+                    <span className="tile-icon"><CourseIcon id={c.full} size={24} /></span>
+                    <span className="tile-main">
+                      <span className="tile-name" style={{ color: NAVY }}>{c.name}</span>
+                      <span className="tile-meta"><b style={{ color: GOLD_DEEP }}>{c.code}</b> · Coming soon</span>
+                    </span>
+                  </>
+                ),
+              }))} />
+            </SectionShell>
+          );
           if (sec === "college") {
             const courses = COURSES.filter((c) => COURSE_PAGES[c.id]);
             return (
-              <SectionShell key={sec} {...shell} title="College head start" sub="Exercise Physiology plan of study"
+              <SectionShell key={sec} {...shell} title="College Companion" sub="Full courses to use during the semester"
                 empty={courses.every((c) => layout.isHidden(`college:${c.id}`))}
                 link={<Link to="/college" className="section-link" style={{ color: NAVY }}>College Hub →</Link>}>
                 <TileGrid group="college" edit={edit} layout={layout}

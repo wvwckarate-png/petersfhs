@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { COURSES, FOUNDATION_COURSES, NAVY, NAVY_PALE, GOLD, GOLD_DEEP } from "./courses";
+import { COURSES, PREP_COURSES, FOUNDATION_COURSES, NAVY, NAVY_PALE, GOLD, GOLD_DEEP } from "./courses";
 import { COURSE_PAGES } from "./courseContent";
 import CourseIcon from "./CourseIcon";
 import HubTopBar from "../../components/HubTopBar";
@@ -10,7 +10,29 @@ export default function CollegeHubPage() {
     <div style={styles.page}>
       <HubTopBar title="College Hub" titleColor={NAVY} tagColor="#767F73" border="#ECEAE3" pillBg={NAVY_PALE} pillColor={NAVY} />
       <div style={styles.header}>
-                <p style={styles.subtitle}>Get a head start on your college courses, at your own pace.</p>
+        <p style={styles.subtitle}>Preview a course before it starts, then use the full course during the semester.</p>
+      </div>
+
+      <section style={{ ...styles.area, borderTop: `5px solid ${GOLD}` }} aria-labelledby="college-prep">
+        <h2 id="college-prep" style={styles.areaTitle}>College Prep</h2>
+        <p style={styles.areaText}>Short previews to do before a course starts, so the first lecture already feels familiar.</p>
+        <div style={{ ...styles.grid, margin: "18px 0 0" }}>
+          {PREP_COURSES.map((c) => (
+            <div key={c.id} style={{ ...styles.card, ...styles.prepCard }}>
+              <div style={{ ...styles.iconBadge, background: "#FFF6D9" }}><CourseIcon id={c.full} size={28} /></div>
+              <div style={styles.cardText}>
+                <div style={styles.cardName}>{c.name}</div>
+                <div style={styles.cardCode}>{c.code}</div>
+                <div style={styles.soonPill}>Coming soon</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <div style={{ ...styles.area, borderTop: `5px solid ${NAVY}`, marginBottom: 30 }}>
+        <h2 style={styles.areaTitle}>College Companion</h2>
+        <p style={styles.areaText}>Full courses to use during the semester: study guides, flashcards and practice questions.</p>
       </div>
 
       {[
@@ -21,7 +43,7 @@ export default function CollegeHubPage() {
         ["Science and supporting courses", (c) => c.section === "support"],
       ].map(([title, test]) => (
         <React.Fragment key={title}>
-          <h2 style={styles.sectionTitle}>{title}</h2>
+          <h3 style={styles.sectionTitle}>{title}</h3>
           <div style={styles.grid}>
             {COURSES.filter(test).map((c) => {
               const hasContent = Boolean(COURSE_PAGES[c.id]);
@@ -40,7 +62,7 @@ export default function CollegeHubPage() {
         </React.Fragment>
       ))}
 
-      <h2 style={styles.sectionTitle}>Foundation review in the AP Hub</h2>
+      <h3 style={styles.sectionTitle}>Foundation review in the AP Hub</h3>
       <p style={styles.sectionNote}>The AP versions of the foundation sciences. Tap one to open it there.</p>
       <div style={styles.grid}>
         {FOUNDATION_COURSES.map((c) => (
@@ -70,6 +92,11 @@ const styles = {
   title: { fontSize: 32, fontWeight: 800, color: NAVY, margin: 0 },
   titleBar: { width: 64, height: 4, borderRadius: 2, background: GOLD, margin: "12px auto 0" },
   subtitle: { color: "#767F73", marginTop: 14 },
+  area: { maxWidth: 780, margin: "0 auto 26px", background: "white", borderRadius: 18, padding: "22px 24px 24px", boxShadow: "0 4px 14px rgba(0,40,85,0.08)", boxSizing: "border-box", textAlign: "left" },
+  areaTitle: { margin: 0, fontFamily: "'Manrope', sans-serif", fontSize: 25, lineHeight: 1.25, fontWeight: 800, color: NAVY },
+  areaText: { margin: "6px 0 0", fontSize: 16, lineHeight: 1.5, color: "#4D564E" },
+  prepCard: { borderTop: "none", border: "1px solid #EBDDAF", boxShadow: "none", background: "#FFFDF6" },
+  soonPill: { display: "inline-block", marginTop: 7, fontSize: 12.5, fontWeight: 800, color: GOLD_DEEP, background: "#FFF1C2", borderRadius: 100, padding: "2px 10px" },
   sectionTitle: { maxWidth: 780, margin: "0 auto 14px", fontSize: 14, fontWeight: 800, color: NAVY, letterSpacing: "0.08em", textTransform: "uppercase" },
   sectionNote: { maxWidth: 780, margin: "-6px auto 14px", fontSize: 13.5, color: "#767F73" },
   grid: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 16, maxWidth: 780, margin: "0 auto 36px" },

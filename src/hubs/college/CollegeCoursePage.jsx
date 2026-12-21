@@ -22,7 +22,7 @@ export default function CollegeCoursePage() {
 
   return (
     <div style={styles.page}>
-      <HubTopBar title={`${course.name} — ${course.code}`} tag="College Hub · Peters Family Homeschool" icon={<CourseIcon id={course.id} size={24} />} titleColor={NAVY} tagColor="#767F73" border="#ECEAE3" pillBg={NAVY_PALE} pillColor={NAVY} backTo="/college" backLabel="← College Hub" />
+      <HubTopBar title={`${course.name} — ${course.code}`} tag="College Companion · Peters Family Homeschool" icon={<CourseIcon id={course.id} size={24} />} titleColor={NAVY} tagColor="#767F73" border="#ECEAE3" pillBg={NAVY_PALE} pillColor={NAVY} backTo="/college" backLabel="← College Hub" />
       <div style={styles.box}>
         <div style={styles.boxTitle}>Coming soon</div>
         <p style={styles.boxText}>

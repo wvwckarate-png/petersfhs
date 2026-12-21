@@ -17,6 +17,8 @@ function read(key) {
 
 /**
  * useLayout("home-layout-v1", ["ap", "sat", "college", "jj"])
+ * The optional third argument, { newId: neighborId }, puts a newly added id just before its neighbor for students who
+ * already have a saved order.
  *   order      – the default ids in the student's order (ids added to the site later go at the end)
  *   isHidden   – (id) => boolean; works for any id, not only the ordered ones (e.g. "ap:physics1")
  *   move       – (id, -1 | 1) moves an ordered id up or down
@@ -26,15 +28,21 @@ function read(key) {
  *   reset      – back to the default layout
  *   customized – true when anything differs from the default
  */
-export function useLayout(key, defaults) {
+export function useLayout(key, defaults, before) {
   const [prefs, setPrefs] = useState(() => read(key));
 
   const save = useCallback((next) => { setPrefs(next); storage.setSync(key, JSON.stringify(next)); }, [key]);
 
   const order = useMemo(() => {
     const known = prefs.order.filter((id) => defaults.includes(id));
-    return [...known, ...defaults.filter((id) => !known.includes(id))];
-  }, [prefs.order, defaults]);
+    const out = [...known, ...defaults.filter((id) => !known.includes(id))];
+    for (const [id, next] of Object.entries(before || {})) {
+      if (known.includes(id) || !out.includes(id)) continue;
+      out.splice(out.indexOf(id), 1);
+      out.splice(out.indexOf(next), 0, id);
+    }
+    return out;
+  }, [prefs.order, defaults, before]);
 
   const hiddenSet = useMemo(() => new Set(prefs.hidden), [prefs.hidden]);
   const isHidden = useCallback((id) => hiddenSet.has(id), [hiddenSet]);

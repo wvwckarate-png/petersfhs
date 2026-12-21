@@ -482,7 +482,7 @@ export default function CourseHubTemplate({ course, content, brand }) {
             </div>
             <div>
               <div style={S.logoText}>{course.name}{course.code && <> <span style={S.logoCode}>— {course.code}</span></>}</div>
-              <div style={S.logoTag} className="topbar-tag">{brand?.tag || "College Hub"} · Peters Family Homeschool</div>
+              <div style={S.logoTag} className="topbar-tag">{brand?.tag || "College Companion"} · Peters Family Homeschool</div>
             </div>
           </div>
           <div className="topbar-actions">

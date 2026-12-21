@@ -1,5 +1,9 @@
 // College Hub course list. WVU Exercise Physiology (Health Professions) plan of study.
 //
+// The hub has two areas:
+//   College Prep       short previews to do before a course starts (PREP_COURSES)
+//   College Companion  the full courses, to use during the semester (COURSES)
+//
 // kind "new": a College Hub course that gets its own page under /college/<id>.
 //   Content is added later in ./courseContent.js; until then the page shows "coming soon".
 // kind "ap":  a foundation course that already exists in the AP Hub; the card opens it directly.
@@ -33,6 +37,13 @@ export const COURSES = [
   { id: "cell-molecular-biology", section: "support", kind: "new", name: "Cellular and Molecular Biology", code: "BIOL 219", description: "Cell structure, genes, and molecular processes." },
   { id: "genetics", section: "support", kind: "new", name: "Principles of Genetics", code: "GEN 371", description: "Inheritance, genes, and variation." },
   { id: "statistics", section: "support", kind: "new", name: "Elementary Statistical Inference", code: "STAT 211", description: "Statistics for interpreting data and research." },
+];
+
+// College Prep previews. `full` is the matching College Companion course. Each preview will be its own course with its
+// own saved progress; until it is built it shows "Coming soon".
+export const PREP_COURSES = [
+  { id: "prep-biol115", full: "principles-of-biology", name: "Principles of Biology", code: "BIOL 115" },
+  { id: "prep-chem115", full: "fundamentals-of-chemistry-1", name: "Fundamentals of Chemistry 1", code: "CHEM 115" },
 ];
 
 export const FOUNDATION_COURSES = [
