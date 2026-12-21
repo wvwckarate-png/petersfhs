@@ -15,7 +15,7 @@ const CSS = `
   .xp h3{font-family:inherit; font-size:19px; margin:34px 0 14px; color:#1E211E; line-height:1.35;}
   .xp-match{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:36px; align-items:start;}
   .xp-choices{position:sticky; top:12px; max-height:calc(100vh - 24px); overflow:auto; padding-right:6px;}
-  .xp-choice{display:grid; grid-template-columns:34px minmax(0,1fr); margin-bottom:9px;} .xp-choice b{font-weight:700;} .xp-choice.used{color:#6A716B;} .xp-choice.used b{text-decoration:line-through;}
+  .xp-choice{display:grid; grid-template-columns:34px minmax(0,1fr); margin-bottom:9px;} .xp-choice b{font-weight:700;} .xp-choice.used{color:#6A716B;} .xp-choice.used b,.xp-choice.used .xp-ct{text-decoration:line-through;} .xp-by{font-family:'Nunito',sans-serif; font-size:14px; font-weight:700; color:${HS_DEEP}; white-space:nowrap;}
   .xp-item{display:grid; grid-template-columns:62px 34px minmax(0,1fr); gap:6px; margin-bottom:15px; align-items:baseline;}
   .xp-num{font-weight:700; text-align:right; padding-right:6px;}
   .xp-blank{position:relative; display:block; height:34px; border-bottom:1.5px solid #1E211E; text-align:center; font-family:Helvetica,Arial,sans-serif; font-size:19px; font-weight:600; line-height:33px;}
@@ -45,7 +45,8 @@ function Section({ s, i, answers, set, graded, children }) {
   const id = (x) => `${i}.${x.n}`;
   const right = (x) => graded && Number(graded.marks[id(x)]) >= 1;
   if (s.type === "match") {
-    const used = s.items.map((x) => answers[id(x)]);
+    const usedBy = {}; // letter -> the questions it is on; a used letter is not offered for the others
+    if (!graded) for (const x of s.items) { const a = answers[id(x)]; if (a) (usedBy[a] ||= []).push(x.n); }
     return (
       <section>
         <h3><Rich text={s.heading} /></h3>
@@ -59,7 +60,7 @@ function Section({ s, i, answers, set, graded, children }) {
                     <span className="xp-blank open">
                       <select aria-label={`Answer for ${x.n}. ${plain(x.text)}`} value={a} onChange={(e) => set(id(x), e.target.value)}>
                         <option value="">(blank)</option>
-                        {s.choices.map((c) => <option key={c.l} value={c.l}>{c.l}. {plain(c.text)}</option>)}
+                        {s.choices.filter((c) => c.l === a || !usedBy[c.l]).map((c) => <option key={c.l} value={c.l}>{c.l}. {plain(c.text)}</option>)}
                       </select>
                       <span aria-hidden="true">{a || "\u00a0"}</span>
                     </span>
@@ -73,7 +74,7 @@ function Section({ s, i, answers, set, graded, children }) {
             })}
           </div>
           <div className="xp-choices" tabIndex={0} role="group" aria-label="Answer choices">
-            {s.choices.map((c) => <div className={`xp-choice${!graded && used.includes(c.l) ? " used" : ""}`} key={c.l}><b>{c.l}.</b><span><Rich text={c.text} /></span></div>)}
+            {s.choices.map((c) => <div className={`xp-choice${usedBy[c.l] ? " used" : ""}`} key={c.l}><b>{c.l}.</b><span><span className="xp-ct"><Rich text={c.text} /></span>{usedBy[c.l] && <span className="xp-by"> used on {usedBy[c.l].join(", ")}</span>}</span></div>)}
           </div>
         </div>
       </section>
