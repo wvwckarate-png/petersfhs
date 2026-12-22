@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { storage } from "../../../lib/storage";
 import { Link } from "react-router-dom";
-import { DIFFICULTIES, DECKS, WORDS } from "./content";
+import { DIFFICULTIES, DECKS, WORDS } from "./core";
 import BrandLogo from "../../../components/BrandLogo";
 import ProfileSlot from "../../../components/ProfileSlot";
 

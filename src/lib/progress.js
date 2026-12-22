@@ -97,9 +97,10 @@ async function highSchoolProgress(courseProgress, recent) {
 /** Progress outside the AP subjects (SAT vocabulary, college courses, jiu-jitsu). */
 export async function loadOtherProgress() {
   const recent = (await read(RECENT_KEY)) || {};
-  const [math, tests, words, vq, jj] = await Promise.all([read("sat-math-v1"), read("sat-tests-v1"), read("vocab-word-progress-v1"), read("vocab-question-progress-v1"), read("jj:v2")]);
-  const wordVals = Object.values(words || {});
-  const vqVals = Object.values(vq || {}).filter(Boolean);
+  const [math, rw, tests, words, vq, jj] = await Promise.all([read("sat-math-v1"), read("sat-rw-v1"), read("sat-tests-v1"), read("vocab-word-progress-v1"), read("vocab-question-progress-v1"), read("jj:v2")]);
+  // Only the words on the current list count; progress on words that were taken off it stays saved.
+  const wordVals = SAT_TOTALS.wordIds.map((id) => (words || {})[id]).filter(Boolean);
+  const vqVals = SAT_TOTALS.questionIds.map((id) => (vq || {})[id]).filter(Boolean);
   // College and High School courses save under the same kind of keys, with their own prefix.
   const courseProgress = async (list, prefix, route) => Object.fromEntries(await Promise.all(list.map(async (c) => {
     const [answered, sections, nav, cards] = await Promise.all([
@@ -122,7 +123,8 @@ export async function loadOtherProgress() {
     sat: {
       mathMastered: Object.values((math && math.t) || {}).filter((t) => t.s === "master").length, mathStarted: Object.keys((math && math.t) || {}).length,
       mathAnswered: (math && math.n) || 0, lastMath: Math.max(recent["/sat/math"] || 0, (math && math.ts) || 0),
-      testsDone: ((tests && tests.done) || []).length, testBest: Math.max(0, ...((tests && tests.done) || []).map((d) => d.score)), testCur: (tests && tests.cur && tests.cur.test) || null, lastTests: Math.max(recent["/sat/tests"] || 0, (tests && tests.ts) || 0),
+      rwMastered: Object.values((rw && rw.t) || {}).filter((t) => t.s === "master").length, rwStarted: Object.keys((rw && rw.t) || {}).length, lastRw: Math.max(recent["/sat/reading"] || 0, (rw && rw.ts) || 0),
+      testsDone: ((tests && tests.done) || []).length, testBest: Math.max(0, ...((tests && tests.done) || []).map((d) => (d.rw && d.math ? d.rw.score + d.math.score : 0))), testCur: (tests && tests.cur && tests.cur.test) || null, lastTests: Math.max(recent["/sat/tests"] || 0, (tests && tests.ts) || 0),
       wordsKnown: wordVals.filter((v) => v === "got").length, wordsSeen: wordVals.length,
       questionsDone: vqVals.length, questionsCorrect: vqVals.filter((a) => a.correct).length,
       lastWords: recent["/sat/vocab"] || 0,
@@ -134,9 +136,9 @@ export async function loadOtherProgress() {
 }
 
 // Remember when a study page was last opened, so the home page can offer "pick up where you left off".
-const TRACKED = /^\/(ap\/[\w-]+|college\/[\w-]+|high-school\/[\w-]+(?:\/(?!books$|gradebook$)[\w-]+)?|sat\/math|sat\/tests|sat\/vocab|sat\/vocab-questions|jiujitsu)$/;
+const TRACKED = /^\/(ap\/[\w-]+|college\/[\w-]+|high-school\/[\w-]+(?:\/(?!books$|gradebook$)[\w-]+)?|sat\/math|sat\/reading|sat\/tests|sat\/vocab|sat\/vocab-questions|jiujitsu)$/;
 export async function noteVisit(pathname) {
-  const path = pathname.replace(/\/+$/, "").replace(/^\/sat\/(math|tests)\/.*/, "/sat/$1"); // every math lesson counts as the math course, every test as practice tests
+  const path = pathname.replace(/\/+$/, "").replace(/^\/sat\/(math|reading|tests)\/.*/, "/sat/$1"); // every math lesson counts as the math course, every test as practice tests
   if (!TRACKED.test(path)) return;
   const cur = (await read(RECENT_KEY)) || {};
   // At most one write every five minutes while staying on the same page.

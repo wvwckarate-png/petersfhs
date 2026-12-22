@@ -8,6 +8,7 @@ export default function Fig({ fig }) {
       <tbody>{fig.rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j}><Rich>{c}</Rich></td>)}</tr>)}</tbody></table></div>
   );
   if (fig.kind === "graph") return <Graph {...fig} />;
+  if (fig.kind === "bars") return <Bars {...fig} />;
   if (fig.kind === "dots") return <Dots {...fig} />;
   return <Draw {...fig} />;
 }
@@ -36,6 +37,17 @@ function Graph({ x: [x0, x1], y: [y0, y1], stepY = 1, curves = [], pts = [], dot
       {path && <path d={path.map((p, i) => `${i ? "L" : "M"}${sx(p[0])} ${sy(p[1])}`).join("")} fill="none" stroke={LINE} strokeWidth="2.6" />}
       {pts.map((p, i) => <circle key={i} cx={sx(p[0])} cy={sy(p[1])} r="4.5" fill={LINE} />)}
       {dots.map((p, i) => <circle key={i} cx={sx(p[0])} cy={sy(p[1])} r="4.5" fill={GOLD} />)}
+    </svg>
+  );
+}
+function Bars({ title, labels, series, max, step }) {
+  const W = 460, H = 270, L = 40, B = 206, T = 36, w = (W - L - 10) / labels.length, bw = Math.min(46, (w - 26) / series.length), y = (v) => B - (v / max) * (B - T), fill = [LINE, "#E8A33D", "#8FA3C9"];
+  return (
+    <svg className="sm-fig" viewBox={`0 0 ${W} ${H}`} width={W} role="img" fontFamily="Nunito, sans-serif" fill={INK} aria-label={`Bar graph. ${title}. ${labels.map((l, i) => `${l}: ${series.map((s) => `${s.name} ${s.v[i]}`).join(", ")}`).join(". ")}`}>
+      <text x={W / 2} y="16" textAnchor="middle" fontSize="15" fontWeight="800">{title}</text>
+      {Array.from({ length: max / step + 1 }, (_, i) => i * step).map((v) => <g key={v}><line x1={L} x2={W - 10} y1={y(v)} y2={y(v)} stroke={v ? "#DEDCE8" : INK} /><text x={L - 7} y={y(v) + 4} textAnchor="end" fontSize="12.5">{v}</text></g>)}
+      {labels.map((l, i) => { const x = L + w * i + (w - bw * series.length) / 2; return <g key={l}>{series.map((s, k) => <g key={k}><rect x={x + k * bw} y={y(s.v[i])} width={bw - 3} height={B - y(s.v[i])} fill={fill[k]} /><text x={x + k * bw + (bw - 3) / 2} y={y(s.v[i]) - 4} textAnchor="middle" fontSize="12.5" fontWeight="700">{s.v[i]}</text></g>)}<text x={L + w * (i + 0.5)} y={B + 18} textAnchor="middle" fontSize="13.5">{l}</text></g>; })}
+      {series.length > 1 && series.map((s, k) => <g key={k}><rect x={W / 2 - series.length * 55 + k * 110} y={H - 22} width="14" height="14" fill={fill[k]} /><text x={W / 2 - series.length * 55 + k * 110 + 20} y={H - 10} fontSize="13.5">{s.name}</text></g>)}
     </svg>
   );
 }

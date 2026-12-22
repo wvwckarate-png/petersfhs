@@ -1,14 +1,16 @@
-// The score report for one finished attempt.
+// The score report for one finished attempt: total, section scores, areas, what to study, and every question.
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import Shell from "../math/Shell";
 import Rich from "../math/Rich";
-import { AREAS, TYPE } from "../math/types";
+import { AREAS as M_AREAS, TYPE as M_TYPE } from "../math/types";
+import { AREAS as R_AREAS, TYPE as R_TYPE } from "../rw/types";
+import Passage, { PCSS, Text } from "../rw/Passage";
 import { Stem, STEM } from "./Run";
-import { TEST, answered, isRight, range } from "./store";
+import { SEC, TEST, answered, isRight, range, total } from "./store";
 
-const css = STEM + `
-.rp-top{display:flex; flex-wrap:wrap; gap:18px 44px; align-items:flex-end;} .rp-score{font:800 62px/1 'Manrope',sans-serif; color:#2A2350;} .rp-score small{font-size:20px; color:#5F5B73;}
+const css = STEM + PCSS + `
+.rp-top{display:flex; flex-wrap:wrap; gap:18px 44px; align-items:flex-end;} .rp-score{font:800 62px/1 'Manrope',sans-serif; color:#2A2350;} .rp-score small{font-size:20px; color:#5F5B73;} .rp-two{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin:18px 0 0;} .rp-two>div{background:#F6F5FC; border-radius:14px; padding:14px 18px;} .rp-two b.n{font:800 32px/1.2 'Manrope',sans-serif; color:#2A2350; display:block;}
 .rp-area{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 14px; margin:0 0 14px;} .rp-bar{grid-column:1/-1; height:11px; border-radius:99px; background:#ECEAF4; overflow:hidden;} .rp-bar i{display:block; height:100%; background:#3D3470; border-radius:99px;}
 .rp-list{list-style:none; margin:0; padding:0;} .rp-list li{display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 16px; padding:11px 0; border-top:1px solid #E5E2F0;} .rp-list li:first-child{border:0;} .rp-list a,.rp-a{color:#3D3470; font-weight:800;}
 .rp-q{padding:0;} .rp-q summary{cursor:pointer; padding:14px 20px; display:flex; gap:12px; align-items:center; font-weight:700; list-style:none;} .rp-q summary::-webkit-details-marker{display:none;} .rp-q summary::after{content:"Show"; margin-left:auto; color:#3D3470; font-weight:800; font-size:15px;} .rp-q[open] summary::after{content:"Hide";} .rp-q .in{padding:4px 20px 20px;}
@@ -17,26 +19,27 @@ const css = STEM + `
 .rp-ex{background:#F6F5FC; border-radius:14px; padding:15px 19px; margin:14px 0 0;} .rp-ex ol{margin:8px 0 0; padding-left:22px;} .rp-ex li{margin:0 0 7px;}
 .rp-f{font:800 14.5px 'Nunito',sans-serif; border:1px solid #CFC9E8; background:#fff; color:#3D3470; border-radius:100px; padding:9px 16px; min-height:40px; cursor:pointer;} .rp-f[aria-pressed=true]{background:#3D3470; color:#fff;}`;
 const L = "ABCD", min = (s) => `${Math.floor(s / 60)} min ${s % 60} sec`;
+const KIT = { math: { areas: M_AREAS, type: M_TYPE, to: "/sat/math/", T: Rich }, rw: { areas: R_AREAS, type: R_TYPE, to: "/sat/reading/", T: Text } };
 
 export default function Report({ r, first }) {
-  const [all, setAll] = useState(false), t = TEST[r.test], m1 = t.math.m1, m2 = t.math[r.path], qs = [...m1, ...m2], [lo, hi] = range(r.score);
-  const missed = qs.filter((q) => !isRight(q, r.ans[q.id])), byType = {}; missed.forEach((q) => { byType[q.type] = (byType[q.type] || 0) + 1; });
-  const list = Object.entries(byType).sort((a, b) => b[1] - a[1]), blank = qs.filter((q) => !answered(r.ans[q.id])).length;
+  const [all, setAll] = useState(false), t = TEST[r.test], secs = ["rw", "math"].filter((s) => r[s]), sum = total(r), one = secs[0], main = sum ?? r[one].score, [lo, hi] = sum ? range(sum, 50, 1600, 400) : range(main);
+  const parts = secs.map((s) => ({ s, k: KIT[s], res: r[s], mods: [t[s].m1, t[s][r[s].path]] }));
+  const missed = new Set(parts.flatMap((p) => p.mods.flat()).filter((q) => !isRight(q, r.ans[q.id])).map((q) => q.id)), n = parts.reduce((x, p) => x + p.mods.flat().length, 0);
   return (
     <Shell narrow title="Score report" css={css} backTo="/sat/tests" backLabel="← Practice tests">
       <section className="sm-card"><p className="sm-kick">{t.name}, {new Date(r.at).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })}</p>
-        <div className="rp-top"><div><h2 style={{ fontSize: 19 }}>Estimated Math score</h2><div className="rp-score">{r.score} <small>out of 800</small></div></div>
-          <div><b>Likely range: {lo} to {hi}</b><br />{r.m1 + r.m2} of 44 right</div></div>
-        <p style={{ margin: "16px 0 0" }}>Module 1: <b>{r.m1} of 22</b> in {min(r.used[0])}. Module 2, the <b>{r.path === "hard" ? "harder" : "easier"}</b> version: <b>{r.m2} of 22</b> in {min(r.used[1])}.{blank ? ` ${blank} left blank.` : ""}</p>
-        <p style={{ margin: "8px 0 0", color: "#5F5B73", fontSize: 15.5 }}>{r.path === "hard" ? "A strong module 1 earned the harder module 2, which is the way to the top scores." : "The easier module 2 tops out near 590. Getting about 14 or more right in module 1 opens the harder one and the higher scores."} The College Board doesn't publish its scoring, so this is an estimate.{!first && " You had seen some of these questions before, so this score may run high."}</p></section>
-      <section className="sm-card"><h3 style={{ margin: "0 0 14px" }}>By area</h3>{AREAS.map((a) => { const x = qs.filter((q) => TYPE[q.type].area === a.id), ok = x.filter((q) => isRight(q, r.ans[q.id])).length; return <div key={a.id} className="rp-area"><span>{a.name}</span><b>{ok} of {x.length}</b><span className="rp-bar"><i style={{ width: `${(ok / x.length) * 100}%` }} /></span></div>; })}</section>
-      {list.length > 0 && <section className="sm-card"><h3>What to study next</h3><p style={{ margin: "4px 0 8px" }}>These are the question types you missed. Open each lesson, then pass its mastery check.</p><ul className="rp-list">{list.map(([id, n]) => <li key={id}><Link to={`/sat/math/${id}`}>{TYPE[id].name}</Link><span>{n} missed</span></li>)}</ul></section>}
-      <div className="sm-row" style={{ margin: "26px 0 14px" }}><h3 style={{ marginRight: "auto" }}>Your answers</h3><button className="rp-f" aria-pressed={!all} onClick={() => setAll(false)}>Missed ({missed.length})</button><button className="rp-f" aria-pressed={all} onClick={() => setAll(true)}>All 44</button></div>
-      {[[1, m1], [2, m2]].map(([m, mod]) => { const show = mod.filter((q) => all || missed.includes(q)); return show.length > 0 && <div key={m}><p className="sm-kick" style={{ margin: "14px 0 8px !important" }}>Module {m}</p>{show.map((q) => { const a = r.ans[q.id], ok = isRight(q, a), did = answered(a); return (
-        <details key={q.id} className="sm-card rp-q"><summary><span className={`rp-tag ${ok ? "y" : did ? "n" : "b"}`}>{ok ? "Right" : did ? "Missed" : "Blank"}</span><span>{mod.indexOf(q) + 1}. {TYPE[q.type].name}</span></summary><div className="in"><Stem q={q} />
-          {q.ch ? q.ch.map((c, k) => <div key={k} className={`rp-ch${k === q.ans ? " good" : k === a ? " bad" : ""}`}><b>{L[k]}</b><span><Rich>{c}</Rich></span>{k === q.ans ? <em>{k === a ? "Your answer, right" : "Right answer"}</em> : k === a ? <em>Your answer</em> : null}</div>) : <p>You typed: <b>{did ? a : "nothing"}</b>. Right answer: <b><Rich>{q.show}</Rich></b></p>}
-          <div className="rp-ex"><b>How to do it</b><ol>{q.ex.map((e, i) => <li key={i}><Rich>{e}</Rich></li>)}</ol></div><p style={{ margin: "12px 0 0" }}><Link className="rp-a" to={`/sat/math/${q.type}`}>Open the lesson</Link></p></div></details>); })}</div>; })}
-      {!missed.length && !all && <p>Nothing missed. A perfect section.</p>}
+        <div className="rp-top"><div><h2 style={{ fontSize: 19 }}>Estimated {sum ? "SAT" : SEC[one].name} score</h2><div className="rp-score">{main} <small>out of {sum ? "1600" : "800"}</small></div></div><b>Likely range: {lo} to {hi}</b></div>
+        <div className="rp-two">{parts.map(({ s, res }) => <div key={s}>{SEC[s].name}<b className="n">{res.score}</b>Module 1: {res.m1} of {SEC[s].n} in {min(res.used[0])}<br />Module 2 ({res.path === "hard" ? "harder" : "easier"}): {res.m2} of {SEC[s].n} in {min(res.used[1])}</div>)}</div>
+        <p style={{ margin: "16px 0 0", color: "#5F5B73", fontSize: 15.5 }}>{parts.some((p) => p.res.path === "easy") ? `The easier module 2 tops out near 590 for that section. About ${parts.filter((p) => p.res.path === "easy").map((p) => `${SEC[p.s].hard} right in ${SEC[p.s].name} module 1`).join(" and ")} opens the harder one and the higher scores.` : "A strong module 1 earned the harder module 2, which is the way to the top scores."} The College Board doesn't publish its scoring, so this is an estimate.{!first && " You had seen some of these questions before, so this score may run high."}</p></section>
+      {parts.map(({ s, k, mods }) => { const qs = mods.flat(), by = {}; qs.filter((q) => missed.has(q.id)).forEach((q) => { by[q.type] = (by[q.type] || 0) + 1; }); const list = Object.entries(by).sort((a, b) => b[1] - a[1]); return <section key={s} className="sm-card"><h3 style={{ margin: "0 0 14px" }}>{SEC[s].name} by area</h3>
+        {k.areas.map((a) => { const x = qs.filter((q) => k.type[q.type].area === a.id), ok = x.filter((q) => !missed.has(q.id)).length; return <div key={a.id} className="rp-area"><span>{a.name}</span><b>{ok} of {x.length}</b><span className="rp-bar"><i style={{ width: `${(ok / x.length) * 100}%` }} /></span></div>; })}
+        {list.length > 0 && <><h3 style={{ margin: "24px 0 4px" }}>What to study next</h3><p style={{ margin: "0 0 8px" }}>Open each lesson, then pass its mastery check.</p><ul className="rp-list">{list.map(([id, c]) => <li key={id}><Link to={k.to + id}>{k.type[id].name}</Link><span>{c} missed</span></li>)}</ul></>}</section>; })}
+      <div className="sm-row" style={{ margin: "26px 0 14px" }}><h3 style={{ marginRight: "auto" }}>Your answers</h3><button className="rp-f" aria-pressed={!all} onClick={() => setAll(false)}>Missed ({missed.size})</button><button className="rp-f" aria-pressed={all} onClick={() => setAll(true)}>All {n}</button></div>
+      {parts.map(({ s, k, mods }) => mods.map((mod, m) => { const show = mod.filter((q) => all || missed.has(q.id)); return show.length > 0 && <div key={s + m}><p className="sm-kick" style={{ margin: "14px 0 8px !important" }}>{SEC[s].name}, module {m + 1}</p>{show.map((q) => { const a = r.ans[q.id], ok = !missed.has(q.id), did = answered(a); return (
+        <details key={q.id} className="sm-card rp-q"><summary><span className={`rp-tag ${ok ? "y" : did ? "n" : "b"}`}>{ok ? "Right" : did ? "Missed" : "Blank"}</span><span>{mod.indexOf(q) + 1}. {k.type[q.type].name}</span></summary><div className="in">{q.p !== undefined ? <><Passage q={q} /><p style={{ fontWeight: 700 }}>{q.q}</p></> : <Stem q={q} />}
+          {q.ch ? q.ch.map((c, j) => <div key={j} className={`rp-ch${j === q.ans ? " good" : j === a ? " bad" : ""}`}><b>{L[j]}</b><span><k.T>{c}</k.T></span>{j === q.ans ? <em>{j === a ? "Your answer, right" : "Right answer"}</em> : j === a ? <em>Your answer</em> : null}</div>) : <p>You typed: <b>{did ? a : "nothing"}</b>. Right answer: <b><Rich>{q.show}</Rich></b></p>}
+          <div className="rp-ex"><b>{s === "math" ? "How to do it" : "Why"}</b>{q.ex.length > 1 ? <ol>{q.ex.map((e, i) => <li key={i}><k.T>{e}</k.T></li>)}</ol> : <p style={{ margin: "6px 0 0" }}><k.T>{q.ex[0]}</k.T></p>}</div><p style={{ margin: "12px 0 0" }}><Link className="rp-a" to={k.to + q.type}>Open the lesson</Link></p></div></details>); })}</div>; }))}
+      {!missed.size && !all && <p>Nothing missed. A perfect score.</p>}
     </Shell>
   );
 }

@@ -43,10 +43,11 @@ for (const s of SUBJECTS) {
 }
 
 // SAT vocabulary totals (flash cards and question bank)
-const vocab = await import(pathToFileURL(path.join(root, "src/hubs/sat/vocab/content.js")).href);
+const vocab = await import(pathToFileURL(path.join(root, "src/hubs/sat/vocab/core.js")).href);
 const mathTypes = (await Promise.all(["algebra", "advanced", "data", "geometry"].map((f) => import(pathToFileURL(path.join(root, `src/hubs/sat/math/types/${f}.js`)).href)))).reduce((n, m) => n + m.default.length, 0);
+const rwTypes = (await import(pathToFileURL(path.join(root, "src/hubs/sat/rw/types.js")).href)).TYPES.length;
 const count = (o) => Object.values(o).reduce((n, a) => n + a.length, 0);
-const sat = { words: count(vocab.WORDS), questions: count(vocab.QUESTIONS), mathTypes };
+const sat = { words: count(vocab.WORDS), questions: count(vocab.QUESTIONS), mathTypes, rwTypes, wordIds: Object.values(vocab.WORDS).flat().map((w) => w.id), questionIds: Object.values(vocab.QUESTIONS).flat().map((q) => q.id) };
 
 const file = path.join(root, "src/hubs/manifest.json");
 writeFileSync(file, JSON.stringify({ ap: out, sat }, null, 1) + "\n");
