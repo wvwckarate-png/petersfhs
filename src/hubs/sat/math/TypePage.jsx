@@ -5,6 +5,7 @@ import Rich from "./Rich";
 import Fig from "./Fig";
 import { AREAS, TYPES, TYPE, make, newSeed } from "./types";
 import { STATUS, statusOf, useProgress } from "./store";
+import { MOVES } from "./desmosMoves";
 import { VIDEOS } from "./videos";
 
 const css = `
@@ -41,7 +42,7 @@ function Worked({ type }) {
 export default function TypePage({ id }) {
   const t = TYPE[id], s = useProgress(), st = statusOf(s, id), mine = s.t[id];
   const samples = useMemo(() => [0, t.T.length - 1].map((k) => make(id, k, 90210)), [id, t]);
-  const i = TYPES.findIndex((x) => x.id === id), prev = TYPES[i - 1], next = TYPES[i + 1], videos = VIDEOS[id] || [];
+  const i = TYPES.findIndex((x) => x.id === id), prev = TYPES[i - 1], next = TYPES[i + 1], videos = VIDEOS[id] || [], moves = MOVES.filter((m) => m.for.includes(id));
   return (
     <Shell narrow css={css}>
       <div className="tp-head">
@@ -60,9 +61,9 @@ export default function TypePage({ id }) {
         {videos.map((v) => <div key={v.id}><div className="tp-video"><iframe loading="lazy" title={v.title} src={`https://www.youtube-nocookie.com/embed/${v.id}?rel=0${v.start ? `&start=${v.start}` : ""}`} allow="encrypted-media; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /></div>
           <p style={{ fontSize: 15.5 }}><b>{v.title}</b>{v.by ? ` · ${v.by}` : ""} · <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noreferrer">Watch on YouTube</a></p></div>)}</section>}
       <section className="sm-card tp-sec tp-desmos"><h3>{{ yes: "The Desmos way", check: "Desmos can help a little", no: "Skip Desmos on this one" }[t.desmos.use]}</h3>
-        {t.desmos.type && <><p className="sm-kick">Type this to try it</p><div className="codes">{t.desmos.type.map((c) => <code key={c}>{c.replace(/_1|x_\{1\}|\{x_1\}/g, (m) => (m === "_1" ? "₁" : "x₁")).replace(/_/g, "")}</code>)}</div></>}
+        {t.desmos.type && <><p className="sm-kick">Type this to try it</p><div className="codes">{t.desmos.type.map((c) => <code key={c}>{c.replace(/_1|x_\{1\}|\{x_1\}/g, (m) => (m === "_1" ? "₁" : "x₁")).replace(/_/g, "")}</code>)}</div>{t.desmos.type.some((c) => c.includes("→")) && <p style={{ fontSize: 15 }}>→ means press the right arrow key.</p>}</>}
         <ol>{t.desmos.steps.map((x, j) => <li key={j}><Rich>{x}</Rich></li>)}</ol>
-        {t.desmos.use !== "no" && <div className="sm-row" style={{ marginTop: 14 }}><button className="sm-btn lite" onClick={openDesmos}>Open Desmos</button><Link to="/sat/math/desmos" style={{ color: "#3D3470", fontWeight: 800, fontSize: 15.5 }}>All the Desmos tricks</Link></div>}</section>
+        {t.desmos.use !== "no" && <div className="sm-row" style={{ marginTop: 14 }}><button className="sm-btn lite" onClick={openDesmos}>Open the calculator</button></div>}{moves.length > 0 && <p style={{ margin: "14px 0 0" }}><b>Learn the move in the Desmos Lab:</b> {moves.map((m, j) => <span key={m.id}>{j ? ", " : ""}<Link to={`/sat/math/desmos/${m.id}`} style={{ color: "#3D3470", fontWeight: 800 }}>{m.name}</Link></span>)}</p>}</section>
       <section className="sm-card tp-sec tp-traps"><h3>Traps to watch for</h3><ul>{t.traps.map((x, j) => <li key={j}><Rich>{x}</Rich></li>)}</ul></section>
       <section className="sm-card tp-go"><h3>Your turn</h3><p>Practice is 10 questions, easy to hard, with help after each one. The mastery check is 5 new questions in 7 minutes 55 seconds, the real test's pace. Get all 5 to turn this green.</p>
         <div className="sm-row"><Link className="sm-btn gold" to={`/sat/math/${id}/practice`}>Practice 10 questions</Link><Link className="sm-btn lite" to={`/sat/math/${id}/check`}>Mastery check</Link></div></section>

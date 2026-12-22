@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import Shell from "./Shell";
 import { AREAS, TYPES } from "./types";
+import { MOVES } from "./desmosMoves";
 import { STATUS, statusOf, useProgress } from "./store";
 
 const css = `
@@ -11,6 +12,7 @@ const css = `
 .mm-count{font-family:'Manrope',sans-serif; font-weight:800; font-size:22px; color:#2A2350;}
 .mm-tools{display:grid; grid-template-columns:repeat(auto-fit,minmax(225px,1fr)); gap:12px; margin:0 0 30px;}
 .mm-tool{background:#fff; border:1px solid #E5E2F0; border-radius:16px; padding:16px 18px; text-decoration:none; color:#4E4B5E; font-size:15px; line-height:1.45;} .mm-tool:hover{border-color:#8D83C4;} .mm-tool b{display:block; font-family:'Manrope',sans-serif; font-size:16.5px; color:#2A2350; margin-bottom:3px;}
+.mm-tool.gold{background:#FFF6E3; border-color:#E8C27A;}
 .mm-area{margin:0 0 30px;} .mm-head{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 18px; align-items:end; margin:0 0 12px;} .mm-head h3{font-size:21px;} .mm-head p{margin:2px 0 0; font-size:15px; color:#5F5B73;}
 .mm-links{display:flex; flex-wrap:wrap; gap:8px;} .mm-links a{font-size:14.5px; font-weight:800; color:#3D3470; background:#EFEDFA; border-radius:100px; padding:9px 16px; text-decoration:none;} .mm-links a:hover{background:#E0DCF5;}
 .mm-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(232px,1fr)); gap:10px;}
@@ -43,7 +45,7 @@ export default function MathHome() {
         </div>
       </section>
       <nav className="mm-tools" aria-label="More ways to study">
-        <Link className="mm-tool" to="/sat/math/desmos"><b>Desmos tricks</b>12 calculator moves that solve whole question types in seconds</Link>
+        <Link className="mm-tool gold" to="/sat/math/desmos"><b>Desmos Lab</b>{`${MOVES.filter((m) => s.dz?.[m.id]?.ok).length} of ${MOVES.length} calculator moves down. Each one solves whole question types in seconds`}</Link>
         <Link className="mm-tool" to="/sat/math/mixed"><b>Mixed review</b>10 questions of different types, like the real test, where nobody tells you the type</Link>
         <Link className="mm-tool" to="/sat/math/misses"><b>Redo my misses{s.miss.length ? ` (${s.miss.length})` : ""}</b>{s.miss.length ? "Every question you got wrong, until you get it right" : "Questions you get wrong are saved here to try again"}</Link>
       </nav>

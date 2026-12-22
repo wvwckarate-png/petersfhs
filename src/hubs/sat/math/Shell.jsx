@@ -1,3 +1,4 @@
+import CalcDock, { openDesmos } from "./CalcDock";
 import HubTopBar from "../../../components/HubTopBar";
 
 export const CSS = `
@@ -22,13 +23,14 @@ export const CSS = `
 .sm-kick{font-size:14px; font-weight:800; color:#6A6590; margin:0 0 4px !important;}
 @media (max-width:620px){ .sm{padding-left:14px; padding-right:14px;} .sm-card{padding:18px 16px;} .sm main h2{font-size:23px;} .sm .hub-bar-icon{display:none !important;} .sm .hub-bar-inner h1{font-size:15px !important;} }
 `;
-export default function Shell({ title = "SAT Math", backTo = "/sat/math", backLabel = "← Math map", css = "", narrow, children }) {
+export default function Shell({ title = "SAT Math", backTo = "/sat/math", backLabel = "← Math map", css = "", narrow, calc, children }) {
   return (
     <div className="sm">
       <style>{CSS + css}</style>
       <HubTopBar title={title} titleColor="#2A2350" tagColor="#6A6590" border="#E5E2F0" pillBg="#EFEDFA" pillColor="#3D3470" backTo={backTo} backLabel={backLabel} />
+      <CalcDock start={calc} />
       <main className={narrow ? "narrow" : ""}>{children}</main>
     </div>
   );
 }
-export const openDesmos = () => window.open("https://www.desmos.com/calculator", "desmos", `popup,width=${Math.min(900, window.screen.availWidth)},height=${Math.min(720, window.screen.availHeight)}`);
+export { openDesmos };

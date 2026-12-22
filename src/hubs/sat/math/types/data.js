@@ -11,7 +11,7 @@ export default [
   id: "ratios", name: "Ratios, rates and unit conversions", 
   spot: ["“The ratio of ~a~ to ~b~ is 3 to 5”.", "“At this rate”, “per”, or a change of units such as yards to feet or minutes to hours."],
   method: ["For a ratio, set up two equal fractions with the **same thing on top** in both.", "For units, multiply by fractions that equal 1, placed so the old unit cancels.", "Write the units down every time. If they cancel to the unit you want, the setup is right.", "For **square** units, convert twice: 1 square yard is ~3 \\times 3 = 9~ square feet."],
-  desmos: { use: "check", type: ["3/5=x/40"], steps: ["Type the proportion with ~x~ and click the crossing.", "Desmos is also a fine calculator for long unit conversions."] },
+  desmos: { use: "check", type: ["3/5 → =x/40"], steps: ["Type the proportion with ~x~. Press the **right arrow** after the 5 to get out of the fraction. Then click the crossing.", "Desmos is also a fine calculator for long unit conversions."] },
   traps: ["Flipping one of the two fractions.", "Using 3 instead of 9 for square feet in a square yard."],
   video: "ratios, rates, proportions and unit conversion",
   T: [
@@ -39,7 +39,7 @@ export default [
   id: "percents", name: "Percents", 
   spot: ["The % sign, tax, tips, discounts, or “what percent of”."],
   method: ["Turn the percent into a decimal: 35% is 0.35.", "“Of” means multiply. “Is” means equals. “What” is ~x~.", "So “18 is 30% of what number” is ~18 = 0.30x~.", "For an increase or discount in one step, multiply: 20% off is ~\\times 0.80~, and 6% tax is ~\\times 1.06~."],
-  desmos: { use: "check", type: ["18=.3x", "35% of 80"], steps: ["You can type **35% of 80** and Desmos works it out.", "For “of what number”, type the equation with ~x~ and click the crossing."] },
+  desmos: { use: "check", type: ["18=.3x", "35%80"], steps: ["Type **35%** and Desmos adds the word “of” by itself. Then type **80** for 35% of 80.", "For “of what number”, type the equation with ~x~ and click the crossing."] },
   traps: ["Undoing a 20% discount by adding 20%. Divide by 0.80 instead.", "Taking the percent of the wrong number. “20% more **than Tuesday**” means 20% of Tuesday."],
   video: "percent problems, percent of, tax and discount, finding the original",
   T: [
@@ -122,7 +122,7 @@ export default [
   id: "avg-missing", name: "Averages with a missing number", 
   spot: ["You are told the mean and asked for a value, or a new value is added or removed.", "Two groups with different averages are combined."],
   method: [R`Turn every average into a **total**: ~\text{total} = \text{mean} \times \text{how many}~.`, "Add or subtract totals, never averages.", "Missing value = the total you need minus the total you have.", "For combined groups: add the totals, then divide by **everyone**."],
-  desmos: { use: "check", type: ["(82+90+77+x)/4=85"], steps: ["Type the average as an equation with ~x~ for the missing number.", "Click the crossing. You may need to zoom out."] },
+  desmos: { use: "check", type: ["(82+90+77+x)/4 → =85"], steps: ["Type the average as an equation with ~x~ for the missing number. Press the **right arrow** after the 4 to get out of the fraction.", "Click the crossing. You may need to zoom out."] },
   traps: ["Averaging the two averages when the groups are different sizes.", "Forgetting that adding a value also changes how many there are."],
   video: "average problems find the missing value, combined averages",
   T: [

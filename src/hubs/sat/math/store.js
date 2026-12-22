@@ -1,5 +1,5 @@
 // Saved progress for the SAT math course: one key, "sat-math-v1" (never rename it).
-// { t: { [typeId]: { s, at, tries, best, n, ok } }, miss: [[typeId, pattern, seed]], area: {}, diag: {}, n, ok, ts }
+// { t: { [typeId]: { s, at, tries, best, n, ok } }, miss: [[typeId, pattern, seed]], area: {}, diag: {}, dz: { [Desmos move]: { ok: 1, best: seconds } }, n, ok, ts }
 //   s: "learn" (working on it) | "ready" (got it right on the placement test) | "master" (5 out of 5) | "refresh" (mastered, then missed later)
 import { useCallback, useEffect, useState } from "react";
 import { storage } from "../../../lib/storage";
@@ -7,7 +7,7 @@ import { onSession } from "../../../lib/cloud";
 import { gridOk } from "./lib";
 
 export const KEY = "sat-math-v1";
-const EMPTY = { t: {}, miss: [], area: {}, diag: {}, n: 0, ok: 0, ts: 0 };
+const EMPTY = { t: {}, miss: [], area: {}, diag: {}, dz: {}, n: 0, ok: 0, ts: 0 };
 export const read = () => { try { return { ...EMPTY, ...JSON.parse(storage.getSync(KEY)) }; } catch { return { ...EMPTY }; } };
 // Always starts from what is saved right now, so two open tabs don't undo each other.
 export const update = (fn) => { const s = structuredClone(read()); fn(s); s.ts = Date.now(); storage.setSync(KEY, JSON.stringify(s)); window.dispatchEvent(new Event("sat-math")); return s; };
@@ -62,3 +62,5 @@ export function recordTest(qs, ans) {
     const t = T(s, q.type); if (t.s === "new" || t.s === "ready") t.s = "learn"; else if (t.s === "master") t.s = "refresh";
   }));
 }
+/** A Desmos Lab drill: 3 out of 3 (or the 10-question sprint). The best time is kept. */
+export const recordMove = (id, right, of, secs) => update((s) => { s.dz ||= {}; const m = (s.dz[id] ||= { tries: 0 }); m.tries++; m.at = Date.now(); m.top = Math.max(m.top || 0, right); if (right === of) { m.ok = 1; m.best = Math.min(m.best || 9999, secs); } });

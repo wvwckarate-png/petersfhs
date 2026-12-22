@@ -1,5 +1,5 @@
 // Routes of the SAT math course:
-//   /sat/math                         the mastery map          /sat/math/desmos    Desmos tricks
+//   /sat/math                         the mastery map          /sat/math/desmos/:move    Desmos Lab
 //   /sat/math/:type                   a lesson                 /sat/math/mixed, /sat/math/misses
 //   /sat/math/:type/practice | check                           /sat/math/placement/:area, /sat/math/test/:area
 import { useEffect } from "react";
@@ -7,6 +7,7 @@ import { useParams, useLocation } from "react-router-dom";
 import MathHome from "./MathHome";
 import TypePage from "./TypePage";
 import DesmosPage from "./DesmosPage";
+import { MOVE } from "./desmosMoves";
 import QuizPage from "./QuizPage";
 import NotFoundPage from "../../../NotFoundPage";
 import { AREAS, TYPE } from "./types";
@@ -16,7 +17,7 @@ export default function MathPage() {
   useEffect(() => { if (!hash) window.scrollTo(0, 0); }, [pathname, hash]);
   const area = AREAS.some((x) => x.id === b);
   if (!a) return <MathHome />;
-  if (a === "desmos" && !b) return <DesmosPage />;
+  if (a === "desmos" && (!b || b === "sprint" || Object.hasOwn(MOVE, b))) return <DesmosPage key={pathname} move={b} />;
   if ((a === "mixed" || a === "misses") && !b) return <QuizPage key={a} mode={a} />;
   if (a === "placement" && area) return <QuizPage key={pathname} mode="diagnostic" id={b} />;
   if (a === "test" && area) return <QuizPage key={pathname} mode="area" id={b} />;

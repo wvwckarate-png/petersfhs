@@ -97,7 +97,7 @@ export default [
   basics: ["**Similar** triangles have the same shape but can be different sizes. Their angles are equal and their sides are in the same ratio.", "**Congruent** triangles are the same shape **and** the same size."],
   spot: ["“Triangle ~ABC~ is similar to triangle ~DEF~.”", "A small triangle inside a big one, with a parallel line.", "Shadows."],
   method: ["Match the corners by the **order of the letters**. ~ABC~ similar to ~DEF~ means ~A~ goes with ~D~, ~B~ with ~E~, ~C~ with ~F~.", "Write matching sides as equal fractions, small over big both times.", "Cross-multiply and solve.", "Matching angles are **equal**. Never multiply an angle by the scale."],
-  desmos: { use: "check", type: ["6/9=10/x"], steps: ["Type the proportion with ~x~ and click the crossing, or cross-multiply by hand."] },
+  desmos: { use: "check", type: ["6x=9*10"], steps: [R`Cross-multiply first: ~\frac{6}{9} = \frac{10}{x}~ becomes ~6x = 9 \cdot 10~.`, "Type that and click the crossing."] },
   traps: ["In a triangle inside a triangle, using just the bottom **piece** instead of the whole side.", "Multiplying angles by the scale factor."],
   video: "similar triangles",
   T: [
@@ -185,7 +185,7 @@ export default [
   basics: ["A circle is every point that is the same distance (the **radius**) from the center.", "~(x - h)^2 + (y - k)^2 = r^2~ has its center at ~(h, k)~ and radius ~r~.", "Example: ~(x - 3)^2 + (y + 2)^2 = 25~ has center ~(3, -2)~ and radius ~5~."],
   spot: ["~x^2~ and ~y^2~ in the same equation.", "“Center”, “radius” or “diameter” in the ~xy~-plane."],
   method: ["Center: **flip the signs** inside the parentheses.", "Radius: take the **square root** of the number on the right.", R`Messy form such as ~x^2 + 6x + y^2 - 4y = 12~: complete the square. Take half of each middle number, square it, and add it to **both** sides.`, "Given two ends of a diameter: the center is the midpoint, and the radius is half the distance."],
-  desmos: { use: "yes", type: ["x^2+6x+y^2-4y=12"], steps: ["Type the equation exactly as given, even the messy form. Desmos draws the circle.", "Click the top, bottom, left and right points. Halfway between them is the center, and the radius is the distance from the center to any of them.", "No completing the square. This is a huge time saver."] },
+  desmos: { use: "yes", type: ["x^2+6x+y^2-4y=12"], steps: ["Type the equation exactly as given, even the messy form. Desmos draws the circle.", "Click the grey dots at the very **top** and very **bottom**. Halfway between them is the center, and half the distance between them is the radius. (The other dots are only where the circle crosses the axes.)", "No completing the square. This is a huge time saver."] },
   traps: ["Saying the radius is 25 when the equation ends in ~= 25~. It is 5.", "Forgetting to flip the signs of the center."],
   video: "equation of a circle, completing the square, circles in Desmos",
   T: [
@@ -214,7 +214,7 @@ export default [
   basics: ["An **arc** is a piece of the circle's edge. A **sector** is a slice, like pizza.", "Whatever fraction the angle is of ~360^\\circ~, the arc is that fraction of the circumference and the sector is that fraction of the area.", R`**Radians** are another way to measure angles: ~180^\circ = \pi~ radians.`],
   spot: ["“Arc”, “sector”, “central angle” or “radians”."],
   method: [R`Fraction of the circle: ~\frac{\text{angle}}{360}~.`, R`Arc length: that fraction of ~2\pi r~. Sector area: that fraction of ~\pi r^2~.`, R`Degrees to radians: multiply by ~\frac{\pi}{180}~. Radians to degrees: multiply by ~\frac{180}{\pi}~.`, "An angle with its corner **on** the circle is half the arc it opens to. A line that just touches a circle (tangent) makes a right angle with the radius."],
-  desmos: { use: "check", type: ["60/360*2pi*9"], steps: ["Type the whole thing in one line and compare the decimal with the choices."] },
+  desmos: { use: "check", type: ["60/360 → *2pi*9"], steps: ["Type the fraction, press the **right arrow** to get out of it, then type the rest.", "Compare the decimal with the choices: type each choice too, such as **3pi**."] },
   traps: ["Using the area formula for an arc, or the circumference for a sector.", "Using the diameter as the radius."],
   video: "arc length, sector area and radians",
   T: [

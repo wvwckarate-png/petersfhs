@@ -80,7 +80,7 @@ export default function QuizPage({ mode, id }) {
   return (
     <Shell narrow css={css} {...back}>
       {!begun ? <section className="sm-card"><h2>{info.title(id)}</h2><ul style={{ margin: "14px 0 20px", paddingLeft: 24 }}>{info.intro.map((x, i) => <li key={i} style={{ marginBottom: 7 }}><Rich>{mode === "diagnostic" && i === 0 ? `${qs.length} questions: one for each type in this area, with no time limit.` : x}</Rich></li>)}</ul>
-        <p>Have scratch paper and Desmos ready.</p><div className="sm-row"><button className="sm-btn" onClick={() => setBegun(true)}>Start</button><button className="sm-btn lite" onClick={openDesmos}>Open Desmos</button></div></section>
+        <p>Have scratch paper ready.</p><div className="sm-row"><button className="sm-btn" onClick={() => setBegun(true)}>Start</button><button className="sm-btn lite" onClick={openDesmos}>Open the calculator</button></div></section>
         : <Run key={round} mode={mode} id={id} qs={qs} info={info} again={() => { setRound(round + 1); setBegun(!info.intro); window.scrollTo(0, 0); }} />}
     </Shell>
   );
@@ -117,7 +117,7 @@ function Run({ mode, id, qs, info, again }) {
   return (
     <div ref={top}>
       <div className="qz-bar"><h2>{info.title(id)}</h2><div className="sm-row">{info.timed && <span className={left <= 60 ? "qz-time low" : "qz-time"} role="timer" aria-label={`${mmss(left)} left`}>{mmss(left)}</span>}
-        <button className="qz-tool" onClick={openDesmos}>Desmos</button><button className="qz-tool" aria-expanded={ref} onClick={() => setRef(!ref)}>Reference sheet</button></div></div>
+        <button className="qz-tool" onClick={openDesmos}>Calculator</button><button className="qz-tool" aria-expanded={ref} onClick={() => setRef(!ref)}>Reference sheet</button></div></div>
       {ref && <div className="sm-card" style={{ padding: 0 }}><Reference /></div>}
       <div className="qz-dots">{qs.map((x, j) => { const l = locked[j], c = l ? (isRight(x, ans[j]) ? "y" : "n") : answered(ans[j]) ? "did" : ""; const free = !info.live || j <= Object.keys(locked).length; return <button key={j} className={`${c}${j === i ? " now" : ""}`} disabled={!free} aria-label={`Question ${j + 1}${l ? (c === "y" ? ", right" : ", missed") : c ? ", answered" : ""}`} aria-current={j === i} onClick={() => go(j)}>{j + 1}</button>; })}</div>
       <section className="sm-card"><span className="qz-num">{i + 1}</span><Fig fig={q.fig} /><p className="qz-stem"><Rich>{q.q}</Rich></p>

@@ -1,6 +1,7 @@
 // The test itself, laid out like the real testing app: full screen, one question at a time, no answers shown until the end.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { CSS as COURSE, openDesmos } from "../math/Shell";
+import { CSS as COURSE } from "../math/Shell";
+import CalcDock, { openDesmos } from "../math/CalcDock";
 import Rich from "../math/Rich";
 import Fig from "../math/Fig";
 import Reference from "../math/Reference";
@@ -18,7 +19,7 @@ export const Stem = ({ q }) => <div className="tq"><Fig fig={q.fig} />{q.q.split
 
 const css = PCSS + `
 .tr-in.split.read .tr-side{font-size:18px;}
-.tr{position:fixed; inset:0; z-index:900; display:flex; flex-direction:column; min-height:0; padding:0; background:#fff;}
+.tr{container-type:normal; position:fixed; inset:0; z-index:900; display:flex; flex-direction:column; min-height:0; padding:0; background:#fff;}
 .tr-top,.tr-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 22px; background:#EEF0F8; flex-shrink:0;} .tr-top{border-bottom:2px dashed #2A2350;} .tr-foot{border-top:2px dashed #2A2350; padding-bottom:max(10px,env(safe-area-inset-bottom));}
 .tr-top>*,.tr-foot>*{flex:1 1 0;} .tr-top>.mid,.tr-foot>.mid{flex:0 0 auto; text-align:center;} .tr-end{display:flex; justify-content:flex-end; gap:8px;}
 .tr h1{font-size:17px;} .tr-time{font:700 23px 'IBM Plex Mono',monospace; color:#2A2350; line-height:1.2;} .tr-time.low{color:#A32A10;}
@@ -48,8 +49,8 @@ function Break({ end, onGo, onLeave }) {
   const [now, setNow] = useState(Date.now); useEffect(() => { const h = setInterval(() => setNow(Date.now()), 500); return () => clearInterval(h); }, []);
   const s = Math.max(0, Math.round((end - now) / 1000));
   return <><h2 style={{ fontSize: 27 }}>Break time</h2><p className="sm-lead" style={{ margin: "8px auto 12px !important" }}>Reading and Writing is done and saved. Get up, have some water and a snack. Math is next: 44 questions in two modules.</p>
-    <div className="tr-time" style={{ fontSize: 50, margin: "0 0 14px" }}>{mmss(s)}</div><p>{s ? "On the real test the break is 10 minutes." : "The 10 minutes are up."} Have scratch paper and the calculator ready.</p>
-    <div className="sm-row" style={{ justifyContent: "center" }}><button className="tr-go" onClick={onGo}>Start Math</button><button className="sm-btn lite" onClick={openDesmos}>Open the calculator</button><button className="sm-btn lite" onClick={onLeave}>Save and leave</button></div></>;
+    <div className="tr-time" style={{ fontSize: 50, margin: "0 0 14px" }}>{mmss(s)}</div><p>{s ? "On the real test the break is 10 minutes." : "The 10 minutes are up."} Have scratch paper ready.</p>
+    <div className="sm-row" style={{ justifyContent: "center" }}><button className="tr-go" onClick={onGo}>Start Math</button><button className="sm-btn lite" onClick={onLeave}>Save and leave</button></div></>;
 }
 
 export default function Run({ start, onDone, onLeave }) {
@@ -132,6 +133,7 @@ export default function Run({ start, onDone, onLeave }) {
       <header className="tr-top"><h1>{S.name}: Module {c.mod}</h1>
         <div className="mid">{hide ? <div className="tr-time" aria-label="Time hidden">⏱</div> : <div className={left <= 300 ? "tr-time low" : "tr-time"} role="timer">{mmss(left)}</div>}<button className="tr-link box" onClick={() => setHide(!hide)}>{hide ? "Show" : "Hide"}</button></div>
         <div className="tr-end">{c.sec === "math" && <><button className="tr-link" onClick={openDesmos}>Calculator</button><button className="tr-link" aria-expanded={ref} onClick={() => setRef(!ref)}>Reference</button></>}<button className="tr-link" onClick={pause}>Pause</button></div></header>
+      {c.sec === "math" && <CalcDock test />}
       <div className="tr-body" ref={body}>
         {review ? <div className="tr-in"><h2 style={{ textAlign: "center" }}>Check your work</h2><p style={{ textAlign: "center", marginTop: 8 }}>{open ? `${open} ${open === 1 ? "question is" : "questions are"} still blank. A wrong answer costs nothing, so put something down for every one.` : "Every question has an answer."} When you go on, you can't come back to this module.</p><div className="sm-card"><b>{S.name}: Module {c.mod}</b><Map /><Key /></div></div>
           : <div className={q.p ? "tr-in split read" : q.ch ? "tr-in" : "tr-in split"}>{q.p && <div className="tr-side"><Passage q={q} /></div>}{!q.ch && <aside className="tr-side"><p><b>Typed answers</b></p><ul style={{ paddingLeft: 22 }}><li>If there is <b>more than one</b> right answer, type only one.</li><li>Up to 5 characters for a positive answer, and 6 for a negative one (the minus sign counts).</li><li>If a fraction doesn't fit, type its decimal.</li><li>If a decimal doesn't fit, cut it off or round it at the last space. Fill the box.</li><li>A mixed number like <Rich>{"~3\\frac{1}{2}~"}</Rich> must be 7/2 or 3.5.</li><li>No symbols: no percent sign, comma or dollar sign.</li></ul>

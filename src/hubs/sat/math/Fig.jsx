@@ -13,13 +13,13 @@ export default function Fig({ fig }) {
   return <Draw {...fig} />;
 }
 
-function Graph({ x: [x0, x1], y: [y0, y1], stepY = 1, curves = [], pts = [], dots = [], path, shade }) {
+function Graph({ x: [x0, x1], y: [y0, y1], stepX = 1, stepY = 1, curves = [], pts = [], dots = [], path, shade }) {
   const W = 320, H = 320, P = 18, sx = (x) => P + ((x - x0) / (x1 - x0)) * (W - 2 * P), sy = (y) => H - P - ((y - y0) / (y1 - y0)) * (H - 2 * P);
-  const xs = [], ys = []; for (let i = x0; i <= x1; i++) xs.push(i); for (let i = y0; i <= y1; i += stepY) ys.push(i);
+  const xs = [], ys = []; for (let i = x0; i <= x1; i += stepX) xs.push(i); for (let i = y0; i <= y1; i += stepY) ys.push(i);
   const line = (f) => { const d = []; let on = false; for (let i = 0; i <= 400; i++) { const x = x0 + ((x1 - x0) * i) / 400, y = f(x); if (y < y0 - 0.01 || y > y1 + 0.01) { on = false; continue; } d.push(`${on ? "L" : "M"}${sx(x).toFixed(1)} ${sy(y).toFixed(1)}`); on = true; } return d.join(""); };
   const clamp = (y) => Math.max(y0, Math.min(y1, y));
   const every = (n, step) => (n <= 13 * step ? 1 : 2);
-  const ex = every(x1 - x0, 1), ey = every(y1 - y0, stepY) * stepY;
+  const ex = every(x1 - x0, stepX) * stepX, ey = every(y1 - y0, stepY) * stepY;
   const alt = pts.length ? `Graph with marked points ${pts.map((p) => `(${p[0]}, ${p[1]})`).join(", ")}` : dots.length ? `Scatterplot with points ${dots.map((p) => `(${p[0]}, ${p[1]})`).join(", ")} and a line of best fit` : "Graph on a coordinate grid";
   return (
     <svg className="sm-fig" viewBox={`0 0 ${W} ${H}`} width={W} role="img" aria-label={alt}>

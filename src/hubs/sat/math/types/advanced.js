@@ -37,7 +37,7 @@ export default [
   basics: ["An exponent counts how many times you multiply: ~x^3 = x \\cdot x \\cdot x~.", "So ~x^3 \\cdot x^2~ is five ~x~'s multiplied together: ~x^5~. That is why you **add**.", "A fraction exponent is a root: ~x^{1/2} = \\sqrt{x}~ and ~x^{1/3} = \\sqrt[3]{x}~."],
   spot: ["Powers, roots, or fractions up in the exponent.", R`Something like ~\sqrt[3]{x^5}~ and choices with ~x^{5/3}~.`],
   method: [R`Multiply powers: **add** the exponents. ~x^a \cdot x^b = x^{a+b}~`, R`Divide: **subtract**. ~\frac{x^a}{x^b} = x^{a-b}~`, R`Power of a power: **multiply**. ~(x^a)^b = x^{ab}~`, R`Roots: ~\sqrt[n]{x^m} = x^{m/n}~ (the root goes on the bottom). Negative: ~x^{-a} = \frac{1}{x^a}~`],
-  desmos: { use: "check", type: ["x^(5/3)", "nthroot(x^5,3)"], steps: ["Type the original and a choice. If they match for ~x > 0~, they are equal.", "Type **nthroot** for a cube root or higher.", "Knowing the four rules is faster."] },
+  desmos: { use: "check", type: ["x^(5/3)", "nthroot3 → x^5"], steps: ["Type the original and a choice. If they match for ~x > 0~, they are equal.", "For a cube root, type **nthroot**, then **3**, press the **right arrow**, and type what goes inside.", "Knowing the four rules is faster."] },
   traps: ["Multiplying exponents when you should add.", "~(2x^3)^4~: the 2 gets the power too. It is ~16x^{12}~, not ~2x^{12}~ or ~8x^{12}~."],
   video: "exponent rules, rational exponents and radicals",
   T: [

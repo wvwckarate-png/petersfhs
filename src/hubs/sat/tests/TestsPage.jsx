@@ -1,7 +1,7 @@
 // Practice tests: /sat/tests (the list), /sat/tests/:id (start or continue), /sat/tests/:id/:attempt (score report)
 import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import Shell, { openDesmos } from "../math/Shell";
+import Shell from "../math/Shell";
 import Run from "./Run";
 import Report from "./Report";
 import NotFoundPage from "../../../NotFoundPage";
@@ -30,9 +30,9 @@ export default function TestsPage() {
       {mine ? <><p className="sm-lead">You are partway through: {left(cur)}.</p><div className="sm-row" style={{ marginTop: 18 }}><button className="sm-btn" onClick={() => setRun(read().cur)}>Keep going</button><button className="sm-btn lite" onClick={() => { if (window.confirm("Erase the answers from the test you started, and start over?")) begin(cur.kind); }}>Start over</button></div></>
         : <><p className="sm-lead" style={{ marginBottom: "14px !important" }}>What do you want to take?</p><div className="tl-kind" style={{ marginTop: 14 }}>{KIND.map(([k, n, x]) => <button key={k} aria-pressed={kind === k} onClick={() => setKind(k)}><b>{n}</b>{x}</button>)}</div>
           <ul><li>Each section has two timed modules. When the clock hits zero, the module is turned in.</li><li>Inside a module you can skip around, mark questions and change answers. You can't go back to a finished module.</li><li>How you do on module 1 decides whether module 2 is the harder or the easier version, like the real test.</li><li>Wrong answers cost nothing, so never leave one blank.</li><li>Answers and your score come at the end.</li></ul>
-          <p><b>Get ready:</b> a quiet room, scratch paper and a pencil. Use a computer or tablet.{kind !== "rw" && " For Math, open the calculator and place it beside the test."}</p>
+          <p><b>Get ready:</b> a quiet room, scratch paper and a pencil. Use a computer or tablet.{kind !== "rw" && " The calculator from the real test is built into the Math section."}</p>
           {cur && <p><b>Starting this erases the unfinished {TEST[cur.test].name}.</b></p>}
-          <div className="sm-row"><button className="sm-btn" onClick={() => begin(kind)}>Start</button>{kind !== "rw" && <button className="sm-btn lite" onClick={openDesmos}>Open the calculator</button>}</div></>}
+          <div className="sm-row"><button className="sm-btn" onClick={() => begin(kind)}>Start</button></div></>}
     </section><Attempts done={s.done} id={id} /></Shell>
   );
 }
