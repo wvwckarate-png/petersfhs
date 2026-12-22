@@ -72,7 +72,7 @@ const easy = [
   M("lin-ineq", R`A bus can hold at most 48 passengers. There are 31 passengers on the bus. What is the greatest number of additional passengers the bus can hold?`, ["~17~", "~16~", "~31~", "~79~"], R`~31 + p \le 48~, so ~p \le 17~.`, () => 17),
   M("vertex", R`The function ~f~ is defined by ~f(x) = -(x - 5)^2 + 12~. What is the maximum value of ~f(x)~?`, ["~12~", "~5~", "~-13~", "~17~"], "A square is never negative, so taking one away leaves at most 12.", () => 12),
   T("sys-word", "A rectangle is twice as long as it is wide. Its perimeter is 48 inches. What is the width, in inches, of the rectangle?", 8, R`~l = 2w~ and ~2l + 2w = 48~, so ~6w = 48~ and ~w = 8~.`, () => 8),
-  M("poly-zeros", R`The graph of ~y = f(x)~ is shown. Which of the following is a zero of ~f~?`, ["~3~", "~-3~", "~1~", "~2~"], [R`Zeros are where the graph crosses the ~x~-axis: ~-1~ and 3.`], { zero: (x) => (x + 1) * (x - 3) }, graph([-4, 5], [-5, 6], [(x) => (x + 1) * (x - 3)])),
+  M("poly-zeros", R`The graph of ~y = f(x)~ is shown. Which of the following is a zero of ~f~?`, ["~4~", "~-4~", "~1~", "~2~"], [R`Zeros are where the graph crosses the ~x~-axis: ~-2~ and 4.`], { zero: (x) => (x + 2) * (x - 4) }, graph([-4, 6], [-6, 6], [(x) => ((x + 2) * (x - 4)) / 2])),
   T("area", "A triangle has an area of 60 square feet and a base of 15 feet. What is the height, in feet, of the triangle?", 8, R`~\frac{1}{2}(15)h = 60~, so ~7.5h = 60~ and ~h = 8~.`, () => 120 / 15),
 ];
 
