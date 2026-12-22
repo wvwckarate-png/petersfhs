@@ -3,12 +3,14 @@ import { Link } from "react-router-dom";
 import HubTopBar from "../../components/HubTopBar";
 
 const subjects = [
+  { id: "math", name: "SAT Math Course", about: "All 39 question types, Desmos tricks and mastery checks", color: "#3D3470", ready: true },
   { id: "vocab", name: "SAT Vocabulary Flash Cards", color: "#3D3470", ready: true },
   { id: "vocab-questions", name: "SAT Vocabulary Question Bank", color: "#3D3470", ready: true },
 ];
 
 function SubjectIcon({ id, color }) {
   const common = { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none" };
+  if (id === "math") return <svg {...common}><path d="M4 4v16h16" stroke={color} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /><path d="M7 7c1.6 10.5 8.4 10.5 11-2" stroke="#E8A33D" strokeWidth="1.8" strokeLinecap="round" /><path d="M6.5 17.5 18.5 9.5" stroke={color} strokeWidth="1.5" strokeLinecap="round" /></svg>;
   if (id === "vocab") {
     return (
       <svg {...common}>
@@ -39,7 +41,7 @@ export default function SatHubPage() {
     <div style={styles.page}>
       <HubTopBar title="SAT Hub" titleColor="#2A2350" tagColor="#8A84A8" border="#E5E2F0" pillBg="#EFEDFA" pillColor="#3D3470" />
       <div style={styles.header}>
-                <p style={styles.subtitle}>Build your SAT vocabulary: learn the words with flash cards, then test yourself in context.</p>
+                <p style={styles.subtitle}>Master every kind of math question, and build your vocabulary.</p>
       </div>
       <div style={styles.grid}>
         {subjects.map((s) => (
@@ -47,7 +49,7 @@ export default function SatHubPage() {
             <div style={{ ...styles.cardIconBadge, background: `${s.color}22` }}>
               <SubjectIcon id={s.id} color={s.color} />
             </div>
-            <div style={styles.cardName}>{s.name}</div>
+            <div><div style={styles.cardName}>{s.name}</div>{s.about && <div style={styles.cardAbout}>{s.about}</div>}</div>
           </Link>
         ))}
       </div>
@@ -59,10 +61,11 @@ const styles = {
   page: { minHeight: "100vh", background: "#FAFAF7", fontFamily: "'Nunito', sans-serif", padding: "40px 24px 90px", boxSizing: "border-box" },
   header: { textAlign: "center", margin: "0 0 32px" },
   title: { fontSize: 32, fontWeight: 800, color: "#2A2350", margin: 0 },
-  subtitle: { color: "#8A84A8", marginTop: 8 },
-  grid: { display: "flex", justifyContent: "center", gap: 16, flexWrap: "wrap", maxWidth: 760, margin: "0 auto" },
-  card: { width: 220, background: "white", borderRadius: 18, padding: "20px 20px", boxShadow: "0 4px 14px rgba(61,52,112,0.08)", display: "flex", alignItems: "center", gap: 14 },
+  subtitle: { color: "#5F5B73", marginTop: 8 },
+  grid: { display: "flex", justifyContent: "center", gap: 16, flexWrap: "wrap", maxWidth: 860, margin: "0 auto" },
+  card: { width: 250, background: "white", borderRadius: 18, padding: "20px 20px", boxShadow: "0 4px 14px rgba(61,52,112,0.08)", display: "flex", alignItems: "center", gap: 14 },
   cardIconBadge: { width: 44, height: 44, borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
+  cardAbout: { fontSize: 14, color: "#5F5B73", marginTop: 3, lineHeight: 1.4 },
   cardName: { fontSize: 17, fontWeight: 800, color: "#2A2350" },
   homeCard: { display: "flex", alignItems: "center", gap: 14, width: 320, margin: "50px auto 0", background: "white", borderRadius: 18, padding: "18px 22px", boxShadow: "0 4px 14px rgba(61,52,112,0.08)", textDecoration: "none" },
   homeCardIcon: { fontSize: 20, color: "#3D3470", flexShrink: 0 },

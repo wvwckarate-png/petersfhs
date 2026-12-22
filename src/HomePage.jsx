@@ -38,6 +38,9 @@ function Bar({ value, thin }) {
 
 function SatIcon({ kind, size = 22 }) {
   const c = SAT_COLOR;
+  if (kind === "math") return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4v16h16" stroke={c} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /><path d="M7 7c1.6 10.5 8.4 10.5 11-2" stroke="#E8A33D" strokeWidth="1.8" strokeLinecap="round" /><path d="M6.5 17.5 18.5 9.5" stroke={c} strokeWidth="1.5" strokeLinecap="round" /></svg>
+  );
   return kind === "cards" ? (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <rect x="4" y="6.5" width="13" height="12" rx="2.2" stroke={c} strokeWidth="1.7" />
@@ -127,6 +130,11 @@ export default function HomePage() {
       });
     }
     const sat = other.sat;
+    if (sat.mathStarted || sat.lastMath) items.push({
+      key: "sat-math", lid: "sat:math", sec: "sat", to: "/sat/math", title: "SAT Math Course", accent: SAT_COLOR, deep: SAT_DEEP,
+      icon: <SatIcon kind="math" size={26} />, last: sat.lastMath, weight: sat.mathAnswered, where: <>Question types</>, mode: null,
+      bar: pct(sat.mathMastered, SAT_TOTALS.mathTypes), note: <><b>{sat.mathMastered}</b> of {SAT_TOTALS.mathTypes} question types mastered</>,
+    });
     if (sat.wordsSeen || sat.lastWords) items.push({
       key: "sat-cards", lid: "sat:cards", sec: "sat", to: "/sat/vocab", title: "SAT Vocabulary Flash Cards", accent: SAT_COLOR, deep: SAT_DEEP,
       icon: <SatIcon kind="cards" size={26} />, last: sat.lastWords, weight: sat.wordsSeen, where: <>Flash cards</>, mode: null,
@@ -221,10 +229,21 @@ export default function HomePage() {
             </SectionShell>
           );
           if (sec === "sat") return (
-            <SectionShell key={sec} {...shell} title="SAT" sub="Vocabulary"
-              empty={layout.isHidden("sat:cards") && layout.isHidden("sat:questions")}
+            <SectionShell key={sec} {...shell} title="SAT" sub="Math course and vocabulary"
+              empty={layout.isHidden("sat:math") && layout.isHidden("sat:cards") && layout.isHidden("sat:questions")}
               link={<Link to="/sat" className="section-link">SAT Hub →</Link>}>
               <TileGrid group="sat" edit={edit} layout={layout} items={[
+                { id: "sat:math", to: "/sat/math", style: { "--accent": SAT_COLOR }, body: (
+                  <>
+                  <span className="tile-icon"><SatIcon kind="math" /></span>
+                  <span className="tile-main">
+                    <span className="tile-name">Math Course</span>
+                    {other && other.sat.mathStarted > 0 ? (
+                      <><Bar thin value={pct(other.sat.mathMastered, SAT_TOTALS.mathTypes)} /><span className="tile-meta"><b>{other.sat.mathMastered}</b> of {SAT_TOTALS.mathTypes} types mastered</span></>
+                    ) : <span className="tile-meta">All {SAT_TOTALS.mathTypes} question types and Desmos</span>}
+                  </span>
+                  </>
+                ) },
                 { id: "sat:cards", to: "/sat/vocab", style: { "--accent": SAT_COLOR }, body: (
                   <>
                   <span className="tile-icon"><SatIcon kind="cards" /></span>

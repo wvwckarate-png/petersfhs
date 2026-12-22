@@ -1,0 +1,55 @@
+// Saved progress for the SAT math course: one key, "sat-math-v1" (never rename it).
+// { t: { [typeId]: { s, at, tries, best, n, ok } }, miss: [[typeId, pattern, seed]], area: {}, diag: {}, n, ok, ts }
+//   s: "learn" (working on it) | "ready" (got it right on the placement test) | "master" (5 out of 5) | "refresh" (mastered, then missed later)
+import { useCallback, useEffect, useState } from "react";
+import { storage } from "../../../lib/storage";
+import { onSession } from "../../../lib/cloud";
+
+export const KEY = "sat-math-v1";
+const EMPTY = { t: {}, miss: [], area: {}, diag: {}, n: 0, ok: 0, ts: 0 };
+export const read = () => { try { return { ...EMPTY, ...JSON.parse(storage.getSync(KEY)) }; } catch { return { ...EMPTY }; } };
+// Always starts from what is saved right now, so two open tabs don't undo each other.
+export const update = (fn) => { const s = structuredClone(read()); fn(s); s.ts = Date.now(); storage.setSync(KEY, JSON.stringify(s)); window.dispatchEvent(new Event("sat-math")); return s; };
+
+export function useProgress() {
+  const [s, set] = useState(read);
+  const load = useCallback(() => set(read()), []);
+  useEffect(() => {
+    window.addEventListener("sat-math", load); window.addEventListener("storage", load); window.addEventListener("focus", load);
+    const off = onSession(load);
+    return () => { window.removeEventListener("sat-math", load); window.removeEventListener("storage", load); window.removeEventListener("focus", load); off(); };
+  }, [load]);
+  return s;
+}
+
+export const STATUS = {
+  new: { label: "Not started", bg: "#F1F0EC", ink: "#5E6360", edge: "#DAD8D0" },
+  learn: { label: "Learning", bg: "#FFF3D6", ink: "#7A5200", edge: "#EBCB82" },
+  ready: { label: "Ready for the check", bg: "#E4ECFB", ink: "#264B8F", edge: "#B4C8EE" },
+  refresh: { label: "Needs a refresh", bg: "#FCE6DA", ink: "#8A3B12", edge: "#EDB797" },
+  master: { label: "Mastered", bg: "#DDF1E2", ink: "#1D6237", edge: "#9FD1AE" },
+};
+export const statusOf = (s, id) => (s.t[id] && s.t[id].s) || "new";
+
+const same = (m, q) => m[0] === q.type && m[1] === q.k && m[2] === q.seed;
+const T = (s, id) => (s.t[id] ||= { s: "new", n: 0, ok: 0, tries: 0, best: 0 });
+
+/** Record one answered question (used by every kind of quiz). mode decides what a right or wrong answer does to the map. */
+export function record(q, right, mode) {
+  update((s) => {
+    const t = T(s, q.type);
+    s.n++; t.n++; if (right) { s.ok++; t.ok++; }
+    const i = s.miss.findIndex((m) => same(m, q));
+    if (!right && i < 0) s.miss = [...s.miss, [q.type, q.k, q.seed]].slice(-120);
+    if (right && i >= 0) s.miss.splice(i, 1);
+    if (mode === "diagnostic") { if (t.s !== "master") t.s = right ? "ready" : "learn"; }
+    else if (t.s === "new") t.s = "learn";
+    else if (t.s === "master" && !right && (mode === "mixed" || mode === "area")) t.s = "refresh";
+    t.at = Date.now();
+  });
+}
+export function recordCheck(id, score, total) {
+  update((s) => { const t = T(s, id); t.tries++; t.best = Math.max(t.best, score); if (score === total) { t.s = "master"; t.mastered = Date.now(); } else if (t.s === "new" || t.s === "ready") t.s = "learn"; });
+}
+export const recordArea = (id, score, total) => update((s) => { const a = s.area[id]; if (!a || score / total > a.score / a.total) s.area[id] = { score, total, at: Date.now() }; });
+export const recordDiag = (id, score, total) => update((s) => { s.diag[id] = { score, total, at: Date.now() }; });

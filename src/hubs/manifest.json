@@ -540,6 +540,7 @@
  },
  "sat": {
   "words": 1000,
-  "questions": 1000
+  "questions": 1000,
+  "mathTypes": 39
  }
 }
