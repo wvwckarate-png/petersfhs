@@ -4,6 +4,7 @@ import HubTopBar from "../../components/HubTopBar";
 
 const subjects = [
   { id: "math", name: "SAT Math Course", about: "All 39 question types, Desmos tricks and mastery checks", color: "#3D3470", ready: true },
+  { id: "tests", name: "Practice Tests", about: "Timed like the real test, with an estimated score", color: "#3D3470", ready: true },
   { id: "vocab", name: "SAT Vocabulary Flash Cards", color: "#3D3470", ready: true },
   { id: "vocab-questions", name: "SAT Vocabulary Question Bank", color: "#3D3470", ready: true },
 ];
@@ -11,6 +12,7 @@ const subjects = [
 function SubjectIcon({ id, color }) {
   const common = { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none" };
   if (id === "math") return <svg {...common}><path d="M4 4v16h16" stroke={color} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /><path d="M7 7c1.6 10.5 8.4 10.5 11-2" stroke="#E8A33D" strokeWidth="1.8" strokeLinecap="round" /><path d="M6.5 17.5 18.5 9.5" stroke={color} strokeWidth="1.5" strokeLinecap="round" /></svg>;
+  if (id === "tests") return <svg {...common}><path d="M6 3.5h9l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" stroke={color} strokeWidth="1.6" strokeLinejoin="round" /><circle cx="12" cy="13.5" r="4" stroke="#E8A33D" strokeWidth="1.6" /><path d="M12 11.3v2.3l1.5 1" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
   if (id === "vocab") {
     return (
       <svg {...common}>
@@ -41,7 +43,7 @@ export default function SatHubPage() {
     <div style={styles.page}>
       <HubTopBar title="SAT Hub" titleColor="#2A2350" tagColor="#8A84A8" border="#E5E2F0" pillBg="#EFEDFA" pillColor="#3D3470" />
       <div style={styles.header}>
-                <p style={styles.subtitle}>Master every kind of math question, and build your vocabulary.</p>
+                <p style={styles.subtitle}>Master every kind of math question, take timed practice tests, and build your vocabulary.</p>
       </div>
       <div style={styles.grid}>
         {subjects.map((s) => (

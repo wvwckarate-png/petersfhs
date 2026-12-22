@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import Shell, { openDesmos } from "./Shell";
 import Rich from "./Rich";
 import Fig from "./Fig";
+import Reference from "./Reference";
 import { AREAS, TYPES, TYPE, make, newSeed } from "./types";
 import { gridOk } from "./lib";
 import { read, record, recordArea, recordCheck, recordDiag, statusOf } from "./store";
@@ -45,12 +46,8 @@ const css = `
 .qz-fb{border-radius:14px; padding:16px 19px; margin:16px 0 0;} .qz-fb.y{background:#EAF6ED;} .qz-fb.n{background:#FDF0E9;} .qz-fb h3{margin:0 0 8px; font-size:18px;} .qz-fb ol{margin:0; padding-left:22px;} .qz-fb li{margin:0 0 7px;}
 .qz-nav{display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin:22px 0 0;}
 .qz-dots{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 16px;} .qz-dots button{width:34px; height:34px; border-radius:8px; border:1.5px dashed #A9A3C4; background:#fff; font:800 14px 'Nunito',sans-serif; color:#3D3470; cursor:pointer;} .qz-dots button.did{border-style:solid; background:#E0DCF5;} .qz-dots button.now{border:2.5px solid #2A2350;} .qz-dots button.y{background:#CFEBD7; border:1.5px solid #3E9A5C;} .qz-dots button.n{background:#F9D9C8; border:1.5px solid #C8603A;}
-.qz-ref{display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:6px 24px; margin:0 0 16px; padding:16px 20px;} .qz-ref p{margin:0; font-size:16px;}
 .qz-score{font-family:'Manrope',sans-serif; font-weight:800; font-size:40px; color:#2A2350; line-height:1.15;}
 .qz-rev{padding:0;} .qz-rev summary{cursor:pointer; padding:15px 20px; display:flex; gap:12px; align-items:center; font-weight:700; list-style:none;} .qz-rev summary::-webkit-details-marker{display:none;} .qz-rev summary::after{content:"Show"; margin-left:auto; color:#3D3470; font-weight:800; font-size:15px;} .qz-rev[open] summary::after{content:"Hide";} .qz-rev .in{padding:0 20px 18px;} .qz-tag{flex-shrink:0; font-size:14px; font-weight:800; border-radius:100px; padding:3px 12px;}`;
-
-const REF = [["Circle", R2`A = \pi r^2,\ \ C = 2\pi r`], ["Rectangle", "A = lw"], ["Triangle", R2`A = \frac{1}{2}bh`], ["Right triangle", "a^2 + b^2 = c^2"], ["30-60-90", R2`x,\ x\sqrt{3},\ 2x`], ["45-45-90", R2`s,\ s,\ s\sqrt{2}`], ["Box", "V = lwh"], ["Cylinder", R2`V = \pi r^2 h`], ["Sphere", R2`V = \frac{4}{3}\pi r^3`], ["Cone", R2`V = \frac{1}{3}\pi r^2 h`], ["Pyramid", R2`V = \frac{1}{3}lwh`], ["Circle in degrees", R2`360^\circ`], ["Circle in radians", R2`2\pi`], ["Triangle angles", R2`180^\circ`]];
-function R2(s) { return String.raw(s); }
 
 const isRight = (q, a) => (q.ch ? a === q.ans : a !== undefined && gridOk(a, q.grid));
 const answered = (a) => a !== undefined && a !== "";
@@ -121,7 +118,7 @@ function Run({ mode, id, qs, info, again }) {
     <div ref={top}>
       <div className="qz-bar"><h2>{info.title(id)}</h2><div className="sm-row">{info.timed && <span className={left <= 60 ? "qz-time low" : "qz-time"} role="timer" aria-label={`${mmss(left)} left`}>{mmss(left)}</span>}
         <button className="qz-tool" onClick={openDesmos}>Desmos</button><button className="qz-tool" aria-expanded={ref} onClick={() => setRef(!ref)}>Reference sheet</button></div></div>
-      {ref && <div className="sm-card qz-ref">{REF.map(([n, f]) => <p key={n}><b>{n}:</b> <Rich>{`~${f}~`}</Rich></p>)}</div>}
+      {ref && <div className="sm-card" style={{ padding: 0 }}><Reference /></div>}
       <div className="qz-dots">{qs.map((x, j) => { const l = locked[j], c = l ? (isRight(x, ans[j]) ? "y" : "n") : answered(ans[j]) ? "did" : ""; const free = !info.live || j <= Object.keys(locked).length; return <button key={j} className={`${c}${j === i ? " now" : ""}`} disabled={!free} aria-label={`Question ${j + 1}${l ? (c === "y" ? ", right" : ", missed") : c ? ", answered" : ""}`} aria-current={j === i} onClick={() => go(j)}>{j + 1}</button>; })}</div>
       <section className="sm-card"><span className="qz-num">{i + 1}</span><Fig fig={q.fig} /><p className="qz-stem"><Rich>{q.q}</Rich></p>
         <Answer key={i} q={q} value={a} locked={!!locked[i]} onChange={(v) => setAns({ ...ans, [i]: v })} onEnter={info.live ? lock : () => !last && go(i + 1)} />

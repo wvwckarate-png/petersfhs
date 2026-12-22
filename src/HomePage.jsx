@@ -41,6 +41,9 @@ function SatIcon({ kind, size = 22 }) {
   if (kind === "math") return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4v16h16" stroke={c} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /><path d="M7 7c1.6 10.5 8.4 10.5 11-2" stroke="#E8A33D" strokeWidth="1.8" strokeLinecap="round" /><path d="M6.5 17.5 18.5 9.5" stroke={c} strokeWidth="1.5" strokeLinecap="round" /></svg>
   );
+  if (kind === "tests") return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3.5h9l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" stroke={c} strokeWidth="1.6" strokeLinejoin="round" /><circle cx="12" cy="13.5" r="4" stroke="#E8A33D" strokeWidth="1.6" /><path d="M12 11.3v2.3l1.5 1" stroke={c} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+  );
   return kind === "cards" ? (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <rect x="4" y="6.5" width="13" height="12" rx="2.2" stroke={c} strokeWidth="1.7" />
@@ -134,6 +137,11 @@ export default function HomePage() {
       key: "sat-math", lid: "sat:math", sec: "sat", to: "/sat/math", title: "SAT Math Course", accent: SAT_COLOR, deep: SAT_DEEP,
       icon: <SatIcon kind="math" size={26} />, last: sat.lastMath, weight: sat.mathAnswered, where: <>Question types</>, mode: null,
       bar: pct(sat.mathMastered, SAT_TOTALS.mathTypes), note: <><b>{sat.mathMastered}</b> of {SAT_TOTALS.mathTypes} question types mastered</>,
+    });
+    if (sat.testCur || sat.testsDone) items.push({
+      key: "sat-tests", lid: "sat:tests", sec: "sat", to: sat.testCur ? `/sat/tests/${sat.testCur}` : "/sat/tests", title: "SAT Practice Tests", accent: SAT_COLOR, deep: SAT_DEEP,
+      icon: <SatIcon kind="tests" size={26} />, last: sat.lastTests, weight: sat.testsDone, where: <>{sat.testCur ? "Test in progress" : "Practice tests"}</>, mode: null, bar: null,
+      note: sat.testCur ? <>Your place is saved</> : <>Best Math score: <b>{sat.testBest}</b></>,
     });
     if (sat.wordsSeen || sat.lastWords) items.push({
       key: "sat-cards", lid: "sat:cards", sec: "sat", to: "/sat/vocab", title: "SAT Vocabulary Flash Cards", accent: SAT_COLOR, deep: SAT_DEEP,
@@ -229,8 +237,8 @@ export default function HomePage() {
             </SectionShell>
           );
           if (sec === "sat") return (
-            <SectionShell key={sec} {...shell} title="SAT" sub="Math course and vocabulary"
-              empty={layout.isHidden("sat:math") && layout.isHidden("sat:cards") && layout.isHidden("sat:questions")}
+            <SectionShell key={sec} {...shell} title="SAT" sub="Math course, practice tests and vocabulary"
+              empty={layout.isHidden("sat:math") && layout.isHidden("sat:tests") && layout.isHidden("sat:cards") && layout.isHidden("sat:questions")}
               link={<Link to="/sat" className="section-link">SAT Hub →</Link>}>
               <TileGrid group="sat" edit={edit} layout={layout} items={[
                 { id: "sat:math", to: "/sat/math", style: { "--accent": SAT_COLOR }, body: (
@@ -241,6 +249,15 @@ export default function HomePage() {
                     {other && other.sat.mathStarted > 0 ? (
                       <><Bar thin value={pct(other.sat.mathMastered, SAT_TOTALS.mathTypes)} /><span className="tile-meta"><b>{other.sat.mathMastered}</b> of {SAT_TOTALS.mathTypes} types mastered</span></>
                     ) : <span className="tile-meta">All {SAT_TOTALS.mathTypes} question types and Desmos</span>}
+                  </span>
+                  </>
+                ) },
+                { id: "sat:tests", to: "/sat/tests", style: { "--accent": SAT_COLOR }, body: (
+                  <>
+                  <span className="tile-icon"><SatIcon kind="tests" /></span>
+                  <span className="tile-main">
+                    <span className="tile-name">Practice Tests</span>
+                    <span className="tile-meta">{other && other.sat.testCur ? "Test in progress" : other && other.sat.testsDone ? <>Best Math score: <b>{other.sat.testBest}</b></> : "Timed, with an estimated score"}</span>
                   </span>
                   </>
                 ) },

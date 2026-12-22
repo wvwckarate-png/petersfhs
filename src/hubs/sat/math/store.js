@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { storage } from "../../../lib/storage";
 import { onSession } from "../../../lib/cloud";
+import { gridOk } from "./lib";
 
 export const KEY = "sat-math-v1";
 const EMPTY = { t: {}, miss: [], area: {}, diag: {}, n: 0, ok: 0, ts: 0 };
@@ -53,3 +54,11 @@ export function recordCheck(id, score, total) {
 }
 export const recordArea = (id, score, total) => update((s) => { const a = s.area[id]; if (!a || score / total > a.score / a.total) s.area[id] = { score, total, at: Date.now() }; });
 export const recordDiag = (id, score, total) => update((s) => { s.diag[id] = { score, total, at: Date.now() }; });
+/** A finished practice test: what was missed goes back on the map as something to learn or refresh. */
+export function recordTest(qs, ans) {
+  update((s) => qs.forEach((q) => {
+    const a = ans[q.id], right = a !== undefined && a !== "" && (q.ch ? a === q.ans : gridOk(a, q.grid));
+    if (right) return;
+    const t = T(s, q.type); if (t.s === "new" || t.s === "ready") t.s = "learn"; else if (t.s === "master") t.s = "refresh";
+  }));
+}
