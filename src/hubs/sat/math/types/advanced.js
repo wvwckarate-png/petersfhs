@@ -55,7 +55,7 @@ export default [
       return gr({ q: R`The expression ~x^{\frac{${a}}{${d}}} \cdot x^{\frac{${b}}{${e}}}~ is equivalent to ~x^k~ for all ~x > 0~, where ~k~ is a constant. What is the value of ~k~?`, a: [n, m], ok: Math.abs(a / d + b / e - n / m) < 1e-9,
         ex: [R`Multiplying powers means adding exponents: ~k = \frac{${a}}{${d}} + \frac{${b}}{${e}}~.`, R`Common denominator: ~\frac{${a * e}}{${m}} + \frac{${b * d}}{${m}} = ${fr(n, m)}~.`] }); }],
     [2, (r) => { const a = r.int(2, 6), b = r.int(1, 5), c = r.int(2, 7), d = r.int(b + 1, 9);
-      return mc(r, { q: R`Which expression is equivalent to ~\frac{x^{-${a}}y^{${b}}}{x^{${c}}y^{${d}}}~, where ~x \neq 0~ and ~y \neq 0~?`, a: R`~\frac{1}{x^{${a + c}}y^{${d - b}}}~`, w: [R`~\frac{x^{${a + c}}}{y^{${d - b}}}~`, a === c ? R`~\frac{1}{y^{${d - b}}}~` : R`~\frac{1}{x^{${Math.abs(c - a)}}y^{${d - b}}}~`, R`~x^{${a + c}}y^{${d - b}}~`],
+      return mc(r, { q: R`Which expression is equivalent to ~\frac{x^{-${a}}y${b === 1 ? '' : `^{${b}}`}}{x^{${c}}y^{${d}}}~, where ~x \neq 0~ and ~y \neq 0~?`, a: R`~\frac{1}{x^{${a + c}}y^{${d - b}}}~`, w: [R`~\frac{x^{${a + c}}}{y^{${d - b}}}~`, a === c ? R`~\frac{1}{y^{${d - b}}}~` : R`~\frac{1}{x^{${Math.abs(c - a)}}y^{${d - b}}}~`, R`~x^{${a + c}}y^{${d - b}}~`],
         ex: [R`Subtract exponents. For ~x~: ~-${a} - ${c} = ${-a - c}~. For ~y~: ~${b} - ${d} = ${b - d}~.`, R`~x^{${-a - c}}y^{${b - d}}~. Negative exponents move to the bottom: ~\frac{1}{x^{${a + c}}y^{${d - b}}}~.`] }); }],
     [3, (r) => { const b = r.pick([2, 3, 5]), k = r.int(2, 4), p = 2;
       return mc(r, { q: R`If ~${p}x - y = ${k}~, what is the value of ~\frac{${b ** p}^x}{${b}^y}~?`, a: b ** k, w: [k, b ** p, b * k, (b ** p) ** k],
