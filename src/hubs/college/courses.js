@@ -19,6 +19,7 @@ export const COURSES = [
   // Freshman foundation sciences, built as full College courses (WVU instructors' syllabi).
   { id: "principles-of-biology", section: "foundation", kind: "new", name: "Principles of Biology", code: "BIOL 115", description: "Molecules, cells, energy, and genetics: the first-semester majors biology course." },
   { id: "fundamentals-of-chemistry-1", section: "foundation", kind: "new", name: "Fundamentals of Chemistry 1", code: "CHEM 115", description: "Measurement, the mole, reactions, energy, atomic structure, bonding, and gases: the first semester of general chemistry." },
+  { id: "fundamentals-of-chemistry-2", section: "foundation", kind: "new", name: "Fundamentals of Chemistry 2", code: "CHEM 116", description: "Solutions, reaction rates, equilibrium, acids and bases, thermodynamics, electrochemistry, and nuclear chemistry: the second semester of general chemistry." },
   { id: "introductory-physiology", section: "foundation", kind: "new", name: "Introductory Physiology", code: "BIOL 117", description: "Evolution, the diversity of life, and how plants and animals work: the second-semester majors biology course." },
   // Business and economics (online, next semester). Small starter courses; grown from his real course materials.
   { id: "principles-of-accounting-1", section: "business", kind: "new", name: "Principles of Accounting 1", code: "ACCT 201", description: "Financial statements, accrual accounting, costs, business decisions, and budgeting." },

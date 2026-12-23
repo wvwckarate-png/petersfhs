@@ -97,6 +97,16 @@ export default function CourseIcon({ id, color = "#002855", accent = "#EAAA00", 
       </svg>
     );
   }
+  if (id === "fundamentals-of-chemistry-2") {
+    // equilibrium arrows above a beaker
+    return (
+      <svg {...c}>
+        <path d="M5 10H19M6.5 10V18.5C6.5 19.9 7.6 21 9 21H15C16.4 21 17.5 19.9 17.5 18.5V10" {...stroke} />
+        <path d="M6.7 15H17.3" {...stroke} />
+        <path d="M6 3.4H18L15.6 1.6M18 6.4H6L8.4 8.2" stroke={accent} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
   if (id === "chemistry" || id === "fundamentals-of-chemistry-1") {
     return (
       <svg {...c}>

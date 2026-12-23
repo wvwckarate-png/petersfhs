@@ -312,6 +312,8 @@ export default function CourseHubTemplate({ course, content, brand }) {
     storage.set(NAV_STORAGE_KEY, JSON.stringify({ mode, unitId }), false).catch(() => {});
   }, [mode, unitId, navLoaded, NAV_STORAGE_KEY]);
 
+  // Kept as one object: a new one on each render would make React rewrite the page, closing open answers and restarting labs.
+  const studyHtml = useMemo(() => ({ __html: STUDY_CONTENT[unitId] || "<p>Content not found.</p>" }), [STUDY_CONTENT, unitId]);
   const sectionProgress = useSectionProgress({ hubKey, content: STUDY_CONTENT, unitId, active: mode === "study" });
 
   useEffect(() => {
@@ -576,7 +578,7 @@ export default function CourseHubTemplate({ course, content, brand }) {
         <main style={S.main}>
           <StudyBackBar jump={studyReturn} onBack={returnFromStudy} />
           {mode === "study" && (
-            <div data-study-pane style={S.studyPane} dangerouslySetInnerHTML={{ __html: STUDY_CONTENT[unitId] || "<p>Content not found.</p>" }} />
+            <div data-study-pane style={S.studyPane} dangerouslySetInnerHTML={studyHtml} />
           )}
 
           {mode === "cards" && (() => {

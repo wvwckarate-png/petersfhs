@@ -6159,5 +6159,873 @@ export const FIGS = {
   "license": "CC BY 4.0",
   "author": "CNX OpenStax",
   "page": "https://commons.wikimedia.org/wiki/File:Figure_43_07_04.jpg"
+ },
+ "c116-u01-solusolv": {
+  "src": "/college-figs/c116-u01-solusolv.png",
+  "alt": "Particles of a solute spreading among particles of a solvent",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_11_01_solusolv.png"
+ },
+ "c116-u01-icepack": {
+  "src": "/college-figs/c116-u01-icepack.png",
+  "alt": "An instant cold pack that uses the dissolving of ammonium nitrate",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_11_01_Icepack.png"
+ },
+ "c116-u01-heargon": {
+  "src": "/college-figs/c116-u01-heargon.png",
+  "alt": "Helium and argon atoms mixing when a valve opens",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_11_01_HeArsol.png"
+ },
+ "c116-u01-oilwater": {
+  "src": "/college-figs/c116-u01-oilwater.jpg",
+  "alt": "Oil and water separated in layers",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_11_01_oilwater1.jpg"
+ },
+ "c116-u01-electrolyt": {
+  "src": "/college-figs/c116-u01-electrolyt.png",
+  "alt": "Light bulb test of a nonelectrolyte, a weak electrolyte and a strong electrolyte",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_11_02_electrolyt.png"
+ },
+ "c116-u01-waterions": {
+  "src": "/college-figs/c116-u01-waterions.png",
+  "alt": "Water molecules pulling ions from a potassium chloride crystal",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_11_02_waterions.png"
+ },
+ "c116-u01-gastemp": {
+  "src": "/college-figs/c116-u01-gastemp.png",
+  "alt": "Solubility of gases in water falling as temperature rises",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_11_03_gasdissolv.png"
+ },
+ "c116-u01-soda": {
+  "src": "/college-figs/c116-u01-soda.jpg",
+  "alt": "A carbonated drink bubbling after it is opened",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_11_03_beverage.jpg"
+ },
+ "c116-u01-nyos": {
+  "src": "/college-figs/c116-u01-nyos.jpg",
+  "alt": "Lake Nyos in Cameroon",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_11_03_LakeNyos.jpg"
+ },
+ "c116-u01-solids": {
+  "src": "/college-figs/c116-u01-solids.png",
+  "alt": "Solubility of several solids in water against temperature",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_11_03_solubility.png"
+ },
+ "c116-u01-handwarmer": {
+  "src": "/college-figs/c116-u01-handwarmer.jpg",
+  "alt": "A supersaturated solution crystallizing in a hand warmer",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_11_03_handwarmer.jpg"
+ },
+ "c116-u01-raoult": {
+  "src": "/college-figs/c116-u01-raoult.png",
+  "alt": "Fewer solvent molecules escape from the surface of a solution",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_11_04_RaoultLaw.png"
+ },
+ "c116-u01-phase": {
+  "src": "/college-figs/c116-u01-phase.png",
+  "alt": "Phase diagram of water and of an aqueous solution",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_11_04_phasediag.png"
+ },
+ "c116-u01-osmosis": {
+  "src": "/college-figs/c116-u01-osmosis.png",
+  "alt": "Osmosis across a semipermeable membrane in a U tube",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_11_04_osmosis.png"
+ },
+ "c116-u01-reverse": {
+  "src": "/college-figs/c116-u01-reverse.png",
+  "alt": "Reverse osmosis driven by applied pressure",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_11_04_rvosmosis.png"
+ },
+ "c116-u01-cells": {
+  "src": "/college-figs/c116-u01-cells.png",
+  "alt": "Red blood cells in hypertonic, isotonic and hypotonic solutions",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_11_04_bloodcell.png"
+ },
+ "c116-u01-ionpair": {
+  "src": "/college-figs/c116-u01-ionpair.png",
+  "alt": "Ions in solution, some of them paired",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_11_04_ionpair.png"
+ },
+ "c116-u01-deice": {
+  "src": "/college-figs/c116-u01-deice.jpg",
+  "alt": "Rock salt and deicing of an airplane",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_11_04_deice.jpg"
+ },
+ "c116-u01-distill": {
+  "src": "/college-figs/c116-u01-distill.png",
+  "alt": "A laboratory distillation setup",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_11_04_LabDistil.png"
+ },
+ "c116-u01-colloid": {
+  "src": "/college-figs/c116-u01-colloid.png",
+  "alt": "A solution compared with a colloid",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_11_05_Colloid.png"
+ },
+ "c116-u01-soap": {
+  "src": "/college-figs/c116-u01-soap.png",
+  "alt": "Soap molecules surrounding an oil droplet",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_11_05_emulsoil.png"
+ },
+ "c116-u02-h2o2data": {
+  "src": "/college-figs/c116-u02-h2o2data.png",
+  "alt": "Data table for the decomposition of hydrogen peroxide",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_12_01_KDataH2O2.png"
+ },
+ "c116-u02-h2o2graph": {
+  "src": "/college-figs/c116-u02-h2o2graph.png",
+  "alt": "Concentration of hydrogen peroxide against time with tangent lines",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_12_01_RRateIll.png"
+ },
+ "c116-u02-nh3": {
+  "src": "/college-figs/c116-u02-nh3.png",
+  "alt": "Concentrations of ammonia, nitrogen and hydrogen against time",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_12_01_NH3Decomp.png"
+ },
+ "c116-u02-strip": {
+  "src": "/college-figs/c116-u02-strip.jpg",
+  "alt": "A urine test strip that changes color at a known rate",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_12_01_Urinestrip.jpg"
+ },
+ "c116-u02-acid": {
+  "src": "/college-figs/c116-u02-acid.jpg",
+  "alt": "Powdered and lump calcium carbonate reacting with acid",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_12_02_AcidDissol.jpg"
+ },
+ "c116-u02-first": {
+  "src": "/college-figs/c116-u02-first.png",
+  "alt": "Straight line plot of ln concentration against time",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_12_04_FrstOKin.png"
+ },
+ "c116-u02-halflife": {
+  "src": "/college-figs/c116-u02-halflife.png",
+  "alt": "Hydrogen peroxide decomposing through several half-lives",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_12_04_HPerDcmp.png"
+ },
+ "c116-u02-second": {
+  "src": "/college-figs/c116-u02-second.png",
+  "alt": "Two plots that test for second-order kinetics",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_12_04_2OrdKin.png"
+ },
+ "c116-u02-zero": {
+  "src": "/college-figs/c116-u02-zero.png",
+  "alt": "Decomposition of ammonia on tungsten and on quartz",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_12_04_AmDecomK.png"
+ },
+ "c116-u02-ozone": {
+  "src": "/college-figs/c116-u02-ozone.png",
+  "alt": "Ozone over Antarctica",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_12_03_OzoneHole.png"
+ },
+ "c116-u03-coll": {
+  "src": "/college-figs/c116-u03-coll.png",
+  "alt": "Two possible collisions between CO and O2",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_12_05_COandO2.png"
+ },
+ "c116-u03-arrh": {
+  "src": "/college-figs/c116-u03-arrh.png",
+  "alt": "Graph of ln k against 1/T: a falling straight line",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_12_05_ArrhPlot.png"
+ },
+ "c116-u03-diagram": {
+  "src": "/college-figs/c116-u03-diagram.png",
+  "alt": "Reaction coordinate diagram",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_12_05_RCooDgm.png"
+ },
+ "c116-u03-success": {
+  "src": "/college-figs/c116-u03-success.png",
+  "alt": "Energy distribution of molecules for two activation energies and two temperatures",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_12_05_SuccessR.png"
+ },
+ "c116-u03-cat": {
+  "src": "/college-figs/c116-u03-cat.png",
+  "alt": "Reaction diagram with and without a catalyst",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_12_07_CatReCoDig.png"
+ },
+ "c116-u03-hetero": {
+  "src": "/college-figs/c116-u03-hetero.png",
+  "alt": "Ethylene and hydrogen reacting on a metal surface",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_12_07_HetCats.png"
+ },
+ "c116-u03-convert": {
+  "src": "/college-figs/c116-u03-convert.png",
+  "alt": "A catalytic converter",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_12_07_CatConvert.png"
+ },
+ "c116-u03-enzyme": {
+  "src": "/college-figs/c116-u03-enzyme.png",
+  "alt": "Lock-and-key and induced-fit models of an enzyme",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_12_07_Enzyme.png"
+ },
+ "c116-u03-bimol": {
+  "src": "/college-figs/c116-u03-bimol.png",
+  "alt": "A bimolecular elementary reaction",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_12_06_BimoElRe.png"
+ },
+ "c116-u03-glow": {
+  "src": "/college-figs/c116-u03-glow.png",
+  "alt": "Energy diagram comparing the catalyzed and uncatalyzed paths of a reaction",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_12_02_Coordinate.png"
+ },
+ "c116-u04-blood": {
+  "src": "/college-figs/c116-u04-blood.png",
+  "alt": "Carbon dioxide, carbonic acid and bicarbonate in equilibrium in the blood",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_13_00_Blood.png"
+ },
+ "c116-u04-bromine": {
+  "src": "/college-figs/c116-u04-bromine.jpg",
+  "alt": "Bromine liquid and vapor in equilibrium",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_13_01_bromine.jpg"
+ },
+ "c116-u04-juggle": {
+  "src": "/college-figs/c116-u04-juggle.jpg",
+  "alt": "Two people exchanging objects at the same rate",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_13_01_dynamic.jpg"
+ },
+ "c116-u04-eq": {
+  "src": "/college-figs/c116-u04-eq.png",
+  "alt": "Dinitrogen tetroxide and nitrogen dioxide approaching equilibrium",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_13_01_equilibrium.png"
+ },
+ "c116-u04-mixtures": {
+  "src": "/college-figs/c116-u04-mixtures.png",
+  "alt": "Three starting mixtures that reach the same equilibrium",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_13_02_mixtures.png"
+ },
+ "c116-u04-quotient": {
+  "src": "/college-figs/c116-u04-quotient.png",
+  "alt": "Reaction quotient against time from two directions",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_13_02_quotient.png"
+ },
+ "c116-u04-tubes": {
+  "src": "/college-figs/c116-u04-tubes.jpg",
+  "alt": "Iron thiocyanate equilibrium shifted in test tubes",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_13_03_tubes.jpg"
+ },
+ "c116-u04-haber": {
+  "src": "/college-figs/c116-u04-haber.png",
+  "alt": "The Haber process for making ammonia",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_13_03_factory.png"
+ },
+ "c116-u05-conj": {
+  "src": "/college-figs/c116-u05-conj.png",
+  "alt": "Conjugate acid-base pairs for ammonia and water",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_14_01_conjugate_img.png"
+ },
+ "c116-u05-scale": {
+  "src": "/college-figs/c116-u05-scale.png",
+  "alt": "The pH scale with common substances",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_14_02_phscale.png"
+ },
+ "c116-u05-meter": {
+  "src": "/college-figs/c116-u05-meter.jpg",
+  "alt": "pH meters",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_14_02_pHMeter.jpg"
+ },
+ "c116-u05-indicator": {
+  "src": "/college-figs/c116-u05-indicator.jpg",
+  "alt": "Universal indicator solution and pH paper",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_14_02_indicator.jpg"
+ },
+ "c116-u05-strong": {
+  "src": "/college-figs/c116-u05-strong.png",
+  "alt": "Table of the strong acids and strong bases",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_14_03_strong.png"
+ },
+ "c116-u05-percent": {
+  "src": "/college-figs/c116-u05-percent.png",
+  "alt": "Binary hydride acids arranged by strength across and down the periodic table",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_14_03_AcidpH.png"
+ },
+ "c116-u05-strengths": {
+  "src": "/college-figs/c116-u05-strengths.png",
+  "alt": "Bars showing that as Ka rises Kb of the conjugate base falls",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_14_03_strengths.png"
+ },
+ "c116-u05-corresp": {
+  "src": "/college-figs/c116-u05-corresp.png",
+  "alt": "Chart of conjugate acid and base strengths",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_14_03_Corresp.png"
+ },
+ "c116-u05-vinegar": {
+  "src": "/college-figs/c116-u05-vinegar.jpg",
+  "alt": "Vinegar",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_14_03_Vinegar.jpg"
+ },
+ "c116-u05-oxyacid": {
+  "src": "/college-figs/c116-u05-oxyacid.png",
+  "alt": "Oxyacids of nitrogen and sulfur compared by number of oxygens",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_14_03_Oxyacid.png"
+ },
+ "c116-u05-hydrate": {
+  "src": "/college-figs/c116-u05-hydrate.png",
+  "alt": "A hydrated aluminum ion acting as an acid",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_14_04_hydronium.png"
+ },
+ "c116-u05-sinkhole": {
+  "src": "/college-figs/c116-u05-sinkhole.jpg",
+  "alt": "A sinkhole made by slow dissolving of limestone",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_14_00_Sinkhole.jpg"
+ },
+ "c116-u06-buffer": {
+  "src": "/college-figs/c116-u06-buffer.png",
+  "alt": "A buffer absorbing added acid and added base",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_14_06_buffer.png"
+ },
+ "c116-u06-chart": {
+  "src": "/college-figs/c116-u06-chart.png",
+  "alt": "How a buffer resists change compared with an unbuffered solution",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_14_06_bufferchrt.png"
+ },
+ "c116-u06-compare": {
+  "src": "/college-figs/c116-u06-compare.png",
+  "alt": "Indicator colors when acid is added to buffered and unbuffered solutions",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_14_06_compare.png"
+ },
+ "c116-u06-exhaust": {
+  "src": "/college-figs/c116-u06-exhaust.jpg",
+  "alt": "Three beakers with pH meters showing what happens when a buffer’s capacity is used up",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_14_06_exhaust.jpg"
+ },
+ "c116-u06-titration": {
+  "src": "/college-figs/c116-u06-titration.png",
+  "alt": "Titration curves of a strong and a weak acid with strong base",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_14_07_titration.png"
+ },
+ "c116-u06-titration2": {
+  "src": "/college-figs/c116-u06-titration2.png",
+  "alt": "Titration curves with indicator ranges",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_14_07_titration2.png"
+ },
+ "c116-u06-indicators": {
+  "src": "/college-figs/c116-u06-indicators.png",
+  "alt": "Color ranges of acid-base indicators",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_14_07_indicators.png"
+ },
+ "c116-u07-agcl": {
+  "src": "/college-figs/c116-u07-agcl.png",
+  "alt": "Silver chloride dissolving and precipitating in equilibrium",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_15_01_AgCl.png"
+ },
+ "c116-u07-xray": {
+  "src": "/college-figs/c116-u07-xray.jpg",
+  "alt": "An X-ray image made with barium sulfate",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_15_01_BariumXray.jpg"
+ },
+ "c116-u07-paints": {
+  "src": "/college-figs/c116-u07-paints.jpg",
+  "alt": "Oil paints that contain insoluble pigments",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_15_01_OilPaints.jpg"
+ },
+ "c116-u07-water": {
+  "src": "/college-figs/c116-u07-water.jpg",
+  "alt": "A water treatment plant",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_15_01_Wastewater.jpg"
+ },
+ "c116-u07-bf3": {
+  "src": "/college-figs/c116-u07-bf3.png",
+  "alt": "Boron trifluoride accepting an electron pair",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_15_02_BF3-LA_img.png"
+ },
+ "c116-u07-apatite": {
+  "src": "/college-figs/c116-u07-apatite.jpg",
+  "alt": "Crystals of hydroxyapatite",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_15_03_Apatite.jpg"
+ },
+ "c116-u07-reef": {
+  "src": "/college-figs/c116-u07-reef.jpg",
+  "alt": "Healthy and damaged coral reefs",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_15_03_CoralReef.jpg"
+ },
+ "c116-u07-fluorite": {
+  "src": "/college-figs/c116-u07-fluorite.jpg",
+  "alt": "Fluorite crystals",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_15_00_Fluorite.jpg"
+ },
+ "c116-u08-decay": {
+  "src": "/college-figs/c116-u08-decay.png",
+  "alt": "Uranium decaying at very different rates",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_16_01_decayrates.png"
+ },
+ "c116-u08-carbon": {
+  "src": "/college-figs/c116-u08-carbon.png",
+  "alt": "Phase diagram of carbon",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_16_01_carbon.png"
+ },
+ "c116-u08-gas": {
+  "src": "/college-figs/c116-u08-gas.png",
+  "alt": "A gas expanding into an empty bulb",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_16_02_Gas.png"
+ },
+ "c116-u08-micro": {
+  "src": "/college-figs/c116-u08-micro.png",
+  "alt": "Microstates of four particles in two boxes",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_16_02_Microstates.png"
+ },
+ "c116-u08-process": {
+  "src": "/college-figs/c116-u08-process.jpg",
+  "alt": "Processes that change entropy",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_16_02_Process.jpg"
+ },
+ "c116-u08-energy": {
+  "src": "/college-figs/c116-u08-energy.png",
+  "alt": "Energy flowing between a hot and a cold object",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_16_03_Energy.png"
+ },
+ "c116-u08-entropies": {
+  "src": "/college-figs/c116-u08-entropies.png",
+  "alt": "Entropy of a substance against temperature",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_16_03_Entropies.png"
+ },
+ "c116-u08-gibbs": {
+  "src": "/college-figs/c116-u08-gibbs.png",
+  "alt": "Free energy against extent of reaction",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_16_04_Gibbs.png"
+ },
+ "c116-u08-scenarios": {
+  "src": "/college-figs/c116-u08-scenarios.png",
+  "alt": "Four combinations of enthalpy and entropy change",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_16_04_Scenarios.png"
+ },
+ "c116-u08-temp": {
+  "src": "/college-figs/c116-u08-temp.png",
+  "alt": "Free energy change against temperature",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_16_04_TempSpont.png"
+ },
+ "c116-u09-cuag": {
+  "src": "/college-figs/c116-u09-cuag.jpg",
+  "alt": "Copper wire in silver nitrate solution",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_17_02_CuAg.jpg"
+ },
+ "c116-u09-galvanic": {
+  "src": "/college-figs/c116-u09-galvanic.png",
+  "alt": "A galvanic cell of copper and silver",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_17_02_Galvanicel.png"
+ },
+ "c116-u09-she": {
+  "src": "/college-figs/c116-u09-she.png",
+  "alt": "The standard hydrogen electrode",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_17_03_SHE.png"
+ },
+ "c116-u09-galvag": {
+  "src": "/college-figs/c116-u09-galvag.png",
+  "alt": "A cell that measures the silver potential",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_17_03_GalvanAg.png"
+ },
+ "c116-u09-galvcu": {
+  "src": "/college-figs/c116-u09-galvcu.png",
+  "alt": "A cell that measures the copper potential",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_17_03_GalvanCu.png"
+ },
+ "c116-u09-relation": {
+  "src": "/college-figs/c116-u09-relation.png",
+  "alt": "How K, free energy and cell potential are related",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_17_04_Relation.png"
+ },
+ "c116-u09-drycell": {
+  "src": "/college-figs/c116-u09-drycell.png",
+  "alt": "A dry cell",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_17_05_DryCell.png"
+ },
+ "c116-u09-alkaline": {
+  "src": "/college-figs/c116-u09-alkaline.png",
+  "alt": "An alkaline battery",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_17_05_AlkalineBat.png"
+ },
+ "c116-u09-lead": {
+  "src": "/college-figs/c116-u09-lead.png",
+  "alt": "A lead acid battery",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_17_05_Lead.png"
+ },
+ "c116-u09-liion": {
+  "src": "/college-figs/c116-u09-liion.png",
+  "alt": "A lithium ion battery",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_17_05_LiIon.png"
+ },
+ "c116-u09-fuel": {
+  "src": "/college-figs/c116-u09-fuel.png",
+  "alt": "A hydrogen fuel cell",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_17_05_FuelCell.png"
+ },
+ "c116-u09-rust": {
+  "src": "/college-figs/c116-u09-rust.png",
+  "alt": "How iron rusts",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_17_06_Rust.png"
+ },
+ "c116-u09-statue": {
+  "src": "/college-figs/c116-u09-statue.jpg",
+  "alt": "The Statue of Liberty before and after its patina",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_17_06_Statue.jpg"
+ },
+ "c116-u09-protect": {
+  "src": "/college-figs/c116-u09-protect.png",
+  "alt": "Cathodic protection of an underground tank",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_17_06_Protect.png"
+ },
+ "c116-u09-nacl": {
+  "src": "/college-figs/c116-u09-nacl.png",
+  "alt": "Electrolysis of molten sodium chloride",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_17_07_NaCl.png"
+ },
+ "c116-u09-water": {
+  "src": "/college-figs/c116-u09-water.png",
+  "alt": "Electrolysis of water",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_17_07_Water.png"
+ },
+ "c116-u09-plate": {
+  "src": "/college-figs/c116-u09-plate.png",
+  "alt": "Electroplating a spoon with silver",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_17_07_Electroplate.png"
+ },
+ "c116-u10-band": {
+  "src": "/college-figs/c116-u10-band.png",
+  "alt": "The band of stability",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_21_01_BandStable.png"
+ },
+ "c116-u10-binding": {
+  "src": "/college-figs/c116-u10-binding.png",
+  "alt": "Binding energy per nucleon against mass number",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_21_01_BindEnergy.png"
+ },
+ "c116-u10-particles": {
+  "src": "/college-figs/c116-u10-particles.png",
+  "alt": "Particles in nuclear reactions",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_21_02_Nuclearrxs.png"
+ },
+ "c116-u10-radiation": {
+  "src": "/college-figs/c116-u10-radiation.png",
+  "alt": "Alpha, beta and gamma rays in an electric field",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_21_03_Radiation.png"
+ },
+ "c116-u10-types": {
+  "src": "/college-figs/c116-u10-types.png",
+  "alt": "Types of radioactive decay",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_21_03_RadioDecay.png"
+ },
+ "c116-u10-series": {
+  "src": "/college-figs/c116-u10-series.png",
+  "alt": "The uranium-238 decay series",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_21_03_DecayS.png"
+ },
+ "c116-u10-halflife": {
+  "src": "/college-figs/c116-u10-halflife.png",
+  "alt": "Cobalt-60 decaying through several half-lives",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_21_03_HalfLife.png"
+ },
+ "c116-u10-carbon": {
+  "src": "/college-figs/c116-u10-carbon.png",
+  "alt": "How carbon-14 dating works",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_21_03_CarbonDate.png"
+ },
+ "c116-u10-pet": {
+  "src": "/college-figs/c116-u10-pet.png",
+  "alt": "A PET scanner and its image",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_21_03_PETScan.png"
+ },
+ "c116-u10-fission": {
+  "src": "/college-figs/c116-u10-fission.png",
+  "alt": "Fission of uranium-235",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_21_04_Fission1.png"
+ },
+ "c116-u10-chain": {
+  "src": "/college-figs/c116-u10-chain.png",
+  "alt": "A chain reaction",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_21_04_ChnReact1.png"
+ },
+ "c116-u10-critical": {
+  "src": "/college-figs/c116-u10-critical.png",
+  "alt": "Subcritical and critical masses",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_21_04_CritMass.png"
+ },
+ "c116-u10-rods": {
+  "src": "/college-figs/c116-u10-rods.png",
+  "alt": "A nuclear reactor core",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_21_04_ControlRod.png"
+ },
+ "c116-u10-plant": {
+  "src": "/college-figs/c116-u10-plant.png",
+  "alt": "A nuclear power plant",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_21_04_NuclearPwr.png"
+ },
+ "c116-u10-fusion": {
+  "src": "/college-figs/c116-u10-fusion.jpg",
+  "alt": "A fusion experiment",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_21_04_Fusion.jpg"
+ },
+ "c116-u10-tc99": {
+  "src": "/college-figs/c116-u10-tc99.jpg",
+  "alt": "A generator of technetium-99m",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_21_05_Tc-99.jpg"
+ },
+ "c116-u10-smoke": {
+  "src": "/college-figs/c116-u10-smoke.png",
+  "alt": "Inside a smoke alarm",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_21_05_SmokeAlarm.png"
+ },
+ "c116-u10-therapy": {
+  "src": "/college-figs/c116-u10-therapy.png",
+  "alt": "Radiation therapy",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_21_05_RadTherapy.png"
+ },
+ "c116-u10-penetrate": {
+  "src": "/college-figs/c116-u10-penetrate.png",
+  "alt": "What stops alpha, beta and gamma radiation",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_21_06_Penetrate.png"
+ },
+ "c116-u10-exposure": {
+  "src": "/college-figs/c116-u10-exposure.png",
+  "alt": "Sources of radiation exposure",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_21_06_Exposure1.png"
+ },
+ "c116-u10-damage": {
+  "src": "/college-figs/c116-u10-damage.png",
+  "alt": "How radiation damages cells",
+  "license": "CC BY 4.0",
+  "author": "OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_21_06_Damage2.png"
  }
 };

@@ -1,0 +1,19 @@
+// <college-lab name="titration"></college-lab> in a study guide becomes a working lab.
+// It is a custom element because study guides are plain HTML strings: it starts itself wherever that HTML lands.
+import React from "react";
+import { createRoot } from "react-dom/client";
+import { CSS } from "./kit";
+import { LABS } from "./chem116";
+
+if (typeof window !== "undefined" && !customElements.get("college-lab")) {
+  const style = document.createElement("style"); style.textContent = CSS; document.head.appendChild(style);
+  customElements.define("college-lab", class extends HTMLElement {
+    connectedCallback() {
+      this.style.display = "block";
+      const L = LABS[this.getAttribute("name")];
+      if (!L || this.root) return;
+      this.root = createRoot(this); this.root.render(<L />);
+    }
+    disconnectedCallback() { const r = this.root; this.root = null; if (r) setTimeout(() => r.unmount(), 0); }
+  });
+}
