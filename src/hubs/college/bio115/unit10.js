@@ -313,7 +313,7 @@ export default {
     ["Protein kinase C (PKC)", "Ser/Thr kinase activated by DAG and Ca²⁺", "Gq pathway"],
     ["Calmodulin", "Small protein that binds four Ca²⁺ and then activates target enzymes", "Activates CaM kinases"],
     ["cGMP", "Second messenger made by guanylyl cyclase from GTP", "Nitric oxide pathway; smooth muscle relaxation"],
-    ["Receptor tyrosine kinase (RTK)", "Single-pass receptor whose cytoplasmic domain phosphorylates tyrosines after ligand-induced dimerization", "EGF, PDGF, insulin receptors"],
+    ["Receptor tyrosine kinase (RTK)", "Single-pass receptor whose cytoplasmic domain phosphorylates tyrosines after ligand-induced dimerization", "EGF and PDGF receptors; the insulin receptor is already a dimer before insulin binds"],
     ["Cross-phosphorylation (autophosphorylation)", "Phosphorylation of each RTK unit's tyrosines by its partner in the dimer", "Creates docking sites"],
     ["SH2 domain", "Protein module that binds a phosphorylated tyrosine", "Found in Grb2 and many relay proteins"],
     ["Grb2", "Adapter protein that binds RTK phosphotyrosines via SH2 and recruits Sos", "No enzyme activity of its own"],

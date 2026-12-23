@@ -378,7 +378,7 @@ export default {
     ["Rank by reactivity toward nucleophiles: ester, amide, acid chloride, anhydride.", "Acid chloride > anhydride > ester > amide."],
     ["What is saponification?", "<strong>Base hydrolysis of an ester</strong> (such as a fat) to give a carboxylate salt (soap) and an alcohol (glycerol)."],
     ["What product forms from ethanoyl chloride + methylamine?", "<strong>N-methylethanamide</strong> (an amide)."],
-    ["Why is the carboxylate stable but a carboxylic acid ester reactive?", "The carboxylate carbonyl is deactivated by resonance and has a negative charge, while the ester carbonyl is electrophilic and has an alkoxide leaving group."],
+    ["Why does a carboxylate ion resist attack by nucleophiles while an ester reacts with them?", "The carboxylate carbonyl is deactivated by resonance and has a negative charge, while the ester carbonyl is electrophilic and has an alkoxide leaving group."],
     ["Why is acetyl-CoA a good acyl donor?", "It is a thioester: the thiolate is a good leaving group and sulfur's resonance donation is weak, making the carbonyl reactive."],
     ["Name: (a) CH₃CH₂CH(CH₃)COOH; (b) CH₃CH₂COOCH₂CH₃; (c) C₆H₅CON(CH₃)₂; (d) CH₃CH₂CH₂C≡N.", "(a) <strong>2-Methylbutanoic acid</strong>. (b) <strong>Ethyl propanoate</strong>. (c) <strong>N,N-Dimethylbenzamide</strong>. (d) <strong>Butanenitrile</strong> (the C≡N carbon counts)."],
     ["Rank by acidity (strongest first): CH₃COOH, ClCH₂COOH, CH₃CH₂OH, C₆H₅OH, Cl₂CHCOOH.", "<strong>Cl₂CHCOOH (about 1.3) > ClCH₂COOH (2.85) > CH₃COOH (4.76) > C₆H₅OH (9.9) > CH₃CH₂OH (16)</strong>. Withdrawing groups strengthen acids; phenol lacks the carboxylate's second oxygen; ethanol has no resonance."],

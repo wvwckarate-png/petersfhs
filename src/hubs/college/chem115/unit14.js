@@ -737,7 +737,7 @@ export default {
     ["Gas density and molar mass", "ℳ = dRT/P", "d in g/L"],
     ["Dalton's law", "P<sub>total</sub> = ΣP<sub>i</sub>; P<sub>i</sub> = χ<sub>i</sub>P<sub>total</sub>", "Gas over water: subtract water's vapor pressure"],
     ["Kinetic molecular theory", "Average kinetic energy is proportional to kelvin temperature", "Same T, same average KE, for any gas"],
-    ["Root-mean-square speed", "u<sub>rms</sub> = √(3RT/ℳ)", "R = 8.314 J/(mol·K); M in kg/mol"],
+    ["Root-mean-square speed", "u<sub>rms</sub> = √(3RT/ℳ)", "R = 8.314 J/(mol·K); ℳ in kg/mol"],
     ["Graham's law", "rate₁/rate₂ = √(ℳ₂/ℳ₁)", "Lighter gases effuse faster"],
     ["Real gases", "Deviate from ideal at high pressure and low temperature", "van der Waals a: attractions; b: molecular volume"],
     ["Pressure units", "1 atm = 760 mmHg = 760 torr = 101.325 kPa", "Convert mmHg to atm before PV = nRT"],
