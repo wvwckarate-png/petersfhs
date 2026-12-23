@@ -3,6 +3,7 @@
 import { chem } from "./chem";
 import { GYM_O } from "./gym-o";
 import { GYM_R } from "./gym-r";
+import { GYM_A } from "./gym-a";
 
 const R = String.raw, rnd = Math.random, int = (a, b) => a + Math.floor(rnd() * (b - a + 1)), of = (a) => a[int(0, a.length - 1)], sig = (x, n = 3) => Number(x.toPrecision(n)), dec = (a, b, d = 1) => Number((a + rnd() * (b - a)).toFixed(d));
 const sci = (x, n = 3) => { const [m, e] = x.toExponential(n - 1).split("e"); return `${m} \\times 10^{${Number(e)}}`; };
@@ -127,4 +128,5 @@ export const GYM = {
   codon: { c: "b", u: 15, name: "From gene to protein", about: "Transcribe it, then translate it", tip: R`Read the template 3′ to 5′ and build RNA 5′ to 3′, with **U instead of T**. Then read three letters at a time.`, make() { const k = Object.keys(COD), c = ["AUG", of(k), of(k), of(k)], r = c.join(""), tpl = [...r].map((z) => ({ A: "T", U: "A", G: "C", C: "G" }[z])).join(""), aa = (l) => ["Met", ...l.map((z) => COD[z])].join("-"), right = aa(c.slice(1)), key = [...new Set([...c.slice(1), of(k), of(k)])].sort(); return { q: `The template strand is 3′-${tpl.match(/.../g).join(" ")}-5′. What does it code for?\nCodons: AUG Met, ${key.map((z) => `${z} ${COD[z]}`).join(", ")}`, ch: [right, ["Met", ...c.slice(1).map((z) => COD[z]).reverse()].join("-"), aa([c[1], c[3], c[2]]), aa([c[2], c[1], c[3]])], s: [["Build the mRNA: A→U, T→A, G→C, C→G", `5′-${c.join(" ")}-3′`], ["Read it three letters at a time", c.map((z) => `${z} = ${z === "AUG" ? "Met" : COD[z]}`).join(", ")]] }; } },
   ...GYM_O,
   ...GYM_R,
+  ...GYM_A,
 };

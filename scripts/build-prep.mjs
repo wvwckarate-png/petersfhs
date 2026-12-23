@@ -2,27 +2,30 @@
 // Run after editing anything in src/hubs/college/prep/units:   node --import ./scripts/ext-hook.mjs scripts/build-prep.mjs
 // Organic units (o = CHEM 233, r = CHEM 234) draw their own pictures: "@sn2" is a spec in scripts/prep-figs/o.mjs or r.mjs, and {{SMILES}} anywhere in the text is a small molecule.
 // Every mechanism is tested: applying its arrows to one step must give exactly the next step.
+// A photo from the full course is "p:<figure id>" (src/hubs/college/figures.js); its credit line is added here.
 // A picture id is "section.block" in the matching full unit ("3.1"), or "b05:3.2" for a picture from another unit.
 import fs from "node:fs";
 import katex from "katex";
-import { expandStructs } from "../src/hubs/college/builders.js";
+import { expandStructs, figCredit } from "../src/hubs/college/builders.js";
+import { FIGS } from "../src/hubs/college/figures.js";
 import { chem, macros } from "../src/hubs/college/prep/chem.js";
 import { checkMech, drawFig, inline } from "./lib/orgo-figs.mjs";
 import { bank, canon, check as checkBank } from "./prep-figs/bank.mjs";
-const P = new URL("../src/hubs/college/prep/", import.meta.url), C = { c: "chem115", b: "bio115", o: "orgchem1", r: "orgchem2" }, full = {}, st = {};
+const P = new URL("../src/hubs/college/prep/", import.meta.url), C = { c: "chem115", b: "bio115", a: "bio117", o: "orgchem1", r: "orgchem2" }, full = {}, st = {};
 const load = async (k) => (full[k] ||= (await import(`../src/hubs/college/${C[k[0]]}/unit${k.slice(1)}.js`)).default);
 const own = {}; for (const k of ["o", "r"]) own[k] = (await import(`./prep-figs/${k}.mjs`)).default;
-for (const k of ["c", "b"]) st[k] = (await import(`../src/hubs/college/${C[k]}/structures.generated.js`)).default;
+st.a = {}; for (const k of ["c", "b"]) st[k] = (await import(`../src/hubs/college/${C[k]}/structures.generated.js`)).default;
 fs.writeFileSync(new URL("bank.generated.js", P), "// Made by scripts/build-prep.mjs from scripts/prep-figs/bank.mjs. Do not edit.\nexport default " + JSON.stringify(bank()) + ";\n");
 const { GYM } = await import("../src/hubs/college/prep/gym.js"), usedOwn = new Set();
 let bad = 0, nd = 0, ndq = 0, nq = 0, nw = 0, longest = 0; const no = (m) => { bad++; console.log("PROBLEM", m); }, list = [];
 checkBank().forEach(no);
 fs.mkdirSync(new URL("figs/", P), { recursive: true });
-for (const f of fs.readdirSync(new URL("units/", P)).filter((x) => /^[bcor]\d\d\.js$/.test(x)).sort((a, b) => ("cbor".indexOf(a[0]) - "cbor".indexOf(b[0]) || a.localeCompare(b)))) {
+for (const f of fs.readdirSync(new URL("units/", P)).filter((x) => /^[abcdor]\d\d\.js$/.test(x)).sort((a, b) => ("cbador".indexOf(a[0]) - "cbador".indexOf(b[0]) || a.localeCompare(b)))) {
   const key = f.slice(0, 3), id = key[0] + Number(key.slice(1)), u = { ...(await import(new URL("units/" + f, P))).default }, figs = {}, src = await load(key), used = [u.fig, u.draw?.fig, ...u.ideas.flatMap((x) => [x.fig?.[0], x.fig2?.[0]])].filter(Boolean);
   const df = new URL("drills/" + f, P); if (fs.existsSync(df)) u.drills = (await import(df)).default;
   for (const x of new Set(used)) {
     if (x[0] === "@") { const f = own[key[0]][x.slice(1)]; if (!f) { no(`${id}: no picture ${x}`); continue; } usedOwn.add(key[0] + x); if (f.mech) checkMech(x, f).forEach((m) => no(`${id}: ${m}`)); try { figs[x] = drawFig(x, f); } catch (e) { no(`${id}: ${x}: ${e.message}`); } continue; }
+    if (x.startsWith("p:")) { const f = FIGS[x.slice(2)]; if (!f) { no(`${id}: no photo ${x}`); continue; } figs[x] = `<img src="${f.src}" alt="${f.alt.replace(/"/g, "&quot;")}" loading="lazy" /><p class="cp-credit">${figCredit(f)}</p>`; continue; }
     const [k, sb] = x.includes(":") ? x.split(":") : [key, x], [s, b] = sb.split(".").map(Number), h0 = (await load(k)).sections[s]?.blocks[b]?.html, h = h0 && expandStructs(h0, st[k[0]]), m = h && /<svg[\s\S]*<\/svg>/.exec(h);
     if (!m) { no(`${id}: no picture ${x}`); continue; }
     if (/figure missing|structure missing/.test(m[0])) no(`${id}: picture ${x} has a missing part`);
