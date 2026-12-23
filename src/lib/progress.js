@@ -136,7 +136,7 @@ export async function loadOtherProgress() {
       testsDone: ((tests && tests.done) || []).length, testBest: Math.max(0, ...((tests && tests.done) || []).map((d) => (d.rw && d.math ? d.rw.score + d.math.score : 0))), testCur: (tests && tests.cur && tests.cur.test) || null, lastTests: Math.max(recent["/sat/tests"] || 0, (tests && tests.ts) || 0),
       wordsKnown: wordVals.filter((v) => v === "got").length, wordsSeen: wordVals.length,
       questionsDone: vqVals.length, questionsCorrect: vqVals.filter((a) => a.correct).length,
-      lastWords: recent["/sat/vocab"] || 0,
+      lastWords: recent["/sat/vocab"] || 0, lastHub: Math.max(recent["/sat"] || 0, recent["/sat/today"] || 0),
       lastQuestions: Math.max(recent["/sat/vocab-questions"] || 0, vqVals.reduce((m, a) => Math.max(m, a.ts || 0), 0)),
     },
     college, highschool,

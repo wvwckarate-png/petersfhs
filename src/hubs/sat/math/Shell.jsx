@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import CalcDock, { openDesmos } from "./CalcDock";
 import HubTopBar from "../../../components/HubTopBar";
 
@@ -20,6 +21,7 @@ export const CSS = `
 .sm-fig{display:block; max-width:100%; height:auto; margin:6px 0 14px;}
 .sm-tablewrap{overflow-x:auto; margin:4px 0 14px;} .sm-table{border-collapse:collapse; background:#fff;} .sm-table th,.sm-table td{border:1px solid #BFBAD6; padding:7px 16px; text-align:center;} .sm-table th{background:#F3F1FB; font-weight:800;}
 .sm-table td:first-child{font-weight:700;}
+.sm-hub{display:inline-block; font-weight:800; font-size:15px; color:#3D3470; text-decoration:none; margin:-12px 0 12px; padding:4px 0;} .sm-hub:hover{text-decoration:underline;}
 .sm-kick{font-size:14px; font-weight:800; color:#6A6590; margin:0 0 4px !important;}
 @media (max-width:620px){ .sm{padding-left:14px; padding-right:14px;} .sm-card{padding:18px 16px;} .sm main h2{font-size:23px;} .sm .hub-bar-icon{display:none !important;} .sm .hub-bar-inner h1{font-size:15px !important;} }
 `;
@@ -29,7 +31,7 @@ export default function Shell({ title = "SAT Math", backTo = "/sat/math", backLa
       <style>{CSS + css}</style>
       <HubTopBar title={title} titleColor="#2A2350" tagColor="#6A6590" border="#E5E2F0" pillBg="#EFEDFA" pillColor="#3D3470" backTo={backTo} backLabel={backLabel} />
       <CalcDock start={calc} />
-      <main className={narrow ? "narrow" : ""}>{children}</main>
+      <main className={narrow ? "narrow" : ""}>{backTo !== "/sat" && <Link to="/sat" className="sm-hub">← SAT Hub and today's workout</Link>}{children}</main>
     </div>
   );
 }

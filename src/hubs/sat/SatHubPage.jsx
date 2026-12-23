@@ -3,16 +3,20 @@ import { Link } from "react-router-dom";
 import HubTopBar from "../../components/HubTopBar";
 import { streak, today } from "./review/schedule";
 import { useReview } from "./review/store";
+import { useTests } from "./tests/store";
+import { HubHero } from "../../components/Ridges";
 
-const subjects = [
-  { id: "playbook", name: "The Playbook", about: "How the test really works, and how to beat it" },
-  { id: "math/desmos", icon: "desmos", name: "The Desmos Course", about: "30 calculator moves that turn hard questions into typing" },
-  { id: "math", name: "Math Course", about: "All 39 question types. There is no 40th" },
-  { id: "reading", name: "Reading and Writing Course", about: "All 11 question types, traps included" },
-  { id: "tests", name: "Practice Tests", about: "Six full tests, timed and scored out of 1600" },
-  { id: "vocab", name: "Vocabulary Flash Cards", about: "The 250 words worth knowing" },
-  { id: "vocab-questions", name: "Vocabulary Questions", about: "One question for each word" },
-].map((s) => ({ color: "#3D3470", ready: true, icon: s.id, ...s }));
+const GROUPS = [
+  ["Learn it", [
+    { id: "math", name: "Math Course", about: "All 39 question types. There is no 40th" },
+    { id: "reading", name: "Reading and Writing", about: "All 11 question types, traps included" },
+    { id: "math/desmos", icon: "desmos", name: "The Desmos Course", about: "30 calculator moves that turn hard questions into typing" }]],
+  ["Practice it", [
+    { id: "tests", name: "Practice Tests", about: "Six full tests, timed and scored out of 1600" },
+    { id: "vocab", name: "Flash Cards", about: "The 250 words worth knowing" },
+    { id: "vocab-questions", name: "Vocabulary Questions", about: "One question for each word" }]],
+  ["Beat it", [{ id: "playbook", name: "The Playbook", about: "How the test really works, and how to beat it" }]],
+];
 
 function SubjectIcon({ id, color }) {
   const common = { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none" };
@@ -56,19 +60,17 @@ function TodayCard() {
 }
 
 export default function SatHubPage() {
+  const { cur } = useTests();
   return (
     <div style={styles.page}>
       <HubTopBar title="SAT Hub" titleColor="#2A2350" tagColor="#8A84A8" border="#E5E2F0" pillBg="#EFEDFA" pillColor="#3D3470" />
-      <TodayCard />
-      <div style={styles.grid}>
-        {subjects.map((s) => (
-          <Link key={s.id} to={s.ready ? `/sat/${s.id}` : "#"} style={{ ...styles.card, opacity: s.ready ? 1 : 0.55, textDecoration: "none" }}>
-            <div style={{ ...styles.cardIconBadge, background: `${s.color}22` }}>
-              <SubjectIcon id={s.icon} color={s.color} />
-            </div>
-            <div><div style={styles.cardName}>{s.name}</div>{s.about && <div style={styles.cardAbout}>{s.about}</div>}</div>
-          </Link>
-        ))}
+      <HubHero tone="sat" title="SAT">A little every day beats a lot on Sunday.</HubHero>
+      <div style={styles.lift}><TodayCard />
+        {cur && <Link to={`/sat/tests/${cur.test}`} style={styles.test}><span><b>Practice test in progress.</b> Your place is saved.</span><b>Continue →</b></Link>}
+        {GROUPS.map(([title, list]) => <section key={title}><h3 style={styles.group}>{title}</h3><div style={styles.grid}>
+          {list.map((s) => <Link key={s.id} to={`/sat/${s.id}`} style={styles.card}><span style={styles.cardIconBadge}><SubjectIcon id={s.icon || s.id} color="#3D3470" /></span>
+            <span><span style={styles.cardName}>{s.name}</span><span style={styles.cardAbout}>{s.about}</span></span></Link>)}
+        </div></section>)}
       </div>
     </div>
   );
@@ -76,20 +78,16 @@ export default function SatHubPage() {
 
 const styles = {
   page: { minHeight: "100vh", background: "#FAFAF7", fontFamily: "'Nunito', sans-serif", padding: "40px 24px 90px", boxSizing: "border-box" },
-  today: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "14px 24px", maxWidth: 782, boxSizing: "border-box", margin: "0 auto 22px", background: "#2A2350", color: "#fff", borderRadius: 20, padding: "24px 28px", textDecoration: "none" },
-  todayName: { fontFamily: "'Manrope', sans-serif", fontSize: 25, fontWeight: 800 },
+  lift: { position: "relative", maxWidth: 940, margin: "-104px auto 0" },
+  today: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "14px 24px", background: "#2A2350", color: "#fff", borderRadius: 22, padding: "26px 30px", textDecoration: "none", boxShadow: "0 12px 34px rgba(42,35,80,.34)" },
+  todayName: { fontFamily: "'Manrope', sans-serif", fontSize: 27, fontWeight: 800 },
   todayAbout: { fontSize: 16.5, lineHeight: 1.5, color: "#DCD8F2", marginTop: 4 },
   todayBtn: { background: "#E8A33D", color: "#2A1C00", fontWeight: 800, fontSize: 16.5, borderRadius: 100, padding: "12px 26px" },
-  header: { textAlign: "center", margin: "0 0 32px" },
-  title: { fontSize: 32, fontWeight: 800, color: "#2A2350", margin: 0 },
-  subtitle: { color: "#5F5B73", marginTop: 8 },
-  grid: { display: "flex", justifyContent: "center", gap: 16, flexWrap: "wrap", maxWidth: 860, margin: "0 auto" },
-  card: { width: 250, background: "white", borderRadius: 18, padding: "20px 20px", boxShadow: "0 4px 14px rgba(61,52,112,0.08)", display: "flex", alignItems: "center", gap: 14 },
-  cardIconBadge: { width: 44, height: 44, borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
-  cardAbout: { fontSize: 14, color: "#5F5B73", marginTop: 3, lineHeight: 1.4 },
-  cardName: { fontSize: 17, fontWeight: 800, color: "#2A2350" },
-  homeCard: { display: "flex", alignItems: "center", gap: 14, width: 320, margin: "50px auto 0", background: "white", borderRadius: 18, padding: "18px 22px", boxShadow: "0 4px 14px rgba(61,52,112,0.08)", textDecoration: "none" },
-  homeCardIcon: { fontSize: 20, color: "#3D3470", flexShrink: 0 },
-  homeCardTitle: { fontSize: 15, fontWeight: 800, color: "#2A2350" },
-  homeCardSub: { fontSize: 12.5, color: "#8A84A8", marginTop: 2 },
+  test: { display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "6px 20px", marginTop: 14, background: "#FFF1D6", border: "1.5px solid #E8A33D", color: "#4A3000", borderRadius: 16, padding: "14px 20px", fontSize: 16, textDecoration: "none" },
+  group: { fontFamily: "'Manrope', sans-serif", fontSize: 19, fontWeight: 800, color: "#2A2350", margin: "28px 0 11px" },
+  grid: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: 14 },
+  card: { background: "white", borderRadius: 18, padding: "18px 19px", boxShadow: "0 4px 14px rgba(61,52,112,0.1)", display: "flex", alignItems: "center", gap: 14, textDecoration: "none" },
+  cardIconBadge: { width: 46, height: 46, borderRadius: 14, background: "#E6E2F6", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },
+  cardAbout: { display: "block", fontSize: 14.5, color: "#5F5B73", marginTop: 2, lineHeight: 1.4 },
+  cardName: { display: "block", fontSize: 17, lineHeight: 1.3, fontWeight: 800, color: "#2A2350" },
 };

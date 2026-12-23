@@ -237,7 +237,7 @@ export default function VocabPage() {
             </div>
           </div>
           <div className="topbar-actions">
-            <Link to="/" style={S.backPill} className="topbar-back">← Home</Link>
+            <Link to="/sat" style={S.backPill} className="topbar-back">← SAT Hub</Link>
             <ProfileSlot />
           </div>
         </div>

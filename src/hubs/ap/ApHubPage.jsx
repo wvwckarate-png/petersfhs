@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import HubTopBar from "../../components/HubTopBar";
+import { HubHero } from "../../components/Ridges";
 import SubjectIcon, { SUBJECT_COLORS } from "../../components/SubjectIcon";
 import { AP, MODE_LABELS, loadApProgress, pct, timeAgo } from "../../lib/progress";
 import { getSession, onSession } from "../../lib/cloud";
@@ -20,7 +21,7 @@ export default function ApHubPage() {
   return (
     <div style={styles.page}>
       <HubTopBar title="AP Hub" titleColor="#2E332E" tagColor="#767F73" border="#ECEAE3" pillBg="#EEF1EC" pillColor="#4A5A47" />
-      <p className="hub-intro">Each subject has study guides, practice questions, free-response practice, and a dashboard that tracks your progress.</p>
+      <HubHero tone="ap" title="Pick a subject">Study guides, practice questions, free-response practice and full exams for each one.</HubHero>
       <div className="hub-wrap">
         <div className="tiles">
           {Object.entries(AP).map(([id, s]) => {

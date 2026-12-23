@@ -252,3 +252,38 @@ body.is-dragging-card, body.is-dragging-card * { cursor: grabbing !important; us
   .edit-bar { position: static; }
   .edit-done-float { display: inline-flex; position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 30; box-shadow: 0 8px 22px rgba(0,0,0,.28); }
 }
+
+/* ---------- scenery: home hero and hub headers (components/Ridges.jsx) ---------- */
+.ridges { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.home-hero { position: relative; overflow: hidden; min-height: clamp(340px, 24vw, 500px); }
+.home-hero .home-hello { position: relative; max-width: 1120px; margin: 0 auto; padding: 40px 24px 0; box-sizing: border-box; color: #14302F; }
+.home-hero .eyebrow { color: #2B4B4A; }
+.home-hero h1 { font-size: clamp(30px, 4.6vw, 46px); color: #14302F; }
+.home-hero .home-quote, .home-hero .home-quote b { color: #234342; }
+.home-main { position: relative; margin-top: -84px; }
+.hub-hero { position: relative; overflow: hidden; margin: -32px -24px 26px; min-height: clamp(250px, 20vw, 400px); text-align: center; }
+.hub-hero-in { position: relative; max-width: 760px; margin: 0 auto; padding: 30px 24px 0; }
+.hub-hero h2 { font: 800 clamp(28px, 4.4vw, 40px)/1.15 var(--pf-display); margin: 0; }
+.hub-hero p { font-size: 17px; line-height: 1.45; margin: 8px auto 0; }
+.tone-ap h2, .tone-ap p { color: #1D3A1F; } .tone-sat h2, .tone-sat p { color: #2A2350; } .tone-college h2, .tone-college p { color: #002855; }
+
+/* ---------- home: one picture card per area ---------- */
+.doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-bottom: 44px; }
+.door { display: flex; flex-direction: column; background: #fff; border-radius: 22px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 8px 26px rgba(20,48,47,.13); transition: transform .16s ease, box-shadow .16s ease; }
+a.door:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(20,48,47,.2); }
+a.door:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.door-art { display: grid; place-items: center; height: 138px; overflow: hidden; } .door-art svg { max-width: 100%; height: 118px; }
+.door-text { display: block; padding: 17px 21px 20px; }
+.door-title { display: block; font: 800 21px/1.25 var(--pf-display); color: var(--accent); }
+.door-about { display: block; font-size: 15.5px; line-height: 1.45; color: var(--pf-soft); margin-top: 4px; }
+.door-now { display: block; font-size: 14.5px; font-weight: 800; color: var(--accent); margin-top: 9px; }
+.door.is-hidden { opacity: .5; } .door-tools { padding: 0 21px 20px; margin-top: auto; }
+@media (max-width: 860px) { .doors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  .home-hero { min-height: 270px; } .home-hero .home-hello { padding: 24px 16px 0; } .home-hero .home-quote { display: none; } .home-main { margin-top: -66px; }
+  .hub-hero { min-height: 215px; }
+}
+@media (max-width: 560px) {
+  .doors { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .door { flex-flow: row wrap; border-radius: 18px; } .door-art { width: 104px; height: auto; min-height: 104px; } .door-art svg { height: 58px; } .door-text { flex: 1; padding: 13px 15px; } .door-title { font-size: 18.5px; } .door-about { font-size: 14.5px; } .door-tools { width: 100%; padding: 0 15px 14px; }
+}
