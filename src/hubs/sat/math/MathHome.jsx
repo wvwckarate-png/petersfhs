@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import Shell from "./Shell";
+import Watch from "../Watch";
+import { HOME_VIDEOS } from "../videos";
 import { AREAS, TYPES } from "./types";
 import { MOVES } from "./desmosMoves";
 import { STATUS, statusOf, useProgress } from "./store";
@@ -59,6 +61,7 @@ export default function MathHome() {
           </section>
         );
       })}
+      <Watch ids={HOME_VIDEOS.math} title="Watch the big picture">Longer reviews that cover many question types at once. Good for the week before a practice test.</Watch>
     </Shell>
   );
 }

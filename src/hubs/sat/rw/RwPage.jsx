@@ -10,6 +10,8 @@ import NotFoundPage from "../../../NotFoundPage";
 import { AREAS, TYPES, TYPE, Q } from "./types";
 import Memory from "../review/Memory";
 import Hook from "../review/Hook";
+import Watch from "../Watch";
+import { HOME_VIDEOS, RW_VIDEOS } from "../videos";
 import { quip } from "../review/coach";
 import { learn } from "../review/store";
 import { build, missedIds, record, recordCheck, statusOf, useProgress } from "./store";
@@ -49,6 +51,7 @@ function Home() {
           <Link className="sm-btn lite" to={`${HOME}/mixed`}>Mixed review</Link>{miss > 0 && <Link className="sm-btn lite" to={`${HOME}/misses`}>Redo my misses ({miss})</Link>}</div>
         <p style={{ margin: "14px 0 0", fontSize: 15.5, color: "#5F5B73" }}>Taking a practice test also fills in this map: types you get right are marked “Ready for the check.”</p></section>
       {AREAS.map((x) => <section key={x.id}><h3 style={{ fontSize: 21 }}>{x.name}</h3><p style={{ margin: "2px 0 12px", color: "#5F5B73" }}>{x.about}</p><div className="rd-grid">{TYPES.filter((t) => t.area === x.id).map((t) => { const st = STATUS[statusOf(s, t.id)]; return <Link key={t.id} className="rd-t" to={`${HOME}/${t.id}`} style={{ background: st.bg, borderColor: st.edge }}><span>{t.name}</span><small style={{ color: st.ink }}>{st.label}</small></Link>; })}</div></section>)}
+      <Watch ids={HOME_VIDEOS.rw} title="Watch the big picture">Strategy for the whole section. Good before you start, and good again the week before the test.</Watch>
     </Page>
   );
 }
@@ -62,6 +65,7 @@ function Lesson({ t }) {
       <section className="sm-card"><h3>What it looks like</h3><List items={t.spot} /></section>
       <section className="sm-card"><h3>The method</h3><List ol items={t.method} /></section>
       <section className="sm-card rd-basic"><h3>Try it, then look</h3><div style={{ marginTop: 10 }}><Passage q={{ p: t.demo[0] }} /></div>{open ? <div className="rd-fb y"><Text>{t.demo[1]}</Text></div> : <button className="sm-btn" onClick={() => setOpen(true)}>Show how to think it through</button>}</section>
+      <Watch key={"w" + t.id} ids={RW_VIDEOS[t.id]}>A different voice helps. Pause when the question appears and pick your answer first.</Watch>
       <section className="sm-card"><h3>Traps to watch for</h3><List items={t.traps} cls="rd-trap" /></section>
       <section className="sm-card rd-go"><h3>Your turn</h3><p style={{ margin: "6px 0 16px" }}>Practice is 7 questions, explained as you go. The mastery check is 5 questions in {mmss(5 * PACE)}, the real test's pace. Get all 5 to turn this green.</p><div className="sm-row"><Link className="sm-btn gold" to={`${HOME}/${t.id}/practice`}>Practice 7 questions</Link><Link className="sm-btn lite" to={`${HOME}/${t.id}/check`}>Mastery check</Link></div></section>
       <div style={{ display: "flex", justifyContent: "space-between", gap: 20 }}>{prev ? <Link className="rd-link" to={`${HOME}/${prev.id}`}>← {prev.name}</Link> : <span />}{nx && <Link className="rd-link" style={{ textAlign: "right" }} to={`${HOME}/${nx.id}`}>{nx.name} →</Link>}</div>

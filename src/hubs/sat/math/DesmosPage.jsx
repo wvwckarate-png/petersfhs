@@ -11,6 +11,8 @@ import { CHOOSE, TOOLS } from "./desmosChoose";
 import { learn } from "../review/store";
 import { quip } from "../review/coach";
 import Hook from "../review/Hook";
+import Watch from "../Watch";
+import { DESMOS_VIDEOS, HOME_VIDEOS } from "../videos";
 import Memory from "../review/Memory";
 import { LEVELS, MOVES, MOVE, NOT_DESMOS, deal, nice } from "./desmosMoves";
 
@@ -50,6 +52,7 @@ function Home() {
       <details className="sm-card" open={!done}><summary style={{ cursor: "pointer", font: "800 20px 'Manrope',sans-serif", color: "#2A2350" }}>Meet the calculator (one minute)</summary><div style={{ margin: "14px 0" }}><CalcMap /></div><ol className="dz-steps">{PARTS.map(([a, b]) => <li key={a}><b>{a}.</b> <Rich>{b}</Rich></li>)}</ol><p style={{ margin: 0 }}>Now open the real one and poke all six. You can't break it. People have tried.</p></details>
       {LEVELS.map((l) => { const ms = MOVES.filter((m) => m.lv === l.id), n = ms.filter(ok).length; return <section key={l.id}><h3 style={{ fontSize: 21 }}>{l.name}{n === ms.length ? " ✓" : ""}</h3><p style={{ margin: "2px 0 0", color: "#5F5B73" }}>{l.about}. {n} of {ms.length} done.</p><div className="dz-grid">{ms.map((m) => <Link key={m.id} className={ok(m) ? "dz-t ok" : "dz-t"} to={`${HOME}/${m.id}`}><b>{m.name}</b><span>{ok(m) ? `Done, best time ${mmss(dz[m.id].best)}` : m.saves}</span></Link>)}</div></section>; })}
       <section><h3 style={{ fontSize: 21 }}>Unit 6: Put it all together</h3><p style={{ margin: "2px 0 0", color: "#5F5B73" }}>Knowing the moves is half of it. Knowing which one, in three seconds, is the other half</p><div className="dz-grid"><Link className={dz.choose?.ok ? "dz-t ok" : "dz-t"} to={`${HOME}/choose`}><b>Which tool?</b><span>{dz.choose?.ok ? "Done, all 8" : "8 questions. Don't solve them. Just pick the weapon"}</span></Link><Link className={sp?.ok ? "dz-t ok" : "dz-t"} to={`${HOME}/sprint`}><b>The final exam</b><span>{sp?.ok ? `Passed, best time ${mmss(sp.best)}` : sp?.top ? `Best so far: ${sp.top} of 10` : "10 questions, any move, on the clock"}</span></Link></div></section>
+      <Watch ids={HOME_VIDEOS.desmos} title="Watch the pros">Long guides worth your time. Start with the first one, and keep the calculator open so you can copy along.</Watch>
       <section className="sm-card"><h3>When to leave Desmos alone</h3><p style={{ margin: "4px 0 0" }}>A crowbar is a terrible toothbrush.</p><ul className="dz-no">{NOT_DESMOS.map(([a, b]) => <li key={a}><b>{a}.</b> <Rich>{b}</Rich></li>)}</ul></section>
     </Shell>
   );
@@ -71,6 +74,7 @@ function Lesson({ m }) {
       <section className="sm-card"><p className="sm-kick">Watch it work once</p><p className="dz-q"><Rich>{m.q}</Rich></p><p className="sm-kick">Type this in the calculator</p><div className="dz-codes">{m.type.map((c) => <code key={c}>{nice(c)}</code>)}</div>{m.type.some((c) => c.includes("→")) && <p className="dz-cap">→ means press the right arrow key.</p>}
         <ol className="dz-steps">{m.steps.map((x, j) => <li key={j}><Rich>{x}</Rich></li>)}</ol>{m.fig && <><Fig fig={m.fig} /><p className="dz-cap">What you should see</p></>}
         <p className="dz-tip"><b>Tip:</b> <Rich>{m.tip}</Rich></p><div className="sm-row" style={{ marginTop: 16 }}><button className="sm-btn lite" onClick={openDesmos}>Open or close the calculator</button></div></section>
+      <Watch key={"w" + m.id} ids={DESMOS_VIDEOS[m.id]}>The same move, shown on a screen by someone who does this all day.</Watch>
       <Drill key={m.id} id={m.id} n={3} />
       <p className="dz-for">Use it on: {m.for.map((f, j) => <span key={f}>{j ? ", " : ""}<Link to={`/sat/math/${f}`}>{TYPE[f].name}</Link></span>)}</p>
       <nav className="dz-nav" aria-label="Other moves">{prev ? <Link to={`${HOME}/${prev.id}`}>← {prev.name}</Link> : <span />}{next ? <Link to={`${HOME}/${next.id}`} style={{ textAlign: "right" }}>{next.name} →</Link> : <span />}</nav>
