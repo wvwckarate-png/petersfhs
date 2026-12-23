@@ -42,7 +42,7 @@ export const COURSES = [
 // College Prep previews. `full` is the matching College Companion course. Each preview will be its own course with its
 // own saved progress; until it is built it shows "Coming soon".
 export const PREP_COURSES = [
-  { id: "prep-biol115", full: "principles-of-biology", name: "Principles of Biology", code: "BIOL 115", ready: false },
+  { id: "prep-biol115", full: "principles-of-biology", name: "Principles of Biology", code: "BIOL 115", ready: true },
   { id: "prep-chem115", full: "fundamentals-of-chemistry-1", name: "Fundamentals of Chemistry 1", code: "CHEM 115", ready: true },
 ];
 

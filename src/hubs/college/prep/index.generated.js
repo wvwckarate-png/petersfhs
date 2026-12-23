@@ -166,5 +166,222 @@ export const UNITS = [
    "Mixtures: everybody pushes separately",
    "Speed, and when the rules bend"
   ]
+ },
+ {
+  "id": "b1",
+  "n": 1,
+  "name": "Biology and the Tree of Life",
+  "q": "What is life, and how is all of it related?",
+  "ideas": [
+   "What counts as alive?",
+   "Natural selection: nobody is trying",
+   "How to read the tree of life",
+   "How biologists know things"
+  ]
+ },
+ {
+  "id": "b2",
+  "n": 2,
+  "name": "Water, Carbon, and the Chemistry of Life",
+  "q": "Why is life built from water and carbon?",
+  "ideas": [
+   "Bonds in ninety seconds",
+   "Water's superpowers",
+   "pH: counting hydrogen ions",
+   "Carbon and the seven functional groups"
+  ]
+ },
+ {
+  "id": "b3",
+  "n": 3,
+  "name": "Protein Structure and Function",
+  "q": "How does a protein's shape give it a job?",
+  "ideas": [
+   "Amino acids: one backbone, 20 personalities",
+   "Peptide bonds link them in a line",
+   "Four levels of folding",
+   "Shape is everything: denaturing and sickle cell",
+   "Enzymes: proteins that speed things up"
+  ]
+ },
+ {
+  "id": "b4",
+  "n": 4,
+  "name": "Nucleic Acids, the RNA World, and Carbohydrates",
+  "q": "How do molecules store information and energy?",
+  "ideas": [
+   "A nucleotide has three parts",
+   "The double helix: opposite directions, matching bases",
+   "RNA folds, and some RNA works",
+   "Carbohydrates: fuel and walls"
+  ]
+ },
+ {
+  "id": "b5",
+  "n": 5,
+  "name": "Lipids, Membranes, and the First Cells",
+  "q": "How does a membrane decide what gets in?",
+  "ideas": [
+   "Lipids: fats, steroids and phospholipids",
+   "The bilayer builds itself, and it's picky",
+   "Diffusion and osmosis: the free ride",
+   "Channels, carriers and pumps"
+  ]
+ },
+ {
+  "id": "b6",
+  "n": 6,
+  "name": "Inside the Cell",
+  "q": "What does each part of a cell do?",
+  "ideas": [
+   "Two kinds of cells, and why cells stay small",
+   "Follow a protein out the door",
+   "Power plants with a secret past",
+   "Cleanup crew and storage",
+   "The cytoskeleton: bones, ropes and roads"
+  ]
+ },
+ {
+  "id": "b7",
+  "n": 7,
+  "name": "Energy and Enzymes",
+  "q": "How do cells make reactions happen when they need them?",
+  "ideas": [
+   "Free energy: will it go by itself?",
+   "ATP: the cell's cash",
+   "Enzymes shrink the hump",
+   "Speed limits: substrate, temperature, pH",
+   "Turning enzymes off (and why your cells aren't chaos)"
+  ]
+ },
+ {
+  "id": "b8",
+  "n": 8,
+  "name": "Cellular Respiration and Fermentation",
+  "q": "How do cells turn food into ATP?",
+  "ideas": [
+   "Follow the electrons, not the carbons",
+   "Glycolysis: split the sugar",
+   "The citric acid cycle: strip it bare",
+   "The electron transport chain and the turbine",
+   "No oxygen? Fermentation buys time"
+  ]
+ },
+ {
+  "id": "b9",
+  "n": 9,
+  "name": "Photosynthesis",
+  "q": "How do plants turn light into sugar?",
+  "ideas": [
+   "The big trade",
+   "Why leaves are green",
+   "The light reactions: charge the batteries",
+   "The Calvin cycle: build the sugar",
+   "Hot, dry and desperate: C4 and CAM"
+  ]
+ },
+ {
+  "id": "b10",
+  "n": 10,
+  "name": "Cell-Cell Interactions and Signaling",
+  "q": "How do cells talk to each other?",
+  "ideas": [
+   "Holding hands: how cells attach",
+   "Signals: near, far, and which door",
+   "G proteins and second messengers",
+   "Kinase cascades: dominoes with phosphates",
+   "Same signal, different answer, and an off switch"
+  ]
+ },
+ {
+  "id": "b11",
+  "n": 11,
+  "name": "The Cell Cycle and Mitosis",
+  "q": "How does one cell become two identical cells?",
+  "ideas": [
+   "Chromosomes, chromatids and counting",
+   "Interphase: most of life is prep work",
+   "Mitosis, in five moves",
+   "The spindle: fishing for chromosomes",
+   "Checkpoints, and what happens when they fail"
+  ]
+ },
+ {
+  "id": "b12",
+  "n": 12,
+  "name": "Meiosis",
+  "q": "How do your cells make eggs or sperm that are all different?",
+  "ideas": [
+   "Homologs aren't sisters",
+   "Meiosis I: split up the pairs",
+   "Meiosis II: just like mitosis, with half the crew",
+   "Why no two are alike",
+   "When it goes wrong"
+  ]
+ },
+ {
+  "id": "b13",
+  "n": 13,
+  "name": "Mendelian Genetics and Chromosomes",
+  "q": "How do traits pass from parents to kids?",
+  "ideas": [
+   "Alleles, genotype and phenotype",
+   "One gene: segregation and the 3 to 1",
+   "Two genes: independent assortment and 9 : 3 : 3 : 1",
+   "Genes on the X, and genes stuck together",
+   "Real life is messier, and how to read a pedigree"
+  ]
+ },
+ {
+  "id": "b14",
+  "n": 14,
+  "name": "DNA and the Gene: Synthesis and Repair",
+  "q": "How is DNA copied accurately?",
+  "ideas": [
+   "How we know it's DNA",
+   "Half old, half new",
+   "The fork: leading, lagging, and the team",
+   "The problem at the tips: telomeres",
+   "Proofreading and repair"
+  ]
+ },
+ {
+  "id": "b15",
+  "n": 15,
+  "name": "How Genes Work: Transcription, RNA Processing, and Translation",
+  "q": "How does a gene become a protein?",
+  "ideas": [
+   "The genetic code: three letters at a time",
+   "Transcription: copy the recipe",
+   "Editing the message (eukaryotes only)",
+   "Translation: the kitchen",
+   "Mutations: when there's a typo"
+  ]
+ },
+ {
+  "id": "b16",
+  "n": 16,
+  "name": "Control of Gene Expression in Bacteria and Eukaryotes",
+  "q": "How do cells turn genes on and off?",
+  "ideas": [
+   "Why bother? And where are the controls?",
+   "The lac operon: a switch with a lock",
+   "Glucose first, please",
+   "Eukaryotes: packing and combination locks",
+   "Later controls: destroy the message, shred the protein"
+  ]
+ },
+ {
+  "id": "b17",
+  "n": 17,
+  "name": "Biotechnology and Genomics",
+  "q": "How do we read and edit DNA?",
+  "ideas": [
+   "Cut and paste: making recombinant DNA",
+   "Gels: sort DNA by size",
+   "PCR: a photocopier for DNA",
+   "Sequencing: read every letter",
+   "CRISPR: find and replace"
+  ]
  }
 ];
