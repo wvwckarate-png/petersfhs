@@ -5,7 +5,9 @@
 // writes is "site-recent-v1" (which page was opened when), a new key that no other page uses.
 import { storage } from "./storage";
 import manifest from "../hubs/manifest.json";
-import { COURSES } from "../hubs/college/courses";
+import { COURSES, PREP_COURSES } from "../hubs/college/courses";
+import { UNITS as PREP_UNITS } from "../hubs/college/prep/index.generated";
+import { today } from "../hubs/sat/review/schedule";
 import { HS_COURSES, bookPath } from "../hubs/highschool/courses";
 
 export const AP = manifest.ap;
@@ -97,7 +99,7 @@ async function highSchoolProgress(courseProgress, recent) {
 /** Progress outside the AP subjects (SAT vocabulary, college courses, jiu-jitsu). */
 export async function loadOtherProgress() {
   const recent = (await read(RECENT_KEY)) || {};
-  const [math, rw, tests, words, vq, jj] = await Promise.all([read("sat-math-v1"), read("sat-rw-v1"), read("sat-tests-v1"), read("vocab-word-progress-v1"), read("vocab-question-progress-v1"), read("jj:v2")]);
+  const [prep, math, rw, tests, words, vq, jj] = await Promise.all([read("college-prep-v1"), read("sat-math-v1"), read("sat-rw-v1"), read("sat-tests-v1"), read("vocab-word-progress-v1"), read("vocab-question-progress-v1"), read("jj:v2")]);
   // Only the words on the current list count; progress on words that were taken off it stays saved.
   const wordVals = SAT_TOTALS.wordIds.map((id) => (words || {})[id]).filter(Boolean);
   const vqVals = SAT_TOTALS.questionIds.map((id) => (vq || {})[id]).filter(Boolean);
@@ -119,7 +121,14 @@ export async function loadOtherProgress() {
   const [college, highschool] = await Promise.all([
     courseProgress(COURSES, "college", "/college"), highSchoolProgress(courseProgress, recent),
   ]);
+  // College Prep previews: units finished, the unit he's in, and how many review cards are due.
+  const prepOut = Object.fromEntries(PREP_COURSES.map((c) => {
+    const list = PREP_UNITS.filter((x) => x.id[0] === c.code[0].toLowerCase()), u = (prep && prep.u) || {}, used = list.filter((x) => u[x.id]).sort((a, b) => (u[b.id].at || 0) - (u[a.id].at || 0));
+    return [c.id, { units: list.length, done: list.filter((x) => u[x.id] && u[x.id].done).length, started: used.length > 0, now: used.find((x) => !u[x.id].done) || list.find((x) => !(u[x.id] && u[x.id].done)) || null, lastActive: Math.max(recent[`/college/${c.id}`] || 0, used.length ? u[used[0].id].at || 0 : 0) }];
+  }));
+  const prepDue = Object.values((prep && prep.c) || {}).filter((c) => c.due <= today()).length;
   return {
+    prep: prepOut, prepDue,
     sat: {
       mathMastered: Object.values((math && math.t) || {}).filter((t) => t.s === "master").length, mathStarted: Object.keys((math && math.t) || {}).length,
       mathAnswered: (math && math.n) || 0, lastMath: Math.max(recent["/sat/math"] || 0, (math && math.ts) || 0),
@@ -136,9 +145,9 @@ export async function loadOtherProgress() {
 }
 
 // Remember when a study page was last opened, so the home page can offer "pick up where you left off".
-const TRACKED = /^\/(ap\/[\w-]+|college\/[\w-]+|high-school\/[\w-]+(?:\/(?!books$|gradebook$)[\w-]+)?|sat\/today|sat\/math|sat\/reading|sat\/tests|sat\/vocab|sat\/vocab-questions|jiujitsu)$/;
+const TRACKED = /^\/(ap\/[\w-]+|college\/(?!review$)[\w-]+|high-school\/[\w-]+(?:\/(?!books$|gradebook$)[\w-]+)?|sat\/today|sat\/math|sat\/reading|sat\/tests|sat\/vocab|sat\/vocab-questions|jiujitsu)$/;
 export async function noteVisit(pathname) {
-  const path = pathname.replace(/\/+$/, "").replace(/^\/sat\/(today|math|reading|tests)\/.*/, "/sat/$1"); // every math lesson counts as the math course, every test as practice tests
+  const path = pathname.replace(/\/+$/, "").replace(/^\/sat\/(today|math|reading|tests)\/.*/, "/sat/$1").replace(/^\/college\/(prep-\w+)\/.*/, "/college/$1"); // every math lesson counts as the math course, every test as practice tests
   if (!TRACKED.test(path)) return;
   const cur = (await read(RECENT_KEY)) || {};
   // At most one write every five minutes while staying on the same page.

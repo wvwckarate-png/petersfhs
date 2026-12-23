@@ -92,5 +92,5 @@ export const COACH = {
 };
 /** Something short to say after an answer. n keeps it from repeating itself. */
 const YES = ["Right.", "Yes. Clean.", "Correct. Next victim.", "That's the one.", "Right. You made that look easy.", "Yep. The trap is still sitting there, unsprung.", "Correct. Somewhere a test writer sighs.", "Exactly right."];
-const NO = ["Not this time.", "Nope, but this is the cheap place to miss it.", "They got you. Let's see how.", "Close enough to be annoying.", "Wrong today, right on test day. That's the deal.", "Good miss. This one is about to stick."];
+const NO = ["Not this time.", "Nope, but this is the cheap place to miss it.", "They got you. Let's see how.", "Not this one. Good thing it's only practice.", "Wrong today, right on test day. That's the deal.", "Good miss. This one is about to stick."];
 export const quip = (right, n) => (right ? YES[n % YES.length] : NO[n % NO.length]);

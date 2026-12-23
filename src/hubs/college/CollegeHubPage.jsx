@@ -2,10 +2,13 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { COURSES, PREP_COURSES, FOUNDATION_COURSES, NAVY, NAVY_PALE, GOLD, GOLD_DEEP } from "./courses";
 import { COURSE_PAGES } from "./courseContent";
+import { UNITS } from "./prep/index.generated";
+import { due, usePrep } from "./prep/store";
 import CourseIcon from "./CourseIcon";
 import HubTopBar from "../../components/HubTopBar";
 
 export default function CollegeHubPage() {
+  const prep = usePrep(), dueNow = due(prep).length;
   return (
     <div style={styles.page}>
       <HubTopBar title="College Hub" titleColor={NAVY} tagColor="#767F73" border="#ECEAE3" pillBg={NAVY_PALE} pillColor={NAVY} />
@@ -16,17 +19,19 @@ export default function CollegeHubPage() {
       <section style={{ ...styles.area, borderTop: `5px solid ${GOLD}` }} aria-labelledby="college-prep">
         <h2 id="college-prep" style={styles.areaTitle}>College Prep</h2>
         <p style={styles.areaText}>Short previews to do before a course starts, so the first lecture already feels familiar.</p>
+        {dueNow > 0 && <Link to="/college/review" className="college-card" style={styles.review}><span><b>Daily review:</b> {dueNow} {dueNow === 1 ? "thing" : "things"} due today</span><span style={styles.reviewGo}>Start</span></Link>}
         <div style={{ ...styles.grid, margin: "18px 0 0" }}>
-          {PREP_COURSES.map((c) => (
-            <div key={c.id} style={{ ...styles.card, ...styles.prepCard }}>
+          {PREP_COURSES.map((c) => {
+            const list = UNITS.filter((u) => u.id[0] === c.code[0].toLowerCase()), done = list.filter((u) => prep.u[u.id]?.done).length, Card = c.ready ? Link : "div";
+            return <Card key={c.id} {...(c.ready ? { to: `/college/${c.id}`, className: "college-card" } : {})} style={{ ...styles.card, ...styles.prepCard }}>
               <div style={{ ...styles.iconBadge, background: "#FFF6D9" }}><CourseIcon id={c.full} size={28} /></div>
               <div style={styles.cardText}>
                 <div style={styles.cardName}>{c.name}</div>
                 <div style={styles.cardCode}>{c.code}</div>
-                <div style={styles.soonPill}>Coming soon</div>
+                <div style={styles.soonPill}>{!c.ready ? "Coming soon" : done ? `${done} of ${list.length} units done` : `${list.length} units`}</div>
               </div>
-            </div>
-          ))}
+            </Card>;
+          })}
         </div>
       </section>
 
@@ -96,6 +101,8 @@ const styles = {
   areaTitle: { margin: 0, fontFamily: "'Manrope', sans-serif", fontSize: 25, lineHeight: 1.25, fontWeight: 800, color: NAVY },
   areaText: { margin: "6px 0 0", fontSize: 16, lineHeight: 1.5, color: "#4D564E" },
   prepCard: { borderTop: "none", border: "1px solid #EBDDAF", boxShadow: "none", background: "#FFFDF6" },
+  review: { display: "flex", flexWrap: "wrap", gap: "10px 20px", alignItems: "center", justifyContent: "space-between", margin: "18px 0 0", padding: "14px 18px", borderRadius: 14, background: NAVY, color: "white", textDecoration: "none", fontSize: 17 },
+  reviewGo: { background: GOLD, color: "#1F1700", fontWeight: 800, borderRadius: 100, padding: "7px 20px" },
   soonPill: { display: "inline-block", marginTop: 7, fontSize: 12.5, fontWeight: 800, color: GOLD_DEEP, background: "#FFF1C2", borderRadius: 100, padding: "2px 10px" },
   sectionTitle: { maxWidth: 780, margin: "0 auto 14px", fontSize: 14, fontWeight: 800, color: NAVY, letterSpacing: "0.08em", textTransform: "uppercase" },
   sectionNote: { maxWidth: 780, margin: "-6px auto 14px", fontSize: 13.5, color: "#767F73" },

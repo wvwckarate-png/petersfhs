@@ -1,0 +1,38 @@
+// College Prep previews: copies the pictures each unit uses out of the full courses, writes the unit list, and checks every unit.
+// Run after editing anything in src/hubs/college/prep/units:   node --import ./scripts/ext-hook.mjs scripts/build-prep.mjs
+// A picture id is "section.block" in the matching full unit ("3.1"), or "b05:3.2" for a picture from another unit.
+import fs from "node:fs";
+import katex from "katex";
+import { expandStructs } from "../src/hubs/college/builders.js";
+import { chem, macros } from "../src/hubs/college/prep/chem.js";
+import { GYM } from "../src/hubs/college/prep/gym.js";
+const P = new URL("../src/hubs/college/prep/", import.meta.url), C = { c: "chem115", b: "bio115" }, full = {}, st = {};
+const load = async (k) => (full[k] ||= (await import(`../src/hubs/college/${C[k[0]]}/unit${k.slice(1)}.js`)).default);
+for (const k of ["c", "b"]) st[k] = (await import(`../src/hubs/college/${C[k]}/structures.generated.js`)).default;
+let bad = 0, nq = 0, nw = 0, longest = 0; const no = (m) => { bad++; console.log("PROBLEM", m); }, list = [];
+fs.mkdirSync(new URL("figs/", P), { recursive: true });
+for (const f of fs.readdirSync(new URL("units/", P)).filter((x) => /^[bc]\d\d\.js$/.test(x)).sort((a, b) => (a[0] === b[0] ? a.localeCompare(b) : a[0] === "c" ? -1 : 1))) {
+  const key = f.slice(0, 3), id = key[0] + Number(key.slice(1)), u = (await import(new URL("units/" + f, P))).default, figs = {}, src = await load(key), used = [u.fig, u.draw?.fig, ...u.ideas.map((x) => x.fig?.[0])].filter(Boolean);
+  for (const x of new Set(used)) {
+    const [k, sb] = x.includes(":") ? x.split(":") : [key, x], [s, b] = sb.split(".").map(Number), h0 = (await load(k)).sections[s]?.blocks[b]?.html, h = h0 && expandStructs(h0, st[k[0]]), m = h && /<svg[\s\S]*<\/svg>/.exec(h);
+    if (!m) { no(`${id}: no picture ${x}`); continue; }
+    if (/figure missing|structure missing/.test(m[0])) no(`${id}: picture ${x} has a missing part`);
+    const tag = `${key}_${x.replace(/\W/g, "_")}_`; figs[x] = m[0].replace(/\bid="([^"]+)"/g, `id="${tag}$1"`).replace(/url\(#([^)]+)\)/g, `url(#${tag}$1)`).replace(/href="#([^"]+)"/g, `href="#${tag}$1"`);
+  }
+  fs.writeFileSync(new URL("figs/" + f, P), "// Made by scripts/build-prep.mjs from the full course. Do not edit.\nexport default " + JSON.stringify(figs) + ";\n");
+  // ---- checks
+  if (u.n !== Number(key.slice(1))) no(`${id}: number`); if (u.name !== src.name && !u.renamed) no(`${id}: name "${u.name}" is not "${src.name}"`);
+  if (!(u.ideas.length >= 3 && u.ideas.length <= 6)) no(`${id}: ${u.ideas.length} ideas`); if (u.words.length < 16) no(`${id}: only ${u.words.length} words`); if (new Set(u.words.map((w) => w[0])).size !== u.words.length) no(`${id}: a word is listed twice`);
+  if (!u.q || !u.open?.length || !u.story?.length || !u.lie || !u.teach || !u.draw) no(`${id}: a part is missing`); if (!(u.lie?.bad >= 0 && u.lie.bad < u.lie.lines.length)) no(`${id}: lie`);
+  for (const g of u.gym || []) if (!GYM[g]) no(`${id}: gym ${g}`); for (const [w] of u.words) if (/\./.test(w)) no(`${id}: a word can't contain a period: ${w}`);
+  if (!(u.teach?.keys.length >= 5)) no(`${id}: teach keys`); else for (const k of u.teach.keys) if (!k.slice(1).concat(k[0]).some((w) => u.teach.model.toLowerCase().includes(w.toLowerCase()))) no(`${id}: the model answer never says "${k[0]}"`);
+  const stems = new Set();
+  u.ideas.forEach((x, i) => { if (!x.t || !x.p?.length || !x.ask || !x.ans) no(`${id}.${i}: a part is missing`); if (x.qs.length < 4) no(`${id}.${i}: only ${x.qs.length} questions`);
+    x.qs.forEach((q, k) => { nq++; const [s, ch, why] = q, w = `${id}.${i}.${k}`; if (ch?.length !== 4 || new Set(ch).size !== 4) no(`${w}: choices`); if (!why || why.length < 20) no(`${w}: explanation`); if (stems.has(s)) no(`${w}: same question twice`); stems.add(s); if (/choice [A-D]\b|\b(first|last|second) choice|above|below/i.test(why) && /choice/i.test(why)) no(`${w}: explanation points at a position`); const L = ch.map((c) => c.length); if (L[0] > 1.25 * Math.max(...L.slice(1)) && L[0] > 24) { longest++; if (process.argv[2] === "-v") console.log("  long right answer", w); } }); });
+  nw += u.words.length;
+  (function walk(o, at) { if (typeof o === "string") { if ((o.split("~").length - 1) % 2 || (o.split("**").length - 1) % 2 || (o.split("`").length - 1) % 2) no(`${id} ${at}: unclosed mark in "${o.slice(0, 80)}"`); if (/undefined|[A-Za-z)]\d(?!\d*(′|\.|,|$|\s|-|\)))/.test("") || /—/.test(o)) no(`${id} ${at}: dash in "${o.slice(0, 60)}"`); if (/\u0007|\u0008|\u000b|\u000c/.test(o) || /\t/.test(o)) no(`${id} ${at}: a backslash was lost in "${o.slice(0, 60)}"`); o.split(/`[^`]*`/).join("").split("~").forEach((p, i) => { if (i % 2) try { katex.renderToString(p, { strict: "ignore", macros: macros() }); } catch (e) { no(`${id} ${at}: ${p} ${e.message.slice(0, 80)}`); } }); for (const [, c] of o.matchAll(/`([^`]*)`/g)) chem(c); const plain = o.replace(/`[^`]*`|~[^~]*~/g, ""); const mm = /\b(H2O|CO2|O2|N2|NH3|CH4|H2|NADPH2|FADH2|Na\+|K\+|Cl-|Ca2\+|H\+|NAD\+|NADP\+)(?![\w])/.exec(plain); if (mm) no(`${id} ${at}: formula without backticks: ${mm[0]} in "${o.slice(0, 70)}"`); } else if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) walk(v, at ? at + "." + k : k); })(u, "");
+  list.push({ id, n: u.n, name: u.name, q: u.q, ideas: u.ideas.map((x) => x.t.replace(/[*~`]/g, "")) });
+}
+for (const [id, g] of Object.entries(GYM)) if (list.some((u) => u.id === g.c + g.u)) { const u = (await import(new URL(`units/${g.c}${String(g.u).padStart(2, "0")}.js`, P))).default; if (!u.gym?.includes(id)) no(`gym skill ${id} is not linked from ${g.c}${g.u}`); }
+fs.writeFileSync(new URL("index.generated.js", P), "// Made by scripts/build-prep.mjs. Do not edit.\nexport const UNITS = " + JSON.stringify(list, null, 1) + ";\n");
+console.log(`${list.length} units, ${nq} questions (right answer clearly longest in ${longest}), ${nw} words, ${bad} problems`); process.exit(bad ? 1 : 0);

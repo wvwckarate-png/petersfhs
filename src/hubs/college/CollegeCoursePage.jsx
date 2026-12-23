@@ -1,13 +1,16 @@
-import React, { Suspense } from "react";
+import React, { Suspense, lazy } from "react";
 import { Link, useParams } from "react-router-dom";
 import NotFoundPage from "../../NotFoundPage";
-import { findCourse, NAVY, NAVY_PALE, GOLD, GOLD_DEEP } from "./courses";
+import { findCourse, PREP_COURSES, NAVY, NAVY_PALE, GOLD, GOLD_DEEP } from "./courses";
 import { COURSE_PAGES } from "./courseContent";
 import CourseIcon from "./CourseIcon";
 import HubTopBar from "../../components/HubTopBar";
 
+const PrepPage = lazy(() => import("./prep/PrepPage"));
+
 export default function CollegeCoursePage() {
   const { courseId } = useParams();
+  if (courseId === "review" || PREP_COURSES.some((c) => c.id === courseId)) return <Suspense fallback={null}><PrepPage /></Suspense>;
   const course = findCourse(courseId);
   if (!course) return <NotFoundPage />;
 

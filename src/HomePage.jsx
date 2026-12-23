@@ -136,6 +136,14 @@ export default function HomePage() {
       });
     }
     const sat = other.sat;
+    for (const c of PREP_COURSES) {
+      const p = other.prep[c.id];
+      if (c.ready && (p.started || p.lastActive)) items.push({
+        key: `prep-${c.id}`, lid: `prep:${c.id}`, sec: "prep", to: p.now ? `/college/${c.id}/${p.now.n}` : `/college/${c.id}`, title: `${c.name} preview`, accent: "#EAAA00", deep: NAVY,
+        icon: <CourseIcon id={c.full} size={26} />, last: p.lastActive, weight: p.done * 20 + 1, where: p.now ? <>Unit {p.now.n}: {p.now.name}</> : <>Every unit done</>, mode: null,
+        bar: pct(p.done, p.units), note: <><b>{p.done}</b> of {p.units} units done</>,
+      });
+    }
     if (sat.mathStarted || sat.lastMath) items.push({
       key: "sat-math", lid: "sat:math", sec: "sat", to: "/sat/math", title: "SAT Math Course", accent: SAT_COLOR, deep: SAT_DEEP,
       icon: <SatIcon kind="math" size={26} />, last: sat.lastMath, weight: sat.mathAnswered, where: <>Question types</>, mode: null,
@@ -328,12 +336,12 @@ export default function HomePage() {
               empty={PREP_COURSES.every((c) => layout.isHidden(`prep:${c.id}`))}
               link={<Link to="/college" className="section-link" style={{ color: NAVY }}>College Hub →</Link>}>
               <TileGrid group="prep" edit={edit} layout={layout} items={PREP_COURSES.map((c) => ({
-                id: `prep:${c.id}`, to: "/college", style: { "--accent": "#EAAA00" }, body: (
+                id: `prep:${c.id}`, to: c.ready ? `/college/${c.id}` : "/college", style: { "--accent": "#EAAA00" }, body: (
                   <>
                     <span className="tile-icon"><CourseIcon id={c.full} size={24} /></span>
                     <span className="tile-main">
                       <span className="tile-name" style={{ color: NAVY }}>{c.name}</span>
-                      <span className="tile-meta"><b style={{ color: GOLD_DEEP }}>{c.code}</b> · Coming soon</span>
+                      <span className="tile-meta"><b style={{ color: GOLD_DEEP }}>{c.code}</b> · {!c.ready ? "Coming soon" : other && other.prep[c.id].started ? `${other.prep[c.id].done} of ${other.prep[c.id].units} units done` : "Preview units"}</span>
                     </span>
                   </>
                 ),

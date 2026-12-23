@@ -15,6 +15,7 @@ const UsHistoryPage = lazy(() => import("./hubs/apush/USHistoryPage"));
 const EnglishLangPage = lazy(() => import("./hubs/englang/EnglishLangPage"));
 const EngLitPage = lazy(() => import("./hubs/aplit/EngLitPage"));
 const CollegeHubPage = lazy(() => import("./hubs/college/CollegeHubPage"));
+const PrepPage = lazy(() => import("./hubs/college/prep/PrepPage"));
 const CollegeCoursePage = lazy(() => import("./hubs/college/CollegeCoursePage"));
 const HighSchoolCoursePage = lazy(() => import("./hubs/highschool/HighSchoolCoursePage"));
 const JiuJitsuPage = lazy(() => import("./hubs/jiujitsu/JiuJitsuPage"));
@@ -58,6 +59,8 @@ export default function App() {
         <Route path="/ap/englit" element={<EngLitPage />} />
         <Route path="/college" element={<CollegeHubPage />} />
         <Route path="/college/:courseId" element={<CollegeCoursePage />} />
+        <Route path="/college/:courseId/:part" element={<PrepPage />} />
+        <Route path="/college/:courseId/:part/:sub" element={<PrepPage />} />
         <Route path="/high-school/:courseId" element={<HighSchoolCoursePage />} />
         <Route path="/high-school/:courseId/:bookId" element={<HighSchoolCoursePage />} />
         <Route path="/high-school/:courseId/:bookId/exam/:examId" element={<HighSchoolCoursePage />} />
