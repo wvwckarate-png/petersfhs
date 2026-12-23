@@ -10258,8 +10258,7 @@ const FRQ_CONTENT = {
           "ask": "Based on the calculated molar mass, propose a plausible molecular formula for this compound if it is known to contain only carbon and hydrogen, and justify your choice.",
           "steps": [
             "Hydrocarbons near 30 g/mol: CH₄ = 16.04, C₂H₂ = 26.04, C₂H₄ = 28.05, C₂H₆ = 30.07 g/mol. Only C₂H₆ (ethane) is within about 2% of 30.6 g/mol, and a C₂ compound cannot hold more than 6 H, so the compound is C₂H₆.",
-            "Full credit requires C₂H₆ with its molar mass (30.07 g/mol) compared to the calculated value of 30.6 g/mol.",
-            "Full credit accepts C₂H₆ or another chemically reasonable formula with a calculated molar mass close to 30.6 g/mol, as long as the reasoning explicitly connects the numerical match to the proposed formula."
+            "Full credit requires C₂H₆ with its molar mass (30.07 g/mol) compared to the calculated value of 30.6 g/mol, so that the numerical match is what justifies the formula."
           ]
         }
       ]
