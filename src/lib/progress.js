@@ -123,7 +123,7 @@ export async function loadOtherProgress() {
   ]);
   // College Prep previews: units finished, the unit he's in, and how many review cards are due.
   const prepOut = Object.fromEntries(PREP_COURSES.map((c) => {
-    const list = PREP_UNITS.filter((x) => x.id[0] === c.code[0].toLowerCase()), u = (prep && prep.u) || {}, used = list.filter((x) => u[x.id]).sort((a, b) => (u[b.id].at || 0) - (u[a.id].at || 0));
+    const list = PREP_UNITS.filter((x) => x.id[0] === c.k), u = (prep && prep.u) || {}, used = list.filter((x) => u[x.id]).sort((a, b) => (u[b.id].at || 0) - (u[a.id].at || 0));
     return [c.id, { units: list.length, done: list.filter((x) => u[x.id] && u[x.id].done).length, started: used.length > 0, now: used.find((x) => !u[x.id].done) || list.find((x) => !(u[x.id] && u[x.id].done)) || null, lastActive: Math.max(recent[`/college/${c.id}`] || 0, used.length ? u[used[0].id].at || 0 : 0) }];
   }));
   const prepDue = Object.values((prep && prep.c) || {}).filter((c) => c.due <= today()).length;

@@ -63,9 +63,12 @@ function chair({ opts, flags }) {
   for (let k = 0; k < 6; k++) {
     const ax = opts[`${k + 1}ax`], eq = opts[`${k + 1}eq`];
     if (ax !== undefined) {
+      if (flags.has("tidy") && V.some((v, j) => j !== k && v[0] === V[k][0] && (v[1] < V[k][1]) === axUp[k])) { // points across the ring: short bond, label beside it
+        const y1 = V[k][1] + (axUp[k] ? -15 : 15); out += line(V[k][0], V[k][1], V[k][0], y1, 1.6); labels.push([V[k][0] + 4, y1 + (axUp[k] ? 5 : 6), ax, "start"]);
+      } else {
       const y2 = V[k][1] + (axUp[k] ? -22 : 22);
       out += line(V[k][0], V[k][1], V[k][0], y2, 1.6);
-      labels.push([V[k][0], y2 + (axUp[k] ? -5 : 14), ax, "middle"]);
+      labels.push([V[k][0], y2 + (axUp[k] ? -5 : 14), ax, "middle"]); }
     }
     if (eq !== undefined) {
       const a = V[(k + 1) % 6], b = V[(k + 2) % 6];

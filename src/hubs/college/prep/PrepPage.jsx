@@ -17,11 +17,17 @@ const css = `.ph-today{display:flex; flex-wrap:wrap; align-items:center; gap:14p
 .ph-d{display:flex; gap:5px;} .ph-d i{width:15px; height:15px; border-radius:50%; background:#fff; border:2px solid #B9C4D4;} .ph-d .l1{background:#FFE08A; border-color:#D99E00;} .ph-d .l2{background:#8CC5A2; border-color:#4C9A6B;} .ph-d .l3{background:#2F855A; border-color:#2F855A;} .ph-key{display:flex; flex-wrap:wrap; gap:8px 20px; font-size:15.5px; color:#46536A; margin:0 0 14px;} .ph-key span{display:inline-flex; align-items:center; gap:7px;}
 @media (max-width:560px){ .ph-u{grid-template-columns:46px minmax(0,1fr);} .ph-d{grid-column:2;} }`;
 const HOW = [["Predict", "Guess before you're taught. Being wrong first makes the right answer stick. It's annoying, and it works."], ["Get the picture", "One image, one story. Then four or five ideas, each with a worked example you can steal."], ["Play with it", "Spot the lie, put things in order, draw it from memory."], ["Prove it", "A short exit check with old material mixed in, then teach it back in your own words."], ["Keep it", "Everything comes back after 1, 3 and 7 days, until you couldn't forget it if you tried."]];
+const PITCH = {
+  c: ["Walk in already speaking chemistry", "Freshman chemistry has a reputation. Mostly it's earned by people meeting the mole, molarity and electron orbitals in the same six weeks, at 9 a.m. You're going to meet them now, in private, with snacks."],
+  b: ["Walk in already knowing the story", "Freshman biology buries people in words: hundreds of them, arriving weekly. The trick is that underneath the words there are about a dozen good stories. Learn the stories now, and in the fall the words will have somewhere to go."],
+  o: ["Walk in able to push the arrows", "Organic chemistry is famous for making people cry over flashcards. Here's what they weren't told: it's a language, not a list. Electrons go from where there are plenty to where there aren't enough. Learn to follow them with a pencil, and a thousand reactions turn into about ten."],
+  r: ["Walk in with the pattern already in your head", "Second semester is mostly one group, C=O, having the same argument with different visitors. If you can see where the electrons want to go, you can predict most of this course before anyone teaches it to you. So let's practice predicting."],
+};
 export default function PrepPage() {
   const { courseId, part, sub } = useParams();
   useEffect(() => { window.scrollTo(0, 0); }, [courseId, part, sub]);
   if (courseId === "review") return <ReviewPage />;
-  const c = PREP_COURSES.find((x) => x.id === courseId), L = c?.code[0].toLowerCase(), list = c ? UNITS.filter((u) => u.id[0] === L) : [];
+  const c = PREP_COURSES.find((x) => x.id === courseId), L = c?.k, list = c ? UNITS.filter((u) => u.id[0] === L) : [];
   if (!c) return <NotFoundPage />;
   if (part === "gym") return sub ? (GYM[sub] ? <GymSkill key={sub} c={c} id={sub} /> : <NotFoundPage />) : <GymHome c={c} />;
   if (part) { const u = list.find((x) => x.id === L + part); return u && !sub ? <UnitPage key={u.id} c={c} id={u.id} list={list} /> : <NotFoundPage />; }
@@ -33,11 +39,11 @@ export function TodayCard() {
   return <Link className="ph-today" to="/college/review"><div style={{ flex: "1 1 300px" }}><b>Daily review</b><p>{d ? `${d} ${d === 1 ? "thing is" : "things are"} due. Ten minutes now saves you an hour in October.` : "Nothing is due today. Learn something new so we have something to test."}{run > 1 ? ` ${run} days in a row.` : ""}</p></div>{d > 0 && <span className="g">Start</span>}</Link>;
 }
 function Home({ c, list }) {
-  const s = usePrep(), done = list.filter((u) => s.u[u.id]?.done).length, now = list.find((u) => !s.u[u.id]?.done), chem = c.code[0] === "C", gym = Object.entries(GYM).filter(([, g]) => g.c === c.code[0].toLowerCase());
+  const s = usePrep(), done = list.filter((u) => s.u[u.id]?.done).length, now = list.find((u) => !s.u[u.id]?.done), pitch = PITCH[c.k], gym = Object.entries(GYM).filter(([, g]) => g.c === c.k);
   return <Shell title={`${c.name} preview`} css={css}>
     <TodayCard />
-    <section className="cp-card"><p className="cp-kick">{c.code}</p><h2>{done === list.length ? "You've previewed the whole course" : chem ? "Walk in already speaking chemistry" : "Walk in already knowing the story"}</h2>
-      <p className="cp-lead">{chem ? "Freshman chemistry has a reputation. Mostly it's earned by people meeting the mole, molarity and electron orbitals in the same six weeks, at 9 a.m. You're going to meet them now, in private, with snacks." : "Freshman biology buries people in words: hundreds of them, arriving weekly. The trick is that underneath the words there are about a dozen good stories. Learn the stories now, and in the fall the words will have somewhere to go."}</p>
+    <section className="cp-card"><p className="cp-kick">{c.code}</p><h2>{done === list.length ? "You've previewed the whole course" : pitch[0]}</h2>
+      <p className="cp-lead">{pitch[1]}</p>
       <p style={{ margin: "14px 0 0" }}><b>{done} of {list.length} units done.</b> Each one takes 60 to 90 minutes, and you can stop anywhere. It saves your place.</p>
       {now && <p style={{ margin: "16px 0 0" }}><Link className="cp-btn gold" to={`/college/${c.id}/${now.n}`}>{s.u[now.id]?.step ? "Keep going" : "Start"}: Unit {now.n}, {now.name}</Link></p>}</section>
     <section><div className="ph-key" aria-label="What the dots mean">{["Not yet", "Learning", "Familiar", "Solid"].map((t, i) => <span key={t} className="ph-d"><i className={`l${i}`} />{t}</span>)}</div>

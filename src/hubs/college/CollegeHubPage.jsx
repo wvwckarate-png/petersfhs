@@ -22,7 +22,7 @@ export default function CollegeHubPage() {
         {dueNow > 0 && <Link to="/college/review" className="college-card" style={styles.review}><span><b>Daily review:</b> {dueNow} {dueNow === 1 ? "thing" : "things"} due today</span><span style={styles.reviewGo}>Start</span></Link>}
         <div style={{ ...styles.grid, margin: "18px 0 0" }}>
           {PREP_COURSES.map((c) => {
-            const list = UNITS.filter((u) => u.id[0] === c.code[0].toLowerCase()), done = list.filter((u) => prep.u[u.id]?.done).length, Card = c.ready ? Link : "div";
+            const list = UNITS.filter((u) => u.id[0] === c.k), done = list.filter((u) => prep.u[u.id]?.done).length, Card = c.ready ? Link : "div";
             return <Card key={c.id} {...(c.ready ? { to: `/college/${c.id}`, className: "college-card" } : {})} style={{ ...styles.card, ...styles.prepCard }}>
               <div style={{ ...styles.iconBadge, background: "#FFF6D9" }}><CourseIcon id={c.full} size={28} /></div>
               <div style={styles.cardText}>

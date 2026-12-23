@@ -383,5 +383,173 @@ export const UNITS = [
    "Sequencing: read every letter",
    "CRISPR: find and replace"
   ]
+ },
+ {
+  "id": "o1",
+  "n": 1,
+  "name": "Structure and Bonding in Organic Molecules",
+  "q": "How do you read an organic molecule?",
+  "ideas": [
+   "Count bonds, spot the charge",
+   "Bond-line drawings: the chicken scratch",
+   "Shape: sp³, sp², sp",
+   "Resonance: one molecule, several drawings",
+   "Functional groups: the characters"
+  ]
+ },
+ {
+  "id": "o2",
+  "n": 2,
+  "name": "Acids and Bases",
+  "q": "Where do protons want to go?",
+  "ideas": [
+   "Two arrows, every time",
+   "The pKa ladder",
+   "Which side wins?",
+   "ARIO: why some charges are comfortable"
+  ]
+ },
+ {
+  "id": "o3",
+  "n": 3,
+  "name": "Alkanes, Nomenclature, and Conformations",
+  "q": "What do you call it, and what shape is it in?",
+  "ideas": [
+   "Same formula, different molecule",
+   "Naming, in four moves",
+   "Spin it: Newman projections",
+   "Rings: some are miserable",
+   "Axial, equatorial, and the ring flip"
+  ]
+ },
+ {
+  "id": "o4",
+  "n": 4,
+  "name": "Stereochemistry",
+  "q": "Can two molecules have the same bonds and still be different?",
+  "ideas": [
+   "Find the chirality center",
+   "R or S: the ranking game",
+   "Enantiomers and light",
+   "Two centers: diastereomers",
+   "Meso: the trick question"
+  ]
+ },
+ {
+  "id": "o5",
+  "n": 5,
+  "name": "How Organic Reactions Work",
+  "q": "How do you know where the electrons will go?",
+  "ideas": [
+   "Four plots, that's all there are",
+   "Rich meets poor: nucleophile and electrophile",
+   "Arrow rules, so your arrows never lie",
+   "Hills and valleys",
+   "Carbocations: the more help, the better"
+  ]
+ },
+ {
+  "id": "o6",
+  "n": 6,
+  "name": "Alkyl Halides and Nucleophilic Substitution",
+  "q": "How does one group replace another?",
+  "ideas": [
+   "SN2: in the back, out the front",
+   "Elbow room: what SN2 needs",
+   "SN1: wait for the spot to open",
+   "Leaving groups: who goes quietly",
+   "SN1 or SN2? Make the call"
+  ]
+ },
+ {
+  "id": "o7",
+  "n": 7,
+  "name": "Elimination Reactions and Substitution versus Elimination",
+  "q": "When does a molecule lose two pieces and make a double bond?",
+  "ideas": [
+   "E2: three arrows at once",
+   "Which alkene? Zaitsev and his rule",
+   "Line up: anti-periplanar",
+   "E1: SN1's shadow",
+   "The big four: one decision card"
+  ]
+ },
+ {
+  "id": "o8",
+  "n": 8,
+  "name": "Alkenes: Structure and Electrophilic Addition",
+  "q": "What happens when a double bond meets an acid?",
+  "ideas": [
+   "Degrees of unsaturation: free information",
+   "E and Z: which side are you on?",
+   "Markovnikov, explained instead of memorized",
+   "Adding water",
+   "Rearrangement: the cation walks"
+  ]
+ },
+ {
+  "id": "o9",
+  "n": 9,
+  "name": "Alkenes: Addition, Oxidation, and Reduction",
+  "q": "How many things can one double bond turn into?",
+  "ideas": [
+   "Three questions for every reagent",
+   "Hydroboration: going the other way",
+   "Bromine: the bridge",
+   "Hydrogen and osmium: same-side delivery",
+   "Ozone: scissors"
+  ]
+ },
+ {
+  "id": "o10",
+  "n": 10,
+  "name": "Alkynes",
+  "q": "What can you do with two π bonds?",
+  "ideas": [
+   "The end H comes off",
+   "Building bigger molecules",
+   "Reduction with a dial",
+   "Add water, get a surprise",
+   "Synthesis: work backward"
+  ]
+ },
+ {
+  "id": "o11",
+  "n": 11,
+  "name": "Alcohols, Ethers, Epoxides, and Thiols",
+  "q": "How do you make a stubborn OH do something useful?",
+  "ideas": [
+   "Alcohols: sociable and slightly acidic",
+   "Making OH want to leave",
+   "Oxidation: count the H's",
+   "Ethers: Williamson and then nothing",
+   "Epoxides: spring-loaded"
+  ]
+ },
+ {
+  "id": "o12",
+  "n": 12,
+  "name": "Radical Reactions, Infrared Spectroscopy, and Mass Spectrometry",
+  "q": "How do you find out what's in the flask?",
+  "ideas": [
+   "Radical chains: dominoes",
+   "Allylic and benzylic: the easy H's",
+   "IR: five places to look",
+   "Mass spec: weigh it, then smash it",
+   "Isotopes: the giveaways"
+  ]
+ },
+ {
+  "id": "o13",
+  "n": 13,
+  "name": "NMR Spectroscopy",
+  "q": "How do you see the skeleton of a molecule?",
+  "ideas": [
+   "How many signals? Look for symmetry",
+   "Where? Shielded or stripped",
+   "How split? Count the neighbors",
+   "How big? And carbon-13",
+   "Solve one"
+  ]
  }
 ];
