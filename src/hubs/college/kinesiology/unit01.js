@@ -172,7 +172,7 @@ export default {
     ["Terms", "Which pair describes the same side of the body?", ["Ipsilateral", "Contralateral", "Bilateral", "Reciprocal"], "Ipsilateral means on the same side."],
     ["Planes", "A biceps curl takes place in the:", ["Sagittal plane", "Frontal plane", "Transverse plane", "Oblique plane"], "Flexion and extension occur in the sagittal plane."],
     ["Planes", "Which movement occurs in the frontal plane?", ["Abduction of the shoulder", "Knee flexion", "Trunk rotation", "Ankle plantarflexion"], "Abduction and adduction are frontal-plane movements."],
-    ["Planes", "The axis for flexion and extension is the:", ["Mediolateral axis", "Longitudinal axis", "Anteroposterior axis", "Transverse axis"], "The axis is perpendicular to the sagittal plane, running side to side."],
+    ["Planes", "The axis for flexion and extension is the:", ["Mediolateral axis", "Longitudinal axis", "Anteroposterior axis", "Oblique axis"], "The axis is perpendicular to the sagittal plane, running side to side. Some books call it the transverse or frontal axis."],
     ["Planes", "A figure skater's spin about the vertical axis occurs in the:", ["Transverse plane", "Sagittal plane", "Frontal plane", "Diagonal plane"], "Rotation around the longitudinal axis occurs in the transverse plane."],
     ["Movements", "Pointing the toes downward is called:", ["Plantarflexion", "Dorsiflexion", "Eversion", "Inversion"], "Plantarflexion is a sagittal-plane movement at the ankle."],
     ["Movements", "Turning the palm downward is:", ["Pronation", "Supination", "Eversion", "Opposition"], "Pronation turns the palm down or backward."],

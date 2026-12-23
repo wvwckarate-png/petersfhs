@@ -9,18 +9,19 @@ export default {
     {
       id: "s121", num: "12.1", title: "Dietary Guidelines and Food Labels",
       blocks: [
-        { p: "The <strong>Dietary Guidelines for Americans</strong>, updated every five years by the USDA and HHS, are the basis for nutrition policy and the <strong>MyPlate</strong> visual. They emphasize <strong>healthy eating patterns</strong> rather than single nutrients: a variety of vegetables, fruits, whole grains, fat-free or low-fat dairy (or fortified alternatives), protein foods, and oils, with limits on added sugars, saturated fat, and sodium." },
+        { p: "The <strong>Dietary Guidelines for Americans</strong>, updated every five years by the USDA and HHS, are the basis for nutrition policy. They emphasize <strong>healthy eating patterns</strong> rather than single nutrients: a variety of vegetables, fruits, whole grains, fat-free or low-fat dairy (or fortified alternatives), protein foods, and oils, with limits on added sugars, saturated fat, and sodium." },
+        { p: "<strong>What changed in the newest edition.</strong> The 2025–2030 edition came out in January 2026. It keeps saturated fat at or below 10% of energy, takes a harder line on added sugar (no amount is called part of a healthy diet, with no more than about 10 g in a meal), puts more weight on protein and whole foods, accepts full-fat dairy, and uses a new food pyramid in place of <strong>MyPlate</strong>. Many textbooks and courses still teach MyPlate and the older limit of <strong>added sugar under 10% of energy</strong>, so know both and check which edition your class uses." },
         T(["Guideline theme", "Practical meaning"], [
           ["Follow a healthy eating pattern across the lifespan", "Pattern over single foods; Mediterranean, DASH, and healthy vegetarian patterns all fit"],
           ["Focus on variety, nutrient density, and amount", "Choose nutrient-rich foods in appropriate portions"],
-          ["Limit added sugars, saturated fat, and sodium", "Added sugars under 10% of energy; saturated fat under 10%; sodium under 2,300 mg"],
+          ["Limit added sugars, saturated fat, and sodium", "Added sugars under 10% of energy (2020–2025 edition; the newest is stricter); saturated fat under 10%; sodium under 2,300 mg"],
           ["Shift to healthier choices", "Swap refined for whole grains, sugary drinks for water"],
           ["Support healthy eating patterns for all", "Culture, budget, and access matter"],
         ]),
         { p: "<strong>Food labels</strong> in the US show serving size, calories, macronutrients, and key nutrients as a <strong>% Daily Value (%DV)</strong> based on a 2,000 kcal diet. A rule of thumb: <strong>5% DV or less is low and 20% DV or more is high</strong>. Aim for high %DV of fiber, vitamin D, calcium, iron, and potassium, and low %DV of saturated fat, sodium, and added sugars. The ingredient list is ordered by weight, so what comes first is the most abundant." },
         { worked: { label: "Worked Example 1", q: "A cereal serving has 140 kcal, 3 g fiber, and 12 g added sugar. The %DV for fiber is 11% and added sugar is 24%. What is your assessment?", a: "Fiber at 11% is moderate, but added sugar at 24% DV is <strong>high</strong> (20% or more). It supplies a lot of added sugar for a single serving, so for everyday breakfast a lower-sugar, higher-fiber cereal is better. Remember also that the stated serving size may be smaller than what you actually pour." } },
         // visuals:begin s121
-        { figId: "myplate", caption: "MyPlate: half the plate fruits and vegetables, plus grains, protein, and dairy." },
+        { figId: "myplate", caption: "MyPlate, the visual used from 2011 through the 2020–2025 edition: half the plate fruits and vegetables, plus grains, protein, and dairy." },
         // visuals:end s121
         { recap: [
           "Describe the main themes of the Dietary Guidelines and MyPlate.",
@@ -109,7 +110,7 @@ export default {
     ["Why is protein per meal higher for older adults?", "Anabolic resistance: they need a larger dose to stimulate the same muscle protein synthesis."],
   ],
   cards: [
-    ["Dietary Guidelines for Americans", "Updated every 5 years by USDA and HHS", null, "Published every 5 years (the 2020–2025 edition covers all life stages from birth): it recommends nutrient-dense foods and sets limits for added sugar, saturated fat, and sodium."],
+    ["Dietary Guidelines for Americans", "Updated every 5 years by USDA and HHS", null, "Published every 5 years. The 2025–2030 edition came out in January 2026. It recommends nutrient-dense foods and sets limits for added sugar, saturated fat, and sodium."],
     ["MyPlate", "Visual guide to a balanced meal", null, "{{fig:myplate}} Half the plate fruits and vegetables, about a quarter grains (at least half whole), a quarter protein, plus dairy: the guide to a balanced meal."],
     ["Healthy eating pattern", "Variety and nutrient density across foods", null, "A Mediterranean pattern (vegetables, fruit, legumes, whole grains, olive oil, fish, some nuts and dairy) and a healthy U.S.-style pattern each meet the guidelines with different foods."],
     ["Added sugar limit", "Under 10% of energy", null, "On 2,000 kcal: 10% = 200 kcal = 50 g of added sugar (about 12 teaspoons). A 20 oz soda has about 65 g."],
@@ -153,7 +154,7 @@ export default {
     ["Guidelines", "The Dietary Guidelines for Americans are updated:", ["Every five years", "Every year", "Every 20 years", "Only once"], "USDA and HHS jointly publish them."],
     ["Guidelines", "A %DV of 5% or less for a nutrient is considered:", ["Low", "High", "Moderate", "Dangerous"], "On food labels 5% DV or less is low and 20% or more is high, so 5% or less is considered a low amount of that nutrient."],
     ["Guidelines", "On an ingredient list, the first ingredient is:", ["The most abundant by weight", "The least abundant by weight", "Always some kind of sugar", "Always the healthiest ingredient"], "They are listed in descending order by weight."],
-    ["Guidelines", "Which nutrient should be limited to under 10% of energy?", ["Added sugars", "Dietary fiber", "Total protein", "Plain water"], "Saturated fat has the same limit."],
+    ["Guidelines", "Which nutrient should be limited to under 10% of energy?", ["Added sugars", "Dietary fiber", "Total protein", "Plain water"], "Under 10% of energy is the limit in the 2020–2025 edition and most textbooks; the 2025–2030 edition is stricter still. Saturated fat also has a 10% limit."],
     ["Guidelines", "The %DV on food labels is based on a:", ["2,000 kcal diet", "1,000 kcal diet", "3,500 kcal diet", "Athlete's diet"], "The %DV is calculated for a 2,000 kcal reference diet, so an athlete with higher energy needs will need to scale accordingly."],
     ["Assessment", "A 24-hour recall is best described as:", ["An interview about yesterday's intake", "A 7-day food diary", "A blood test for nutrients", "A checklist of how often foods are eaten"], "It is quick but covers only one day."],
     ["Assessment", "Which method uses a checklist of how often foods are eaten?", ["Food frequency questionnaire", "A 24-hour recall interview", "A weighed food record", "Doubly labeled water method"], "A food frequency questionnaire asks how often each food on a list is eaten, giving an estimate of usual intake over a longer period."],
