@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { C } from "./theme";
-import { Enso, BELT_STOPS, WATER_STOPS, DUSK_STOPS } from "./Enso";
+import { ZenRing } from "./Mark";
 
 const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 const ROUND_CHOICES = [120, 180, 240, 300, 360, 480];
@@ -148,14 +148,11 @@ export default function Timer({ work: w0 = 180, rest: r0 = 30, rounds: n0 = 3, c
   const ringFrac = phase === "idle" || phase === "done" ? 1 : Math.max(0, Math.min(1, left / (phaseTotal || 1)));
   const pickWork = (v) => { setWork(v); if (!running) setLeft(v); };
   const total = rounds === 0 ? "∞" : fmt(rounds * work + (rounds - 1) * rest);
-  const stops = phase === "rest" ? WATER_STOPS : phase === "ready" ? DUSK_STOPS : BELT_STOPS;
+  const fill = phase === "rest" ? "rest" : phase === "ready" ? "ready" : "belt";
   const ring = (css) => (
-    <div style={{ position: "relative", aspectRatio: "1", ...css }}>
-      <Enso size="100%" radius={40} thickness={13} progress={ringFrac} stops={stops} seed={phase === "rest" ? 4 : 11} splatter={phase !== "work"} />
-      <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <div className="display" style={{ fontSize: css.fontSize, fontWeight: 800, lineHeight: 1, color: phase === "idle" || phase === "done" ? C.text : color, fontVariantNumeric: "tabular-nums" }}>{fmt(left)}</div>
-      </div>
-    </div>
+    <ZenRing progress={ringFrac} fill={fill} style={css}>
+      <div className="display" style={{ fontSize: css.fontSize, fontWeight: 800, lineHeight: 1, letterSpacing: "-.02em", color: phase === "idle" || phase === "done" || phase === "work" ? "#fff" : color, fontVariantNumeric: "tabular-nums" }}>{fmt(left)}</div>
+    </ZenRing>
   );
   const buttons = (big) => (
     <div style={{ display: "flex", justifyContent: "center", gap: big ? 16 : 10, flexWrap: "wrap" }}>

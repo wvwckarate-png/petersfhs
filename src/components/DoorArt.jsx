@@ -1,6 +1,5 @@
 // The picture at the top of each home page card. Flat shapes in the hub's own colors.
 import { SankakuMark } from "../hubs/jiujitsu/Mark";
-import { BELT_STOPS } from "../hubs/jiujitsu/Enso";
 
 const ART = {
   ap: ["#DCE9D6", <g key="a"><ellipse cx="180" cy="66" rx="58" ry="21" fill="none" stroke="#5E7A55" strokeWidth="4" /><ellipse cx="180" cy="66" rx="58" ry="21" fill="none" stroke="#5E7A55" strokeWidth="4" transform="rotate(60 180 66)" /><ellipse cx="180" cy="66" rx="58" ry="21" fill="none" stroke="#5E7A55" strokeWidth="4" transform="rotate(-60 180 66)" /><circle cx="180" cy="66" r="11" fill="#D98A3D" /><circle cx="238" cy="66" r="6" fill="#2F5230" /><circle cx="151" cy="16" r="6" fill="#2F5230" /><circle cx="151" cy="116" r="6" fill="#2F5230" />
@@ -14,7 +13,7 @@ const ART = {
 };
 
 export default function DoorArt({ id }) {
-  if (id === "jj") return <span className="door-art" style={{ background: "#1B1F24" }}><SankakuMark size={104} stops={BELT_STOPS} /></span>;
+  if (id === "jj") return <span className="door-art" style={{ background: "#1B1F24" }}><SankakuMark size={116} /></span>;
   const [bg, art] = ART[id];
   return <span className="door-art" style={{ background: bg }}><svg viewBox="0 0 360 132" aria-hidden="true">{art}</svg></span>;
 }

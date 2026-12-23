@@ -8,7 +8,7 @@ const HUB_BAR_CSS = `@import url('https://fonts.googleapis.com/css2?family=Manro
 // Top bar shared by the hub landing pages; mirrors the subject-page bar (logo | title, back pill at right).
 export default function HubTopBar({ title, tag = "Peters Family Homeschool", icon, titleColor, tagColor, border, pillBg, pillColor, backTo = "/", backLabel = "← Home" }) {
   return (
-    <div style={{ background: "#FFFFFF", lineHeight: 1.7, borderBottom: `1px solid ${border}`, padding: "14px 24px", margin: "-40px -24px 32px" }}>
+    <div className="hub-topbar" style={{ background: "#FFFFFF", lineHeight: 1.7, borderBottom: `1px solid ${border}`, padding: "14px 24px", margin: "-40px -24px 32px" }}>
       <style>{HUB_BAR_CSS}</style>
       <div className="hub-bar-inner" style={{ maxWidth: 1040, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0 }}>

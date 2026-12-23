@@ -6,6 +6,7 @@ const TONES = {
   ap: { sky: ["#CFE3D6", "#E8EEDC", "#FAEBC4"], sun: "#FFF6DC", ridges: ["#BAD0B6", "#96B690", "#6E9668", "#4B7547", "#2F5230"] },
   sat: { sky: ["#C5C1E6", "#E3D6EA", "#FFDCB0"], sun: "#FFF0CF", ridges: ["#BBB3DA", "#978DC4", "#7064A6", "#4C4183", "#2A2350"] },
   college: { sky: ["#BCD0E6", "#DFE5E6", "#FFE3A0"], sun: "#FFF4CC", ridges: ["#ABC0D8", "#7E9CBF", "#4F749F", "#264F7F", "#002855"] },
+  dojo: { sky: ["#0E1218", "#232833", "#5A2E2A"], ridges: ["#4A3438", "#33303A", "#22262F", "#171B22", "#0F1216"] }, // night; the ensō hangs where the sun would be
 };
 // height of ridge i at x: a few waves added together, taller and slower for the far ridges
 const line = (i, x) => {
@@ -24,8 +25,8 @@ export default function Ridges({ tone = "home", house }) {
   return (
     <svg className="ridges" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <defs><linearGradient id={`sky-${tone}`} x1="0" y1="0" x2="0" y2="1">{t.sky.map((c, i) => <stop key={c} offset={[0, 0.42, 0.68][i]} stopColor={c} />)}</linearGradient></defs>
-      <rect width={W} height={H} fill={`url(#sky-${tone})`} />
-      <circle cx="990" cy="138" r="47" fill={t.sun} />
+      <rect width={W} height={H - 30} fill={`url(#sky-${tone})`} />
+      {t.sun && <circle cx="990" cy="138" r="47" fill={t.sun} />}
       {PATHS.map((d, i) => <g key={i}><path d={d} fill={t.ridges[i]} />
         {i === 3 && house && <g transform={`translate(${hx} ${hy.toFixed(1)})`}><path d="M-22 6V-17L0-34 22-17V6Z" fill="#17302F" /><path d="M-28-13 0-36 28-13" fill="none" stroke="#17302F" strokeWidth="5" strokeLinejoin="round" /><path d="M10-40h7v12h-7z" fill="#17302F" /><path d="M-13-13h9v9h-9zM4-13h9v9H4z" fill="#FFD27A" /></g>}
         {i === 4 && <path d={FOREST} fill={t.ridges[4]} />}</g>)}
@@ -33,7 +34,12 @@ export default function Ridges({ tone = "home", house }) {
   );
 }
 
+/** The same picture as a still backdrop: it stays put under the header while the page scrolls over it. */
+export function Scenery({ tone = "home", house }) {
+  return <div className="scenery" style={{ background: TONES[tone].ridges[4] }} aria-hidden="true"><Ridges tone={tone} house={house} /></div>;
+}
+
 /** The header band on a hub page: the ridges, a title and one line of text. */
 export function HubHero({ tone, title, children }) {
-  return <div className={`hub-hero tone-${tone}`}><Ridges tone={tone} /><div className="hub-hero-in"><h2>{title}</h2><p>{children}</p></div></div>;
+  return <div className={`hub-hero tone-${tone}`}><Scenery tone={tone} /><div className="hub-hero-in"><h2>{title}</h2><p>{children}</p></div></div>;
 }

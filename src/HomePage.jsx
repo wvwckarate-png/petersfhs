@@ -11,7 +11,7 @@ import { getSession, onSession, legacyEntries, downloadBackup } from "./lib/clou
 import { openProfilePanel } from "./lib/profileSlot";
 import { useFavorites } from "./hubs/recipes/favorites";
 import { useLayout } from "./lib/layoutPrefs";
-import Ridges from "./components/Ridges";
+import { Scenery } from "./components/Ridges";
 import DoorArt from "./components/DoorArt";
 import { useReview } from "./hubs/sat/review/store";
 import { today } from "./hubs/sat/review/schedule";
@@ -40,9 +40,6 @@ function greeting() {
   return h < 5 ? "Up late" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
 }
 
-function Bar({ value, thin }) {
-  return <span className={thin ? "bar thin" : "bar"} aria-hidden="true"><i style={{ width: `${Math.max(0, Math.min(100, value))}%` }} /></span>;
-}
 
 function SatIcon({ size = 22 }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4v16h16" stroke={SAT_COLOR} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /><path d="M7 7c1.6 10.5 8.4 10.5 11-2" stroke="#E8A33D" strokeWidth="1.8" strokeLinecap="round" /><path d="M6.5 17.5 18.5 9.5" stroke={SAT_COLOR} strokeWidth="1.5" strokeLinecap="round" /></svg>;
@@ -156,10 +153,11 @@ export default function HomePage() {
   const date = new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
 
   return (
-    <div className="site-page">
+    <div className="site-page home-page">
+      <Scenery house />
       <header className="site-header">
         <div className="site-header-inner">
-          <BrandLogo height={52} />
+          <BrandLogo height={46} />
           <div className="topbar-actions">
             <button className={edit ? "btn-ghost on" : "btn-ghost"} onClick={() => setEdit((e) => !e)} aria-pressed={edit} title="Choose what this page shows and in what order">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h10M18 7h2M4 12h3M11 12h9M4 17h12M20 17h0" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round"/><circle cx="16" cy="7" r="2" stroke="currentColor" strokeWidth="1.9"/><circle cx="9" cy="12" r="2" stroke="currentColor" strokeWidth="1.9"/><circle cx="18" cy="17" r="2" stroke="currentColor" strokeWidth="1.9"/></svg>
@@ -170,30 +168,15 @@ export default function HomePage() {
         </div>
       </header>
 
-      <div className="home-hero"><Ridges house />
-        <div className="home-hello">
-          <div>
-            <div className="eyebrow">{date}</div>
-            <h1>{returning ? `${name ? `${greeting()}, ${name}` : "Welcome back"}.` : name ? `${greeting()}, ${name}.` : "What are we learning today?"}</h1>
-          </div>
-          <p className="home-quote">"Each thing you learn is one more thing you know."<b>Michael D. Peters, DVM</b></p>
+      <div className="home-hello">
+        <div>
+          <div className="eyebrow">{date}</div>
+          <h1>{returning ? `${name ? `${greeting()}, ${name}` : "Welcome back"}.` : name ? `${greeting()}, ${name}.` : "What are we learning today?"}</h1>
         </div>
+        <p className="home-quote">"Each thing you learn is one more thing you know."<b>Michael D. Peters, DVM</b></p>
       </div>
 
-      <main className="site-main home-main">
-        {deviceHasProgress && (
-          <div className="save-nudge" role="note">
-            <div><b>Your progress is saved on this device only.</b> Sign in with your name and PIN to back it up and pick up where you left off on any device.</div>
-            <button className="btn-dark" onClick={openProfilePanel}>Sign in</button>
-          </div>
-        )}
-        {!session && !deviceHasProgress && (
-          <div className="save-nudge" role="note" style={{ background: "#F3F5F0", borderColor: "#DCE3D6" }}>
-            <div><b>Studying here regularly?</b> Sign in with your name and PIN so your progress is saved and follows you to any device. You can also just start: everything works without signing in.</div>
-            <button className="btn-dark" onClick={openProfilePanel}>Sign in</button>
-          </div>
-        )}
-
+      <main className="site-main">
         {edit && (
           <div className="edit-bar" role="region" aria-label="Customize this page">
             <div><b>Customizing your home page.</b> Use the arrows to change the order, and hide anything you don't use. Nothing is deleted: come back here any time to show it again.</div>
@@ -208,20 +191,11 @@ export default function HomePage() {
 
         {returning && !edit && (
           <section aria-label="Pick up where you left off">
-            <div className="eyebrow" style={{ marginBottom: 10 }}>Pick up where you left off</div>
-            <div className={resume.length === 1 ? "resume single" : "resume"}>
-              <ResumeCard item={resume[0]} />
-              {resume.length > 1 && (
-                <div className="resume-side">
-                  {resume.slice(1).map((it) => <ResumeCard key={it.key} item={it} small />)}
-                </div>
-              )}
-            </div>
+            <div className="pickup">{resume.map((it) => <PickupCard key={it.key} item={it} />)}</div>
           </section>
         )}
 
         <section aria-label="Everything here">
-          {returning && !edit && <div className="eyebrow" style={{ marginBottom: 10 }}>Everything on the site</div>}
           <div className="doors">{layout.order.map((id, i) => {
             const d = DOORS[id], hidden = isHidden(id), D = edit ? "div" : Link;
             if (hidden && !edit) return null;
@@ -235,6 +209,13 @@ export default function HomePage() {
           })}</div>
         </section>
 
+        {!session && (
+          <div className="save-nudge" role="note">
+            <div>{deviceHasProgress ? <><b>Your progress is saved on this device only.</b> Sign in to back it up and use it anywhere.</> : <><b>Studying here regularly?</b> Sign in so your progress follows you to any device.</>}</div>
+            <button className="btn-dark" onClick={openProfilePanel}>Sign in</button>
+          </div>
+        )}
+
         <footer className="site-foot">
           <span>{signedIn ? `Signed in as ${session.name}. Progress saves to your profile automatically.` : "Progress saves on this device automatically."}</span>
           {hiddenCount > 0 && !edit && <button className="link-btn" onClick={() => { setEdit(true); window.scrollTo(0, 0); }}>{hiddenCount} hidden · show or rearrange</button>}
@@ -245,32 +226,13 @@ export default function HomePage() {
   );
 }
 
-function ResumeCard({ item, small }) {
+// One slim row, so the six main cards stay on the first screen.
+function PickupCard({ item }) {
   return (
-    <Link to={item.to} className={small ? "resume-card small" : "resume-card"}
-      style={{ "--accent": item.accent, "--accent-deep": item.deep, "--accent-pale": `color-mix(in srgb, ${item.accent} 16%, #fff)` }}>
-      <div className="resume-top">
-        <span className="tile-icon" style={small ? undefined : { width: 52, height: 52, borderRadius: 16 }}>{item.icon}</span>
-        <div style={{ minWidth: 0 }}>
-          <div className="resume-title">{item.title}</div>
-          {item.last > 0 && <div className="ago">Last studied {timeAgo(item.last)}</div>}
-        </div>
-      </div>
-      <div className="resume-where">{item.where}{item.mode && <span className="mode-chip">{item.mode}</span>}</div>
-      <div>
-        {item.bar !== null && <Bar value={item.bar} thin={small} />}
-        <div className="bar-note">{item.note}</div>
-      </div>
-      {!small && (
-        <div className="resume-foot">
-          {item.stats ? (
-            <div className="resume-stats">
-              {item.stats.map(([v, l]) => <div key={l}><b>{v}</b><span>{l}</span></div>)}
-            </div>
-          ) : <span />}
-          <span className="resume-go">Continue →</span>
-        </div>
-      )}
+    <Link to={item.to} className="pickup-card" style={{ "--accent": item.accent, "--accent-deep": item.deep }} title={item.last > 0 ? `Last studied ${timeAgo(item.last)}` : undefined}>
+      <span className="tile-icon">{item.icon}</span>
+      <span className="pickup-main"><span className="pickup-title">{item.title}</span><span className="pickup-where">{item.where}</span></span>
+      <span className="pickup-go">Continue →</span>
     </Link>
   );
 }

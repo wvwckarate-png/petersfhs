@@ -16,7 +16,7 @@ export default function CollegeHubPage() {
       <HubTopBar title="College Hub" titleColor={NAVY} tagColor="#767F73" border="#ECEAE3" pillBg={NAVY_PALE} pillColor={NAVY} />
       <HubHero tone="college" title="College">Preview a course before it starts, then use the full course during the semester.</HubHero>
 
-      <section style={{ ...styles.area, borderTop: `5px solid ${GOLD}`, position: "relative", marginTop: -92 }} aria-labelledby="college-prep">
+      <section style={{ ...styles.area, borderTop: `5px solid ${GOLD}` }} aria-labelledby="college-prep">
         <h2 id="college-prep" style={styles.areaTitle}>College Prep</h2>
         <p style={styles.areaText}>Short previews to do before a course starts, so the first lecture already feels familiar.</p>
         {dueNow > 0 && <Link to="/college/review" className="college-card" style={styles.review}><span><b>Daily review:</b> {dueNow} {dueNow === 1 ? "thing" : "things"} due today</span><span style={styles.reviewGo}>Start</span></Link>}
@@ -88,8 +88,8 @@ const styles = {
   review: { display: "flex", flexWrap: "wrap", gap: "10px 20px", alignItems: "center", justifyContent: "space-between", margin: "18px 0 0", padding: "14px 18px", borderRadius: 14, background: NAVY, color: "white", textDecoration: "none", fontSize: 17 },
   reviewGo: { background: GOLD, color: "#1F1700", fontWeight: 800, borderRadius: 100, padding: "7px 20px" },
   soonPill: { display: "inline-block", marginTop: 7, fontSize: 12.5, fontWeight: 800, color: GOLD_DEEP, background: "#FFF1C2", borderRadius: 100, padding: "2px 10px" },
-  sectionTitle: { maxWidth: 940, margin: "0 auto 14px", fontSize: 14, fontWeight: 800, color: NAVY, letterSpacing: "0.08em", textTransform: "uppercase" },
-  sectionNote: { maxWidth: 940, margin: "-6px auto 14px", fontSize: 13.5, color: "#767F73" },
+  sectionTitle: { maxWidth: 940, margin: "0 auto 8px", fontSize: 18, fontWeight: 800, color: "#fff" },
+  sectionNote: { maxWidth: 940, margin: "-6px auto 14px", fontSize: 15, color: "#D5DEE9" },
   grid: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 16, maxWidth: 940, margin: "0 auto 36px" },
   card: { background: "white", borderRadius: 18, padding: "18px 20px", boxShadow: "0 4px 14px rgba(0,40,85,0.08)", display: "flex", alignItems: "center", gap: 14, textDecoration: "none", borderTop: `4px solid ${NAVY}` },
   apCard: { borderTop: `4px solid ${GOLD}` },

@@ -1,9 +1,10 @@
 import React, { useMemo, useState } from "react";
 import { C, BELT_BG, BELT_FG, BELT_TEXT } from "./theme";
 import { POSITIONS, FAMILIES, TIERS, ESCAPES, FINISHES, byId, SYSTEMS, CURRICULUM, FOUR_QUESTIONS, PRINCIPLES, RULES, SOLO_DRILLS, WARMUPS, RESISTANCE_LADDER, GLOSSARY, HISTORY, TIMELINE, PEOPLE, SITE_PHOTO } from "./data";
-import { KeysRing, SystemDiagram } from "./Mark";
+import { ZenRing, KeysRing, SystemDiagram } from "./Mark";
 import { Enso, StatusRing } from "./Enso";
-import Pyramid from "./Pyramid";
+import Pyramid, { RINGS } from "./Pyramid";
+import Ridges from "../../components/Ridges";
 import Timer from "./Timer";
 import { STATUS } from "./store";
 
@@ -27,88 +28,81 @@ function PosChip({ id, store }) {
   );
 }
 
+const Head = ({ title, children }) => <div className="jj-head"><h1>{title}</h1>{children && <p>{children}</p>}</div>;
+
 /* ---------- Map ---------- */
+const EXTRA = [
+  { id: "subs", name: "Submissions", dot: "#D8472E", ids: FINISHES, text: "Finishes, from the positions above. Win the position first, then finish slowly and with control." },
+  { id: "escapes", name: "Escapes", dot: "#6B7582", ids: ESCAPES, text: "Under pressure, these take you back out toward the edge, one ring at a time." },
+];
+const RING_TEXT = {
+  t1: "Everyone starts here. Win the hand-fight, then take it to the ground on your terms.",
+  t2: "You're on the bottom, but your legs control the distance. Sweep, submit, or stand up.",
+  t3: "You're on top and their legs are in the way. Get past them.",
+  t4: "You're past the legs and holding them down. Settle, then move up.",
+  t5: "The two best positions in jiu-jitsu, and where most finishes start.",
+};
+
+export function MapHero() {
+  return (
+    <div className="jj-hero">
+      <Ridges tone="dojo" />
+      <div className="jj-moon" aria-hidden="true"><Enso size="100%" seed={11} /></div>
+      <div className="jj-hero-in">
+        <h1>Position before submission</h1>
+        <p>Learn what each position wants, how to hold it, and what comes next. The moves follow.</p>
+        <div className="jj-acts"><a className="jj-btn" href="#/plan">Build today's session</a><a className="jj-btn ghost" href="#/positions">Browse positions</a></div>
+      </div>
+    </div>
+  );
+}
+
 export function MapView({ store }) {
-  const [tier, setTier] = useState(null);
-  const t = TIERS.find((x) => x.id === tier);
+  const [pick, setPick] = useState("t1");
+  const all = [...TIERS.map((t, i) => ({ ...t, dot: RINGS[i], text: RING_TEXT[t.id] })), ...EXTRA];
+  const t = all.find((x) => x.id === pick);
   const today = useMemo(() => POSITIONS[Math.floor(Date.now() / 86400000) % POSITIONS.length], []);
   return (
     <div>
-      <div className="jj-card jj-hero">
-        <div className="jj-hero-enso" aria-hidden="true"><Enso size="100%" seed={11} /></div>
-        <div style={{ position: "relative", maxWidth: 560 }}>
-          <div className="jj-eyebrow">A systems approach</div>
-          <h1 style={{ fontSize: 46, lineHeight: 1.02 }}>Position before submission</h1>
-          <p className="jj-muted" style={{ margin: "14px 0 0" }}>Every position has the same shape: what you want, how you hold it, what you attack, how you escape, and what goes wrong. Learn the position, then the moves fall out of it. Tap a ring below to see where the positions fit.</p>
-        </div>
-      </div>
-
-      <div className="jj-card" style={{ marginTop: 14 }}>
-        <div className="jj-eyebrow">Start here</div>
-        <div className="jj-grid" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(230px,1fr))", marginTop: 8 }}>
-          {[["1", "Learn the position", "Open any position and read the three keys, the goals, and the moves.", "#/positions"], ["2", "Drill it", "Use the solo drills, or build a session with a partner and a timer.", "#/plan"], ["3", "Spar it", "Start from the position and turn up the resistance one level at a time.", "#/cycle"]].map(([n, t, d, h]) => (
-            <a key={n} href={h} style={{ display: "block", background: C.panel2, borderRadius: 12, padding: "12px 14px", border: `1px solid ${C.line}` }}>
-              <span className="display" style={{ color: C.red, fontSize: 26, fontWeight: 800 }}>{n}</span> <strong>{t}</strong>
-              <div className="jj-muted" style={{ fontSize: 14.5 }}>{d}</div>
-            </a>
-          ))}
-        </div>
-      </div>
-
-      <div className="jj-split" style={{ marginTop: 14, alignItems: "start" }}>
-        <div className="jj-card">
-          <div className="jj-eyebrow">The path inward</div>
-          <h2 className="jj-h2">Positional hierarchy</h2>
-          <Pyramid selected={tier} onSelect={setTier} />
-          <p className="jj-muted" style={{ fontSize: 14, margin: "10px 0 0" }}>Start on the outside ring and work inward: each ring is a better position than the one outside it. When you're under pressure, the escape moves take you back out toward the edge.</p>
-        </div>
-        <div className="jj-grid">
-          <div className="jj-card">
-            <div className="jj-eyebrow">{t ? t.note : "Pick a ring"}</div>
-            <h2 className="jj-h2">{t ? t.name : "Tap a ring"}</h2>
-            {t ? <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>{t.ids.map((id) => <PosChip key={id} id={id} store={store} />)}</div> : <p className="jj-muted" style={{ margin: 0 }}>Choose any ring to see its positions. The ring on each chip fills as you progress, in belt colors: empty is not yet, a full black ring with a red edge is could teach it.</p>}
-          </div>
-          <div className="jj-card">
-            <div className="jj-eyebrow">Finishing</div>
-            <h2 className="jj-h2">Submissions</h2>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>{FINISHES.map((id) => <PosChip key={id} id={id} store={store} />)}</div>
-          </div>
-          <div className="jj-card">
-            <div className="jj-eyebrow">Under pressure</div>
-            <h2 className="jj-h2">Escapes</h2>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>{ESCAPES.map((id) => <PosChip key={id} id={id} store={store} />)}</div>
-          </div>
-          <div className="jj-card">
-            <div className="jj-eyebrow">Today's position</div>
-            <h2 className="jj-h2">{today.name}</h2>
-            <p style={{ margin: "0 0 10px" }}>{today.one}</p>
-            <a className="jj-btn" href={posLink(today.id)} style={{ display: "inline-block" }}>Open it →</a>
-          </div>
-        </div>
-      </div>
-
-      <div className="jj-card" style={{ marginTop: 14 }}>
-        <div className="jj-eyebrow">Ask these in every position</div>
-        <h2 className="jj-h2">The four questions</h2>
-        <div className="jj-grid" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))" }}>
-          {FOUR_QUESTIONS.map(([q, a], i) => (
-            <div key={q} style={{ background: C.panel2, borderRadius: 12, padding: "12px 14px" }}>
-              <div className="display" style={{ color: C.red, fontSize: 28, fontWeight: 800, lineHeight: 1 }}>{i + 1}</div>
-              <strong>{q}</strong>
-              <div className="jj-muted" style={{ fontSize: 14.5 }}>{a}</div>
+      <section aria-label="Positional hierarchy">
+        <h2 style={{ fontSize: 30, letterSpacing: "-.01em" }}>Work your way in</h2>
+        <p className="jj-muted" style={{ margin: "8px 0 0", maxWidth: 720, fontSize: 17 }}>Each ring is a better position than the one outside it. Pick one to see what lives there.</p>
+        <div className="jj-map">
+          <Pyramid selected={pick} onSelect={setPick} />
+          <div>
+            <div className="jj-steps">
+              {all.map((x) => <button key={x.id} type="button" className="jj-step" aria-pressed={pick === x.id} onClick={() => setPick(x.id)}><span className="jj-dot" style={{ background: x.dot }} />{x.name}</button>)}
             </div>
-          ))}
+            <div className="jj-panel" aria-live="polite">
+              <h3 style={{ fontSize: 22 }}>{t.name}</h3>
+              <p className="jj-muted" style={{ margin: "4px 0 14px" }}>{t.text}</p>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>{t.ids.map((id) => <PosChip key={id} id={id} store={store} />)}</div>
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div className="jj-grid" style={{ marginTop: 14, gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))" }}>
-        {[["#/positions", "Positions", `${POSITIONS.length} positions and submissions`], ["#/systems", "Systems", `${SYSTEMS.length} three-move chains`], ["#/cycle", "8-week cycle", "Three sessions a week"], ["#/plan", "Build a session", "Warm-up to situational rounds"]].map(([h, n, d]) => (
-          <a key={h} href={h} className="jj-card" style={{ display: "block" }}>
-            <div className="display" style={{ fontSize: 24, fontWeight: 700 }}>{n}</div>
-            <div className="jj-muted" style={{ fontSize: 14.5 }}>{d}</div>
-          </a>
-        ))}
-      </div>
+      <section className="jj-band jj-two" style={{ alignItems: "stretch" }}>
+        <div className="jj-card" style={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
+          <div className="jj-eyebrow">Today's position</div>
+          <h2 className="jj-h2" style={{ marginTop: 4 }}>{today.name}</h2>
+          <p style={{ margin: "0 0 16px" }}>{today.one}</p>
+          <a className="jj-btn" href={posLink(today.id)} style={{ marginTop: "auto" }}>Study it</a>
+        </div>
+        <div className="jj-card">
+          <h2 className="jj-h2">How to train a position</h2>
+          <ol className="jj-list" style={{ marginBottom: 0 }}>
+            <li><a href="#/positions" style={{ color: C.blueLight, fontWeight: 800 }}>Learn it.</a> Read the three keys, the goals, and the moves.</li>
+            <li><a href="#/plan" style={{ color: C.blueLight, fontWeight: 800 }}>Drill it.</a> Build a session with a partner and a timer, or drill alone.</li>
+            <li><a href="#/cycle" style={{ color: C.blueLight, fontWeight: 800 }}>Spar it.</a> Start from the position and turn up the resistance one level at a time.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section className="jj-band">
+        <h2 style={{ fontSize: 26 }}>Ask four questions in every position</h2>
+        <div className="jj-four">{FOUR_QUESTIONS.map(([q, a]) => <div key={q}><strong>{q}</strong><span className="jj-muted">{a}</span></div>)}</div>
+      </section>
     </div>
   );
 }
@@ -122,11 +116,10 @@ export function PositionsView({ store }) {
   const shown = POSITIONS.filter((p) => (role === "all" || p.role === role) && match(p));
   return (
     <div>
-      <div className="jj-eyebrow">Library</div>
-      <h1 style={{ fontSize: 44 }}>Positions</h1>
-      <div style={{ display: "flex", gap: 8, margin: "10px 0 6px", flexWrap: "wrap" }}>
+      <Head title="Positions" />
+      <div className="jj-seg" style={{ margin: "0 0 12px" }}>
         {[["all", "All"], ["top", "From the top"], ["bottom", "From the bottom"], ["neutral", "Standing"], ["sub", "Submissions"]].map(([k, n]) => (
-          <button key={k} className={`jj-btn ${role === k ? "" : "ghost"}`} onClick={() => setRole(k)}>{n}</button>
+          <button key={k} type="button" aria-pressed={role === k} onClick={() => setRole(k)}>{n}</button>
         ))}
       </div>
       <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search positions, moves, or keys" aria-label="Search positions" className="jj-search" />
@@ -156,8 +149,8 @@ export function PositionsView({ store }) {
 }
 
 /* ---------- One position ---------- */
-function Section({ title, children, open = true }) {
-  return <details className="jj-card jj-sec" open={open} style={{ marginTop: 12 }}><summary>{title}</summary><div style={{ marginTop: 8 }}>{children}</div></details>;
+function Section({ title, children, open = true, wide }) {
+  return <details className={`jj-card jj-sec${wide ? " wide" : ""}`} open={open}><summary>{title}</summary><div style={{ marginTop: 8 }}>{children}</div></details>;
 }
 
 export function PositionView({ id, store }) {
@@ -171,39 +164,40 @@ export function PositionView({ id, store }) {
   return (
     <div>
       <a href="#/positions" className="jj-muted" style={{ fontSize: 14 }}>← All positions</a>
-      <div className="jj-card jj-poshead" style={{ marginTop: 8 }}>
+      <div className="jj-poshead" style={{ paddingTop: 16 }}>
         <div>
           <div style={{ display: "flex", gap: 8, alignItems: "center" }}><Tag role={p.role} />{!isSub && <span className="jj-eyebrow">{FAMILIES.find((f) => f.id === p.family).name}</span>}</div>
-          <h1 style={{ fontSize: 46, lineHeight: 1.02, margin: "6px 0 8px" }}>{p.name}</h1>
+          <h1 style={{ margin: "10px 0 10px" }}>{p.name}</h1>
           <p style={{ margin: 0, fontSize: 17 }}>{p.one}</p>
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 14, alignItems: "center" }}>
-            <span className="jj-muted" style={{ fontSize: 13, fontWeight: 800 }}>Your progress:</span>
-            {STATUS.map((n, i) => <button key={n} className={`jj-btn ${s === i ? "" : "ghost"}`} style={{ padding: "6px 12px", fontSize: 13.5 }} onClick={() => store.setStatus(p.id, i)}>{n}</button>)}
+          <div style={{ marginTop: 18 }}>
+            <span className="jj-eyebrow">Your progress</span>
+            <div className="jj-seg">{STATUS.map((n, i) => <button key={n} type="button" aria-pressed={s === i} onClick={() => store.setStatus(p.id, i)}>{n}</button>)}</div>
           </div>
         </div>
         <div><KeysRing keys={p.keys} /></div>
       </div>
 
+      <div className="jj-two">
       <Section title={isSub ? "What you are trying to do" : "Goals"}><List items={p.goals} /></Section>
       <Section title={isSub ? "Setup and grips" : "How you hold it (controls)"}><List items={p.controls} /></Section>
-      <Section title={isSub ? "The finish, step by step" : "Moves from here"}>
-        {p.moves.map(([n, how]) => <div key={n} style={{ margin: "10px 0" }}><strong style={{ color: C.blueLight }}>{n}.</strong> {how}</div>)}
+      <Section wide title={isSub ? "The finish, step by step" : "Moves from here"}>
+        <div className="jj-moves">{p.moves.map(([n, how]) => <div key={n}><strong style={{ color: C.blueLight }}>{n}</strong>{how}</div>)}</div>
       </Section>
       <Section title={defTitle}><List items={p.defense} /></Section>
       <Section title="Common mistakes"><List items={p.mistakes} /></Section>
-      <Section title="Gi and no-gi">
+      <Section wide title="Gi and no-gi">
         <div className="jj-split">
           <div><span className="jj-tag">Gi</span><List items={p.gi} /></div>
           <div><span className="jj-tag">No-gi</span><List items={p.nogi} /></div>
         </div>
       </Section>
-      <Section title="Drills">
+      <Section wide title="Drills">
         <div className="jj-split">
           <div><span className="jj-tag">Solo</span><List items={p.solo} /></div>
           <div><span className="jj-tag">With a partner</span><List items={p.partner} /></div>
         </div>
       </Section>
-      <Section title="Situational sparring">
+      <Section wide title="Situational sparring">
         <p style={{ marginTop: 0 }}><strong>Start:</strong> {p.spar.start}</p>
         <div className="jj-split">
           <div className="jj-card" style={{ background: C.panel2 }}><span className="jj-tag top">{isSub ? "Attacker goal" : "Top goal"}</span><div>{p.spar.topGoal}</div></div>
@@ -225,11 +219,12 @@ export function PositionView({ id, store }) {
         </div>
       </Section>
       {systems.length > 0 && (
-        <Section title="Systems that start here">
+        <Section wide title="Systems that start here">
           {systems.map((x) => <div key={x.id} style={{ margin: "8px 0" }}><a href="#/systems" style={{ color: C.blueLight, fontWeight: 800 }}>{x.name}</a> · {x.nodes.map((n) => n.label).join(" → ")}</div>)}
         </Section>
       )}
-      <div style={{ display: "flex", justifyContent: "space-between", marginTop: 18, gap: 8 }}>
+      </div>
+      <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", marginTop: 22, gap: 8 }}>
         {idx > 0 ? <a className="jj-btn ghost" href={posLink(POSITIONS[idx - 1].id)}>← {POSITIONS[idx - 1].name}</a> : <span />}
         {idx < POSITIONS.length - 1 ? <a className="jj-btn ghost" href={posLink(POSITIONS[idx + 1].id)}>{POSITIONS[idx + 1].name} →</a> : <span />}
       </div>
@@ -241,12 +236,10 @@ export function PositionView({ id, store }) {
 export function SystemsView() {
   return (
     <div>
-      <div className="jj-eyebrow">Chains, not tricks</div>
-      <h1 style={{ fontSize: 44 }}>Systems</h1>
-      <p className="jj-muted" style={{ maxWidth: 680 }}>A system is three moves that answer each other. Their defense to one move opens the next, so you are never guessing. Follow the numbered arrows: when the situation on arrow 1 happens, do what it says and you land on the next corner.</p>
+      <Head title="Systems">A system is three moves that answer each other. Their defense to one move opens the next, so you are never guessing. Follow the numbered arrows: when the situation on arrow 1 happens, do what it says and you land on the next corner.</Head>
       <div className="jj-grid" style={{ marginTop: 14 }}>
         {SYSTEMS.map((s) => (
-          <div key={s.id} className="jj-card" style={{ display: "grid", gridTemplateColumns: "minmax(240px,340px) 1fr", gap: 20, alignItems: "center" }}>
+          <div key={s.id} className="jj-card jj-sys">
             <SystemDiagram nodes={s.nodes} />
             <div>
               <h2 className="jj-h2">{s.name}</h2>
@@ -254,7 +247,7 @@ export function SystemsView() {
               {s.edges.map(([when, then], i) => (
                 <div key={i} style={{ margin: "7px 0" }}><span className="display" style={{ color: C.blueLight, fontWeight: 800, marginRight: 6 }}>{i + 1}</span><strong>{when}</strong><span className="jj-muted"> → </span>{then}</div>
               ))}
-              <div style={{ marginTop: 10 }}><span className="jj-tag">Nodes</span> {s.nodes.map((n) => `${n.label} (${n.sub})`).join(" · ")}</div>
+              <div style={{ marginTop: 10 }}><span className="jj-tag">The three moves</span> {s.nodes.map((n) => `${n.label} (${n.sub})`).join(" · ")}</div>
               <List items={s.tips} />
               <p style={{ margin: "10px 0 0" }}><strong style={{ color: C.blueLight }}>Drill:</strong> {s.drill}</p>
               <a href={posLink(s.from)} className="jj-muted" style={{ fontSize: 14 }}>Starts from → {byId[s.from].name}</a>
@@ -262,7 +255,6 @@ export function SystemsView() {
           </div>
         ))}
       </div>
-      <style>{`@media (max-width:760px){ .jj-card[style*="minmax(240px"]{ grid-template-columns:1fr !important; } }`}</style>
     </div>
   );
 }
@@ -271,12 +263,10 @@ export function SystemsView() {
 export function DrillsView() {
   return (
     <div>
-      <div className="jj-eyebrow">No partner needed</div>
-      <h1 style={{ fontSize: 44 }}>Solo drills</h1>
-      <p className="jj-muted">Everything here can be done alone on a mat or carpet. Move slowly and keep the movement clean before you add speed.</p>
-      <div className="jj-grid" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(300px,1fr))", marginTop: 14 }}>
+      <Head title="Solo drills">Everything here can be done alone on a mat or carpet. Move slowly and keep the movement clean before you add speed.</Head>
+      <div className="jj-grid" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(300px,1fr))", alignItems: "start" }}>
         {SOLO_DRILLS.map((d) => (
-          <details key={d.id} className="jj-card jj-sec">
+          <details key={d.id} className="jj-card jj-sec" style={{ marginTop: 0 }}>
             <summary>{d.name}</summary>
             <div className="jj-muted" style={{ margin: "6px 0" }}>{d.focus} · <strong style={{ color: C.blueLight }}>{d.dose}</strong></div>
             <ol className="jj-list">{d.how.map((h, i) => <li key={i}>{h}</li>)}</ol>
@@ -322,8 +312,7 @@ export function PlanView() {
   const sel = { display: "flex", flexDirection: "column", fontWeight: 800, fontSize: 13, color: C.muted };
   return (
     <div>
-      <div className="jj-eyebrow">Home training</div>
-      <h1 style={{ fontSize: 44 }}>Build a session</h1>
+      <Head title="Build a session">Pick a position and how long you have. The plan below fills in, timers included.</Head>
       <div className="jj-card" style={{ display: "flex", gap: 16, flexWrap: "wrap", alignItems: "flex-end", marginTop: 10 }}>
         <label style={sel}>Focus position
           <select value={focus} onChange={(e) => setFocus(e.target.value)} style={{ marginTop: 4 }}>
@@ -362,9 +351,7 @@ export function PlanView() {
 export function CycleView() {
   return (
     <div>
-      <div className="jj-eyebrow">A plan to follow</div>
-      <h1 style={{ fontSize: 44 }}>8-week cycle</h1>
-      <p className="jj-muted" style={{ maxWidth: 680, marginTop: 10 }}>Three sessions a week: learn it, drill it, then situational spar. Each session opens the session builder on that position at the resistance level shown. When you finish week 8, start again and aim one level higher.</p>
+      <Head title="8-week cycle">Three sessions a week: learn it, drill it, then situational spar. Each session opens the session builder on that position at the resistance level shown. When you finish week 8, start again and aim one level higher.</Head>
       <div className="jj-grid" style={{ marginTop: 14 }}>
         {CURRICULUM.map((w) => (
           <div key={w.week} className="jj-card">
@@ -373,7 +360,7 @@ export function CycleView() {
             <p className="jj-muted" style={{ margin: "0 0 10px" }}>{w.why}</p>
             <div className="jj-grid" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(230px,1fr))" }}>
               {w.sessions.map(([label, id, level, note], i) => (
-                <a key={i} href={`#/plan?focus=${id}&level=${level}`} style={{ display: "block", background: C.panel2, borderRadius: 12, padding: "12px 14px", border: `1px solid ${C.line}` }}>
+                <a key={i} href={`#/plan?focus=${id}&level=${level}`} className="jj-card" style={{ display: "block", background: C.panel2, borderColor: "transparent", padding: "13px 15px" }}>
                   <span className="jj-tag">Session {i + 1} · {label}</span>
                   <div className="display" style={{ fontSize: 19, margin: "6px 0 2px" }}>{byId[id].name}</div>
                   <div className="jj-muted" style={{ fontSize: 14 }}>{note}</div>
@@ -392,7 +379,7 @@ export function CycleView() {
 export function TimerView() {
   return (
     <div className="jj-center jj-compact" style={{ textAlign: "center" }}>
-      <h1 style={{ fontSize: 30 }}>Round timer</h1>
+      <h1>Round timer</h1>
       <div style={{ maxWidth: 860, margin: "10px auto 0" }}><Timer work={300} rest={60} rounds={5} /></div>
       <details style={{ maxWidth: 640, margin: "10px auto 0", fontSize: 14 }} className="jj-muted">
         <summary style={{ cursor: "pointer", fontWeight: 700 }}>Show it on a TV or an Apple TV</summary>
@@ -410,16 +397,14 @@ export function ProgressView({ store }) {
   const points = counts.reduce((s, n, i) => s + n * i, 0), pct = points / (total * 4);
   return (
     <div>
-      <div className="jj-eyebrow">Your progress</div>
-      <h1 style={{ fontSize: 44 }}>Progress</h1>
+      <Head title="Progress">Tap a position's status to move it up: not yet, learning, drilled, hits live, could teach it.</Head>
       <div className="jj-card" style={{ display: "flex", gap: 24, flexWrap: "wrap", margin: "10px 0 14px", alignItems: "center" }}>
-        <div style={{ position: "relative", width: 130, height: 130 }}><div style={{ position: "absolute", inset: 0, opacity: 0.16 }}><Enso size={130} progress={1} seed={13} stops={[[0, "#9AA3AE"], [1, "#9AA3AE"]]} splatter={false} /></div>{pct > 0.03 && <Enso size={130} progress={pct} seed={13} />}<div className="display" style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28, fontWeight: 800 }}>{Math.round(pct * 100)}%</div></div>
+        <ZenRing progress={pct} style={{ width: 136 }}><div className="display" style={{ fontSize: 28, fontWeight: 800 }}>{Math.round(pct * 100)}%</div></ZenRing>
         <div style={{ display: "flex", gap: 20, flexWrap: "wrap" }}>
           {STATUS.map((n, i) => <div key={n} style={{ textAlign: "center" }}><StatusRing status={i} size={34} /><div className="display" style={{ fontSize: 34, fontWeight: 800, color: BELT_TEXT[i], lineHeight: 1.1 }}>{counts[i]}</div><div className="jj-muted" style={{ fontSize: 13 }}>{n}</div></div>)}
         </div>
         <div className="jj-muted" style={{ marginLeft: "auto" }}>of {total} positions</div>
       </div>
-      <p className="jj-muted">Tap a position's status to move it up: not yet → learning → drilled → hits live → could teach it. Progress is saved on this device.</p>
       {FAMILIES.map((f) => (
         <div key={f.id} style={{ margin: "16px 0" }}>
           <h2 className="jj-h2">{f.name}</h2>
@@ -427,7 +412,7 @@ export function ProgressView({ store }) {
             <div key={p.id} style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 0", borderBottom: `1px solid ${C.line}` }}>
               <StatusRing status={store.getStatus(p.id)} size={22} /><a href={posLink(p.id)} style={{ flex: 1, fontWeight: 700 }}>{p.name}</a>
               <Tag role={p.role} />
-              <button className="jj-btn ghost" style={{ minWidth: 130, padding: "6px 10px", color: BELT_TEXT[store.getStatus(p.id)], borderColor: BELT_BG[store.getStatus(p.id)] }} onClick={() => store.cycle(p.id)}>{STATUS[store.getStatus(p.id)]}</button>
+              <button className="jj-btn ghost" style={{ minWidth: 134, minHeight: 38, padding: "5px 10px", fontSize: 14, color: BELT_TEXT[store.getStatus(p.id)], borderColor: BELT_BG[store.getStatus(p.id)] }} onClick={() => store.cycle(p.id)}>{STATUS[store.getStatus(p.id)]}</button>
             </div>
           ))}
         </div>
@@ -476,12 +461,10 @@ export function ReferenceView() {
   const allPeople = PEOPLE.filter((p) => p.id !== "helio52");
   return (
     <div>
-      <div className="jj-eyebrow">Foundations</div>
-      <h1 style={{ fontSize: 44 }}>Reference</h1>
-      <p className="jj-muted" style={{ marginTop: 10, maxWidth: 640 }}>Principles, mat rules, the history of jiu-jitsu, and a glossary. Tap a section to open it.</p>
+      <Head title="Reference">Principles, mat rules, the history of jiu-jitsu, and a glossary. Tap a section to open it.</Head>
       <div style={{ display: "flex", gap: 8, margin: "12px 0 4px" }}>
-        <button className="jj-btn" onClick={() => setAll(true)}>Expand all</button>
-        <button className="jj-btn" onClick={() => setAll(false)}>Collapse all</button>
+        <button className="jj-btn ghost" onClick={() => setAll(true)}>Expand all</button>
+        <button className="jj-btn ghost" onClick={() => setAll(false)}>Collapse all</button>
       </div>
 
       <Sec id="principles" title="Principles" hint="How to think on the mat" open={open} setOpen={setOpen}>
