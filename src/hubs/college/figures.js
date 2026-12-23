@@ -5354,5 +5354,810 @@ export const FIGS = {
   "license": "CC BY-SA 3.0",
   "author": "TwoOneTwo",
   "page": "https://commons.wikimedia.org/wiki/File:Anesthesia_machine_simple_schm.png"
+ },
+ "b117-u01-finches": {
+  "src": "/college-figs/b117-u01-finches.jpg",
+  "alt": "Drawing of four Galapagos finch heads with beaks from thick to thin",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_18_01_01.jpg"
+ },
+ "b117-u01-darwin-wallace": {
+  "src": "/college-figs/b117-u01-darwin-wallace.jpg",
+  "alt": "Portraits of Charles Darwin and Alfred Russel Wallace",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_18_01_02ab.jpg"
+ },
+ "b117-u01-fossils": {
+  "src": "/college-figs/b117-u01-fossils.jpg",
+  "alt": "Fossil hominid skulls and an illustration of extinct horses",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_18_01_05.jpg"
+ },
+ "b117-u01-limbs": {
+  "src": "/college-figs/b117-u01-limbs.jpg",
+  "alt": "Forelimb bones of human, dog, bird and whale colored to show matching bones",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_18_01_06.jpg"
+ },
+ "b117-u01-white": {
+  "src": "/college-figs/b117-u01-white.jpg",
+  "alt": "White arctic fox and white ptarmigan in snow",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_18_01_07ab.jpg"
+ },
+ "b117-u01-tiktaalik": {
+  "src": "/college-figs/b117-u01-tiktaalik.jpg",
+  "alt": "Fossil skeleton of Tiktaalik, a fish with limb-like fins",
+  "license": "CC BY-SA 3.0",
+  "author": "Eduard Solà",
+  "page": "https://commons.wikimedia.org/wiki/File:Tiktaalik_Chicago.JPG"
+ },
+ "b117-u02-lizard": {
+  "src": "/college-figs/b117-u02-lizard.jpg",
+  "alt": "A male side-blotched lizard on a rock",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_19_03_02.jpg"
+ },
+ "b117-u02-dimorphism": {
+  "src": "/college-figs/b117-u02-dimorphism.jpg",
+  "alt": "Peacock and peahen, large female and small male spider, and male and female wood ducks",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_19_03_03abc.jpg"
+ },
+ "b117-u02-kittens": {
+  "src": "/college-figs/b117-u02-kittens.jpg",
+  "alt": "Four kittens from a litter with different coats",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_19_02_01.jpg"
+ },
+ "b117-u02-seals": {
+  "src": "/college-figs/b117-u02-seals.jpg",
+  "alt": "Two male elephant seals fighting on a beach",
+  "license": "CC BY 2.0",
+  "author": "Mike Baird, bairdphotos.com",
+  "page": "https://commons.wikimedia.org/wiki/File:Elephant_seals_fighting.jpg"
+ },
+ "b117-u03-auto": {
+  "src": "/college-figs/b117-u03-auto.jpg",
+  "alt": "Diagram of autopolyploidy: a diploid parent gives rise to tetraploid offspring",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_18_02_07.jpg"
+ },
+ "b117-u03-allo": {
+  "src": "/college-figs/b117-u03-allo.jpg",
+  "alt": "Diagram of alloploidy resulting from matings between two species",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_18_02_08.jpg"
+ },
+ "b117-u03-owls": {
+  "src": "/college-figs/b117-u03-owls.jpg",
+  "alt": "Map of the ranges of the northern and Mexican spotted owls",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_18_02_04.jpg"
+ },
+ "b117-u03-honeycreepers": {
+  "src": "/college-figs/b117-u03-honeycreepers.jpg",
+  "alt": "Hawaiian honeycreepers with different bills arranged around a founder species",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_18_02_05.jpg"
+ },
+ "b117-u03-tree-parts": {
+  "src": "/college-figs/b117-u03-tree-parts.jpg",
+  "alt": "Rooted tree labeled with sister taxa, polytomy, basal taxon, branch point and root",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_20_01_02.jpg"
+ },
+ "b117-u03-wings": {
+  "src": "/college-figs/b117-u03-wings.jpg",
+  "alt": "Wing structures of a bat, a bird and a bee compared",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_20_02_02.jpg"
+ },
+ "b117-u03-darwin-tree": {
+  "src": "/college-figs/b117-u03-darwin-tree.jpg",
+  "alt": "Darwin's notebook sketch of a branching tree beside a photograph of an oak",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_20_03_01ab.jpg"
+ },
+ "b117-u03-genitalia": {
+  "src": "/college-figs/b117-u03-genitalia.jpg",
+  "alt": "Outlines of differently shaped reproductive organs of male damselflies",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_18_02_11.jpg"
+ },
+ "b117-u03-taxonomy": {
+  "src": "/college-figs/b117-u03-taxonomy.jpg",
+  "alt": "Levels of classification of the dog from domain Eukarya to subspecies",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_20_01_04ab.jpg"
+ },
+ "b117-u04-spring": {
+  "src": "/college-figs/b117-u04-spring.jpg",
+  "alt": "Hot spring at Yellowstone with colored rings of microbes",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_22_00_01.jpg"
+ },
+ "b117-u04-shapes": {
+  "src": "/college-figs/b117-u04-shapes.jpg",
+  "alt": "Micrographs of spherical, rod-shaped and spiral bacteria",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_22_02_01abc.jpg"
+ },
+ "b117-u04-domains": {
+  "src": "/college-figs/b117-u04-domains.jpg",
+  "alt": "Tree of the three domains from a universal ancestor",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_22_02_03.jpg"
+ },
+ "b117-u04-lipids": {
+  "src": "/college-figs/b117-u04-lipids.jpg",
+  "alt": "Archaeal phospholipid with ether linkages compared with bacterial and eukaryotic phospholipid with ester linkages",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_22_02_07f.jpg"
+ },
+ "b117-u04-transfer": {
+  "src": "/college-figs/b117-u04-transfer.jpg",
+  "alt": "Transformation, transduction and conjugation in bacteria",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_22_02_09f.jpg"
+ },
+ "b117-u04-strom": {
+  "src": "/college-figs/b117-u04-strom.jpg",
+  "alt": "Living stromatolites on a shore and a fossil stromatolite",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_22_01_02ab.jpg"
+ },
+ "b117-u04-nodules": {
+  "src": "/college-figs/b117-u04-nodules.jpg",
+  "alt": "Root nodules on a legume",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_22_05_01.jpg"
+ },
+ "b117-u04-mrsa": {
+  "src": "/college-figs/b117-u04-mrsa.jpg",
+  "alt": "Scanning electron micrograph of Staphylococcus aureus clusters",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_22_04_05.jpg"
+ },
+ "b117-u04-lyme": {
+  "src": "/college-figs/b117-u04-lyme.jpg",
+  "alt": "Lyme disease rash, spirochetes and the life cycle of the tick",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_22_04_04.jpg"
+ },
+ "b117-u04-foods": {
+  "src": "/college-figs/b117-u04-foods.jpg",
+  "alt": "Cheese, wine, beer and bread, and yogurt made with microbes",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_22_05_02abcd.jpg"
+ },
+ "b117-u05-endosymbiosis": {
+  "src": "/college-figs/b117-u05-endosymbiosis.jpg",
+  "alt": "Primary and secondary endosymbiosis giving rise to plastids",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_23_01_05.jpg"
+ },
+ "b117-u05-giardia": {
+  "src": "/college-figs/b117-u05-giardia.jpg",
+  "alt": "Scanning electron micrograph of Giardia with several flagella",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_23_03_02.jpg"
+ },
+ "b117-u05-paramecium": {
+  "src": "/college-figs/b117-u05-paramecium.jpg",
+  "alt": "Labeled Paramecium and a micrograph",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_23_03_06ab.jpg"
+ },
+ "b117-u05-plasmodium": {
+  "src": "/college-figs/b117-u05-plasmodium.jpg",
+  "alt": "Apicomplexan cell and the life cycle of Plasmodium in mosquito and human",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_23_03_05ab.jpg"
+ },
+ "b117-u05-dino": {
+  "src": "/college-figs/b117-u05-dino.jpg",
+  "alt": "Two dinoflagellates with cellulose plates and flagella",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_23_03_04.jpg"
+ },
+ "b117-u05-glow": {
+  "src": "/college-figs/b117-u05-glow.jpg",
+  "alt": "Blue light in waves at night from dinoflagellates",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_23_03_05.jpg"
+ },
+ "b117-u05-diatoms": {
+  "src": "/college-figs/b117-u05-diatoms.jpg",
+  "alt": "Diatoms of many shapes under a microscope",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_23_03_09.jpg"
+ },
+ "b117-u05-kelp": {
+  "src": "/college-figs/b117-u05-kelp.png",
+  "alt": "Life cycle of the brown alga Laminaria",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_23_03_10.png"
+ },
+ "b117-u05-forams": {
+  "src": "/college-figs/b117-u05-forams.jpg",
+  "alt": "Shells of foraminiferans",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_23_03_13.jpg"
+ },
+ "b117-u05-slime": {
+  "src": "/college-figs/b117-u05-slime.jpg",
+  "alt": "Life cycle of a plasmodial slime mold",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_23_03_18.jpg"
+ },
+ "b117-u05-tryp": {
+  "src": "/college-figs/b117-u05-tryp.jpg",
+  "alt": "Trypanosomes among red blood cells",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_23_04_04.jpg"
+ },
+ "b117-u05-coral": {
+  "src": "/college-figs/b117-u05-coral.jpg",
+  "alt": "Coral polyps that house dinoflagellates",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_23_04_01.jpg"
+ },
+ "b117-u05-potato": {
+  "src": "/college-figs/b117-u05-potato.jpg",
+  "alt": "Potato rotted by late blight",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_23_04_06.jpg"
+ },
+ "b117-u06-amanita": {
+  "src": "/college-figs/b117-u06-amanita.jpg",
+  "alt": "Red mushrooms with white spots, Amanita muscaria",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_24_01_01.jpg"
+ },
+ "b117-u06-hyphae": {
+  "src": "/college-figs/b117-u06-hyphae.jpg",
+  "alt": "Septate hyphae, coenocytic hyphae and a micrograph of septate hyphae",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_24_01_04abcf.jpg"
+ },
+ "b117-u06-bread": {
+  "src": "/college-figs/b117-u06-bread.jpg",
+  "alt": "Bread mold on bread and a close view of sporangia",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_24_02_03abf.jpg"
+ },
+ "b117-u06-asco": {
+  "src": "/college-figs/b117-u06-asco.png",
+  "alt": "Ascomycete life cycle",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_24_02_04.png"
+ },
+ "b117-u06-basidio": {
+  "src": "/college-figs/b117-u06-basidio.png",
+  "alt": "Basidiomycete life cycle",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_24_02_07.png"
+ },
+ "b117-u06-ring": {
+  "src": "/college-figs/b117-u06-ring.jpg",
+  "alt": "Fairy ring of mushrooms in a lawn",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_24_02_06.jpg"
+ },
+ "b117-u06-shelf": {
+  "src": "/college-figs/b117-u06-shelf.jpg",
+  "alt": "Shelf fungi on the trunk of a dead tree",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_24_03_02.jpg"
+ },
+ "b117-u06-lichens": {
+  "src": "/college-figs/b117-u06-lichens.jpg",
+  "alt": "Three growth forms of lichens",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_24_03_05abcf.jpg"
+ },
+ "b117-u06-ant": {
+  "src": "/college-figs/b117-u06-ant.jpg",
+  "alt": "Leaf-cutter ant carrying a piece of leaf",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_24_03_07.jpg"
+ },
+ "b117-u06-ringworm": {
+  "src": "/college-figs/b117-u06-ringworm.jpg",
+  "alt": "Ringworm on skin, fungal hyphae, and a chest x-ray of histoplasmosis",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_24_04_02abc.jpg"
+ },
+ "b117-u07-altgen": {
+  "src": "/college-figs/b117-u07-altgen.jpg",
+  "alt": "Alternation of generations in plants",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_25_01_01.jpg"
+ },
+ "b117-u07-algae": {
+  "src": "/college-figs/b117-u07-algae.jpg",
+  "alt": "Chara, a freshwater green alga that looks like a small plant",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_25_02_02.jpg"
+ },
+ "b117-u07-moss": {
+  "src": "/college-figs/b117-u07-moss.png",
+  "alt": "Life cycle of a typical moss",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_25_03_06.png"
+ },
+ "b117-u07-fern": {
+  "src": "/college-figs/b117-u07-fern.png",
+  "alt": "Life cycle of a fern",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_25_04_07.png"
+ },
+ "b117-u07-sori": {
+  "src": "/college-figs/b117-u07-sori.jpg",
+  "alt": "Clusters of sporangia on the underside of a fern leaf",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_25_04_08.jpg"
+ },
+ "b117-u07-gametophyte": {
+  "src": "/college-figs/b117-u07-gametophyte.jpg",
+  "alt": "Young fern sporophyte growing from a small gametophyte",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_25_04_09.jpg"
+ },
+ "b117-u07-conifer": {
+  "src": "/college-figs/b117-u07-conifer.png",
+  "alt": "Life cycle of a conifer",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_26_02_01.png"
+ },
+ "b117-u07-flower": {
+  "src": "/college-figs/b117-u07-flower.jpg",
+  "alt": "Parts of a flower with carpel and stamen enlarged",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_26_03_02.jpg"
+ },
+ "b117-u07-bee": {
+  "src": "/college-figs/b117-u07-bee.jpg",
+  "alt": "Bee covered in pollen on a flower",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_26_04_02.jpg"
+ },
+ "b117-u07-monodicot": {
+  "src": "/college-figs/b117-u07-monodicot.jpg",
+  "alt": "Examples of monocot and dicot crops",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_26_03_05.jpg"
+ },
+ "b117-u08-body": {
+  "src": "/college-figs/b117-u08-body.jpg",
+  "alt": "Shoot system and root system of a dandelion",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_30_01_01.jpg"
+ },
+ "b117-u08-stems": {
+  "src": "/college-figs/b117-u08-stems.jpg",
+  "alt": "Cross sections of dicot and monocot stems",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_30_02_06.jpg"
+ },
+ "b117-u08-growth": {
+  "src": "/college-figs/b117-u08-growth.jpg",
+  "alt": "Primary and secondary growth in a stem",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_30_02_07.jpg"
+ },
+ "b117-u08-stomata": {
+  "src": "/college-figs/b117-u08-stomata.jpg",
+  "alt": "Stomata open and closed with guard cells labeled",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_30_02_05abc.jpg"
+ },
+ "b117-u08-root": {
+  "src": "/college-figs/b117-u08-root.jpg",
+  "alt": "Root tip showing zones of cell division, elongation and maturation",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_30_03_02.jpg"
+ },
+ "b117-u08-leaf": {
+  "src": "/college-figs/b117-u08-leaf.jpg",
+  "alt": "Cross section of a leaf with palisade and spongy layers",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_30_04_06.jpg"
+ },
+ "b117-u08-wilt": {
+  "src": "/college-figs/b117-u08-wilt.jpg",
+  "alt": "The same plant wilted and recovered after watering",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_30_05_03.jpg"
+ },
+ "b117-u08-sieve": {
+  "src": "/college-figs/b117-u08-sieve.jpg",
+  "alt": "Sieve tube elements with companion cells",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_30_05_06.jpg"
+ },
+ "b117-u08-modified": {
+  "src": "/college-figs/b117-u08-modified.jpg",
+  "alt": "Modified stems including rhizome, corm, stolon, tuber and bulb",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_30_02_10abcdef.jpg"
+ },
+ "b117-u09-choano": {
+  "src": "/college-figs/b117-u09-choano.jpg",
+  "alt": "A choanoflagellate beside a sponge feeding cell",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_27_03_01.jpg"
+ },
+ "b117-u09-embryo": {
+  "src": "/college-figs/b117-u09-embryo.jpg",
+  "alt": "Cleavage and gastrulation of an animal embryo",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_27_01_03.jpg"
+ },
+ "b117-u09-symmetry": {
+  "src": "/college-figs/b117-u09-symmetry.jpg",
+  "alt": "Asymmetrical sponge, radially symmetrical jelly and anemone, bilaterally symmetrical butterfly",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_27_02_02abcd.jpg"
+ },
+ "b117-u09-coelom": {
+  "src": "/college-figs/b117-u09-coelom.jpg",
+  "alt": "Acoelomate, coelomate and pseudocoelomate animals",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_27_02_05.jpg"
+ },
+ "b117-u09-proto": {
+  "src": "/college-figs/b117-u09-proto.jpg",
+  "alt": "Development in protostomes and deuterostomes",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_27_02_06.jpg"
+ },
+ "b117-u09-meta": {
+  "src": "/college-figs/b117-u09-meta.jpg",
+  "alt": "Incomplete metamorphosis of a grasshopper and complete metamorphosis of a butterfly",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_27_01_02.jpg"
+ },
+ "b117-u09-tapeworm": {
+  "src": "/college-figs/b117-u09-tapeworm.jpg",
+  "alt": "Life cycle of a tapeworm",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_28_03_03.jpg"
+ },
+ "b117-u09-cephalopods": {
+  "src": "/college-figs/b117-u09-cephalopods.jpg",
+  "alt": "Nautilus, cuttlefish, squid and blue-ringed octopus",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_28_03_14abcd.jpg"
+ },
+ "b117-u09-star": {
+  "src": "/college-figs/b117-u09-star.jpg",
+  "alt": "Anatomy of a sea star with its water vascular system",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_28_05_01.jpg"
+ },
+ "b117-u09-chordate": {
+  "src": "/college-figs/b117-u09-chordate.jpg",
+  "alt": "Tunicate adult and larva with notochord, nerve cord, pharyngeal slits and tail labeled",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_29_01_03abc.jpg"
+ },
+ "b117-u09-egg": {
+  "src": "/college-figs/b117-u09-egg.png",
+  "alt": "Amniotic egg with its membranes labeled",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_29_04_01.png"
+ },
+ "b117-u09-lucy": {
+  "src": "/college-figs/b117-u09-lucy.jpg",
+  "alt": "The partial skeleton of the hominin called Lucy",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_29_07_05.jpg"
+ },
+ "b117-u11-tonicity": {
+  "src": "/college-figs/b117-u11-tonicity.jpg",
+  "alt": "Red blood cells in hypertonic, isotonic and hypotonic solutions",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_41_01_01.jpg"
+ },
+ "b117-u11-salmon": {
+  "src": "/college-figs/b117-u11-salmon.jpg",
+  "alt": "Osmoregulation of a salmon in fresh water and in salt water",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_41_01_02ab.jpg"
+ },
+ "b117-u11-malpighian": {
+  "src": "/college-figs/b117-u11-malpighian.jpg",
+  "alt": "Malpighian tubules of a bee",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_41_02_03.jpg"
+ },
+ "b117-u11-nephridium": {
+  "src": "/college-figs/b117-u11-nephridium.jpg",
+  "alt": "Flame cell of a planarian and nephridium of an earthworm",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_41_02_02.jpg"
+ },
+ "b117-u11-nephron": {
+  "src": "/college-figs/b117-u11-nephron.jpg",
+  "alt": "Nephron with the function of each segment labeled",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_41_03_04.jpg"
+ },
+ "b117-u11-kidney": {
+  "src": "/college-figs/b117-u11-kidney.png",
+  "alt": "Section through a kidney with its parts labeled",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_41_03_02.png"
+ },
+ "b117-u11-wastes": {
+  "src": "/college-figs/b117-u11-wastes.jpg",
+  "alt": "Animals that excrete ammonia, urea and uric acid",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_41_04_02abc.jpg"
+ },
+ "b117-u12-gills": {
+  "src": "/college-figs/b117-u12-gills.jpg",
+  "alt": "Fish gills with arches, filaments and lamellae",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_39_01_04.jpg"
+ },
+ "b117-u12-tracheae": {
+  "src": "/college-figs/b117-u12-tracheae.jpg",
+  "alt": "Tracheal system and spiracles of a bee",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_39_01_05.jpg"
+ },
+ "b117-u12-bird": {
+  "src": "/college-figs/b117-u12-bird.jpg",
+  "alt": "Airflow through a bird's lungs and air sacs",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_39_03_01ab.jpg"
+ },
+ "b117-u12-open": {
+  "src": "/college-figs/b117-u12-open.jpg",
+  "alt": "Closed circulation of an earthworm and open circulation of a bee",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_40_01_01ab.jpg"
+ },
+ "b117-u12-hearts": {
+  "src": "/college-figs/b117-u12-hearts.jpg",
+  "alt": "Circulation in fish, amphibian, reptile and mammal",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_40_01_03abcd.jpg"
+ },
+ "b117-u12-pressure": {
+  "src": "/college-figs/b117-u12-pressure.jpg",
+  "alt": "Blood pressure and velocity in arteries, capillaries and veins",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_40_04_03.jpg"
+ },
+ "b117-u13-frog": {
+  "src": "/college-figs/b117-u13-frog.jpg",
+  "alt": "Metamorphosis of a tadpole into a frog",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_37_00_01abc.jpg"
+ },
+ "b117-u13-steroid": {
+  "src": "/college-figs/b117-u13-steroid.png",
+  "alt": "A steroid hormone entering a cell and binding an intracellular receptor",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_37_02_01.png"
+ },
+ "b117-u13-camp": {
+  "src": "/college-figs/b117-u13-camp.jpg",
+  "alt": "Epinephrine signaling through a G protein and cyclic AMP",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_37_02_02.jpg"
+ },
+ "b117-u13-glucose": {
+  "src": "/college-figs/b117-u13-glucose.png",
+  "alt": "Insulin and glucagon regulating blood glucose",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_37_03_05.png"
+ },
+ "b117-u13-diabetes": {
+  "src": "/college-figs/b117-u13-diabetes.jpg",
+  "alt": "Main symptoms of diabetes",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_37_03_04.jpg"
+ },
+ "b117-u13-thyroid": {
+  "src": "/college-figs/b117-u13-thyroid.png",
+  "alt": "Negative feedback control of thyroid hormones",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_37_04_01.png"
+ },
+ "b117-u13-adrenal": {
+  "src": "/college-figs/b117-u13-adrenal.jpg",
+  "alt": "Adrenal glands with cortex and medulla",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_37_05_04.jpg"
+ },
+ "b117-u14-systems": {
+  "src": "/college-figs/b117-u14-systems.jpg",
+  "alt": "Nervous systems of cnidarian, sea star, planarian, bee, octopus, mollusk and vertebrates",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_35_01_01.jpg"
+ },
+ "b117-u14-neuron": {
+  "src": "/college-figs/b117-u14-neuron.png",
+  "alt": "Parts of a neuron: dendrites, cell body, axon hillock, axon, synapse",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_35_01_02.png"
+ },
+ "b117-u14-channels": {
+  "src": "/college-figs/b117-u14-channels.jpg",
+  "alt": "Voltage-gated sodium channel closed, open and inactivated",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_35_02_01.jpg"
+ },
+ "b117-u14-synapse": {
+  "src": "/college-figs/b117-u14-synapse.jpg",
+  "alt": "Events at a chemical synapse",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_35_02_07.jpg"
+ },
+ "b117-u14-summation": {
+  "src": "/college-figs/b117-u14-summation.jpg",
+  "alt": "Summation of signals at the axon hillock",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_35_02_08.jpg"
+ },
+ "b117-u14-brains": {
+  "src": "/college-figs/b117-u14-brains.jpg",
+  "alt": "Brains of different mammals compared in size and folding",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_35_03_05.jpg"
+ },
+ "b117-u15-hydra": {
+  "src": "/college-figs/b117-u15-hydra.jpg",
+  "alt": "A hydra budding",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_43_01_02.jpg"
+ },
+ "b117-u15-sperm": {
+  "src": "/college-figs/b117-u15-sperm.jpg",
+  "alt": "Spermatogenesis from spermatogonium to four sperm",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_43_03_05.jpg"
+ },
+ "b117-u15-malehormones": {
+  "src": "/college-figs/b117-u15-malehormones.jpg",
+  "alt": "Hormonal control of sperm production with negative feedback",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_43_04_01.jpg"
+ },
+ "b117-u15-eggsperm": {
+  "src": "/college-figs/b117-u15-eggsperm.jpg",
+  "alt": "Structure of a sperm cell and an egg cell",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_43_05_01ab.jpg"
+ },
+ "b117-u15-journey": {
+  "src": "/college-figs/b117-u15-journey.jpg",
+  "alt": "Ovulation, fertilization and implantation in the uterine tube and uterus",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_43_07_01.jpg"
+ },
+ "b117-u15-fetus": {
+  "src": "/college-figs/b117-u15-fetus.jpg",
+  "alt": "Fetal development in the uterus",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_43_07_04.jpg"
  }
 };

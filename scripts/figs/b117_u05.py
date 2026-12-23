@@ -1,0 +1,15 @@
+FIGS = {
+ "b117-u05-endosymbiosis": ("Figure 23 01 05.jpg", "Primary and secondary endosymbiosis giving rise to plastids"),
+ "b117-u05-giardia": ("Figure 23 03 02.jpg", "Scanning electron micrograph of Giardia with several flagella"),
+ "b117-u05-paramecium": ("Figure 23 03 06ab.jpg", "Labeled Paramecium and a micrograph"),
+ "b117-u05-plasmodium": ("Figure 23 03 05ab.jpg", "Apicomplexan cell and the life cycle of Plasmodium in mosquito and human"),
+ "b117-u05-dino": ("Figure 23 03 04.jpg", "Two dinoflagellates with cellulose plates and flagella"),
+ "b117-u05-glow": ("Figure 23 03 05.jpg", "Blue light in waves at night from dinoflagellates"),
+ "b117-u05-diatoms": ("Figure 23 03 09.jpg", "Diatoms of many shapes under a microscope"),
+ "b117-u05-kelp": ("Figure 23 03 10.png", "Life cycle of the brown alga Laminaria"),
+ "b117-u05-forams": ("Figure 23 03 13.jpg", "Shells of foraminiferans"),
+ "b117-u05-slime": ("Figure 23 03 18.jpg", "Life cycle of a plasmodial slime mold"),
+ "b117-u05-tryp": ("Figure 23 04 04.jpg", "Trypanosomes among red blood cells"),
+ "b117-u05-coral": ("Figure 23 04 01.jpg", "Coral polyps that house dinoflagellates"),
+ "b117-u05-potato": ("Figure 23 04 06.jpg", "Potato rotted by late blight"),
+}

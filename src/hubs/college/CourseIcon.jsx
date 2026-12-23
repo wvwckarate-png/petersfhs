@@ -78,6 +78,17 @@ export default function CourseIcon({ id, color = "#002855", accent = "#EAAA00", 
     );
   }
   // Foundation courses (these open the AP Hub subjects)
+  if (id === "introductory-physiology") {
+    // branching tree of life with a leaf at each tip
+    return (
+      <svg {...c}>
+        <path d="M12 21V6M12 16.5L6.5 11.5V8.5M12 13.5L17.5 9V6.5M8 21H16" {...stroke} />
+        <path d="M6.5 8.5C4.6 7.6 4.4 5.4 6.5 3.6C8.6 5.4 8.4 7.6 6.5 8.5Z" stroke={accent} strokeWidth="1.7" strokeLinejoin="round" />
+        <path d="M12 6C10.4 5.2 10.2 3.6 12 2.2C13.8 3.6 13.6 5.2 12 6Z" stroke={accent} strokeWidth="1.7" strokeLinejoin="round" />
+        <path d="M17.5 6.5C15.8 5.7 15.6 3.9 17.5 2.4C19.4 3.9 19.2 5.7 17.5 6.5Z" stroke={accent} strokeWidth="1.7" strokeLinejoin="round" />
+      </svg>
+    );
+  }
   if (id === "biology" || id === "principles-of-biology") {
     return (
       <svg {...c}>
