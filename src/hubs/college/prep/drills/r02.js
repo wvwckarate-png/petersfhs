@@ -1,0 +1,11 @@
+export default [
+  { t: "Draw a Diels–Alder without getting lost", gym: "diels",
+    p: ["The reaction is easy. Keeping track of who went where is the hard part. So don't redraw the molecules from memory: **number the atoms** and let the numbers do the remembering."],
+    moves: ["Draw the diene as a **U** (s-cis) and number it 1, 2, 3, 4. Number the dienophile 5, 6.", "New single bonds: **4 to 5** and **6 to 1**. The new C=C: **between 2 and 3**.", "Everything attached stays attached to its number.", "**Cis on the dienophile stays cis. Trans stays trans.**", "**Two lopsided partners?** Group on carbon 1: it ends up next to the dienophile's group (\"ortho\"). Group on carbon 2: across from it (\"para\"). Meta is the wrong answer."],
+    ex: { q: "What made {{O=C1OC(=O)C2CC=CCC12}}?", s: [["Find the cyclohexene", "The six-membered ring with the C=C"], ["The C=C is 2,3. Go one bond out on each side", "Carbons 1 and 4. The next bonds are the new ones."], ["Cut those two bonds and put the π bonds back", "{{C=CC=C}} and {{O=C1C=CC(=O)O1}}"]], a: "Butadiene and maleic anhydride", chk: "4 carbons plus a 2-carbon dienophile makes the six-ring. The other ring was already there." },
+    oops: "A dienophile can also be an **alkyne**. Then one π bond survives, and your new ring has two C=C's, not one.",
+    qs: [["{{C=C(C)C=C}} + {{C=CC=O}} with heat gives mainly…", ["{{CC1=CCC(C=O)CC1}}", "{{CC1=CCCC(C=O)C1}}", "{{CC1CC=CCC1C=O}}", "{{CC1=CCC(CO)CC1}}"], "The methyl is on carbon 2, so the CHO lands across the ring from it: the \"para\" product."],
+      ["{{C=CC=C}} + {{COC(=O)C#CC(=O)OC}} gives…", ["{{COC(=O)C1=C(C(=O)OC)CC=CC1}}", "{{COC(=O)C1CC=CCC1C(=O)OC}}", "{{COC(=O)c1ccccc1C(=O)OC}}", "{{COC(=O)C1=C(C(=O)OC)CCCC1}}"], "An alkyne starts with two π bonds and spends one. The ring keeps two C=C's."],
+      ["Which diene **can't** do a Diels–Alder?", ["{{C=C1CCCC=C1}}", "{{C=CC=C}}", "{{C1=CCC=C1}}", "{{C=C(C)C=C}}"], "The ring locks its two C=C's pointing away from each other. It can never make the U."],
+      ["Butadiene plus **trans**-`CH3O2C-CH=CH-CO2CH3`. In the product, the two ester groups are…", ["trans", "cis", "a mix of cis and trans", "on the same carbon"], "Both new bonds form at once, so nothing has time to turn. Trans in, trans out."]] },
+];

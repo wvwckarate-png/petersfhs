@@ -1,4 +1,5 @@
 // One preview unit, step by step: predict, the big picture, the ideas, play, words, exit check, teach it back.
+import { cross } from "./gym-o";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import Txt from "./Txt";
@@ -9,6 +10,7 @@ import { today } from "../../sat/review/schedule";
 import { learn, read, saw, unit, usePrep } from "./store";
 
 const css = WK + `.up-steps{display:flex; flex-wrap:wrap; gap:7px; margin:0 0 18px;} .up-steps button{font:800 14.5px 'Nunito',sans-serif; border:1.5px solid #C3CCDA; background:#fff; color:#46536A; border-radius:100px; padding:7px 14px; min-height:38px; cursor:pointer;} .up-steps .ok{background:#E9F6EE; border-color:#9CCDB0; color:#1E5E3E;} .up-steps button[aria-current]{background:#002855; border-color:#002855; color:#fff;}
+.up-moves{background:#F1EBFB; border-left:7px solid #5B3FA0; border-radius:14px; padding:15px 20px; margin:16px 0;} .up-moves b.t{display:block; font:800 16px 'Manrope',sans-serif; color:#4A3288; margin-bottom:6px;} .up-moves ol{margin:0; padding-left:24px;} .up-moves li{margin:0 0 7px; padding-left:4px;} .up-moves li::marker{font-weight:800; color:#5B3FA0;}
 .up-lie{display:block; width:100%; text-align:left; font:inherit; background:#fff; border:0; border-bottom:1px solid #E2E6EE; padding:13px 15px; cursor:pointer; color:#26313F;} .up-lie:first-child{border-radius:13px 13px 0 0;} .up-lie:last-child{border:0; border-radius:0 0 13px 13px;} .up-lie:not(:disabled):hover{background:#F6F8FC;} .up-lie.bad{background:#FDEEE6;} .up-lie.good{background:#E9F6EE;} .up-lies{border:1.5px solid #C3CCDA; border-radius:14px; margin:12px 0;}
 .up-ord{display:grid; gap:8px; margin:12px 0;} .up-ord button{display:flex; gap:12px; align-items:center; text-align:left; font:inherit; border:1.5px solid #C3CCDA; border-radius:12px; background:#fff; color:#26313F; padding:10px 14px; min-height:48px; cursor:pointer;} .up-ord button i{flex:none; width:29px; height:29px; border-radius:50%; background:#E6EBF3; display:grid; place-items:center; font:800 14.5px 'Nunito',sans-serif; color:#002855;} .up-ord .on{background:#E9F6EE; border-color:#9CCDB0;} .up-ord .on i{background:#2F855A; color:#fff;} .up-ord .no{border-color:#C2410C; background:#FDEEE6;}
 .up-words{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px; margin:16px 0;} .up-w{font:inherit; text-align:left; border:1.5px solid #C3CCDA; background:#fff; color:#26313F; border-radius:14px; padding:13px 16px; min-height:104px; cursor:pointer; line-height:1.42; font-size:16.5px;} .up-w b{font:800 17.5px 'Manrope',sans-serif; color:#002855; display:block;} .up-w.open{background:#F6F8FC;} .up-w.know{background:#E9F6EE; border-color:#9CCDB0;}
@@ -17,6 +19,9 @@ const css = WK + `.up-steps{display:flex; flex-wrap:wrap; gap:7px; margin:0 0 18
 /** The exit check and reviews use every question on an idea except the first, which is the prediction. Least recently seen first. */
 export const pick = (u, i, n) => { const s = read().seen; return mix(u.ideas[i].qs.map((q, k) => ({ q, i, u, k, id: `${u.id}.${i}.${k}` })).slice(1)).sort((a, b) => (s[a.id] || 0) - (s[b.id] || 0)).slice(0, n); };
 
+/** One Tutor time problem for the exit check, least recently seen first */
+const pickDrill = (u, i) => { const s = read().seen; return mix(u.drills[i].qs.map((q, k) => ({ q, i: `d${i}`, u, k, id: `${u.id}.d${i}.${k}` }))).sort((a, b) => (s[a.id] || 0) - (s[b.id] || 0))[0]; };
+
 export default function UnitPage({ c, id, list }) {
   const [u, setU] = useState(null), [err, setErr] = useState(false);
   useEffect(() => { loadUnit(id).then(setU, () => setErr(true)); }, [id]);
@@ -24,11 +29,11 @@ export default function UnitPage({ c, id, list }) {
   return <Shell title={`Unit ${meta.n}: ${meta.name}`} css={css} backTo={`/college/${c.id}`} backLabel="← All units">{u ? <Unit c={c} u={u} meta={meta} list={list} /> : <p>{err ? "This unit didn't load. Check your connection, then refresh the page." : "Loading…"}</p>}</Shell>;
 }
 function Unit({ c, u, meta, list }) {
-  const s = usePrep(), me = s.u[u.id] || { step: 0 }, steps = useMemo(() => [["pre", "Predict"], ["pic", "Big picture"], ...u.ideas.map((x, i) => ["i" + i, `Idea ${i + 1}`]), ["play", "Play"], ["words", "Words"], ["exit", "Exit check"], ["teach", "Teach it"]], [u]);
+  const s = usePrep(), me = s.u[u.id] || { step: 0 }, steps = useMemo(() => [["pre", "Predict"], ["pic", "Big picture"], ...u.ideas.map((x, i) => ["i" + i, `Idea ${i + 1}`]), ...(u.drills?.length ? [["tutor", "Tutor time"]] : []), ["play", "Play"], ["words", "Words"], ["exit", "Exit check"], ["teach", "Teach it"]], [u]);
   const [at, setAt] = useState(() => (me.done ? 0 : Math.min(me.step, steps.length - 1))), k = steps[at][0];
   const go = (n) => { unit(u.id, (x) => { x.step = Math.max(x.step || 0, n); }); setAt(n); window.scrollTo(0, 0); }, next = () => go(at + 1), P = { c, u, me, next, meta, list };
   return <><nav className="up-steps" aria-label="Steps in this unit">{steps.map(([x, t], i) => <button key={x} className={i < (me.step || 0) || me.done ? "ok" : ""} aria-current={i === at ? "step" : undefined} onClick={() => go(i)}>{t}</button>)}</nav>
-    {k === "pre" ? <Predict {...P} /> : k === "pic" ? <Picture {...P} /> : k[0] === "i" ? <Idea key={k} {...P} i={Number(k.slice(1))} /> : k === "play" ? <Play {...P} /> : k === "words" ? <Words {...P} /> : k === "exit" ? <Exit {...P} /> : <Teach {...P} />}</>;
+    {k === "pre" ? <Predict {...P} /> : k === "pic" ? <Picture {...P} /> : k[0] === "i" ? <Idea key={k} {...P} i={Number(k.slice(1))} /> : k === "tutor" ? <Tutor {...P} /> : k === "play" ? <Play {...P} /> : k === "words" ? <Words {...P} /> : k === "exit" ? <Exit {...P} /> : <Teach {...P} />}</>;
 }
 function Predict({ u, next, meta }) {
   const [i, setI] = useState(-1), [ok, setOk] = useState({}), n = u.ideas.length, had = Object.values(ok).filter(Boolean).length;
@@ -44,7 +49,21 @@ function Idea({ u, i, next, me }) {
     {x.fig && <Fig u={u} id={x.fig[0]} cap={x.fig[1]} />}{x.fig2 && <Fig u={u} id={x.fig2[0]} cap={x.fig2[1]} />}{x.more?.map((p) => <p key={p}><Txt>{p}</Txt></p>)}{x.ex && <Worked ex={x.ex} />}
     {x.stick && <div className="cp-stick"><b className="t">Make it stick</b><Txt>{x.stick}</Txt></div>}{x.trap && <div className="cp-trap"><b className="t">Where people lose points</b><Txt>{x.trap}</Txt></div>}
     <h3 style={{ margin: "24px 0 12px" }}>Your turn</h3><Ask q={x.qs[1]} n={i} onDone={(r) => done(1, r)} />{extra && <div style={{ marginTop: 26 }}><h3 style={{ marginBottom: 12 }}>One more, so it lands</h3><Ask q={x.qs[extra]} n={i + 3} onDone={(r) => done(extra, r)} /></div>}
-    {on && <p style={{ margin: "20px 0 0" }}><button className="cp-btn" onClick={next}>{last ? "Now play with it" : `On to idea ${i + 2}`}</button></p>}</section>;
+    {on && <p style={{ margin: "20px 0 0" }}><button className="cp-btn" onClick={next}>{last ? (u.drills?.length ? "Now sit down with the tutor" : "Now play with it") : `On to idea ${i + 2}`}</button></p>}</section>;
+}
+/** Tutor time: a skill as a recipe, one solved together, then his turn. */
+function Tutor({ c, u, next }) {
+  const [i, setI] = useState(0), D = u.drills, x = D[i], to = (n) => { setI(n); window.scrollTo(0, 0); };
+  return <><section className="cp-card"><p className="cp-kick">Tutor time</p><h2>Now learn to do it with your hands</h2><p className="cp-lead">Understanding is watching someone ride a bike. This is the bike. {D.length === 1 ? "One skill" : `${["", "", "Two", "Three", "Four"][D.length]} skills`}: the recipe, one we do together, then you drive.</p>
+    {D.length > 1 && <div className="cp-row" style={{ marginTop: 14 }}>{D.map((d, j) => <button key={d.t} className={`cp-btn${j === i ? "" : " lite"}`} aria-current={j === i ? "true" : undefined} onClick={() => to(j)}>{j + 1}. {d.t}</button>)}</div>}</section>
+    <Skill key={i} c={c} u={u} x={x} i={i} next={i < D.length - 1 ? () => to(i + 1) : next} label={i < D.length - 1 ? `Next skill: ${D[i + 1].t}` : "Done. Let's play"} /></>;
+}
+function Skill({ c, u, x, i, next, label }) {
+  const [j, setJ] = useState(0), [res, setRes] = useState([]), n = x.qs.length, got = res.filter(Boolean).length;
+  return <><section className="cp-card"><p className="cp-kick">Skill {i + 1} of {u.drills.length}</p><h2><Txt>{x.t}</Txt></h2><div style={{ marginTop: 13 }}>{x.p.map((p) => <p key={p}><Txt>{p}</Txt></p>)}</div>
+    <div className="up-moves"><b className="t">The recipe</b><ol>{x.moves.map((m) => <li key={m}><Txt>{m}</Txt></li>)}</ol></div>{x.pic && <div style={{ textAlign: "center", overflowX: "auto" }} dangerouslySetInnerHTML={{ __html: cross(x.pic) }} />}<Worked ex={x.ex} /><div className="cp-trap"><b className="t">The classic oops</b><Txt>{x.oops}</Txt></div></section>
+    <section className="cp-card">{j < n ? <><p className="cp-kick">You drive. Problem {j + 1} of {n}</p><Ask key={j} q={x.qs[j]} n={i * 4 + j} onDone={(r) => { saw(`${u.id}.d${i}.${j}`); setRes([...res, r]); }}><p style={{ margin: "16px 0 0" }}><button className="cp-btn" onClick={() => setJ(j + 1)}>{j < n - 1 ? "Next problem" : "How did I do?"}</button></p></Ask></>
+      : <div role="status"><div className="cp-big">{got} of {n}</div><p className="cp-lead">{got === n ? "Clean sweep. You could teach this. In fact, in a few minutes you will." : got >= n - 1 ? "One slipped away. That's how you find out which step you were skipping." : "Good. Now you know this one needs another lap. Reread the recipe, then go again. Nobody gets the bike right the first time."}</p><div className="cp-row" style={{ marginTop: 16 }}><button className="cp-btn" onClick={next}><Txt>{label}</Txt></button><button className="cp-btn lite" onClick={() => { setJ(0); setRes([]); }}>Go again</button>{x.gym && <Link className="cp-btn lite" to={`/college/${c.id}/gym/${x.gym}`}>More reps: {GYM[x.gym].name}</Link>}</div></div>}</section></>;
 }
 function Lie({ x }) {
   const [a, setA] = useState(null);
@@ -68,13 +87,13 @@ function Exit({ c, u, me, next, list }) {
   const [round, setRound] = useState(0), [qs, setQs] = useState(null), [j, setJ] = useState(0), [res, setRes] = useState([]);
   useEffect(() => { // two questions on each idea, plus three from units already finished
     let live = true; const s = read(), old = mix(list.filter((x) => x.id !== u.id && s.u[x.id]?.done)).slice(0, 3);
-    Promise.all(old.map((x) => loadUnit(x.id).catch(() => null))).then((us) => { if (live) setQs([...mix(u.ideas.flatMap((_, i) => pick(u, i, 2))), ...us.filter(Boolean).map((o) => pick(o, Math.floor(Math.random() * o.ideas.length), 1)[0])]); });
+    Promise.all(old.map((x) => loadUnit(x.id).catch(() => null))).then((us) => { if (live) setQs([...mix([...u.ideas.flatMap((_, i) => pick(u, i, 2)), ...(u.drills || []).map((_, i) => pickDrill(u, i))]), ...us.filter(Boolean).map((o) => pick(o, Math.floor(Math.random() * o.ideas.length), 1)[0])]); });
     return () => { live = false; };
   }, [round, u, list]);
   if (!qs) return <p>Loading…</p>;
   if (j >= qs.length) {
     const n = res.filter(Boolean).length, pct = Math.round((n / qs.length) * 100), pass = pct >= 80, miss = [...new Set(qs.filter((q, i) => !res[i]).map((q) => (q.u.id === u.id ? q.i : -1)))];
-    return <section className="cp-card" role="status"><div className="cp-big">{n} of {qs.length}</div><p className="cp-lead">{pass ? "That's a pass. When this shows up on a lecture slide, you'll be the one nodding." : "Not there yet, and now you know exactly where. 80% passes. Reread what's below and go again, with different questions."}</p>{miss.length > 0 && <><p style={{ margin: "14px 0 6px" }}><b>Look again at:</b></p><ul className="dot">{miss.map((i) => <li key={i}>{i < 0 ? "A question from an earlier unit. It'll come back in your daily review" : <Txt>{`Idea ${i + 1}: ${u.ideas[i].t}`}</Txt>}</li>)}</ul></>}<div className="cp-row" style={{ marginTop: 16 }}>{(pass || me.best >= 80) && <button className="cp-btn" onClick={next}>Last step: teach it</button>}<button className={pass ? "cp-btn lite" : "cp-btn"} onClick={() => { setQs(null); setJ(0); setRes([]); setRound(round + 1); }}>Go again</button></div></section>;
+    return <section className="cp-card" role="status"><div className="cp-big">{n} of {qs.length}</div><p className="cp-lead">{pass ? "That's a pass. When this shows up on a lecture slide, you'll be the one nodding." : "Not there yet, and now you know exactly where. 80% passes. Reread what's below and go again, with different questions."}</p>{miss.length > 0 && <><p style={{ margin: "14px 0 6px" }}><b>Look again at:</b></p><ul className="dot">{miss.map((i) => <li key={i}>{i[0] === "d" ? <Txt>{`Tutor time: ${u.drills[i.slice(1)].t}`}</Txt> : i < 0 ? "A question from an earlier unit. It'll come back in your daily review" : <Txt>{`Idea ${i + 1}: ${u.ideas[i].t}`}</Txt>}</li>)}</ul></>}<div className="cp-row" style={{ marginTop: 16 }}>{(pass || me.best >= 80) && <button className="cp-btn" onClick={next}>Last step: teach it</button>}<button className={pass ? "cp-btn lite" : "cp-btn"} onClick={() => { setQs(null); setJ(0); setRes([]); setRound(round + 1); }}>Go again</button></div></section>;
   }
   const q = qs[j];
   return <section className="cp-card"><p className="cp-kick">Exit check, question {j + 1} of {qs.length}{q.u.id !== u.id ? `. A blast from Unit ${q.u.n}` : ""}</p><Ask key={q.id + round} q={q.q} n={j} onDone={(r) => { const all = [...res, r]; setRes(all); saw(q.id); if (j === qs.length - 1) unit(u.id, (x) => { x.best = Math.max(x.best || 0, Math.round((all.filter(Boolean).length / qs.length) * 100)); if (x.best >= 80) x.done ||= today(); }); }}><p style={{ margin: "16px 0 0" }}><button className="cp-btn" onClick={() => setJ(j + 1)}>{j < qs.length - 1 ? "Next" : "See how you did"}</button></p></Ask></section>;

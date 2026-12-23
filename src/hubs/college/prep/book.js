@@ -1,0 +1,5 @@
+// Which chapter of David Klein's "Organic Chemistry as a Second Language" goes with each unit (from the publisher's contents lists: First Semester 3rd edition, Second Semester 6th edition).
+export const BOOK = {
+  o: [["1", "Bond-Line Drawings, Resonance, and Geometry"], ["2", "Acid–Base Reactions"], ["3", "Nomenclature and Conformations"], ["4", "Configurations"], ["5", "Mechanisms"], ["6", "Substitution Reactions"], ["7", "Elimination Reactions"], ["8 and 9", "Addition Reactions"], ["10", "Synthesis"], ["11", "Alcohols"], ["12", "IR Spectroscopy (it's in the second-semester book)"], ["13", "NMR Spectroscopy (also in the second-semester book)"]],
+  r: [["1", "IR Spectroscopy and NMR Spectroscopy"], ["2", "Diels–Alder Reactions"], ["3", "Aromaticity"], ["4", "Electrophilic and Nucleophilic Aromatic Substitution"], ["5", "Ketones and Aldehydes"], ["6", "Carboxylic Acid Derivatives"], ["7", "Enols and Enolates"], ["8", "Amines"], ["13", "Alcohols (first-semester book)"], ["14", "Synthesis and Alcohols (first-semester book), plus the synthesis sections in Ketones and Aldehydes"]],
+};

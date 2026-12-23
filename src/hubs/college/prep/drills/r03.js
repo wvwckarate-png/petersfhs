@@ -1,0 +1,11 @@
+export default [
+  { t: "Is that lone pair in the club?", gym: "lpring",
+    p: ["A ring with N, O or S has lone pairs, and each one is either **inside** the aromatic circle or **outside** it. Which one it is tells you how many electrons to count and whether the atom is a base. Two answers for one question. That's a bargain."],
+    moves: ["Find the atom. Does it **already have a π bond** in the ring?", "**Yes**: its lone pair points outward, flat in the plane. **Out.** Don't count it. It's free, so the atom is basic.", "**No**: one lone pair goes into the p orbital. **In.** Count 2. It's busy, so the atom isn't basic.", "An atom with **two** pairs (O, S) puts at most **one** in.", "Add up. 6 is home."],
+    ex: { q: "Imidazole is {{c1c[nH]cn1}}. Sort out both nitrogens.", s: [["The N with no H", "It has a π bond already. Its pair is out. Basic."], ["The N with the H", "No π bond of its own. Its pair is in. Not basic."], ["Count", "2 C=C or C=N bonds give 4, plus one pair gives 6"]], a: "One in, one out, 6 electrons: aromatic", chk: "One nitrogen works for the ring. The other works for the public." },
+    oops: "The lone pair on `NH2` in aniline isn't in the ring at all. It **leans on** the ring by resonance. A leaner isn't a member.",
+    qs: [["How many of sulfur's lone pairs are in the π system of {{c1ccsc1}}?", ["1", "0", "2", "3"], "Two C=C's give 4, and one pair makes 6. The second pair points outward."],
+      ["In {{c1ccc2[nH]ccc2c1}} (indole), nitrogen's lone pair is…", ["in the aromatic system, so N isn't basic", "outside it, so N is a good base", "shared with the H", "split between the two rings' edges"], "N has no π bond of its own, so its pair joins the circle. Indole is the ring in tryptophan."],
+      ["Which is the stronger base, {{C1CCNC1}} or {{c1cc[nH]c1}}?", ["The first: its lone pair is free", "The second: it's aromatic", "The second: it has more π bonds", "Neither has a lone pair"], "Using pyrrole's pair to grab H⁺ would wreck its aromaticity. The other N has nothing to lose."],
+      ["In oxazole, {{c1cocn1}}, which atom picks up H⁺?", ["The nitrogen", "The oxygen", "A carbon", "None of them can"], "N already has a π bond, so its pair is out and available. Oxygen has one pair tied up in the ring and is greedy with the other."]] },
+];
