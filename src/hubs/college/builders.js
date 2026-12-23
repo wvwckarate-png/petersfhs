@@ -61,7 +61,9 @@ import { FIGS } from "./figures";
 import { wpHtml } from "./wordparts";
 
 const STRUCT_TOKEN = /\{\{(mol|rxn|svg|fig|wp|html):([\s\S]+?)\}\}/g;
-export const figCredit = (f) => `Source: ${f.author || "Wikimedia Commons"} (${f.license}), via <a href='${f.page}' target='_blank' rel='noopener noreferrer'>Wikimedia Commons</a>.`;
+/** The author line of a Wikimedia figure as plain text: no character codes, line breaks, or cut-off web addresses. */
+export const figAuthor = (f) => (f.author || "Wikimedia Commons").replace(/&amp;/g, "&").replace(/\s+/g, " ").replace(/,? ?Connexions Web site\..*$/, "").replace(/CNXAnatomy/, "CNX Anatomy").replace(/ ?https?:\S*$/, "").trim();
+export const figCredit = (f) => `Source: ${esc(figAuthor(f))} (${f.license}), via <a href='${f.page}' target='_blank' rel='noopener noreferrer'>Wikimedia Commons</a>.`;
 /** Replace {{mol:...}} / {{rxn:...}} tokens in HTML with their pre-rendered SVG. */
 export function expandStructs(html, structs) {
   return html.replace(STRUCT_TOKEN, (all, kind, spec) => {

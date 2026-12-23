@@ -1,6 +1,7 @@
 import React from "react";
 import RichText from "../shared/RichText";
 import { FIGS } from "./figures";
+import { figAuthor } from "./builders";
 import { wpParts } from "./wordparts";
 
 // Text that may contain {{mol:SMILES}} / {{rxn:...}} tokens. Structure SVGs are pre-rendered at
@@ -17,7 +18,7 @@ export const WordParts = ({ spec }) => (
 );
 
 const TOKEN = /\{\{(mol|rxn|svg|fig|wp|html):([\s\S]+?)\}\}/g;
-const shortCredit = (f) => `${f.author || "Wikimedia Commons"} (${f.license})`;
+const shortCredit = (f) => `${figAuthor(f)} (${f.license})`;
 
 export default function StructText({ text, structs }) {
   if (typeof text !== "string" || !text.includes("{{")) return <RichText text={text} />;

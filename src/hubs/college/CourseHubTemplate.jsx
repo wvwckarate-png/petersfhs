@@ -14,6 +14,7 @@ import { Link } from "react-router-dom";
 import { storage } from "../../lib/storage";
 import StructText, { WordParts } from "./StructText";
 import { FIGS } from "./figures";
+import { figAuthor } from "./builders";
 import { getEngineCSS } from "../shared/engineStyles";
 import { dropOutdatedAnswers } from "../../lib/answerFixes";
 import { useSectionProgress } from "../shared/useSectionProgress";
@@ -249,7 +250,7 @@ function CardExample({ text, structs, RichText }) {
       {words.length > 0 && <div><RichText text={words.join("").replace(/\s+/g, " ").trim()} /></div>}
       {figs.filter((f) => f.fig).map((f, i) => (
         <div key={i} style={{ marginTop: 6, fontSize: 10.5, color: "#767F73", fontWeight: 500 }}>
-          Image: {f.fig.author || "Wikimedia Commons"} ({f.fig.license}), <a href={f.fig.page} target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }} onClick={(e) => e.stopPropagation()}>Wikimedia Commons</a>
+          Image: {figAuthor(f.fig)} ({f.fig.license}), <a href={f.fig.page} target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }} onClick={(e) => e.stopPropagation()}>Wikimedia Commons</a>
         </div>
       ))}
     </>

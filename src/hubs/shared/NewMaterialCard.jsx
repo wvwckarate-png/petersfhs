@@ -3,7 +3,7 @@
 // new material, including sections finished before the material was added). Units not started yet are summed up in
 // one line, since the new material will be met there in order anyway. Renders nothing when nothing is recent.
 import React from "react";
-import { newQuestions, formatAdded } from "./newMaterial";
+import { newQuestions, questionList, formatAdded } from "./newMaterial";
 
 export default function NewMaterialCard({ units, questions, answered, sections, onStudy, onPractice }) {
   let anyRecent = false;
@@ -21,7 +21,7 @@ export default function NewMaterialCard({ units, questions, answered, sections, 
     }
     secs.forEach((s) => { anyRecent = true; latest = Math.max(latest, s.added); });
     const left = nq.filter((q) => !answered[q.id]).length;
-    const isStarted = (questions[u.id] || []).some((q) => answered[q.id]) || sections.progress(u.id).done > 0;
+    const isStarted = questionList(questions[u.id]).some((q) => answered[q.id]) || sections.progress(u.id).done > 0;
     if (!left && !secs.length) return;
     if (isStarted) started.push({ u, left, total: nq.length, secs });
     else { laterQ += left; laterSecs += secs.length; }

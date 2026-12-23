@@ -388,7 +388,7 @@ function plot(spec) {
 }
 function bars(spec) {
   const o = Object.fromEntries(multi(spec).slice(1)), [W, H] = (o.size || "440x260").split("x").map(Number), L = 54, R = 16, T = 22, B = 56;
-  const data = (o.data || "").split(",").map((d) => d.trim().split(":")), max = +(o.max || Math.max(...data.map((d) => +d[1])) * 1.15);
+  const data = (o.data || "").split(/(?<=:[^,]*),/).map((d) => d.trim().split(":")), max = +(o.max || Math.max(...data.map((d) => +d[1])) * 1.15);
   const bw = (W - L - R) / data.length;
   let out = line(L, T, L, H - B, 1.6) + line(L, H - B, W - R, H - B, 1.6) + text(13, (T + H - B) / 2, o.y || "", { size: 12 }).replace("<text", `<text transform="rotate(-90 13 ${(T + H - B) / 2})"`);
   data.forEach(([lab, val, col], i) => {

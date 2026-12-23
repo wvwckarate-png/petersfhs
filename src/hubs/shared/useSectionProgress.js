@@ -16,6 +16,9 @@ import { sectionAddedDates, formatAdded, isRecent, addedTime } from "./newMateri
 const TOC_RE = /class="toc"[\s\S]*?<\/ol>/;
 const LI_RE = /<li><a href="#([\w-]+)">([\s\S]*?)<\/a><\/li>/g;
 
+// titles are shown as plain text, so the few character codes in them become the characters they stand for
+const CODES = { lt: "<", gt: ">", amp: "&", nbsp: " " };
+
 /** [{id, title}] for every section listed in a unit's "Jump to a section" box (the practice link is skipped). */
 export function parseSections(html) {
   const m = typeof html === "string" ? html.match(TOC_RE) : null;
@@ -23,7 +26,7 @@ export function parseSections(html) {
   const out = [];
   for (const x of m[0].matchAll(LI_RE)) {
     if (x[1] === "practice") continue;
-    out.push({ id: x[1], title: x[2].replace(/<[^>]+>/g, "").trim() });
+    out.push({ id: x[1], title: x[2].replace(/<[^>]+>/g, "").replace(/&(lt|gt|amp|nbsp);/g, (_, k) => CODES[k]).trim() });
   }
   return out;
 }

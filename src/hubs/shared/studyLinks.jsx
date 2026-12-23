@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { parseSections } from "./useSectionProgress";
+import { questionList } from "./newMaterial";
 
 /*
   "Study this" links: from a question (practice, missed review, or an exam report) to the study-guide
@@ -108,7 +109,7 @@ export function studySectionsFor(content, questions, q, unitId) {
     const secs = parseSections(html);
     const labeled = {};
     const bank = (questions && (questions[key] ?? questions[uid])) || [];
-    (Array.isArray(bank) ? bank : []).forEach((x) => {
+    questionList(bank).forEach((x) => {
       const num = (String(x.topic || "").match(SECNUM_RE) || [])[1];
       const s = num && secs.find((t) => t.title.startsWith(num + " "));
       if (s) (labeled[s.id] = labeled[s.id] || []).push(x);

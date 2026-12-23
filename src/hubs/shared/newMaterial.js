@@ -19,9 +19,15 @@ export function isRecent(date, now = Date.now()) {
   return t > 0 && now - t < NEW_DAYS * 864e5;
 }
 
+/** A unit's questions as a plain list. Most units are lists; the AP English units are { passages, items, writingItems }. */
+export function questionList(data) {
+  if (Array.isArray(data)) return data;
+  return [...(data?.items || []), ...(data?.writingItems || [])];
+}
+
 /** Recently added questions in a list (answered or not). */
 export function newQuestions(questions) {
-  return (questions || []).filter((q) => isRecent(q.added));
+  return questionList(questions).filter((q) => isRecent(q.added));
 }
 
 const H2_RE = /<h2 id="([\w-]+)"([^>]*)>/g;
