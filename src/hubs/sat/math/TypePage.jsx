@@ -6,7 +6,8 @@ import Fig from "./Fig";
 import { AREAS, TYPES, TYPE, make, newSeed } from "./types";
 import { STATUS, statusOf, useProgress } from "./store";
 import { MOVES } from "./desmosMoves";
-import { VIDEOS } from "./videos";
+import { MATH_VIDEOS } from "../videos";
+import Watch from "../Watch";
 import Memory from "../review/Memory";
 import Hook from "../review/Hook";
 
@@ -20,7 +21,6 @@ const css = `
 .tp-basics{background:#FFF8E8; border-color:#EBD9AE;}
 .tp-desmos{background:#F1F7F2; border-color:#CBE0CF;} .tp-desmos .codes{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px;} .tp-desmos code{background:#fff; border-color:#BFD8C4;}
 .tp-traps li::marker{color:#B3431B;}
-.tp-video{position:relative; aspect-ratio:16/9; border-radius:14px; overflow:hidden; background:#1E1A33; margin:10px 0 8px;} .tp-video iframe{position:absolute; inset:0; width:100%; height:100%; border:0;}
 .tp-go{background:#2A2350; color:#fff; border:0;} .tp-go h3{color:#fff; margin:0 0 6px;} .tp-go p{color:#DCD8F2;} .tp-go .sm-btn.lite{background:#fff;}
 .tp-nav{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-weight:800; font-size:15.5px;} .tp-nav a{color:#3D3470; padding:8px 0;}`;
 const L = "ABCD";
@@ -44,7 +44,7 @@ function Worked({ type }) {
 export default function TypePage({ id }) {
   const t = TYPE[id], s = useProgress(), st = statusOf(s, id), mine = s.t[id];
   const samples = useMemo(() => [0, t.T.length - 1].map((k) => make(id, k, 90210)), [id, t]);
-  const i = TYPES.findIndex((x) => x.id === id), prev = TYPES[i - 1], next = TYPES[i + 1], videos = VIDEOS[id] || [], moves = MOVES.filter((m) => m.for.includes(id));
+  const i = TYPES.findIndex((x) => x.id === id), prev = TYPES[i - 1], next = TYPES[i + 1], moves = MOVES.filter((m) => m.for.includes(id));
   return (
     <Shell narrow css={css}>
       <div className="tp-head">
@@ -60,9 +60,7 @@ export default function TypePage({ id }) {
           {q.ch ? <ul className="choices">{q.ch.map((c, k) => <li key={k}><b>{L[k]}</b><Rich>{c}</Rich></li>)}</ul> : <p style={{ color: "#5F5B73", fontSize: 15.5, margin: 0 }}>No choices on this one. You type in the answer.</p>}</div>)}</section>
       <section className="sm-card tp-sec"><h3>The method</h3><ol>{t.method.map((x, j) => <li key={j}><Rich>{x}</Rich></li>)}</ol></section>
       <section className="sm-card tp-sec"><h3>Worked example, step by step</h3><Worked key={id} type={t} /></section>
-      {videos.length > 0 && <section className="sm-card tp-sec"><h3>Watch it worked</h3><p>Pause when the problem appears and try it yourself first.</p>
-        {videos.map((v) => <div key={v.id}><div className="tp-video"><iframe loading="lazy" title={v.title} src={`https://www.youtube-nocookie.com/embed/${v.id}?rel=0${v.start ? `&start=${v.start}` : ""}`} allow="encrypted-media; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /></div>
-          <p style={{ fontSize: 15.5 }}><b>{v.title}</b>{v.by ? ` · ${v.by}` : ""} · <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noreferrer">Watch on YouTube</a></p></div>)}</section>}
+      <Watch key={"w" + id} ids={MATH_VIDEOS[id]} />
       <section className="sm-card tp-sec tp-desmos"><h3>{{ yes: "The Desmos way", check: "Desmos can help a little", no: "Skip Desmos on this one" }[t.desmos.use]}</h3>
         {t.desmos.type && <><p className="sm-kick">Type this to try it</p><div className="codes">{t.desmos.type.map((c) => <code key={c}>{c.replace(/_1|x_\{1\}|\{x_1\}/g, (m) => (m === "_1" ? "₁" : "x₁")).replace(/_/g, "")}</code>)}</div>{t.desmos.type.some((c) => c.includes("→")) && <p style={{ fontSize: 15 }}>→ means press the right arrow key.</p>}</>}
         <ol>{t.desmos.steps.map((x, j) => <li key={j}><Rich>{x}</Rich></li>)}</ol>
