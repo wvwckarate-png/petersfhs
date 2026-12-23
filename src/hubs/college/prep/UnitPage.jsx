@@ -25,6 +25,7 @@ const pickDrill = (u, i) => { const s = read().seen; return mix(u.drills[i].qs.m
 export default function UnitPage({ c, id, list }) {
   const [u, setU] = useState(null), [err, setErr] = useState(false);
   useEffect(() => { loadUnit(id).then(setU, () => setErr(true)); }, [id]);
+  useEffect(() => { if (u?.ideas.some((x) => x.lab)) import("../labs"); }, [u]); // the interactive labs load only where a unit uses one
   const meta = list.find((x) => x.id === id);
   return <Shell title={`Unit ${meta.n}: ${meta.name}`} css={css} backTo={`/college/${c.id}`} backLabel="← All units">{u ? <Unit c={c} u={u} meta={meta} list={list} /> : <p>{err ? "This unit didn't load. Check your connection, then refresh the page." : "Loading…"}</p>}</Shell>;
 }
@@ -46,7 +47,7 @@ function Idea({ u, i, next, me }) {
   const x = u.ideas[i], [on, setOn] = useState(false), [extra, setExtra] = useState(null), last = i === u.ideas.length - 1;
   const done = (k, r) => { saw(`${u.id}.${i}.${k}`); learn([`i:${u.id}.${i}`]); setOn(true); if (!r && k === 1 && x.qs[3]) setExtra(3); };
   return <section className="cp-card"><p className="cp-kick">Idea {i + 1} of {u.ideas.length}{me.pre?.[i] ? ". You predicted this one right, so move quickly" : ""}</p><h2><Txt>{x.t}</Txt></h2><div style={{ marginTop: 13 }}>{x.p.map((p) => <p key={p}><Txt>{p}</Txt></p>)}</div>
-    {x.fig && <Fig u={u} id={x.fig[0]} cap={x.fig[1]} />}{x.fig2 && <Fig u={u} id={x.fig2[0]} cap={x.fig2[1]} />}{x.more?.map((p) => <p key={p}><Txt>{p}</Txt></p>)}{x.ex && <Worked ex={x.ex} />}
+    {x.fig && <Fig u={u} id={x.fig[0]} cap={x.fig[1]} />}{x.fig2 && <Fig u={u} id={x.fig2[0]} cap={x.fig2[1]} />}{x.lab && <college-lab name={x.lab} />}{x.more?.map((p) => <p key={p}><Txt>{p}</Txt></p>)}{x.ex && <Worked ex={x.ex} />}
     {x.stick && <div className="cp-stick"><b className="t">Make it stick</b><Txt>{x.stick}</Txt></div>}{x.trap && <div className="cp-trap"><b className="t">Where people lose points</b><Txt>{x.trap}</Txt></div>}
     <h3 style={{ margin: "24px 0 12px" }}>Your turn</h3><Ask q={x.qs[1]} n={i} onDone={(r) => done(1, r)} />{extra && <div style={{ marginTop: 26 }}><h3 style={{ marginBottom: 12 }}>One more, so it lands</h3><Ask q={x.qs[extra]} n={i + 3} onDone={(r) => done(extra, r)} /></div>}
     {on && <p style={{ margin: "20px 0 0" }}><button className="cp-btn" onClick={next}>{last ? (u.drills?.length ? "Now sit down with the tutor" : "Now play with it") : `On to idea ${i + 2}`}</button></p>}</section>;

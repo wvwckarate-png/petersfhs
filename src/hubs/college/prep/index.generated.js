@@ -578,6 +578,136 @@ export const UNITS = [
   ]
  },
  {
+  "id": "d1",
+  "n": 1,
+  "name": "Solutions and Colligative Properties",
+  "q": "Why does salt melt ice?",
+  "ideas": [
+   "Like dissolves like",
+   "Gases like it cold and under pressure",
+   "Molality: count per kilogram of water",
+   "Freezing lower, boiling higher",
+   "Osmosis: water goes to the crowd"
+  ]
+ },
+ {
+  "id": "d2",
+  "n": 2,
+  "name": "Kinetics I: Rates and Rate Laws",
+  "q": "How fast does it go, and what decides that?",
+  "ideas": [
+   "Rate is how fast a concentration changes",
+   "The rate law, and why you can't read it off the equation",
+   "Finding the order from a table",
+   "Half-life: half, then half of the half",
+   "The straight line gives it away"
+  ]
+ },
+ {
+  "id": "d3",
+  "n": 3,
+  "name": "Kinetics II: Temperature, Mechanisms, and Catalysis",
+  "q": "Why does heat speed things up, and how does a catalyst cheat?",
+  "ideas": [
+   "A successful collision needs three things",
+   "The energy hill",
+   "Heat: a few more degrees, a lot more reaction",
+   "Mechanisms: the slowest step is the boss",
+   "Catalysts dig a tunnel"
+  ]
+ },
+ {
+  "id": "d4",
+  "n": 4,
+  "name": "Chemical Equilibrium",
+  "q": "What happens when a reaction can go both ways?",
+  "ideas": [
+   "Dynamic equilibrium: a busy tie",
+   "K is a fraction: products over reactants",
+   "Q tells you which way to go",
+   "Le Châtelier: it pushes back",
+   "ICE tables: bookkeeping for the unknown"
+  ]
+ },
+ {
+  "id": "d5",
+  "n": 5,
+  "name": "Acids and Bases",
+  "q": "What makes something sour, and how sour is it?",
+  "ideas": [
+   "Acids throw protons, bases catch them",
+   "pH: a scale of tens",
+   "Strong or weak isn't the same as concentrated or dilute",
+   "K_a: how weak is weak?",
+   "Salts can be acidic or basic"
+  ]
+ },
+ {
+  "id": "d6",
+  "n": 6,
+  "name": "Buffers and Titrations",
+  "q": "How does your blood stay at pH 7.4 while you eat pickles?",
+  "ideas": [
+   "What makes a buffer",
+   "Henderson–Hasselbalch: pH of a buffer",
+   "When a buffer takes a hit",
+   "Reading a titration curve",
+   "Indicators change color, not chemistry"
+  ]
+ },
+ {
+  "id": "d7",
+  "n": 7,
+  "name": "Solubility and Complex Ion Equilibria",
+  "q": "When we say something doesn't dissolve, how much of it does?",
+  "ideas": [
+   "K_{sp} is just K without a bottom",
+   "From K_{sp} to how much dissolves",
+   "Will it precipitate?",
+   "Pushing it back, or pulling it in",
+   "Complex ions: a hug that dissolves things"
+  ]
+ },
+ {
+  "id": "d8",
+  "n": 8,
+  "name": "Thermodynamics: Entropy and Free Energy",
+  "q": "Why do some things just happen, and others never do?",
+  "ideas": [
+   "Spontaneous doesn't mean fast",
+   "Entropy counts the ways",
+   "The universe always goes up",
+   "ΔG: the referee",
+   "ΔG° and K say the same thing"
+  ]
+ },
+ {
+  "id": "d9",
+  "n": 9,
+  "name": "Electrochemistry",
+  "q": "How do you get electricity out of a chemical reaction?",
+  "ideas": [
+   "Oxidation is loss, reduction is gain",
+   "The galvanic cell: AN OX, RED CAT",
+   "Voltage: who wants electrons more?",
+   "Batteries run down: the Nernst idea",
+   "Rust, and running it backward"
+  ]
+ },
+ {
+  "id": "d10",
+  "n": 10,
+  "name": "Nuclear Chemistry",
+  "q": "What happens when the nucleus itself changes?",
+  "ideas": [
+   "Nuclear equations are just addition",
+   "Which way will it decay?",
+   "Half-life, again",
+   "Fission, fusion and missing mass",
+   "What stops it, and what it's good for"
+  ]
+ },
+ {
   "id": "o1",
   "n": 1,
   "name": "Structure and Bonding in Organic Molecules",

@@ -18,8 +18,8 @@ const CSS = `
 .cp-mol{vertical-align:middle; max-width:100%; margin:2px 3px;} .cp-ch .cp-mol{margin:0;} .cp-stem{font-size:18.5px; line-height:1.55; font-weight:600; margin:0 0 15px !important; white-space:pre-line;}
 .cp-stick,.cp-trap{border-radius:14px; padding:14px 19px; margin:16px 0;} .cp-stick{background:#FFF3CC; border-left:7px solid #EAAA00;} .cp-trap{background:#FDEEE6; border-left:7px solid #C2410C;} .cp-stick b.t,.cp-trap b.t{display:block; font-family:'Manrope',sans-serif; font-size:15px; margin-bottom:2px;} .cp-stick b.t{color:#6B4E00;} .cp-trap b.t{color:#8F2F06;}
 .cp-big{font:800 40px/1.1 'Manrope',sans-serif; color:#002855;}
-@media (max-width:620px){ .cp{padding-left:13px; padding-right:13px; font-size:17px;} .cp-card{padding:20px 17px;} .cp main h2{font-size:23px;} .cp .hub-bar-inner h1{font-size:14.5px !important;} .cp-fig{overflow-x:auto;} .cp-fig svg{min-width:560px;} }`;
-export default function Shell({ title, backTo = "/college", backLabel = "← College Hub", css = "", wide, children }) {
+@media (max-width:620px){ .cp{padding-left:13px; padding-right:13px; font-size:17px;} .cp-card{padding:20px 17px;} .cp main h2{font-size:23px;} .cp .hub-bar-inner h1{font-size:13px !important; line-height:1.2 !important;} .cp .hub-bar-inner a{white-space:nowrap;} .cp-fig{overflow-x:auto;} .cp-fig svg{min-width:560px;} }`;
+export default function Shell({ title, backTo = "/college", backLabel = "← College", css = "", wide, children }) {
   return <div className="cp"><style>{CSS + css}</style><HubTopBar title={title} tag="College Prep · Peters Family Homeschool" titleColor="#002855" tagColor="#5E6B7F" border="#E2E6EE" pillBg="#E6EBF3" pillColor="#002855" backTo={backTo} backLabel={backLabel} /><main className={wide ? "wide" : ""}>{children}</main></div>;
 }
 export function Fig({ u, id, cap }) {
