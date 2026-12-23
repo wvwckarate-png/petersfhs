@@ -136,9 +136,9 @@ export async function loadOtherProgress() {
 }
 
 // Remember when a study page was last opened, so the home page can offer "pick up where you left off".
-const TRACKED = /^\/(ap\/[\w-]+|college\/[\w-]+|high-school\/[\w-]+(?:\/(?!books$|gradebook$)[\w-]+)?|sat\/math|sat\/reading|sat\/tests|sat\/vocab|sat\/vocab-questions|jiujitsu)$/;
+const TRACKED = /^\/(ap\/[\w-]+|college\/[\w-]+|high-school\/[\w-]+(?:\/(?!books$|gradebook$)[\w-]+)?|sat\/today|sat\/math|sat\/reading|sat\/tests|sat\/vocab|sat\/vocab-questions|jiujitsu)$/;
 export async function noteVisit(pathname) {
-  const path = pathname.replace(/\/+$/, "").replace(/^\/sat\/(math|reading|tests)\/.*/, "/sat/$1"); // every math lesson counts as the math course, every test as practice tests
+  const path = pathname.replace(/\/+$/, "").replace(/^\/sat\/(today|math|reading|tests)\/.*/, "/sat/$1"); // every math lesson counts as the math course, every test as practice tests
   if (!TRACKED.test(path)) return;
   const cur = (await read(RECENT_KEY)) || {};
   // At most one write every five minutes while staying on the same page.

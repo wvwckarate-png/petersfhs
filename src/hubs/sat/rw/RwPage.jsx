@@ -8,6 +8,10 @@ import { STATUS } from "../math/store";
 import Passage, { PCSS, Text } from "./Passage";
 import NotFoundPage from "../../../NotFoundPage";
 import { AREAS, TYPES, TYPE, Q } from "./types";
+import Memory from "../review/Memory";
+import Hook from "../review/Hook";
+import { quip } from "../review/coach";
+import { learn } from "../review/store";
 import { build, missedIds, record, recordCheck, statusOf, useProgress } from "./store";
 
 const HOME = "/sat/reading", L = "ABCD", PACE = 71; // the real test: 64 minutes for 54 questions, about 71 seconds each
@@ -54,6 +58,7 @@ function Lesson({ t }) {
   useEffect(() => { setOpen(false); }, [t]);
   return (
     <Page narrow><p className="sm-kick">{AREAS.find((x) => x.id === t.area).name}</p><h2 style={{ marginBottom: 8 }}>{t.name}</h2><p><span className="rd-pill" style={{ background: st.bg, color: st.ink, borderColor: st.edge }}>{st.label}</span> <span style={{ marginLeft: 8, color: "#5F5B73" }}>{t.share}</span></p>
+      <Hook id={"r:" + t.id} /><Memory id={"r:" + t.id} />
       <section className="sm-card"><h3>What it looks like</h3><List items={t.spot} /></section>
       <section className="sm-card"><h3>The method</h3><List ol items={t.method} /></section>
       <section className="sm-card rd-basic"><h3>Try it, then look</h3><div style={{ marginTop: 10 }}><Passage q={{ p: t.demo[0] }} /></div>{open ? <div className="rd-fb y"><Text>{t.demo[1]}</Text></div> : <button className="sm-btn" onClick={() => setOpen(true)}>Show how to think it through</button>}</section>
@@ -79,19 +84,19 @@ function Run({ mode, id, qs, again }) {
   const check = mode === "check", [i, setI] = useState(0), [ans, setAns] = useState({}), [locked, setLocked] = useState(false), [done, setDone] = useState(false);
   const [end] = useState(() => Date.now() + qs.length * PACE * 1000), [left, setLeft] = useState(qs.length * PACE), [late, setLate] = useState(false), saved = useRef(false), top = useRef(null), live = useRef(ans);
   const q = qs[i], a = ans[i], last = i === qs.length - 1; live.current = ans;
-  const finish = () => { if (saved.current) return; saved.current = true; if (check) { qs.forEach((x, j) => record(x, live.current[j] === x.ans, mode)); recordCheck(id, qs.filter((x, j) => live.current[j] === x.ans).length, qs.length); } setDone(true); window.scrollTo(0, 0); };
+  const finish = () => { if (saved.current) return; saved.current = true; if (check) { qs.forEach((x, j) => record(x, live.current[j] === x.ans, mode)); recordCheck(id, qs.filter((x, j) => live.current[j] === x.ans).length, qs.length); } if (mode === "practice" || (check && qs.every((x, j) => live.current[j] === x.ans))) learn("r:" + id); setDone(true); window.scrollTo(0, 0); };
   const fin = useRef(finish); fin.current = finish;
   useEffect(() => { if (!check || done) return undefined; const h = setInterval(() => { const s = Math.max(0, Math.round((end - Date.now()) / 1000)); setLeft(s); if (!s) { setLate(true); fin.current(); } }, 500); return () => clearInterval(h); }, [check, done, end]);
   const go = (j) => { setI(j); setLocked(false); if (top.current?.getBoundingClientRect().top < 0) top.current.scrollIntoView(); };
   if (done) {
     const score = qs.filter((x, j) => ans[j] === x.ans).length, all = score === qs.length, n = TYPES[TYPES.findIndex((t) => t.id === id) + 1];
     return <><section className="sm-card" role="status"><div className="rd-score">{score} of {qs.length}</div><p className="sm-lead">{check ? all ? "Mastered. This type is green on your map." : late ? "Time ran out. You need all 5 inside the time." : "You need all 5. Read why, then try again." : all ? "All right. Nice work." : "Read the ones you missed. They are saved in “Redo my misses.”"}</p>
-      <div className="sm-row" style={{ marginTop: 16 }}>{mode === "practice" && <Link className="sm-btn" to={`${HOME}/${id}/check`}>Mastery check</Link>}{check && all && n && <Link className="sm-btn" to={`${HOME}/${n.id}`}>Next type: {n.name}</Link>}{!(check && all) && mode !== "misses" && <button className={check || !id ? "sm-btn" : "sm-btn lite"} onClick={again}>{check ? "Try again" : "Do another set"}</button>}<Link className="sm-btn lite" to={HOME}>Reading map</Link></div></section>
+      <div className="sm-row" style={{ marginTop: 16 }}>{mode === "practice" && <Link className="sm-btn" to={`${HOME}/${id}/check`}>Mastery check</Link>}{check && all && n && <Link className="sm-btn" to={`${HOME}/${n.id}`}>Next type: {n.name}</Link>}{!(check && all) && mode !== "misses" && <button className={check || !id ? "sm-btn" : "sm-btn lite"} onClick={again}>{check ? "Try again" : "Do another set"}</button>}<Link className="sm-btn lite" to={HOME}>Reading map</Link></div></section>{id && (!check || all) && <Memory id={"r:" + id} done />}
       {qs.map((x, j) => ans[j] !== x.ans && <section key={j} className="sm-card"><p className="sm-kick">Question {j + 1}, {TYPE[x.type].name}</p><Passage q={x} /><p className="rd-ask">{x.q}</p><Choices q={x} a={ans[j]} locked /><div className="rd-fb n"><Why q={x} /></div>{!id && <p style={{ margin: "12px 0 0" }}><Link className="rd-link" to={`${HOME}/${x.type}`}>Open the lesson</Link></p>}</section>)}</>;
   }
   const lock = () => { record(q, a === q.ans, mode); setLocked(true); };
   return <div ref={top}><div className="rd-bar"><h2>{check ? "Mastery check: " : mode === "practice" ? "Practice: " : ""}{id ? TYPE[id].name : mode === "mixed" ? "Mixed review" : "Redo my misses"}</h2>{check && <span className="rd-time" role="timer">{mmss(left)}</span>}</div>
     <section className="sm-card"><p className="sm-kick">Question {i + 1} of {qs.length}</p><Passage q={q} /><p className="rd-ask">{q.q}</p><Choices q={q} a={a} locked={locked} onPick={(k) => setAns({ ...ans, [i]: k })} />
-      {locked && <div className={`rd-fb ${a === q.ans ? "y" : "n"}`} role="status"><h3>{a === q.ans ? "Right" : `Not this time. The answer is ${L[q.ans]}.`}</h3><Why q={q} /></div>}
+      {locked && <div className={`rd-fb ${a === q.ans ? "y" : "n"}`} role="status"><h3>{quip(a === q.ans, i)}{a !== q.ans && ` The answer is ${L[q.ans]}.`}</h3><Why q={q} /></div>}
       <div className="rd-nav">{check && i > 0 ? <button className="sm-btn lite" onClick={() => go(i - 1)}>Back</button> : <span />}{!check && !locked ? <button className="sm-btn" disabled={a === undefined} onClick={lock}>Check answer</button> : last ? <button className="sm-btn gold" onClick={finish}>{check ? "Finish" : "See results"}</button> : <button className="sm-btn" onClick={() => go(i + 1)}>{check ? "Next" : "Next question"}</button>}</div></section></div>;
 }

@@ -20,6 +20,7 @@ const HighSchoolCoursePage = lazy(() => import("./hubs/highschool/HighSchoolCour
 const JiuJitsuPage = lazy(() => import("./hubs/jiujitsu/JiuJitsuPage"));
 const RecipesPage = lazy(() => import("./hubs/recipes/RecipesPage"));
 const SatHubPage = lazy(() => import("./hubs/sat/SatHubPage"));
+const TodayPage = lazy(() => import("./hubs/sat/review/TodayPage"));
 const MathPage = lazy(() => import("./hubs/sat/math/MathPage"));
 const PlaybookPage = lazy(() => import("./hubs/sat/PlaybookPage"));
 const RwPage = lazy(() => import("./hubs/sat/rw/RwPage"));
@@ -64,6 +65,8 @@ export default function App() {
         <Route path="/recipes" element={<RecipesPage />} />
         <Route path="/recipes/:slug" element={<RecipesPage />} />
         <Route path="/sat" element={<SatHubPage />} />
+        <Route path="/sat/today" element={<TodayPage />} />
+        <Route path="/sat/today/:part" element={<TodayPage />} />
         <Route path="/sat/math" element={<MathPage />} />
         <Route path="/sat/math/:a" element={<MathPage />} />
         <Route path="/sat/math/:a/:b" element={<MathPage />} />

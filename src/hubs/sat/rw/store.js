@@ -49,3 +49,5 @@ export function build(mode, id, Q) {
   const on = Object.keys(TYPE).filter((t) => statusOf(s, t) !== "new"), ids = on.length >= 4 ? on : Object.keys(TYPE);
   return mix(mix(ids).slice(0, 10).map((t) => next(s, [t], 1)[0])).map(deal); // one question each from up to ten types
 }
+/** n questions of one type for a spaced review, least recently seen first. */
+export const pick = (id, n) => next(read(), [id], n).map(deal);

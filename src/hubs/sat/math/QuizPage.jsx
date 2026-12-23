@@ -6,7 +6,11 @@ import Rich from "./Rich";
 import Fig from "./Fig";
 import Reference from "./Reference";
 import { AREAS, TYPES, TYPE, make, newSeed } from "./types";
-import { gridOk } from "./lib";
+import { QZ as css, answered, isRight } from "./quiz";
+import Answer from "./Answer";
+import { learn } from "../review/store";
+import Memory from "../review/Memory";
+import { quip } from "../review/coach";
 import { read, record, recordArea, recordCheck, recordDiag, statusOf } from "./store";
 
 const L = "ABCD", PACE = 95; // the real test: 70 minutes for 44 questions, about 95 seconds each
@@ -33,34 +37,6 @@ function build(mode, id) {
   return mix(ten).map((t) => one(t, [1, 2, 3]));
 }
 
-const css = `
-.qz-bar{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px 16px; margin:0 0 14px;} .qz-bar h2{font-size:21px !important;}
-.qz-time{font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:19px; color:#2A2350; background:#fff; border:1px solid #D9D5EA; border-radius:10px; padding:6px 13px; min-width:78px; text-align:center;} .qz-time.low{background:#FCE6DA; border-color:#EDB797; color:#8A3B12;}
-.qz-tool{font:800 14.5px 'Nunito',sans-serif; background:#fff; color:#3D3470; border:1px solid #CFC9E8; border-radius:100px; padding:9px 15px; cursor:pointer;} .qz-tool:hover,.qz-tool[aria-expanded=true]{background:#EFEDFA;}
-.qz-num{display:inline-grid; place-items:center; min-width:34px; height:34px; border-radius:8px; background:#2A2350; color:#fff; font-weight:800; margin:0 0 14px;}
-.qz-stem{font-size:18.5px; margin:0 0 18px !important; line-height:1.65;}
-.qz-ch{display:flex; align-items:center; gap:14px; width:100%; text-align:left; font:400 17.5px/1.5 'Nunito',sans-serif; color:#2B2A33; background:#fff; border:1.5px solid #CFCADF; border-radius:12px; padding:12px 15px; min-height:54px; margin:0 0 10px; cursor:pointer;} .qz-ch:hover:not(:disabled){border-color:#6F62B5;} .qz-ch:disabled{cursor:default; color:#2B2A33;}
-.qz-ch i{flex-shrink:0; width:30px; height:30px; border:1.5px solid #8D87A8; border-radius:50%; display:grid; place-items:center; font-style:normal; font-weight:800; font-size:15px;} .qz-ch.on{border-color:#3D3470; background:#F3F1FB;} .qz-ch.on i{background:#3D3470; border-color:#3D3470; color:#fff;}
-.qz-ch.good{border-color:#3E9A5C; background:#EAF6ED;} .qz-ch.good i{background:#2F7D49; border-color:#2F7D49; color:#fff;} .qz-ch.bad{border-color:#C8603A; background:#FDF0E9;} .qz-ch.bad i{background:#B3431B; border-color:#B3431B; color:#fff;}
-.qz-grid{font:500 21px 'IBM Plex Mono',monospace; width:190px; padding:11px 14px; border:1.5px solid #8D87A8; border-radius:10px; color:#2A2350; background:#fff;} .qz-hint{font-size:15px; color:#5F5B73; margin:8px 0 0 !important;}
-.qz-fb{border-radius:14px; padding:16px 19px; margin:16px 0 0;} .qz-fb.y{background:#EAF6ED;} .qz-fb.n{background:#FDF0E9;} .qz-fb h3{margin:0 0 8px; font-size:18px;} .qz-fb ol{margin:0; padding-left:22px;} .qz-fb li{margin:0 0 7px;}
-.qz-nav{display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin:22px 0 0;}
-.qz-dots{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 16px;} .qz-dots button{width:34px; height:34px; border-radius:8px; border:1.5px dashed #A9A3C4; background:#fff; font:800 14px 'Nunito',sans-serif; color:#3D3470; cursor:pointer;} .qz-dots button.did{border-style:solid; background:#E0DCF5;} .qz-dots button.now{border:2.5px solid #2A2350;} .qz-dots button.y{background:#CFEBD7; border:1.5px solid #3E9A5C;} .qz-dots button.n{background:#F9D9C8; border:1.5px solid #C8603A;}
-.qz-score{font-family:'Manrope',sans-serif; font-weight:800; font-size:40px; color:#2A2350; line-height:1.15;}
-.qz-rev{padding:0;} .qz-rev summary{cursor:pointer; padding:15px 20px; display:flex; gap:12px; align-items:center; font-weight:700; list-style:none;} .qz-rev summary::-webkit-details-marker{display:none;} .qz-rev summary::after{content:"Show"; margin-left:auto; color:#3D3470; font-weight:800; font-size:15px;} .qz-rev[open] summary::after{content:"Hide";} .qz-rev .in{padding:0 20px 18px;} .qz-tag{flex-shrink:0; font-size:14px; font-weight:800; border-radius:100px; padding:3px 12px;}`;
-
-const isRight = (q, a) => (q.ch ? a === q.ans : a !== undefined && gridOk(a, q.grid));
-const answered = (a) => a !== undefined && a !== "";
-
-function Answer({ q, value, onChange, locked, onEnter }) {
-  if (q.ch) return <div role="group" aria-label="Answer choices">{q.ch.map((c, i) => {
-    const cls = locked ? (i === q.ans ? " good" : i === value ? " bad" : "") : i === value ? " on" : "";
-    return <button key={i} className={"qz-ch" + cls} disabled={locked} aria-pressed={i === value} onClick={() => onChange(i)}><i>{L[i]}</i><span><Rich>{c}</Rich></span></button>;
-  })}</div>;
-  return <div><label style={{ display: "block", fontWeight: 800, marginBottom: 6 }} htmlFor="qz-grid">Your answer</label>
-    <input id="qz-grid" className="qz-grid" value={value ?? ""} disabled={locked} maxLength={7} autoComplete="off" autoCapitalize="off" spellCheck="false" onChange={(e) => onChange(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && answered(value)) onEnter?.(); }} />
-    <p className="qz-hint">Type a number, a decimal like 2.5, or a fraction like 7/3. No spaces, units or symbols.</p></div>;
-}
 function Explain({ q }) { return <ol>{q.ex.map((e, i) => <li key={i}><Rich>{e}</Rich></li>)}</ol>; }
 
 const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -96,6 +72,7 @@ function Run({ mode, id, qs, info, again }) {
     const score = qs.filter((x, j) => isRight(x, ans[j])).length;
     if (!info.live) qs.forEach((x, j) => record(x, isRight(x, ans[j]), mode));
     if (mode === "check") recordCheck(id, score, qs.length);
+    if (mode === "practice" || (mode === "check" && score === qs.length)) learn("m:" + id);
     if (mode === "area") recordArea(id, score, qs.length);
     if (mode === "diagnostic") recordDiag(id, score, qs.length);
     setDone(true); window.scrollTo(0, 0);
@@ -123,7 +100,7 @@ function Run({ mode, id, qs, info, again }) {
       <section className="sm-card"><span className="qz-num">{i + 1}</span><Fig fig={q.fig} /><p className="qz-stem"><Rich>{q.q}</Rich></p>
         <Answer key={i} q={q} value={a} locked={!!locked[i]} onChange={(v) => setAns({ ...ans, [i]: v })} onEnter={info.live ? lock : () => !last && go(i + 1)} />
         {info.unsure && <button className="qz-tool" style={{ marginTop: 6 }} onClick={() => { const n = { ...ans }; delete n[i]; setAns(n); if (!last) go(i + 1); else setAsk(true); }}>I don't know this yet</button>}
-        {locked[i] && <div className={`qz-fb ${right ? "y" : "n"}`} role="status"><h3>{right ? "Right" : <>Not this time. The answer is <Rich>{q.ch ? `${L[q.ans]}` : q.show}</Rich>.</>}</h3><Explain q={q} />{mode !== "practice" && <p style={{ margin: "10px 0 0" }}>This type: <Link to={`/sat/math/${q.type}`} style={{ color: "#3D3470", fontWeight: 800 }}>{TYPE[q.type].name}</Link></p>}</div>}
+        {locked[i] && <div className={`qz-fb ${right ? "y" : "n"}`} role="status"><h3>{quip(right, i)}{!right && <> The answer is <Rich>{q.ch ? `${L[q.ans]}` : q.show}</Rich>.</>}</h3><Explain q={q} />{mode !== "practice" && <p style={{ margin: "10px 0 0" }}>This type: <Link to={`/sat/math/${q.type}`} style={{ color: "#3D3470", fontWeight: 800 }}>{TYPE[q.type].name}</Link></p>}</div>}
         {ask && <div className="qz-fb n" role="alert"><b>{open === 1 ? "1 question is" : `${open} questions are`} still blank.</b> {info.unsure ? "Blank ones count as “I don't know this yet”." : "Blank ones count as wrong. On the real test there is no penalty for guessing, so put something down."}</div>}
         <div className="qz-nav">{i > 0 ? <button className="sm-btn lite" onClick={() => go(i - 1)}>Back</button> : <span />}
           {info.live ? !locked[i] ? <button className="sm-btn" disabled={!answered(a)} onClick={lock}>Check answer</button> : last ? <button className="sm-btn" onClick={finish}>See results</button> : <button className="sm-btn" onClick={() => go(i + 1)}>Next question</button>
@@ -148,6 +125,7 @@ function Results({ mode, id, qs, ans, late, again }) {
           {mode === "diagnostic" && nextArea && <Link className="sm-btn" to={`/sat/math/placement/${nextArea.id}`}>Next part: {nextArea.name}</Link>}
           {(mode !== "diagnostic" && !(mode === "misses" && !read().miss.length) && !(mode === "check" && all)) && <button className={mode === "practice" && score >= 8 ? "sm-btn lite" : "sm-btn"} onClick={again}>{mode === "check" ? "Try again with new questions" : mode === "misses" ? "Keep going" : "Do another set"}</button>}
           <Link className="sm-btn lite" to="/sat/math">Math map</Link></div></section>
+      {(mode === "practice" || (mode === "check" && all)) && <Memory id={"m:" + id} done />}
       <h3 style={{ margin: "26px 0 12px" }}>Your answers</h3>
       {qs.map((q, j) => { const r = isRight(q, ans[j]), a = ans[j]; return (
         <details key={j} className="sm-card qz-rev" open={!r && qs.length <= 5}><summary><span className="qz-tag" style={r ? { background: "#DDF1E2", color: "#1D6237" } : { background: "#FCE6DA", color: "#8A3B12" }}>{r ? "Right" : "Missed"}</span><span>{j + 1}. {TYPE[q.type].name}</span></summary>

@@ -62,5 +62,6 @@ export function recordTest(qs, ans) {
     const t = T(s, q.type); if (t.s === "new" || t.s === "ready") t.s = "learn"; else if (t.s === "master") t.s = "refresh";
   }));
 }
-/** A Desmos Lab drill: 3 out of 3 (or the 10-question sprint). The best time is kept. */
+/** A drill in the Desmos course: 3 out of 3, "choose" (8), or "sprint" (the final, 10). The best time is kept. */
 export const recordMove = (id, right, of, secs) => update((s) => { s.dz ||= {}; const m = (s.dz[id] ||= { tries: 0 }); m.tries++; m.at = Date.now(); m.top = Math.max(m.top || 0, right); if (right === of) { m.ok = 1; m.best = Math.min(m.best || 9999, secs); } });
+

@@ -20,14 +20,14 @@ const PARTS = [["works", "How the test really works"], ["goal", "What your score
 const In = ({ to, children }) => <Link className="in" to={to}>{children}</Link>;
 const Part = ({ id, children }) => <section className="sm-card" id={id} style={{ scrollMarginTop: 14 }}><h3>{PARTS.find((p) => p[0] === id)[1]}</h3>{children}</section>;
 const PLAN = [
-  ["w1", "Week 1", "Take Practice Test 1 for your starting score. Take the four math placement tests."],
-  ["w2", "Week 2", "Desmos Lab levels 1 and 2. Master the Algebra types that are not green."],
+  ["w1", "Week 1", "Take Practice Test 1 for your starting score. Take the four math placement tests. Then open Today's workout, put in your test date, and do it every day from here on."],
+  ["w2", "Week 2", "Desmos course units 1 and 2. Master the Algebra types that are not green."],
   ["w3", "Week 3", "Finish Algebra. Do both grammar types: Punctuation, and Verbs and pronouns."],
-  ["w4", "Week 4", "Desmos Lab level 3. Start Advanced Math. Take Practice Test 2."],
-  ["w5", "Week 5", "Finish Advanced Math. Transitions and Student notes."],
-  ["w6", "Week 6", "Data and Geometry. Evidence, and Tables and graphs. Take Practice Test 3."],
+  ["w4", "Week 4", "Desmos course unit 3. Start Advanced Math. Take Practice Test 2."],
+  ["w5", "Week 5", "Desmos course units 4 and 5. Finish Advanced Math. Transitions and Student notes."],
+  ["w6", "Week 6", "Data and Geometry. Evidence, and Tables and graphs. Pass the Desmos final. Take Practice Test 3."],
   ["w7", "Week 7", "Words, Purpose, Main ideas and Reasoning. Redo every miss. Take Practice Test 4."],
-  ["w8", "Week 8", "Mixed review every day. Take an official test in the Bluebook app."],
+  ["w8", "Week 8", "Today's workout and mixed review every day. Take an official test in the Bluebook app."],
   ["w9", "Week 9", "Fix whatever is not green. Take Practice Test 5, and another official test."],
   ["w10", "Week 10", "Practice Test 6 early in the week. Then short mixed reviews only. Rest the day before."],
 ];
@@ -68,7 +68,7 @@ export default function PlaybookPage() {
 
       <Part id="guess"><ul><li><b>Never blank.</b> With 60 seconds left, fill every empty one with the same letter.</li><li><b>Cross out first.</b> Killing two bad choices turns a 25% guess into a 50% guess. Use the crossed-out <s>ABC</s> button.</li><li><b>Typed answers:</b> there are no choices to guess from, so spend your time there last. But still put a number in. Negative answers and fractions are allowed.</li><li><b>Answer the question they asked.</b> The most common wrong choice is a right number for a different question: <em>x</em> when they want <em>x</em> + 3, the radius when they want the diameter. Reread the last line before you click.</li></ul></Part>
 
-      <Part id="math"><h4>1. Let the calculator do it</h4><p>Every math question allows Desmos. Learn the moves in the <In to="/sat/math/desmos">Desmos Lab</In> until your fingers know them.</p>
+      <Part id="math"><h4>1. Let the calculator do it</h4><p>Every math question allows Desmos. Learn the moves in the <In to="/sat/math/desmos">Desmos course</In> until your fingers know them.</p>
         <h4>2. Work backward from the choices</h4><p>If the choices are plain numbers, one of them is right. Try a middle one first. If it is too big, you have crossed out two at once.</p>
         <h4>3. Make up a number</h4><p>Letters in the choices? Pick an easy number for the letter, like 2 or 5, work it out, and see which choice matches. For percents with no starting number, start with <b>100</b>.</p>
         <h4>4. Read the letters like labels</h4><p><Rich>{"In ~y = 45 + 30x~, the number alone (45) is the **start**, and the number touching ~x~ (30) is the **change for each one**. In ~y = 500(1.06)^x~, 500 is the start and 1.06 means up 6% each time."}</Rich></p>
@@ -86,7 +86,7 @@ export default function PlaybookPage() {
       <Part id="know"><p>The reference sheet gives you areas, volumes, the Pythagorean theorem and the special right triangles. It does <b>not</b> give you these:</p>
         <div className="pb-wrap"><table><tbody>{[["Slope", "\\frac{y_2 - y_1}{x_2 - x_1}"], ["Line", "y = mx + b"], ["Quadratic formula", "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}"], ["Number of solutions", "b^2 - 4ac: \\text{ positive 2, zero 1, negative 0}"], ["Vertex", "x = -\\frac{b}{2a}, \\quad y = a(x - h)^2 + k"], ["Sum of the solutions", "-\\frac{b}{a}"], ["Circle", "(x - h)^2 + (y - k)^2 = r^2"], ["Growth and decay", "y = a(1 \\pm r)^t"], ["Percent change", "\\frac{\\text{new} - \\text{old}}{\\text{old}} \\times 100"], ["Average", "\\text{total} = \\text{average} \\times \\text{how many}"], ["Trig", "\\sin = \\frac{\\text{opp}}{\\text{hyp}}, \\; \\cos = \\frac{\\text{adj}}{\\text{hyp}}, \\; \\tan = \\frac{\\text{opp}}{\\text{adj}}"], ["Trig partners", "\\sin x^\\circ = \\cos (90 - x)^\\circ"], ["Slice of a circle", "\\frac{\\text{angle}}{360} \\times \\text{whole circle}"], ["Radians", "180^\\circ = \\pi"]].map(([a, b]) => <tr key={a}><th scope="row">{a}</th><td><Rich>{`~${b}~`}</Rich></td></tr>)}</tbody></table></div></Part>
 
-      <Part id="plan"><p>Aim for 30 to 45 minutes most days, plus one long sitting for each full test. Check things off as you go.</p><ul className="pb-do">{PLAN.map(([id, w, x]) => <Check key={id} id={id}><b>{w}.</b> {x}</Check>)}</ul>
+      <Part id="plan"><p>Aim for 30 to 45 minutes most days, plus one long sitting for each full test. <b>The engine is <In to="/sat/today">Today's workout</In>.</b> It brings back everything you learn after 1, 3 and 7 days, so week 2 is still in your head in week 10. Check things off as you go.</p><ul className="pb-do">{PLAN.map(([id, w, x]) => <Check key={id} id={id}><b>{w}.</b> {x}</Check>)}</ul>
         <p className="pb-code"><b>The rule that matters most:</b> after every test, spend as long on the ones you missed as you spent taking it. That is where the points come from.</p>
         <div className="sm-row" style={{ marginTop: 16 }}><Link className="sm-btn" to="/sat/tests">Practice tests</Link><Link className="sm-btn lite" to="/sat/math">Math map</Link><Link className="sm-btn lite" to="/sat/reading">Reading map</Link></div></Part>
 

@@ -7,6 +7,8 @@ import { AREAS, TYPES, TYPE, make, newSeed } from "./types";
 import { STATUS, statusOf, useProgress } from "./store";
 import { MOVES } from "./desmosMoves";
 import { VIDEOS } from "./videos";
+import Memory from "../review/Memory";
+import Hook from "../review/Hook";
 
 const css = `
 .tp-chip{display:inline-block; font-size:14px; font-weight:800; border:1px solid; border-radius:100px; padding:4px 13px;}
@@ -51,6 +53,7 @@ export default function TypePage({ id }) {
           {mine && mine.tries > 0 && st !== "master" && <span style={{ fontSize: 15.5 }}>Best mastery check: {mine.best} of 5</span>}
           {(st === "ready" || st === "refresh") && <Link className="sm-btn" to={`/sat/math/${id}/check`}>Go straight to the mastery check</Link>}</div>
       </div>
+      <Hook id={"m:" + id} /><Memory id={"m:" + id} />
       {t.basics && <section className="sm-card tp-sec tp-basics"><h3>New to this? Start here</h3>{t.basics.map((b, j) => <p key={j}><Rich>{b}</Rich></p>)}</section>}
       <section className="sm-card tp-sec"><h3>What it looks like</h3><ul>{t.spot.map((x, j) => <li key={j}><Rich>{x}</Rich></li>)}</ul>
         {samples.map((q, j) => <div key={j} className="tp-ex"><p className="sm-kick">{j ? "A harder one" : "An easier one"}</p><Fig fig={q.fig} /><p><Rich>{q.q}</Rich></p>
@@ -63,7 +66,7 @@ export default function TypePage({ id }) {
       <section className="sm-card tp-sec tp-desmos"><h3>{{ yes: "The Desmos way", check: "Desmos can help a little", no: "Skip Desmos on this one" }[t.desmos.use]}</h3>
         {t.desmos.type && <><p className="sm-kick">Type this to try it</p><div className="codes">{t.desmos.type.map((c) => <code key={c}>{c.replace(/_1|x_\{1\}|\{x_1\}/g, (m) => (m === "_1" ? "₁" : "x₁")).replace(/_/g, "")}</code>)}</div>{t.desmos.type.some((c) => c.includes("→")) && <p style={{ fontSize: 15 }}>→ means press the right arrow key.</p>}</>}
         <ol>{t.desmos.steps.map((x, j) => <li key={j}><Rich>{x}</Rich></li>)}</ol>
-        {t.desmos.use !== "no" && <div className="sm-row" style={{ marginTop: 14 }}><button className="sm-btn lite" onClick={openDesmos}>Open the calculator</button></div>}{moves.length > 0 && <p style={{ margin: "14px 0 0" }}><b>Learn the move in the Desmos Lab:</b> {moves.map((m, j) => <span key={m.id}>{j ? ", " : ""}<Link to={`/sat/math/desmos/${m.id}`} style={{ color: "#3D3470", fontWeight: 800 }}>{m.name}</Link></span>)}</p>}</section>
+        {t.desmos.use !== "no" && <div className="sm-row" style={{ marginTop: 14 }}><button className="sm-btn lite" onClick={openDesmos}>Open the calculator</button></div>}{moves.length > 0 && <p style={{ margin: "14px 0 0" }}><b>Learn the move in the Desmos course:</b> {moves.map((m, j) => <span key={m.id}>{j ? ", " : ""}<Link to={`/sat/math/desmos/${m.id}`} style={{ color: "#3D3470", fontWeight: 800 }}>{m.name}</Link></span>)}</p>}</section>
       <section className="sm-card tp-sec tp-traps"><h3>Traps to watch for</h3><ul>{t.traps.map((x, j) => <li key={j}><Rich>{x}</Rich></li>)}</ul></section>
       <section className="sm-card tp-go"><h3>Your turn</h3><p>Practice is 10 questions, easy to hard, with help after each one. The mastery check is 5 new questions in 7 minutes 55 seconds, the real test's pace. Get all 5 to turn this green.</p>
         <div className="sm-row"><Link className="sm-btn gold" to={`/sat/math/${id}/practice`}>Practice 10 questions</Link><Link className="sm-btn lite" to={`/sat/math/${id}/check`}>Mastery check</Link></div></section>

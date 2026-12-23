@@ -1,19 +1,23 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import HubTopBar from "../../components/HubTopBar";
+import { streak, today } from "./review/schedule";
+import { useReview } from "./review/store";
 
 const subjects = [
-  { id: "playbook", name: "SAT Playbook", about: "Start here: how the test really works, the cheat codes, and a 10-week plan", color: "#3D3470", ready: true },
-  { id: "math", name: "SAT Math Course", about: "All 39 question types, the Desmos Lab and mastery checks", color: "#3D3470", ready: true },
-  { id: "reading", name: "Reading and Writing Course", about: "All 11 question types, with practice and mastery checks", color: "#3D3470", ready: true },
-  { id: "tests", name: "Practice Tests", about: "Timed like the real test, scored out of 1600", color: "#3D3470", ready: true },
-  { id: "vocab", name: "SAT Vocabulary Flash Cards", about: "The 250 words worth knowing", color: "#3D3470", ready: true },
-  { id: "vocab-questions", name: "SAT Vocabulary Question Bank", about: "One practice question for each word", color: "#3D3470", ready: true },
-];
+  { id: "playbook", name: "The Playbook", about: "How the test really works, and how to beat it" },
+  { id: "math/desmos", icon: "desmos", name: "The Desmos Course", about: "30 calculator moves that turn hard questions into typing" },
+  { id: "math", name: "Math Course", about: "All 39 question types. There is no 40th" },
+  { id: "reading", name: "Reading and Writing Course", about: "All 11 question types, traps included" },
+  { id: "tests", name: "Practice Tests", about: "Six full tests, timed and scored out of 1600" },
+  { id: "vocab", name: "Vocabulary Flash Cards", about: "The 250 words worth knowing" },
+  { id: "vocab-questions", name: "Vocabulary Questions", about: "One question for each word" },
+].map((s) => ({ color: "#3D3470", ready: true, icon: s.id, ...s }));
 
 function SubjectIcon({ id, color }) {
   const common = { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none" };
   if (id === "math") return <svg {...common}><path d="M4 4v16h16" stroke={color} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /><path d="M7 7c1.6 10.5 8.4 10.5 11-2" stroke="#E8A33D" strokeWidth="1.8" strokeLinecap="round" /><path d="M6.5 17.5 18.5 9.5" stroke={color} strokeWidth="1.5" strokeLinecap="round" /></svg>;
+  if (id === "desmos") return <svg {...common}><rect x="4" y="3" width="16" height="18" rx="2.500" stroke={color} strokeWidth="1.600" /><path d="M7 10.500c2.500-6 4.500 1.500 10-4.500" stroke="#E8A33D" strokeWidth="1.800" strokeLinecap="round" /><path d="M7.500 14.500h1.500m2.300 0h1.500m2.300 0h1.500M7.500 17.800h1.500m2.300 0h1.500m2.300 0h1.500" stroke={color} strokeWidth="1.700" strokeLinecap="round" /></svg>;
   if (id === "playbook") return <svg {...common}><circle cx="7" cy="7" r="2.8" stroke={color} strokeWidth="1.6" /><path d="m14.500 14.500 5 5m0-5-5 5" stroke="#E8A33D" strokeWidth="1.900" strokeLinecap="round" /><path d="M7 12.500c0 5 2.500 7 5 4s2-8 7-10.500m0 0-3.200-.3M19 6l-.8 3.100" stroke={color} strokeWidth="1.500" strokeLinecap="round" strokeLinejoin="round" /></svg>;
   if (id === "reading") return <svg {...common}><path d="M12 6.5C10 5 7 4.6 3.5 5v13.5c3.500-.4 6.500 0 8.500 1.500 2-1.500 5-1.900 8.500-1.500V5C17 4.600 14 5 12 6.500Z" stroke={color} strokeWidth="1.6" strokeLinejoin="round" /><path d="M12 6.500V20" stroke={color} strokeWidth="1.400" /><path d="M14.500 9.500h3.300M14.500 12.800h3.300" stroke="#E8A33D" strokeWidth="1.600" strokeLinecap="round" /></svg>;
   if (id === "tests") return <svg {...common}><path d="M6 3.5h9l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" stroke={color} strokeWidth="1.6" strokeLinejoin="round" /><circle cx="12" cy="13.5" r="4" stroke="#E8A33D" strokeWidth="1.6" /><path d="M12 11.3v2.3l1.5 1" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
@@ -42,18 +46,25 @@ function SubjectIcon({ id, color }) {
   return null;
 }
 
+function TodayCard() {
+  const s = useReview(), day = today(), list = Object.entries(s.c), due = list.filter(([id, c]) => c.due <= day && !id.startsWith("w:")).length, words = list.filter(([id, c]) => c.due <= day && id.startsWith("w:")).length, run = streak(s.log, day), log = s.log[day];
+  const n = list.filter(([id]) => !id.startsWith("w:")).length;
+  return <Link to="/sat/today" style={styles.today}><div style={{ flex: "1 1 320px" }}><div style={styles.todayName}>Today's workout</div>
+    <div style={styles.todayAbout}>{!list.length ? "This is the heart of the course. Learn a little each day, and it comes back after 1, 3 and 7 days so you never lose it."
+      : due || words ? `${[due && `${due} ${due === 1 ? "skill" : "skills"} to review`, words && `${words} ${words === 1 ? "word" : "words"} to remember`].filter(Boolean).join(" and ")}. Catch ${due + words === 1 ? "it" : "them"} before ${due + words === 1 ? "it leaks" : "they leak"} out.`
+      : log ? "Nothing else is due today. Your brain is on filing duty." : "Nothing is due, so it's a good day to learn something new."}{n > 0 && ` ${n} of 80 skills on your ladder.`}{run > 1 ? ` ${run} days in a row.` : ""}</div></div><span style={styles.todayBtn}>{list.length ? "Go" : "Start here"}</span></Link>;
+}
+
 export default function SatHubPage() {
   return (
     <div style={styles.page}>
       <HubTopBar title="SAT Hub" titleColor="#2A2350" tagColor="#8A84A8" border="#E5E2F0" pillBg="#EFEDFA" pillColor="#3D3470" />
-      <div style={styles.header}>
-                <p style={styles.subtitle}>Learn every kind of question, then take timed practice tests.</p>
-      </div>
+      <TodayCard />
       <div style={styles.grid}>
         {subjects.map((s) => (
           <Link key={s.id} to={s.ready ? `/sat/${s.id}` : "#"} style={{ ...styles.card, opacity: s.ready ? 1 : 0.55, textDecoration: "none" }}>
             <div style={{ ...styles.cardIconBadge, background: `${s.color}22` }}>
-              <SubjectIcon id={s.id} color={s.color} />
+              <SubjectIcon id={s.icon} color={s.color} />
             </div>
             <div><div style={styles.cardName}>{s.name}</div>{s.about && <div style={styles.cardAbout}>{s.about}</div>}</div>
           </Link>
@@ -65,6 +76,10 @@ export default function SatHubPage() {
 
 const styles = {
   page: { minHeight: "100vh", background: "#FAFAF7", fontFamily: "'Nunito', sans-serif", padding: "40px 24px 90px", boxSizing: "border-box" },
+  today: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "14px 24px", maxWidth: 782, boxSizing: "border-box", margin: "0 auto 22px", background: "#2A2350", color: "#fff", borderRadius: 20, padding: "24px 28px", textDecoration: "none" },
+  todayName: { fontFamily: "'Manrope', sans-serif", fontSize: 25, fontWeight: 800 },
+  todayAbout: { fontSize: 16.5, lineHeight: 1.5, color: "#DCD8F2", marginTop: 4 },
+  todayBtn: { background: "#E8A33D", color: "#2A1C00", fontWeight: 800, fontSize: 16.5, borderRadius: 100, padding: "12px 26px" },
   header: { textAlign: "center", margin: "0 0 32px" },
   title: { fontSize: 32, fontWeight: 800, color: "#2A2350", margin: 0 },
   subtitle: { color: "#5F5B73", marginTop: 8 },
