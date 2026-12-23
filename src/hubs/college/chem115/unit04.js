@@ -712,7 +712,7 @@ export default {
     {
       "id": "s411",
       "num": "4.11",
-      "title": "Unit 4 Exam Prep: What WVU Will Ask",
+      "title": "Unit 4 Exam Prep: What to Expect",
       "blocks": [
         {
           "p": "Equations and stoichiometry close out the Exam 1 block (OpenStax 1.2 through 4.5 in the most recent public syllabus), and they are where everything from Units 1 to 3 gets cashed in: sig figs and dimensional analysis, formulas and naming, molar mass and the mole. The course itself says stoichiometry requires molar masses, moles and balanced equations, so expect this unit to carry the biggest share of Exam 1's calculation points and to come back on the final. Format at the Testing Center is our estimate: mostly multiple choice, a calculator without programming, and very likely a periodic table. <strong>Plan ahead:</strong> Molarity and dilution (Unit 5) are taught the week of Exam 1, and OpenStax 4.5 (titrations, gravimetric analysis) appears on both the Exam 1 and Exam 2 reading lists on WVU's schedule. Check your instructor's Exam 1 topic list, and if those are listed, study Unit 5's sections on them too."

@@ -91,7 +91,7 @@ function renderBlock(b) {
   if (b.skill) return `  <div class="skillbox">\n    <span class="tag-label skill">${b.skill.label}</span>\n    <p>${b.skill.text}</p>\n  </div>`;
   if (b.worked) return `  <div class="worked">\n    <span class="tag-label example">${b.worked.label || "Worked Example"}</span>\n    <p>${b.worked.q}</p>\n    <details class="solution"><summary>Show the reasoning</summary>\n      <div class="sol-content">${b.worked.a}</div>\n    </details>\n  </div>`;
   if (b.html) return `  ${b.html}`; // raw figure/diagram HTML (e.g. an SVG diagram in a <div class="diagram">)
-  if (b.exam) return `  <div class="exam-box">\n    <span class="exam-label">${b.examLabel || "On the Exam"}</span>\n    <p>${b.exam}</p>\n  </div>`;
+  if (b.exam) return `  <div class="exam-box">\n    <span class="exam-label">${b.examLabel || "On the Exam (our best guess)"}</span>\n    <p>${b.exam}</p>\n  </div>`;
   if (b.stick) return `  <div class="stick-box">\n    <span class="stick-label">${b.stickLabel || "Make It Stick"}</span>\n    <p>${b.stick}</p>\n  </div>`;
   if (b.know) return `  <div class="know-box">\n    <span class="know-label">${b.knowLabel || "Know These Cold"}</span>\n    <ul>\n${b.know.map((r) => `      <li>${r}</li>`).join("\n")}\n    </ul>\n  </div>`;
   if (b.recap) return `  <div class="recap">\n    <span class="tag-label recap">Before You Move On</span>\n    <ul>\n${b.recap.map((r) => `      <li>${r}</li>`).join("\n")}\n    </ul>\n  </div>`;

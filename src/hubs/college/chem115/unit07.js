@@ -746,7 +746,7 @@ export default {
     {
       "id": "s711",
       "num": "7.11",
-      "title": "Unit 7 Exam Prep: What WVU Will Ask",
+      "title": "Unit 7 Exam Prep: What to Expect",
       "blocks": [
         {
           "p": "Thermochemistry closes the Exam 2 block (OpenStax 5.1 to 5.3 in the most recent public syllabus, with heating curves, Hess's law and enthalpies of formation named explicitly), and it leans hard on earlier units: molar mass and the road map (Unit 4), molarity and limiting reactants (Unit 5), and balancing. The exam is taken at the Testing Center; its format is our estimate: mostly multiple-choice calculation and concept items, a non-programmable calculator, and data such as specific heats and ΔH°f tables provided. The constants below are the ones you should not count on being given."

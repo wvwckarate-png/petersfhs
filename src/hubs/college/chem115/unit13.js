@@ -753,7 +753,7 @@ export default {
     {
       "id": "s1312",
       "num": "13.12",
-      "title": "Unit 13 Exam Prep: What WVU Will Ask",
+      "title": "Unit 13 Exam Prep: What to Expect",
       "blocks": [
         {
           "p": "Gases (OpenStax 9.1 to 9.6) are taught after Exam 4 and tested on the cumulative final at the Testing Center. Format is our estimate: mostly multiple choice, a non-programmable calculator, probably a periodic table and possibly a constants sheet. Because the final is cumulative, gas problems are a natural place to hide earlier skills: molar mass and the mole (Unit 3), stoichiometry and limiting reactants (Unit 4), empirical formulas, vapor pressure and intermolecular forces (Unit 12). Make sure you can do each problem type below without notes."

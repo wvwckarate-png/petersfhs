@@ -941,7 +941,7 @@ export default {
   {
    "id": "s18",
    "num": "1.8",
-   "title": "Unit 1 Exam Prep: What WVU Will Ask",
+   "title": "Unit 1 Exam Prep: What to Expect",
    "blocks": [
     {
      "p": "Unit 1 is the foundation of Exam 1 (estimated to cover Units 1 to 6), and its experimental-design skills come back on every exam after that. Use this section in the pre-test week: recite the Know These Cold list, do the warm-ups with the answers hidden, then do the practice set and the multiple-choice questions."

@@ -903,7 +903,7 @@ export default {
     {
       "id": "s513",
       "num": "5.13",
-      "title": "Unit 5 Exam Prep: What WVU Will Ask",
+      "title": "Unit 5 Exam Prep: What to Expect",
       "blocks": [
         {
           "p": "<b>Timing: molarity and dilution are taught the week of Exam 1, and 4.5 (titrations, gravimetric analysis) appears on both the Exam 1 and Exam 2 reading lists; check your instructor's topic list for Exam 1. Everything in this unit is fair game on Exam 2.</b> (Redox, Unit 6, and thermochemistry, Unit 7, complete the Exam 2 block.) Everything in this unit reuses Units 2 to 4 (formulas from charges, molar mass, mole ratios, limiting reactants), and the final is cumulative. Exam format is our estimate: mostly multiple-choice calculation and concept items at the Testing Center."

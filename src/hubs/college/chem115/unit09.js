@@ -711,7 +711,7 @@ export default {
     {
       "id": "s910",
       "num": "9.10",
-      "title": "Unit 9 Exam Prep: What WVU Will Ask",
+      "title": "Unit 9 Exam Prep: What to Expect",
       "blocks": [
         {
           "p": "This unit sits in the Exam 3 block with light and quantum numbers (Unit 8) and bonding (Unit 10). It is mostly reasoning rather than heavy calculation, which makes it a place to bank points quickly, provided you know the rules exactly and can give the reason behind every trend. Here is the checklist, the most-tested problem types, a timed warm-up and the mistakes that cost the most points."

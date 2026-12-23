@@ -773,7 +773,7 @@ export default {
     {
       "id": "s811",
       "num": "8.11",
-      "title": "Unit 8 Exam Prep: What WVU Will Ask",
+      "title": "Unit 8 Exam Prep: What to Expect",
       "blocks": [
         {
           "p": "Light and the quantum atom open the Exam 3 block (OpenStax 6.1 to 6.3 in the most recent public syllabus), followed by electron configurations and periodic trends (Unit 9) and bonding (Unit 10). Everything in Unit 9 rests on this unit's quantum numbers and orbitals, so the points here pay twice. Format at the Testing Center is our estimate: mostly multiple choice, a non-programmable calculator, and constants (h, c, N<sub>A</sub>, the Bohr constant k = 2.179 × 10⁻¹⁸ J, m<sub>e</sub>) most likely given on the exam. Do not count on the equations being given."

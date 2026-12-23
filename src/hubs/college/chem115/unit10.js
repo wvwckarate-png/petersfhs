@@ -1353,7 +1353,7 @@ export default {
   {
    "id": "s1011",
    "num": "10.11",
-   "title": "Unit 10 Exam Prep: What WVU Will Ask",
+   "title": "Unit 10 Exam Prep: What to Expect",
    "blocks": [
     {
      "p": "Chemical bonding closes the Exam 3 block (with light and atomic spectra, quantum numbers, electron configurations and periodic trends, OpenStax 6.1 to 7.5). It also opens Exam 4: VSEPR, hybridization and intermolecular forces all start from a correct Lewis structure. Our estimate of the format, since the syllabus does not state it: mostly multiple-choice items at the Testing Center, mixing quick concept checks with calculations (Born-Haber, bond enthalpy) and many \"how many lone pairs / what is the formal charge\" questions. The skills from Unit 9 (effective nuclear charge, size, ionization energy, electron affinity) are reused directly here, so expect cumulative questions."

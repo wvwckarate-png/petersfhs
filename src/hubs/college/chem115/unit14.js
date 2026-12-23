@@ -554,7 +554,7 @@ export default {
     {
       "id": "s1410",
       "num": "14.10",
-      "title": "Unit 14 Exam Prep: What WVU Will Ask on the Final",
+      "title": "Unit 14 Exam Prep: What to Expect on the Final",
       "blocks": [
         {
           "p": "This is the last capstone of the course: the list to know cold for the cumulative final, the problem types ranked by how often we expect them (our estimate, from the syllabus's topic list and the weight of each block), a timed warm-up that mixes every block, and the three mistakes that cost the most points across the whole semester. The final is taken at the WVU Testing Center and is worth 25% of the grade; its format is our estimate, mostly multiple choice. Our estimate from the syllabus: a periodic table and constants are usually provided — confirm with your instructor."

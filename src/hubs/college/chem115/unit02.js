@@ -671,7 +671,7 @@ export default {
     {
       "id": "s210",
       "num": "2.10",
-      "title": "Unit 2 Exam Prep: What WVU Will Ask",
+      "title": "Unit 2 Exam Prep: What to Expect",
       "blocks": [
         {
           "p": "Atoms, ions and naming are part of the Exam 1 block (OpenStax 2.2 to 2.7 in the most recent public syllabus), and the naming skills reach into every later exam, because every equation, solubility rule and acid-base question is written in formulas. This unit's points are among the most reliable on the exam: they are pure rule-following. Format at the WVU Testing Center is our estimate: mostly multiple choice, a nonprogrammable calculator, and very likely a periodic table but no ion list."

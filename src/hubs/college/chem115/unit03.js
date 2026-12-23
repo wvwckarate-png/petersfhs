@@ -628,7 +628,7 @@ export default {
     {
       "id": "s310",
       "num": "3.10",
-      "title": "Unit 3 Exam Prep: What WVU Will Ask",
+      "title": "Unit 3 Exam Prep: What to Expect",
       "blocks": [
         {
           "p": "Unit 3 is the arithmetic engine of Exam 1. Unit 4's stoichiometry, Unit 5's solutions and much of the final run on exactly the conversions you learned here. This capstone collects what to memorize, ranks the problem types by how often they appear (our estimate, from the course objectives and the OpenStax sections the syllabus lists), runs a timed warm-up, and names the mistakes that cost the most points."

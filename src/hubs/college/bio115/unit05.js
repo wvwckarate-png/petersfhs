@@ -970,7 +970,7 @@ export default {
   {
    "id": "s58",
    "num": "5.8",
-   "title": "Unit 5 Exam Prep: What WVU Will Ask",
+   "title": "Unit 5 Exam Prep: What to Expect",
    "blocks": [
     {
      "p": "Membranes are usually the closing piece of WVU's first exam block, alongside the chemistry of life, macromolecules and cell structure (our estimate; the official schedule is not public). This unit rewards students who can <em>predict</em>: which way water moves, which membrane is more fluid, what happens when a pump is poisoned. Exams use true/false, multiple choice and matching, and the pre-test the week before is your best rehearsal."

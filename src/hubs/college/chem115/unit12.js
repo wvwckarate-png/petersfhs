@@ -1463,7 +1463,7 @@ export default {
   {
    "id": "s1211",
    "num": "12.11",
-   "title": "Unit 12 Exam Prep: What WVU Will Ask",
+   "title": "Unit 12 Exam Prep: What to Expect",
    "blocks": [
     {
      "p": "This unit closes Exam 4 together with Unit 11 (VSEPR, polarity, hybridization; OpenStax 7.6 and 8.1 to 8.3, then 10.1 to 10.4 for IMFs, vapor pressure and phase diagrams). WVU's schedule lists OpenStax 10.1–10.4 for Exam 4; solids and unit cells (10.5–10.6) may or may not be tested: check your instructor's Exam 4 and final topic lists. Our estimate of the format, since the syllabus does not state it: mostly multiple-choice items at the Testing Center mixing quick concept checks (strongest IMF, rankings, phase-diagram reading) with calculations (Clausius-Clapeyron, unit-cell density, q = nΔH). Many IMF questions start with a Lewis structure and a shape from Units 10 and 11, so those skills are tested again here."

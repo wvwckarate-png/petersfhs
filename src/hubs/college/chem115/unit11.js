@@ -1297,7 +1297,7 @@ export default {
   {
    "id": "s1111",
    "num": "11.11",
-   "title": "Unit 11 Exam Prep: What WVU Will Ask",
+   "title": "Unit 11 Exam Prep: What to Expect",
    "blocks": [
     {
      "p": "Molecular shape opens the Exam 4 block (with intermolecular forces, vapor pressure and phase diagrams, OpenStax 10.1 to 10.4, Unit 12). It is cumulative in the most direct way: every question here starts from a Unit 10 Lewis structure, and Unit 12 starts from the polarity you decide here. Our estimate of the format, since the syllabus does not state it: mostly multiple-choice items at the Testing Center, many of the form \"What is the shape / hybridization / polarity of X?\", a few σ/π counts, and occasionally a dipole-moment calculation."

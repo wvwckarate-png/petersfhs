@@ -690,7 +690,7 @@ export default {
     {
       "id": "s610",
       "num": "6.10",
-      "title": "Unit 6 Exam Prep: What WVU Will Ask",
+      "title": "Unit 6 Exam Prep: What to Expect",
       "blocks": [
         {
           "p": "Redox sits in the Exam 2 block (OpenStax 4.2 and 4.5 in the most recent public syllabus), next to solutions, precipitation, acid-base titrations and thermochemistry. It rewards fluency more than cleverness: most items are 30-second oxidation-number or agent questions, plus one or two calculations (balancing by electrons, a permanganate titration). Format at the Testing Center is our estimate: mostly multiple choice, a non-programmable calculator, and a periodic table; the activity series and the oxidation-number rules are, we expect, not provided."
