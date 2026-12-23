@@ -11,6 +11,7 @@ for (const n of process.argv.slice(2)) for (const [mod, qs] of Object.entries((a
     if (new Set(q.ch).size !== 4 || q.ch.some((c) => !c)) B("choices", q.id); if (!q.q) B("no question", q.id);
     if (["infer", ...short].includes(q.type) !== /______/.test(q.p) && !["evidence", "data"].includes(q.type)) B("blank", q.id);
     if ([q.p, ...q.ch, ...q.ex].some((s) => /undefined|--| - |  |[a-z]"/.test(s.replace(/^- /gm, "")))) B("text", q.id);
+    if (/\b(first|second|third|fourth|last)( two)? (choice|quotation|option|answer)s?\b/i.test([].concat(q.ex).join(" "))) B("explanation depends on the order of the choices", q.id);
     if (q.p.split("<<").length !== q.p.split(">>").length || (q.type === "purpose" && /underlined/.test(q.q) !== /<</.test(q.p))) B("underline", q.id);
     if (q.p.split("**").length % 2 === 0 || q.ex.some((e) => e.split("**").length % 2 === 0)) B("bold", q.id);
     if (q.type === "data" && !q.fig) B("figure", q.id); if (q.fig && !q.q.includes(q.fig.kind === "table" ? "table" : "graph")) B("figure name", q.id);
