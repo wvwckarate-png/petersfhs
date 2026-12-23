@@ -100,7 +100,7 @@ export default {
           ["Metabolic acidosis", "↓ HCO₃⁻", "↓", "Lungs hyperventilate (↓ PCO₂)", "Diabetic ketoacidosis, diarrhea, lactic acidosis"],
           ["Metabolic alkalosis", "↑ HCO₃⁻", "↑", "Lungs hypoventilate", "Vomiting"],
         ] } },
-        { skill: { label: "Skill: Read the Gas", text: "Look at pH first (acidosis or alkalosis?). Then ask which variable moved in the <em>same direction</em> as the pH problem: if pH is low and PCO₂ is high, the problem is respiratory; if pH is low and HCO₃⁻ is low, the problem is metabolic. Compensation moves the <em>other</em> variable the same way to bring the ratio back." } },
+        { skill: { label: "Skill: Read the Gas", text: "Look at pH first (acidosis or alkalosis?). Then ask which variable <em>explains</em> that pH: if pH is low and PCO₂ is high, the problem is respiratory; if pH is low and HCO₃⁻ is low, the problem is metabolic. Compensation moves the <em>other</em> variable the same way to bring the ratio back." } },
         { key: "<strong>Kussmaul breathing</strong> (deep, rapid breaths) in diabetic ketoacidosis is the lungs compensating for metabolic acidosis by blowing off CO₂. Vomiting loses stomach acid, causing metabolic alkalosis, and severe diarrhea loses bicarbonate, causing metabolic acidosis." },
         // visuals:begin s124
         { figId: "ph-scale", caption: "The pH scale." },

@@ -76,7 +76,7 @@ V[("kinesiology", 12)] = {
 }
 V[("kinesiology", 13)] = {
  "s131": [S(WGRF, "Walking: the vertical ground reaction force has two peaks (loading and push-off)."), F("leg-muscles", "The calf muscles push off; the tibialis anterior lowers the foot at heel strike.")],
- "s132": [S(GRF, "Running: a flight phase, and one peak of 2–3 body weights through each stance."), F("foot-muscles", "The arch and plantar fascia store and return elastic energy.")],
+ "s132": [S(GRF, "Running: a brief impact peak, then the main peak of 2–3 body weights in each stance, followed by a flight phase."), F("foot-muscles", "The arch and plantar fascia store and return elastic energy.")],
  "s133": [F("gluteal-muscles", "The hip hinge and squat load the hip extensors (gluteus maximus) and the quadriceps."), F("knee-joint", "Keep the knees tracking over the toes in a squat or lunge.")],
  "s134": [F("knee-injury", "Landing with the knees collapsing inward (valgus) increases ACL strain."), F("humerus-muscles", "Throwing: energy flows from the legs and trunk up through the shoulder and arm (the kinetic chain).")],
  "s135": [F("q-angle", "Alignment screens (Q angle, genu valgum) and functional tests help to spot injury risk.")],

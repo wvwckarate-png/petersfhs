@@ -94,7 +94,7 @@ export default {
           ["Rotator cuff tear", "Overuse, degeneration, or trauma", "Weakness and pain; drop arm sign"],
           ["Anterior dislocation", "Fall on an abducted, externally rotated arm", "Most common dislocation; may damage the labrum (Bankart lesion)"],
           ["AC joint sprain ('separated shoulder')", "Fall on the point of the shoulder", "Step deformity; distinguished from a true dislocation"],
-          ["Clavicle fracture", "Fall on the shoulder or an outstretched hand", "Most common fracture in childhood"],
+          ["Clavicle fracture", "Fall on the shoulder or an outstretched hand", "One of the more common childhood fractures"],
           ["Biceps tendinopathy", "Overuse of the long head", "Anterior shoulder pain"],
           ["Adhesive capsulitis (frozen shoulder)", "Capsule thickens and stiffens", "Progressive loss of range, often in people 40–60; worse in diabetes"],
         ] } },

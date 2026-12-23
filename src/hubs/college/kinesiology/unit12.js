@@ -9,7 +9,7 @@ export default {
     {
       id: "s121", num: "12.1", title: "Spinal Structure and Curves",
       blocks: [
-        { p: "The vertebral column has <strong>33 vertebrae</strong>: 7 cervical, 12 thoracic, 5 lumbar, 5 fused sacral, and 3–5 fused coccygeal. Seen from the side, it has four curves that act like a spring: <strong>cervical lordosis</strong>, <strong>thoracic kyphosis</strong>, <strong>lumbar lordosis</strong>, and <strong>sacral kyphosis</strong>. The curves increase the spine's resilience, absorb shock, and balance the head over the pelvis." },
+        { p: "The vertebral column has about <strong>33 vertebrae</strong>: 7 cervical, 12 thoracic, 5 lumbar, 5 fused sacral, and 3–5 fused coccygeal. Seen from the side, it has four curves that act like a spring: <strong>cervical lordosis</strong>, <strong>thoracic kyphosis</strong>, <strong>lumbar lordosis</strong>, and <strong>sacral kyphosis</strong>. The curves increase the spine's resilience, absorb shock, and balance the head over the pelvis." },
         T(["Region", "Vertebrae", "Primary movements", "Notes"], [
           ["Cervical", "C1–C7", "Flexion, extension, rotation (C1–C2 gives half of neck rotation), lateral flexion", "The most mobile; C1 (atlas) and C2 (axis) are special"],
           ["Thoracic", "T1–T12", "Rotation is greatest; flexion and extension limited by ribs", "Stable because of the rib cage"],
@@ -62,7 +62,7 @@ export default {
     {
       id: "s123", num: "12.3", title: "Posture and Lifting Mechanics",
       blocks: [
-        { p: "<strong>Good posture</strong> is, in the engineering sense, a position in which the line of gravity passes close to the joints, so muscles do little work. In a side view of ideal standing alignment, a plumb line passes through the ear, the shoulder, the hip, slightly behind the knee, and just in front of the ankle." },
+        { p: "<strong>Good posture</strong> is, in the engineering sense, a position in which the line of gravity passes close to the joints, so muscles do little work. In a side view of ideal standing alignment, a plumb line passes through the ear, the shoulder, the hip (or just behind its center), just in front of the knee joint's center, and just in front of the ankle." },
         T(["Posture deviation", "Description", "Common contributors"], [
           ["Forward head posture", "Head sits in front of the shoulders", "Prolonged screen use; weak deep neck flexors"],
           ["Rounded shoulders", "Shoulders protracted and internally rotated", "Tight pectorals; weak rhomboids and lower trapezius"],
@@ -142,7 +142,7 @@ export default {
     ["Intra-abdominal pressure", "Stiffens the trunk during heavy lifts", null, "{{fig:diaphragm}} The diaphragm pushes down and the abdominal wall braces: the pressurized trunk becomes a stiff column for heavy lifts."],
     ["Valsalva maneuver", "Forced exhalation against a closed glottis", null, "Exhaling forcibly against a closed airway during a heavy lift raises trunk stiffness, but also spikes blood pressure; a risk in people with high blood pressure."],
     ["Plank", "Core exercise training resistance to motion", null, "A plank holds a neutral spine against gravity: the abdominals resist extension of the low back, so they work isometrically (anti-extension)."],
-    ["Plumb line posture", "Ear, shoulder, hip, slightly behind knee, in front of ankle", null, "A plumb line from the ceiling should pass through the ear, the shoulder (acromion), the middle of the hip, just behind the knee's center, and in front of the ankle bone."],
+    ["Plumb line posture", "Ear, shoulder, hip, just in front of the knee's center, in front of ankle", null, "A plumb line from the ceiling should pass through the ear, the shoulder (acromion), the middle of the hip, just in front of the knee's center (behind the kneecap), and in front of the ankle bone."],
     ["Forward head posture", "Head ahead of the shoulders", null, "For each inch the head sits forward of the shoulders, the effective weight on the cervical spine increases by about 4.5 kg (10 lb); a 5 kg head becomes an effective 15 kg or more."],
     ["Hyperlordosis", "Excess lumbar curve; anterior pelvic tilt", null, "{{fig:abnormal-curves}} Excess lumbar curve (swayback): often with an anterior pelvic tilt."],
     ["Scoliosis", "Lateral curvature of the spine", null, "{{fig:abnormal-curves}} The spine curves sideways (an S or C shape) and the vertebrae rotate: detected with the forward-bend test."],

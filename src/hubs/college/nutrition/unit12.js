@@ -44,7 +44,7 @@ export default {
         { p: "Once intake is collected, it is analyzed with nutrient databases (such as the USDA FoodData Central) and compared with <strong>DRIs</strong>. The <strong>Healthy Eating Index</strong> scores the overall quality of the diet from 0 to 100. A thorough nutrition assessment is <strong>ABCD</strong>: <strong>A</strong>nthropometric (weight, height, body composition), <strong>B</strong>iochemical (blood tests), <strong>C</strong>linical (signs, symptoms, medical history), and <strong>D</strong>ietary (intake)." },
         { key: "A single measurement is a snapshot, and trends tell the story. For an athlete, combine dietary assessment with training load, body composition, blood markers (hemoglobin, ferritin, vitamin D), and how they feel and perform." },
         // visuals:begin s122
-        { svg: "bars; title=Self-reported vs measured energy intake; y=kcal; data=Measured:2600:#2E6BC6, Reported:2100:#C0392B; max=3000", caption: "Illustration of underreporting: people often report 10–45% less than they actually eat." },
+        { svg: "bars; title=Self-reported vs measured energy intake; y=kcal; data=Measured:2600:#2E6BC6, Reported:2100:#C0392B; max=3000", caption: "Illustration of underreporting: people often report 10–30% less than they actually eat, and some much less." },
         // visuals:end s122
         { recap: [
           "Compare 24-hour recall, food records, and FFQs.",
@@ -124,7 +124,7 @@ export default {
     ["FFQ", "Food frequency questionnaire for usual intake", null, "A checklist of 100+ foods asking how often (per day/week/month) you eat each: good for ranking people by usual intake over a year; less accurate for absolute amounts."],
     ["Diet history", "Detailed interview about usual patterns", null, "A detailed interview about usual meals, preferences, and habits, including cooking methods and supplements: used in clinical practice."],
     ["Biomarkers", "Objective measures like ferritin or urinary nitrogen", null, "Objective: serum ferritin (iron stores), 24-h urinary nitrogen (protein intake), plasma carotenoids (fruit and vegetable intake), doubly labeled water (energy expenditure)."],
-    ["Underreporting", "Common bias in self-reported intake", null, "Studies using doubly labeled water show that people underreport energy intake by 10–45% on average, with a greater effect in people with obesity and those dieting."],
+    ["Underreporting", "Common bias in self-reported intake", null, "Studies using doubly labeled water show that people often underreport energy intake by 10–30%, with a greater effect in people with obesity and those dieting."],
     ["Healthy Eating Index", "Score from 0 to 100 for diet quality", null, "A score from 0 to 100 on how well a diet matches the Dietary Guidelines (13 components); the average American scores around 58."],
     ["ABCD assessment", "Anthropometric, biochemical, clinical, dietary", null, "Anthropometric (height, weight, BMI, body composition), Biochemical (blood and urine tests), Clinical (physical signs such as pallor, hair, skin), Dietary (intake)."],
     ["FoodData Central", "USDA nutrient database", null, "The USDA database: search 'banana, raw' to see 105 kcal, 27 g carbohydrate, 422 mg potassium per medium banana."],

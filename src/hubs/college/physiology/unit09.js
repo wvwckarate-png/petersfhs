@@ -43,7 +43,7 @@ export default {
           ["Bundle of His and bundle branches", "Carry the impulse down the septum", "—"],
           ["Purkinje fibers", "Rapidly spread the impulse; ventricles contract from the apex upward", "About 20–40/min if all else fails"],
         ] } },
-        { p: "Pacemaker cells do not have a stable resting potential. Their membrane slowly drifts upward (the <strong>pacemaker potential</strong>, from the 'funny' current) until threshold, and they fire again. The ventricular muscle action potential has a distinctive <strong>plateau</strong> because Ca²⁺ entry balances K⁺ exit; this plateau lasts about 250 ms and prevents the heart from entering tetanus, since the long refractory period lets the ventricle relax and refill between beats." },
+        { p: "Pacemaker cells do not have a stable resting potential. Their membrane slowly drifts upward (the <strong>pacemaker potential</strong>, from the 'funny' current) until threshold, and they fire again. The ventricular muscle action potential has a distinctive <strong>plateau</strong> because Ca²⁺ entry balances K⁺ exit; this plateau lasts about 200 ms and prevents the heart from entering tetanus, since the long refractory period lets the ventricle relax and refill between beats." },
         { table: { headers: ["ECG wave", "Represents"], rows: [
           ["P wave", "Atrial depolarization"],
           ["PR interval", "AV node delay"],

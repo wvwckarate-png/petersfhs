@@ -21,7 +21,7 @@ V[("physiology", 2)] = {
  "s25": [F("animal-cell", "An animal cell and its organelles."), F("mitochondrion", "The mitochondrion: the folded inner membrane (cristae) carries the electron transport chain."), F("er", "Rough ER (with ribosomes) and smooth ER (without)."), F("golgi", "The Golgi apparatus modifies and packages proteins into vesicles.")],
 }
 V[("physiology", 3)] = {
- "s31": [F("atp-structure", "ATP: adenine, ribose, and three phosphates: the last two bonds hold the energy released when ATP is hydrolyzed.")],
+ "s31": [F("atp-structure", "ATP: adenine, ribose, and three phosphates: removing the last phosphate with water (hydrolysis) releases usable energy.")],
  "s32": [F("enzyme-steps", "An enzymatic reaction: the substrate binds the active site, is converted to product, and the enzyme is released unchanged."),
          S("plot; title=Enzymes lower the activation energy; x=Reaction progress; y=Energy; xlim=0:10; ylim=0:100; xticks=0; yticks=0; line=0,30 2,30 4,92 6,40 8,15 10,15 | #888 | Uncatalyzed | dash; line=0,30 2,30 4,62 6,38 8,15 10,15 | #C0392B | Enzyme", "The enzyme lowers the activation energy; the energy of the reactants and products is unchanged.")],
  "s33": [F("glycolysis", "Glycolysis: glucose (6 C) → 2 pyruvate (3 C), net 2 ATP and 2 NADH."), F("krebs", "The Krebs cycle oxidizes acetyl-CoA to CO₂, making NADH, FADH₂, and GTP."), F("etc", "The electron transport chain pumps H⁺, and ATP synthase makes ATP from the H⁺ flow (chemiosmosis)."),

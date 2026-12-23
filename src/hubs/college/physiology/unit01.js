@@ -38,7 +38,7 @@ export default {
           ["Interstitial fluid", "Most of the ECF", "Bathes the cells directly"],
           ["Plasma", "Roughly one-fifth of the ECF", "Liquid portion of blood"],
         ] } },
-        { p: "The ECF is the one that must be tightly controlled. Cells tolerate remarkably little drift in the temperature, pH, oxygen, glucose, ion concentrations, and osmolarity of their surroundings. Enzymes change shape with pH, neurons misfire when potassium shifts by a fraction of a millimole, and proteins begin to unravel when body temperature climbs a few degrees." },
+        { p: "The ECF is the one that must be tightly controlled. Cells tolerate remarkably little drift in the temperature, pH, oxygen, glucose, ion concentrations, and osmolarity of their surroundings. Enzymes change shape with pH, neurons misfire when potassium shifts by just a few millimoles per liter, and proteins begin to unravel when body temperature climbs a few degrees." },
         { table: { headers: ["Regulated variable", "Normal value (approximate)"], rows: [
           ["Core body temperature", "About 37 °C (98.6 °F)"],
           ["Arterial blood pH", "7.35–7.45"],
@@ -89,7 +89,7 @@ export default {
       blocks: [
         { p: "Pure feedback is reactive: the body waits for an error and then fixes it. Smarter systems also use <strong>feedforward control</strong>, an anticipatory response that starts <em>before</em> the variable changes. Salivating at the smell of dinner and the rise in heart rate just before you start a sprint are feedforward. The brain predicts the disturbance and prepares for it." },
         { p: "Set points are not carved in stone. They shift with circadian rhythm (body temperature is lowest in the early morning and highest in the late afternoon), with exercise (the body tolerates and defends a higher temperature during activity), and with illness (a fever resets the hypothalamic set point upward, which is why you feel cold and shiver while your temperature climbs). Taking a fever reducer lowers the set point back down; the body then sweats to catch up." },
-        { p: "Most diseases can be understood as failures of homeostasis. In <strong>type 1 diabetes</strong> the pancreas stops making insulin, so the glucose negative feedback loop has no effector. In <strong>hypertension</strong> the system defends a pressure that is set too high. In <strong>heart failure</strong> compensatory responses (salt retention, sympathetic activation) that are helpful in the short term become harmful in the long term." },
+        { p: "Most diseases can be understood as failures of homeostasis. In <strong>type 1 diabetes</strong> the pancreas stops making insulin, so the glucose negative feedback loop loses the hormone signal that tells tissues to take glucose up. In <strong>hypertension</strong> the system defends a pressure that is set too high. In <strong>heart failure</strong> compensatory responses (salt retention, sympathetic activation) that are helpful in the short term become harmful in the long term." },
         { table: { headers: ["Term", "Meaning"], rows: [
           ["Set point", "The target value around which a variable is regulated"],
           ["Negative feedback", "Response opposes the change"],

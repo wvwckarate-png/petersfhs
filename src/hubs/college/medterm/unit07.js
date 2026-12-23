@@ -81,7 +81,7 @@ export default {
           ["Hypertension", "High blood pressure"],
           ["Hypotension", "Low blood pressure"],
         ] } },
-        { p: "<strong>Blood pressure</strong> is written as two numbers: <strong>systolic over diastolic</strong>, for example 120/80 mm Hg. The systolic number is the pressure while the ventricles contract. The diastolic number is the pressure while the heart relaxes between beats. A normal adult value is about 120/80 mm Hg." },
+        { p: "<strong>Blood pressure</strong> is written as two numbers: <strong>systolic over diastolic</strong>, for example 120/80 mm Hg. The systolic number is the pressure while the ventricles contract. The diastolic number is the pressure while the heart relaxes between beats. A normal resting adult value is below 120/80 mm Hg." },
         { key: "Heart rate is measured as a <strong>pulse</strong>, the pressure wave felt in an artery (often the radial artery at the wrist). <strong>Cardiac output</strong> is the volume of blood the heart pumps per minute, and it equals <strong>heart rate × stroke volume</strong>. Exercise raises cardiac output mainly by raising both of these." },
         { worked: { label: "Worked Example 1", q: "A person at rest has a heart rate of 72 beats per minute and a stroke volume of 70 mL per beat. What is the cardiac output?", a: "Cardiac output = heart rate × stroke volume = 72 × 70 mL = 5,040 mL per minute, or about <strong>5 L/min</strong>. This is close to the average resting cardiac output of an adult." } },
         // visuals:begin s73

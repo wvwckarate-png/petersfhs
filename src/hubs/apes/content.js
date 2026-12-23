@@ -3867,10 +3867,10 @@ const QUESTIONS = {
         "Subsurface mining is always superior, with no real tradeoffs at all for workers or land or cost",
         "There is no meaningful difference between the two mining methods in cost, safety, or environmental damage",
         "Surface mining is always superior, with no real tradeoffs at all for land or ecosystems or neighbors",
-        "Surface mining is cheaper and safer but more destructive; subsurface is safer for the surface but costlier"
+        "Surface mining is cheaper and safer but more destructive; subsurface disturbs less land but is riskier and costlier"
       ],
       "correct": 3,
-      "explanation": "Correct: (D) Surface mining is cheaper and safer but more destructive; subsurface is safer for the surface but costlier. This captures the genuine tradeoff: surface mining offers lower cost and greater worker safety at the expense of more extensive habitat destruction, while subsurface mining reduces surface disturbance at the cost of greater danger and expense. Claiming surface mining is superior in every respect ignores its serious habitat costs. The two methods differ substantially, so 'no meaningful difference' misrepresents the comparison entirely. And claiming subsurface mining is superior in every respect ignores its greater danger and cost to workers."
+      "explanation": "Correct: (D) Surface mining is cheaper and safer but more destructive; subsurface disturbs less land but is riskier and costlier. This captures the genuine tradeoff: surface mining offers lower cost and greater worker safety at the expense of more extensive habitat destruction, while subsurface mining reduces surface disturbance at the cost of greater danger and expense. Claiming surface mining is superior in every respect ignores its serious habitat costs. The two methods differ substantially, so 'no meaningful difference' misrepresents the comparison entirely. And claiming subsurface mining is superior in every respect ignores its greater danger and cost to workers."
     },
     {
       "id": "4-54",

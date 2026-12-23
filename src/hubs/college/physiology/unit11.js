@@ -97,7 +97,7 @@ export default {
           ["Central", "Medulla", "H⁺ (from CO₂ in CSF)", "<strong>Most powerful</strong> day-to-day drive; keeps PCO₂ near 40"],
           ["Peripheral", "Carotid and aortic bodies", "Low PO₂ (below about 60 mmHg), high PCO₂, H⁺", "Backup; the only sensor of low O₂"],
         ] } },
-        { key: "In healthy people, <strong>CO₂</strong> (via H⁺) is the main driver of ventilation, not low oxygen. Hyperventilating blows off CO₂ and makes you lightheaded; breathing into a bag raises PCO₂ and settles the urge to breathe. Low O₂ becomes a major driver only below about 60 mmHg." },
+        { key: "In healthy people, <strong>CO₂</strong> (via H⁺) is the main driver of ventilation, not low oxygen. Hyperventilating blows off CO₂ and makes you lightheaded; slowing your breathing lets PCO₂ return to normal, and the lightheadedness passes. Low O₂ becomes a major driver only below about 60 mmHg." },
         { p: "<strong>During exercise</strong> ventilation rises in proportion to metabolic rate, from 6 to over 100 L/min in trained athletes, even though arterial PO₂ and PCO₂ barely change. Therefore, exercise hyperpnea cannot be explained by blood gases alone; it is driven by <em>feedforward</em> signals from the motor cortex, input from receptors in muscles and joints, and fine tuning by chemoreceptors. At high intensities past the lactate or ventilatory threshold, ventilation rises disproportionately to buffer the extra H⁺ (CO₂ is blown off)." },
         // visuals:begin s114
         { figId: "respiratory-centers", caption: "The respiratory centers in the medulla and pons, with input from chemoreceptors." },

@@ -7,7 +7,7 @@ export default {
     {
       id: "s31", num: "3.1", title: "ATP: The Energy Currency",
       blocks: [
-        { p: "<strong>Adenosine triphosphate (ATP)</strong> is a nucleotide carrying three phosphate groups. Breaking the last phosphate bond (<em>hydrolysis</em>) releases energy that powers pumps, muscle contraction, and biosynthesis. The product is ADP plus inorganic phosphate (P<sub>i</sub>), and cells spend most of their lives regenerating ATP from ADP." },
+        { p: "<strong>Adenosine triphosphate (ATP)</strong> is a nucleotide carrying three phosphate groups. Splitting off the last phosphate with water (<em>hydrolysis</em>) releases energy, because the products are more stable than ATP, and that energy powers pumps, muscle contraction, and biosynthesis. The product is ADP plus inorganic phosphate (P<sub>i</sub>), and cells spend most of their lives regenerating ATP from ADP." },
         { p: "Here is the surprising part: you only store about <strong>50–100 grams of ATP</strong> at any moment, yet over a day you turn over roughly your <em>entire body weight</em> in ATP. The pool is tiny and constantly recycled, so cells must regenerate ATP as fast as they spend it. A hard sprint can use up the muscle's stored ATP in a couple of seconds." },
         { table: { headers: ["Term", "Meaning"], rows: [
           ["ATP → ADP + P<sub>i</sub>", "Hydrolysis; releases usable energy"],
@@ -18,7 +18,7 @@ export default {
         ] } },
         { key: "ATP is not stored in bulk. It is <strong>made on demand</strong>, and the rate of ATP production is matched to the rate of ATP use. The three muscle energy systems you will meet in exercise physiology are simply three ways of making ATP at different speeds." },
         // visuals:begin s31
-        { figId: "atp-structure", caption: "ATP: adenine, ribose, and three phosphates: the last two bonds hold the energy released when ATP is hydrolyzed." },
+        { figId: "atp-structure", caption: "ATP: adenine, ribose, and three phosphates: removing the last phosphate with water (hydrolysis) releases usable energy." },
         // visuals:end s31
         { recap: [
           "Explain why ATP is the cell's energy currency.",
@@ -140,7 +140,7 @@ export default {
     ["Which energy system dominates a 100-m sprint and why?", "The <strong>phosphagen (ATP–PCr)</strong> system, because it regenerates ATP fastest, though only for roughly 10 seconds."],
   ],
   cards: [
-    ["ATP", "Adenosine triphosphate; the cell's energy currency", null, "{{fig:atp-structure}} Adenosine (base + ribose) with three phosphates: the last two bonds hold usable energy."],
+    ["ATP", "Adenosine triphosphate; the cell's energy currency", null, "{{fig:atp-structure}} Adenosine (base + ribose) with three phosphates: splitting off the last one releases usable energy."],
     ["ADP", "Adenosine diphosphate; product of ATP hydrolysis", null, "{{fig:atp-molecule}} After the terminal phosphate is removed, ATP becomes ADP + Pi."],
     ["Hydrolysis of ATP", "Release of a phosphate to release usable energy", null, "ATP + H₂O → ADP + Pi + energy (about −7.3 kcal/mol): the energy powers muscle contraction, pumps, and biosynthesis."],
     ["Catabolism", "Breakdown of molecules; releases energy", null, "{{fig:anabolic-catabolic}} Catabolism: large molecules → small ones + energy (glucose → CO₂ + H₂O)."],

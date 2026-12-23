@@ -83,7 +83,7 @@ export default {
         ]),
         { key: "<strong>Loss of a regular menstrual cycle is not a sign of 'training hard'.</strong> It is a warning that energy intake is too low for the energy demands. Amenorrhea (absence of periods for three months or more) in athletes needs medical evaluation, and bone loss may not fully reverse." },
         // visuals:begin s103
-        { svg: "bars; title=Energy availability (kcal/kg FFM/day); y=kcal/kg FFM/day; data=Optimal:45:#2E7D32, Threshold:30:#C99700, Example athlete:22:#C0392B; max=50", caption: "Energy availability below about 30 kcal/kg FFM/day risks RED-S." },
+        { svg: "bars; title=Energy availability (kcal/kg FFM/day); y=kcal/kg FFM/day; data=Optimal:45:#2E7D32, Threshold:30:#C99700, Example athlete:28:#C0392B; max=50", caption: "Energy availability below about 30 kcal/kg FFM/day risks RED-S." },
         { figId: "osteoporosis-spine", caption: "Low energy availability leads to low bone density and stress fractures." },
         // visuals:end s103
         { recap: [
@@ -147,7 +147,7 @@ export default {
     ["Spot reduction", "A myth", null, "Doing 1,000 sit-ups will not take fat from the belly specifically: fat is mobilized from all over the body according to genetics and hormones, so fat loss is not local."],
     ["Energy availability", "(Intake − exercise energy) ÷ fat-free mass", null, "EA = (energy intake − exercise energy expenditure) ÷ fat-free mass. Example: intake 2,400, exercise 900, FFM 50 kg → EA = (2,400 − 900) ÷ 50 = 30 kcal/kg FFM/day."],
     ["Optimal energy availability", "About 45 kcal/kg FFM/day", null, "About 45 kcal/kg FFM/day: for FFM 50 kg, 2,250 kcal after exercise energy (so total intake of 3,150 if exercise burns 900)."],
-    ["Low energy availability", "Below about 30 kcal/kg FFM/day", null, "{{svg:bars; title=Energy availability (kcal/kg FFM/day); y=kcal/kg FFM/day; data=Optimal:45:#2E7D32, Threshold:30:#C99700, Example athlete:22:#C0392B; max=50}} Below about 30 kcal/kg FFM/day the body saves energy: it shuts down functions (reproduction, bone building) first."],
+    ["Low energy availability", "Below about 30 kcal/kg FFM/day", null, "{{svg:bars; title=Energy availability (kcal/kg FFM/day); y=kcal/kg FFM/day; data=Optimal:45:#2E7D32, Threshold:30:#C99700, Example athlete:28:#C0392B; max=50}} Below about 30 kcal/kg FFM/day the body saves energy: it shuts down functions (reproduction, bone building) first."],
     ["RED-S", "Relative Energy Deficiency in Sport", null, "Relative Energy Deficiency in Sport: low energy availability affects menstrual function, bone health, immunity, metabolism, GI function, cardiovascular and psychological health, and performance, in both men and women."],
     ["Female athlete triad", "Low energy availability, menstrual dysfunction, low bone density", null, "Low energy availability, menstrual dysfunction (amenorrhea), and low bone density: a runner who stops having periods and gets a tibial stress fracture."],
     ["Amenorrhea", "Absence of periods for three months or more", null, "No periods for three months or more (secondary amenorrhea) in an athlete: a sign of low energy availability; it is not a normal result of training."],

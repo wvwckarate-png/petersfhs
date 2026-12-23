@@ -137,7 +137,7 @@ EX[("anatomy", 4)] = {
  "Sacroiliac joint": fig("pelvic-ligaments") + " Where the sacrum meets the ilium on each side: strong ligaments and very little movement.",
  "Female pelvis": fig("pelvis-sex") + " The female pelvis (right) is wider and shallower, with a wider subpubic angle (more than 90°) and a larger pelvic inlet for childbirth.",
  "Femoral head": fig("femur") + " The ball of the femur; it points up and inward into the acetabulum.",
- "Femoral neck": fig("femur") + " The narrow region between the head and shaft: the most common fracture in older adults.",
+ "Femoral neck": fig("femur") + " The narrow region between the head and shaft: a common and serious fracture site in older adults.",
  "Greater trochanter": fig("femur") + " The large lateral projection felt on the side of the hip: attachment for gluteus medius and minimus.",
  "Lesser trochanter": fig("femur") + " A smaller bump on the medial side: iliopsoas inserts here.",
  "Linea aspera": fig("femur") + " The roughened ridge down the back of the femoral shaft for the adductors and the vastus muscles.",

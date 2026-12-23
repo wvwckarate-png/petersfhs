@@ -7,7 +7,7 @@ export default {
     {
       id: "s41", num: "4.1", title: "Neurons and Glia",
       blocks: [
-        { p: "The nervous system has two broad cell types. <strong>Neurons</strong> carry electrical signals. <strong>Glial cells</strong> support them (and outnumber neurons by a substantial margin). A typical neuron has four regions with four jobs." },
+        { p: "The nervous system has two broad cell types. <strong>Neurons</strong> carry electrical signals. <strong>Glial cells</strong> support them, and there are roughly as many of them as neurons (older books claim ten times as many). A typical neuron has four regions with four jobs." },
         { table: { headers: ["Region", "Function"], rows: [
           ["Dendrites", "Receive input from other cells; often branched and numerous"],
           ["Cell body (soma)", "Contains the nucleus; integrates incoming signals"],
@@ -49,7 +49,7 @@ export default {
           ["K⁺", "5 mM", "150 mM", "−90 mV"],
           ["Na⁺", "145 mM", "15 mM", "+60 mV"],
           ["Cl⁻", "110 mM", "10 mM", "−65 mV"],
-          ["Ca²⁺", "2 mM", "0.0001 mM", "+120 mV"],
+          ["Ca²⁺", "2 mM", "0.0001 mM", "+130 mV"],
         ] } },
         { key: "<strong>Each ion pulls the membrane potential toward its own equilibrium potential</strong>, and the more permeable the membrane is to that ion, the harder it pulls. At rest K⁺ wins, so the RMP is near −70 mV. During an action potential Na⁺ takes over, so the potential swings toward +60 mV." },
         { trap: "The Na⁺/K⁺ pump is <strong>not</strong> the main cause of the resting potential. Pumps set up the concentration gradients; the potential itself comes mostly from K⁺ leaking out through open channels. Poisoning the pump does not collapse the RMP instantly; it dies down gradually as the gradients run down." },

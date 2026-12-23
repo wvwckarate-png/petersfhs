@@ -84,7 +84,7 @@ EX[("physiology", 2)] = {
  "Ribosome": fig("translation") + " The ribosome reads mRNA and links amino acids into a protein, one at a time.",
 }
 EX[("physiology", 3)] = {
- "ATP": fig("atp-structure") + " Adenosine (base + ribose) with three phosphates: the last two bonds hold usable energy.",
+ "ATP": fig("atp-structure") + " Adenosine (base + ribose) with three phosphates: splitting off the last one releases usable energy.",
  "ADP": fig("atp-molecule") + " After the terminal phosphate is removed, ATP becomes ADP + Pi.",
  "Hydrolysis of ATP": "ATP + H₂O → ADP + Pi + energy (about −7.3 kcal/mol): the energy powers muscle contraction, pumps, and biosynthesis.",
  "Catabolism": fig("anabolic-catabolic") + " Catabolism: large molecules → small ones + energy (glucose → CO₂ + H₂O).",

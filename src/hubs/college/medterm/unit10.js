@@ -135,7 +135,7 @@ export default {
         { p: "Exercise is a hormonal event. The body shifts which hormones are released and how much of each, and the vocabulary here links directly to exercise physiology." },
         { table: { headers: ["Hormone", "Effect during exercise"], rows: [
           ["Epinephrine and norepinephrine", "Raise heart rate and blood pressure; mobilize glucose and fat for fuel"],
-          ["Cortisol", "Raises in prolonged exercise; helps supply glucose and mobilize fat"],
+          ["Cortisol", "Rises in prolonged exercise; helps supply glucose and mobilize fat"],
           ["Insulin", "Falls during exercise, even as muscles take up glucose"],
           ["Glucagon", "Rises, signaling the liver to release glucose"],
           ["Growth hormone", "Rises with intense exercise; supports tissue repair"],

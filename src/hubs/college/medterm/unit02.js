@@ -129,7 +129,7 @@ export default {
           ["-metry", "measurement", "<em>spirometry</em>, measurement of breathing"],
           ["-lysis", "breakdown, separation", "<em>hemolysis</em>, breakdown of blood cells"],
         ] } },
-        { key: "<strong>-ectomy</strong> takes something <em>out</em>, <strong>-otomy</strong> makes a cut <em>into</em>, and <strong>-ostomy</strong> makes a <em>new opening</em>. A <em>gastrotomy</em> opens the stomach, a <em>gastrectomy</em> removes (part of) the stomach, and a <em>gastrostomy</em> creates a permanent opening, for example for a feeding tube." },
+        { key: "<strong>-ectomy</strong> takes something <em>out</em>, <strong>-otomy</strong> makes a cut <em>into</em>, and <strong>-ostomy</strong> makes a <em>new opening</em>. A <em>gastrotomy</em> opens the stomach, a <em>gastrectomy</em> removes (part of) the stomach, and a <em>gastrostomy</em> creates a lasting opening, for example for a feeding tube." },
         { worked: { label: "Worked Example 2", q: "What is the difference between an <em>-ectomy</em>, an <em>-otomy</em>, and an <em>-ostomy</em> of the same organ?", a: "All three are surgical, but only <strong>-ectomy</strong> removes something. <strong>-otomy</strong> is a cut made into the organ, and the cut is closed again. <strong>-ostomy</strong> creates a new, lasting opening between an organ and the surface of the body." } },
         { trap: "<strong>-gram</strong>, <strong>-graph</strong>, and <strong>-graphy</strong> are easy to blur. The <em>-gram</em> is the record or image, the <em>-graph</em> is the instrument, and <em>-graphy</em> is the process of recording." },
         // visuals:begin s24

@@ -186,7 +186,7 @@ EX[("kinesiology", 12)] = {
  "Intra-abdominal pressure": fig("diaphragm") + " The diaphragm pushes down and the abdominal wall braces: the pressurized trunk becomes a stiff column for heavy lifts.",
  "Valsalva maneuver": "Exhaling forcibly against a closed airway during a heavy lift raises trunk stiffness, but also spikes blood pressure; a risk in people with high blood pressure.",
  "Plank": "A plank holds a neutral spine against gravity: the abdominals resist extension of the low back, so they work isometrically (anti-extension).",
- "Plumb line posture": "A plumb line from the ceiling should pass through the ear, the shoulder (acromion), the middle of the hip, just behind the knee's center, and in front of the ankle bone.",
+ "Plumb line posture": "A plumb line from the ceiling should pass through the ear, the shoulder (acromion), the middle of the hip, just in front of the knee's center (behind the kneecap), and in front of the ankle bone.",
  "Forward head posture": "For each inch the head sits forward of the shoulders, the effective weight on the cervical spine increases by about 4.5 kg (10 lb); a 5 kg head becomes an effective 15 kg or more.",
  "Hyperlordosis": fig("abnormal-curves") + " Excess lumbar curve (swayback): often with an anterior pelvic tilt.",
  "Scoliosis": fig("abnormal-curves") + " The spine curves sideways (an S or C shape) and the vertebrae rotate: detected with the forward-bend test.",

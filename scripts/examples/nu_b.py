@@ -2,7 +2,7 @@ import sys; sys.path.insert(0, "/Users/gregorypeters/Desktop/petersfhs/scripts/e
 from _h import *
 CREAT = "CN(CC(=O)O)C(=N)N"; CAFF = "Cn1cnc2c1c(=O)n(C)c(=O)n2C"
 TESTO = "C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@@H]2O)CCC4=CC(=O)CC[C@]34C"
-CROSS = "plot; title=Fuel use vs. intensity; x=Exercise intensity (% VO₂ max); y=Share of energy (%); xlim=0:100; ylim=0:100; xticks=0,25,50,65,75,100; yticks=0,50,100; line=0,45 25,55 50,60 65,70 85,88 100,97 | #2E6BC6 | Carbohydrate; line=0,55 25,45 50,40 65,30 85,12 100,3 | #C99700 | Fat; vline=65 Crossover ≈ 65% | #888"
+CROSS = "plot; title=Fuel use vs. intensity; x=Exercise intensity (% VO₂ max); y=Share of energy (%); xlim=0:100; ylim=0:100; xticks=0,25,50,65,75,100; yticks=0,50,100; line=0,42 25,33 50,42 65,50 75,65 85,80 100,97 | #2E6BC6 | Carbohydrate; line=0,58 25,67 50,58 65,50 75,35 85,20 100,3 | #C99700 | Fat; vline=65 Crossover ≈ 65% | #888"
 EX = {}
 EX[("nutrition", 7)] = {
  "Total body water": fig("water-distribution") + " About 60% of a 70 kg man's weight = 42 L (women about 50–55%, since they have more fat, which holds little water).",
@@ -55,8 +55,8 @@ EX[("nutrition", 8)] = {
  "Lactate": m("CC(O)C(=O)[O-]") + " Lactate (shown) is produced all the time, used as fuel by the heart and slow-twitch muscle, and converted to glucose in the liver: not the cause of muscle soreness.",
  "H⁺ accumulation": "In high-intensity exercise, ATP hydrolysis and glycolysis release H⁺; muscle pH falls from 7.0 to about 6.5, which interferes with the cross-bridge cycle and PFK: a major cause of fatigue.",
  "Fat at low intensity": sv(CROSS) + " At rest and in easy exercise (25–40% VO₂ max), fat provides over half of the energy.",
- "Carbohydrate at high intensity": sv(CROSS) + " At 75–85% VO₂ max and above, carbohydrate provides more than 80% of energy.",
- "Maximal fat oxidation": sv("plot; title=Fat oxidation vs. intensity; x=Exercise intensity (% VO₂ max); y=Fat oxidation (g/min); xlim=0:100; ylim=0:0.8; xticks=0,25,50,75,100; yticks=0,0.4; line=0,0.1 20,0.35 45,0.6 60,0.55 75,0.3 90,0.08 100,0.02 | #C0392B; vline=60 ≈ 60–65% | #002855") + " Peak fat oxidation (about 0.5 g/min in trained people) occurs at 60–65% of VO₂ max.",
+ "Carbohydrate at high intensity": sv(CROSS) + " At 75–85% VO₂ max, carbohydrate provides roughly 65–80% of energy, and close to all of it near maximum.",
+ "Maximal fat oxidation": sv("plot; title=Fat oxidation vs. intensity; x=Exercise intensity (% VO₂ max); y=Fat oxidation (g/min); xlim=0:100; ylim=0:0.8; xticks=0,25,50,75,100; yticks=0,0.4; line=0,0.1 20,0.35 45,0.55 60,0.6 75,0.35 90,0.08 100,0.02 | #C0392B; vline=60 ≈ 60–65% | #002855") + " Peak fat oxidation (about 0.5 g/min in trained people) occurs at 60–65% of VO₂ max.",
  "Crossover concept": sv(CROSS) + " Where the lines cross (about 65% VO₂ max), the dominant fuel shifts from fat to carbohydrate.",
  "Endurance training effect": "After 8–12 weeks of training, the same absolute pace uses more fat and less glycogen: the lines in the figure shift so that the crossover moves to a higher intensity.",
  "Glycogen depletion": "After about 90–120 minutes of hard exercise, muscle glycogen is nearly gone: the runner slows (the 'wall') even though they still have 50,000+ kcal of body fat.",
@@ -148,7 +148,7 @@ EX[("nutrition", 10)] = {
  "Spot reduction": "Doing 1,000 sit-ups will not take fat from the belly specifically: fat is mobilized from all over the body according to genetics and hormones, so fat loss is not local.",
  "Energy availability": "EA = (energy intake − exercise energy expenditure) ÷ fat-free mass. Example: intake 2,400, exercise 900, FFM 50 kg → EA = (2,400 − 900) ÷ 50 = 30 kcal/kg FFM/day.",
  "Optimal energy availability": "About 45 kcal/kg FFM/day: for FFM 50 kg, 2,250 kcal after exercise energy (so total intake of 3,150 if exercise burns 900).",
- "Low energy availability": sv("bars; title=Energy availability (kcal/kg FFM/day); y=kcal/kg FFM/day; data=Optimal:45:#2E7D32, Threshold:30:#C99700, Example athlete:22:#C0392B; max=50") + " Below about 30 kcal/kg FFM/day the body saves energy: it shuts down functions (reproduction, bone building) first.",
+ "Low energy availability": sv("bars; title=Energy availability (kcal/kg FFM/day); y=kcal/kg FFM/day; data=Optimal:45:#2E7D32, Threshold:30:#C99700, Example athlete:28:#C0392B; max=50") + " Below about 30 kcal/kg FFM/day the body saves energy: it shuts down functions (reproduction, bone building) first.",
  "RED-S": "Relative Energy Deficiency in Sport: low energy availability affects menstrual function, bone health, immunity, metabolism, GI function, cardiovascular and psychological health, and performance, in both men and women.",
  "Female athlete triad": "Low energy availability, menstrual dysfunction (amenorrhea), and low bone density: a runner who stops having periods and gets a tibial stress fracture.",
  "Amenorrhea": "No periods for three months or more (secondary amenorrhea) in an athlete: a sign of low energy availability; it is not a normal result of training.",
@@ -224,7 +224,7 @@ EX[("nutrition", 12)] = {
  "FFQ": "A checklist of 100+ foods asking how often (per day/week/month) you eat each: good for ranking people by usual intake over a year; less accurate for absolute amounts.",
  "Diet history": "A detailed interview about usual meals, preferences, and habits, including cooking methods and supplements: used in clinical practice.",
  "Biomarkers": "Objective: serum ferritin (iron stores), 24-h urinary nitrogen (protein intake), plasma carotenoids (fruit and vegetable intake), doubly labeled water (energy expenditure).",
- "Underreporting": "Studies using doubly labeled water show that people underreport energy intake by 10–45% on average, with a greater effect in people with obesity and those dieting.",
+ "Underreporting": "Studies using doubly labeled water show that people often underreport energy intake by 10–30%, with a greater effect in people with obesity and those dieting.",
  "Healthy Eating Index": "A score from 0 to 100 on how well a diet matches the Dietary Guidelines (13 components); the average American scores around 58.",
  "ABCD assessment": "Anthropometric (height, weight, BMI, body composition), Biochemical (blood and urine tests), Clinical (physical signs such as pallor, hair, skin), Dietary (intake).",
  "FoodData Central": "The USDA database: search 'banana, raw' to see 105 kcal, 27 g carbohydrate, 422 mg potassium per medium banana.",

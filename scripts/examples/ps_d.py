@@ -103,7 +103,7 @@ EX[("physiology", 13)] = {
  "Pepsin": fig("protein-digestion") + " Pepsin starts protein digestion in the acidic stomach.",
  "Intrinsic factor": "Binds vitamin B₁₂ so it can be absorbed in the ileum. Without it (pernicious anemia, or after stomach removal), B₁₂ deficiency develops.",
  "H. pylori": fig("stomach") + " This spiral bacterium survives acid by making urease (ammonia neutralizes the acid), damages the mucosa, and causes most peptic ulcers (treated with antibiotics).",
- "Villi and microvilli": fig("si-histology") + " Folds, villi, and microvilli together multiply the small intestine's surface area about 600-fold (about 250 m², a tennis court).",
+ "Villi and microvilli": fig("si-histology") + " Folds, villi, and microvilli together multiply the small intestine's surface area enormously: to about 30 m² by modern measurements (older books say about 250 m², a tennis court).",
  "Brush border": fig("si-histology") + " The microvilli of enterocytes carry enzymes (lactase, sucrase, peptidases) that finish digestion right at the membrane.",
  "Lactase": rx("OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@H]1O + O >> OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@H]1O + OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O | lactase") if False else fig("carb-digestion") + " Lactase splits lactose into glucose and galactose; without it (lactose intolerance), lactose reaches the colon where bacteria make gas.",
  "Trypsin": fig("protein-digestion") + " The pancreas releases trypsinogen, activated in the duodenum, then trypsin activates other proteases.",

@@ -9,7 +9,7 @@ export default {
     {
       id: "s61", num: "6.1", title: "Naming and Organizing Muscles",
       blocks: [
-        { p: "Every muscle has an <strong>origin</strong> (the attachment that stays more fixed, usually proximal), an <strong>insertion</strong> (the attachment that moves, usually distal), a <strong>belly</strong>, an <strong>action</strong>, and a <strong>nerve supply</strong>. Muscles can reverse their roles: in a pull-up, the latissimus dorsi pulls the arm toward the trunk, but in a normal arm movement it pulls the trunk toward a fixed arm." },
+        { p: "Every muscle has an <strong>origin</strong> (the attachment that stays more fixed, usually proximal), an <strong>insertion</strong> (the attachment that moves, usually distal), a <strong>belly</strong>, an <strong>action</strong>, and a <strong>nerve supply</strong>. Muscles can reverse their roles: in most arm movements the latissimus dorsi pulls the arm toward the trunk, but in a pull-up the hands are fixed on the bar, so it pulls the trunk toward the arms." },
         T(["Naming clue", "Examples"], [
           ["Shape", "Deltoid (triangle), trapezius (trapezoid), rhomboid, serratus (saw-toothed)"],
           ["Size", "Maximus (largest), minimus (smallest), longus (long), brevis (short), magnus (large)"],

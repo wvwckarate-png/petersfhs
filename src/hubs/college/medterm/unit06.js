@@ -160,7 +160,7 @@ export default {
         ] } },
         { key: "<strong>ROM</strong> can be <em>active</em> (the patient moves the joint using their own muscles) or <em>passive</em> (someone else moves the joint). Clinicians measure it with a <strong>goniometer</strong> and record it in degrees." },
         // visuals:begin s65
-        { p: "{{wp:electr/o=electricity|my/o=muscle|-graphy=process of recording}} <strong>Electromyography</strong>: a record of the electrical activity of muscle." },
+        { p: "{{wp:electr/o=electricity|my/o=muscle|-graphy=process of recording}} <strong>Electromyography</strong>: the process of recording the electrical activity of muscle." },
         { p: "{{wp:goni/o=angle|-meter=instrument}} <strong>Goniometer</strong>: an instrument that measures joint angles." },
         // visuals:end s65
         { recap: [

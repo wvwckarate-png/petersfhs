@@ -40,7 +40,7 @@ export default {
         { worked: { label: "Worked Example 1", q: "Build a term meaning <em>inflammation of the liver</em> from <strong>hepat/o</strong> (liver) and <strong>-itis</strong> (inflammation).", a: "The suffix <em>-itis</em> begins with a vowel (<em>i</em>), so the combining vowel is dropped: <strong>hepat</strong> + <strong>itis</strong> = <strong>hepatitis</strong>. If the suffix had begun with a consonant, for example <em>-megaly</em> (enlargement), the combining vowel would stay: <strong>hepatomegaly</strong>." } },
         { trap: "Students often keep the combining vowel before every suffix and write <em>hepatoitis</em>. A combining vowel is only needed before a suffix that begins with a <strong>consonant</strong>." },
         // visuals:begin s12
-        { p: "{{wp:gastr/o=stomach|enter/o=small intestine|-itis=inflammation}} <strong>Gastroenteritis</strong>: the combining vowel <em>o</em> is kept between two roots (gastr/o + enter/o), and before the suffix <em>-itis</em> it is dropped only if the suffix begins with a vowel (here -itis does, so enter/o + -itis → enteritis)." },
+        { p: "{{wp:gastr/o=stomach|enter/o=small intestine|-itis=inflammation}} <strong>Gastroenteritis</strong>: the combining vowel <em>o</em> is kept between two roots (gastr/o + enter/o), and before the suffix <em>-itis</em> it is dropped, because <em>-itis</em> begins with a vowel (enter/o + -itis → enteritis)." },
         { p: "{{wp:arthr/o=joint|-scopy=visual exam}} <strong>Arthroscopy</strong>: the suffix <em>-scopy</em> begins with a consonant, so the combining vowel stays (arthr/o + -scopy)." },
         // visuals:end s12
         { recap: [

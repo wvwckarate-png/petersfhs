@@ -132,7 +132,7 @@ export default {
     ["Sacroiliac joint", "Joint between the sacrum and ilium", null, "{{fig:pelvic-ligaments}} Where the sacrum meets the ilium on each side: strong ligaments and very little movement."],
     ["Female pelvis", "Wider with a wider subpubic angle", null, "{{fig:pelvis-sex}} The female pelvis (right) is wider and shallower, with a wider subpubic angle (more than 90°) and a larger pelvic inlet for childbirth."],
     ["Femoral head", "Fits into the acetabulum", null, "{{fig:femur}} The ball of the femur; it points up and inward into the acetabulum."],
-    ["Femoral neck", "Common fracture site in the elderly", null, "{{fig:femur}} The narrow region between the head and shaft: the most common fracture in older adults."],
+    ["Femoral neck", "Common fracture site in the elderly", null, "{{fig:femur}} The narrow region between the head and shaft: a common and serious fracture site in older adults."],
     ["Greater trochanter", "Lateral projection; gluteal attachments", null, "{{fig:femur}} The large lateral projection felt on the side of the hip: attachment for gluteus medius and minimus."],
     ["Lesser trochanter", "Iliopsoas insertion", null, "{{fig:femur}} A smaller bump on the medial side: iliopsoas inserts here."],
     ["Linea aspera", "Posterior femoral ridge for adductors and vasti", null, "{{fig:femur}} The roughened ridge down the back of the femoral shaft for the adductors and the vastus muscles."],

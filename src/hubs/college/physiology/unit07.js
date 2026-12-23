@@ -14,7 +14,7 @@ export default {
           ["Amine", "Epinephrine (water-soluble); thyroid hormones (lipid-soluble)", "Varies", "Surface (epinephrine); intracellular (thyroid hormones)", "Varies"],
         ] } },
         { p: "Water-soluble hormones cannot cross the membrane, so they bind a surface receptor and trigger a <strong>second messenger</strong> system (for example, cAMP) that amplifies the signal. Lipid-soluble hormones slip across the membrane, bind receptors in the cytoplasm or nucleus, and change <strong>gene transcription</strong>, which is why steroid hormones take hours to act but last longer." },
-        { key: "Hormone effects depend on three things: the hormone's <strong>concentration</strong>, the number of <strong>receptors</strong> on the target (up-regulation or down-regulation), and the <strong>affinity</strong> of the receptor. Chronically high hormone levels often down-regulate receptors, which is how <em>insulin resistance</em> develops." },
+        { key: "Hormone effects depend on three things: the hormone's <strong>concentration</strong>, the number of <strong>receptors</strong> on the target (up-regulation or down-regulation), and the <strong>affinity</strong> of the receptor. Chronically high hormone levels often down-regulate receptors, which is one contributor to <em>insulin resistance</em>." },
         // visuals:begin s71
         { figId: "endocrine", caption: "The major endocrine glands." },
         { figId: "hormone-structures", caption: "Amine, peptide, and steroid hormone structures." },

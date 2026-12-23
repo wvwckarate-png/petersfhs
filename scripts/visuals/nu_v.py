@@ -6,7 +6,7 @@ V[("nutrition", 1)] = {
  "s11": [S(ENG, "Energy per gram (Atwater factors): fat has more than twice the energy of carbohydrate or protein.")],
  "s12": [S("bars; title=Components of daily energy expenditure; y=Typical kcal; data=RMR:1800:#2E6BC6, TEF:250:#C99700, NEAT:400:#7A3FB8, Exercise:500:#C0392B; max=2000", "TDEE = RMR + thermic effect of food + NEAT + exercise (an example for an active adult).")],
  "s13": [S("plot; title=Energy balance and weight; x=Weeks; y=Weight change (kg); xlim=0:12; ylim=-6:6; xticks=0,4,8,12; yticks=-4,0,4; line=0,0 4,-1.8 8,-3.2 12,-4.1 | #2E7D32 | −500 kcal/day; line=0,0 4,1.8 8,3.6 12,5.4 | #C0392B | +500 kcal/day; hline=0 Weight stable | #888", "A 500 kcal daily deficit or surplus changes weight by about 0.45 kg a week at first, and the rate slows as expenditure adapts.")],
- "s14": [S("plot; title=RER and fuel use; x=Exercise intensity (% VO₂ max); y=RER; xlim=0:100; ylim=0.65:1.05; xticks=0,25,50,75,100; yticks=0.7,0.85,1.0; line=0,0.82 25,0.84 50,0.88 75,0.95 100,1.02 | #C0392B; hline=0.7 Fat only | #888; hline=1.0 Carbohydrate only | #888", "The respiratory exchange ratio (VCO₂ ÷ VO₂) rises from about 0.7 for pure fat toward 1.0 for pure carbohydrate as exercise intensity rises.")],
+ "s14": [S("plot; title=RER and fuel use; x=Exercise intensity (% VO₂ max); y=RER; xlim=0:100; ylim=0.65:1.05; xticks=0,25,50,75,100; yticks=0.7,0.85,1.0; line=0,0.82 25,0.80 50,0.83 65,0.85 75,0.90 85,0.94 100,1.02 | #C0392B; hline=0.7 Fat only | #888; hline=1.0 Carbohydrate only | #888", "The respiratory exchange ratio (VCO₂ ÷ VO₂) rises from about 0.7 for pure fat toward 1.0 for pure carbohydrate as exercise intensity rises.")],
 }
 V[("nutrition", 2)] = {
  "s21": [Mols([[GLCP, "Glucose", "blood sugar"], ["C([C@H]([C@H]([C@@H](C(=O)CO)O)O)O)O", "Fructose", "fruit sugar"], ["OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@H]1O", "Galactose", "milk sugar part"]]),
@@ -22,7 +22,7 @@ V[("nutrition", 3)] = {
  "s31": [Mols([["CCCCCCCCCCCCCCCC(=O)O", "Palmitic acid", "saturated (no double bonds)"], ["CCCCCCCC/C=C\\CCCCCCCC(=O)O", "Oleic acid", "monounsaturated (cis)"], ["CCCCC/C=C\\C/C=C\\CCCCCCCC(=O)O", "Linoleic acid", "omega-6"], ["CC/C=C\\C/C=C\\C/C=C\\CCCCCCCC(=O)O", "α-Linolenic acid", "omega-3"], ["CCCCCCCC/C=C/CCCCCCCC(=O)O", "Elaidic acid", "trans fat"]]),
          F("triglycerides", "A triglyceride: glycerol with three fatty acids."), F("other-lipids", "Phospholipids, cholesterol, and other lipids."), Mol(CHOL, "Cholesterol: a sterol with four fused rings.")],
  "s32": [F("lipid-absorption", "Fat digestion and absorption: bile salts, micelles, chylomicrons, and the lacteal."), F("chylomicron", "A chylomicron: triglycerides, cholesterol, and other lipids."), F("lipid-metabolism", "Lipoprotein metabolism: LDL delivers cholesterol; HDL returns it.")],
- "s33": [F("fatty-acid-breakdown", "Beta-oxidation of fatty acids."), S("plot; title=Fat oxidation vs. intensity; x=Exercise intensity (% VO₂ max); y=Fat oxidation (g/min); xlim=0:100; ylim=0:0.8; xticks=0,25,50,75,100; yticks=0,0.4; line=0,0.1 20,0.35 45,0.6 60,0.55 75,0.3 90,0.08 100,0.02 | #C0392B; vline=60 Fat max | #002855", "Fat oxidation peaks at moderate intensity and falls as intensity rises."),
+ "s33": [F("fatty-acid-breakdown", "Beta-oxidation of fatty acids."), S("plot; title=Fat oxidation vs. intensity; x=Exercise intensity (% VO₂ max); y=Fat oxidation (g/min); xlim=0:100; ylim=0:0.8; xticks=0,25,50,75,100; yticks=0,0.4; line=0,0.1 20,0.35 45,0.55 60,0.6 75,0.35 90,0.08 100,0.02 | #C0392B; vline=60 Fat max | #002855", "Fat oxidation peaks at moderate intensity and falls as intensity rises."),
          S("bars; title=Energy stores in a lean 70 kg adult (kcal); y=kcal; data=Fat:60000:#C99700, Muscle protein:25000:#C0392B, Muscle glycogen:1600:#2E6BC6, Liver glycogen:360:#7A3FB8; max=65000", "Even a lean person carries tens of thousands of kcal of fat but only about 2,000 kcal of carbohydrate.")],
  "s34": [Mols([["CC(=O)CC(=O)O", "Acetoacetate", "ketone body"], ["CC(O)CC(=O)O", "β-Hydroxybutyrate", "ketone body"]])],
 }
@@ -56,7 +56,7 @@ V[("nutrition", 7)] = {
 }
 V[("nutrition", 8)] = {
  "s81": [S("plot; title=Energy systems over time; x=Seconds of maximal effort; y=Contribution (%); xlim=0:180; ylim=0:100; xticks=0,10,30,60,120,180; line=0,100 5,95 10,55 20,25 40,8 180,2 | #C0392B | Phosphagen; line=0,0 10,35 30,60 60,45 100,28 180,18 | #2E6BC6 | Glycolysis; line=0,0 10,10 30,30 60,55 100,72 180,80 | #2E7D32 | Oxidative", "The three energy systems and how their contributions change over time."), F("muscle-metabolism", "Muscle metabolism: phosphocreatine, glycolysis, and oxidative phosphorylation."), F("cell-respiration", "Cellular respiration in the mitochondrion.")],
- "s82": [S("plot; title=Fuel use vs. intensity; x=Exercise intensity (% VO₂ max); y=Share of energy (%); xlim=0:100; ylim=0:100; xticks=0,25,50,65,75,100; yticks=0,50,100; line=0,45 25,55 50,60 65,70 85,88 100,97 | #2E6BC6 | Carbohydrate; line=0,55 25,45 50,40 65,30 85,12 100,3 | #C99700 | Fat; vline=65 Crossover ≈ 65% | #888", "The crossover concept: as intensity rises, carbohydrate supplies a larger and larger share of energy.")],
+ "s82": [S("plot; title=Fuel use vs. intensity; x=Exercise intensity (% VO₂ max); y=Share of energy (%); xlim=0:100; ylim=0:100; xticks=0,25,50,65,75,100; yticks=0,50,100; line=0,42 25,33 50,42 65,50 75,65 85,80 100,97 | #2E6BC6 | Carbohydrate; line=0,58 25,67 50,58 65,50 75,35 85,20 100,3 | #C99700 | Fat; vline=65 Crossover ≈ 65% | #888", "The crossover concept: as intensity rises, carbohydrate supplies a larger and larger share of energy.")],
  "s83": [S("plot; title=Muscle glycogen during a marathon; x=Time (min); y=Glycogen (% of start); xlim=0:240; ylim=0:100; xticks=0,60,120,180,240; yticks=0,50,100; line=0,100 60,70 120,38 160,12 180,4 | #C0392B", "Glycogen depletion is a main cause of fatigue in prolonged exercise.")],
  "s84": [S("bars; title=Energy contribution by event; y=% aerobic; data=100 m:5:#C0392B, 400 m:45:#E67E22, 5 km:92:#2E7D32, Marathon:99:#2E7D32; max=105; unit=%", "Approximate aerobic share of energy by event: it rises with the duration.")],
 }
@@ -69,7 +69,7 @@ V[("nutrition", 9)] = {
 V[("nutrition", 10)] = {
  "s101": [S("bars; title=BMI categories; y=BMI; data=Underweight (<18.5):18:#C99700, Normal (18.5–24.9):22:#2E7D32, Overweight (25–29.9):27:#E67E22, Obesity (≥30):33:#C0392B; max=38", "BMI categories: weight (kg) ÷ height² (m²)."), F("osteoporosis-spine", "DEXA measures bone density as well as fat and lean mass.")],
  "s102": [S("plot; title=Energy balance and weight; x=Weeks; y=Weight change (kg); xlim=0:12; ylim=-6:6; xticks=0,4,8,12; yticks=-4,0,4; line=0,0 4,-1.8 8,-3.2 12,-4.1 | #2E7D32 | −500 kcal/day; line=0,0 4,1.8 8,3.6 12,5.4 | #C0392B | +500 kcal/day; hline=0 Weight stable | #888", "A moderate daily deficit or surplus changes weight slowly and steadily.")],
- "s103": [S("bars; title=Energy availability (kcal/kg FFM/day); y=kcal/kg FFM/day; data=Optimal:45:#2E7D32, Threshold:30:#C99700, Example athlete:22:#C0392B; max=50", "Energy availability below about 30 kcal/kg FFM/day risks RED-S."), F("osteoporosis-spine", "Low energy availability leads to low bone density and stress fractures.")],
+ "s103": [S("bars; title=Energy availability (kcal/kg FFM/day); y=kcal/kg FFM/day; data=Optimal:45:#2E7D32, Threshold:30:#C99700, Example athlete:28:#C0392B; max=50", "Energy availability below about 30 kcal/kg FFM/day risks RED-S."), F("osteoporosis-spine", "Low energy availability leads to low bone density and stress fractures.")],
  "s104": [F("fracture-repair", "Repeated stress fractures and menstrual changes are warning signs of RED-S.")],
 }
 V[("nutrition", 11)] = {
@@ -80,7 +80,7 @@ V[("nutrition", 11)] = {
 }
 V[("nutrition", 12)] = {
  "s121": [F("myplate", "MyPlate: half the plate fruits and vegetables, plus grains, protein, and dairy.")],
- "s122": [S("bars; title=Self-reported vs measured energy intake; y=kcal; data=Measured:2600:#2E6BC6, Reported:2100:#C0392B; max=3000", "Illustration of underreporting: people often report 10–45% less than they actually eat.")],
+ "s122": [S("bars; title=Self-reported vs measured energy intake; y=kcal; data=Measured:2600:#2E6BC6, Reported:2100:#C0392B; max=3000", "Illustration of underreporting: people often report 10–30% less than they actually eat, and some much less.")],
  "s123": [F("bone-age", "Bone mass across life: calcium needs peak in adolescence."), F("tissue-repair", "Sarcopenia and tissue repair in older adults.")],
  "s124": [F("fetal-circulation", "Pregnancy raises needs for folate, iron, and energy."), F("si-histology", "Celiac disease damages the villi of the small intestine.")],
 }
