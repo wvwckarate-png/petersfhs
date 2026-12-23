@@ -46,7 +46,7 @@ export const PREP_COURSES = [
   { id: "prep-biol115", full: "principles-of-biology", name: "Principles of Biology", code: "BIOL 115", k: "b", ready: true },
   { id: "prep-chem115", full: "fundamentals-of-chemistry-1", name: "Fundamentals of Chemistry 1", code: "CHEM 115", k: "c", ready: true },
   { id: "prep-chem233", full: "organic-chemistry-1", name: "Organic Chemistry 1", code: "CHEM 233", k: "o", ready: true },
-  { id: "prep-chem234", full: "organic-chemistry-2", name: "Organic Chemistry 2", code: "CHEM 234", k: "r", ready: false },
+  { id: "prep-chem234", full: "organic-chemistry-2", name: "Organic Chemistry 2", code: "CHEM 234", k: "r", ready: true },
 ];
 
 export const FOUNDATION_COURSES = [

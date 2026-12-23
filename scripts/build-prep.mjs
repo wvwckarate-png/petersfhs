@@ -19,7 +19,7 @@ let bad = 0, nq = 0, nw = 0, longest = 0; const no = (m) => { bad++; console.log
 checkBank().forEach(no);
 fs.mkdirSync(new URL("figs/", P), { recursive: true });
 for (const f of fs.readdirSync(new URL("units/", P)).filter((x) => /^[bcor]\d\d\.js$/.test(x)).sort((a, b) => ("cbor".indexOf(a[0]) - "cbor".indexOf(b[0]) || a.localeCompare(b)))) {
-  const key = f.slice(0, 3), id = key[0] + Number(key.slice(1)), u = (await import(new URL("units/" + f, P))).default, figs = {}, src = await load(key), used = [u.fig, u.draw?.fig, ...u.ideas.map((x) => x.fig?.[0])].filter(Boolean);
+  const key = f.slice(0, 3), id = key[0] + Number(key.slice(1)), u = (await import(new URL("units/" + f, P))).default, figs = {}, src = await load(key), used = [u.fig, u.draw?.fig, ...u.ideas.flatMap((x) => [x.fig?.[0], x.fig2?.[0]])].filter(Boolean);
   for (const x of new Set(used)) {
     if (x[0] === "@") { const f = own[key[0]][x.slice(1)]; if (!f) { no(`${id}: no picture ${x}`); continue; } usedOwn.add(key[0] + x); if (f.mech) checkMech(x, f).forEach((m) => no(`${id}: ${m}`)); try { figs[x] = drawFig(x, f); } catch (e) { no(`${id}: ${x}: ${e.message}`); } continue; }
     const [k, sb] = x.includes(":") ? x.split(":") : [key, x], [s, b] = sb.split(".").map(Number), h0 = (await load(k)).sections[s]?.blocks[b]?.html, h = h0 && expandStructs(h0, st[k[0]]), m = h && /<svg[\s\S]*<\/svg>/.exec(h);

@@ -23,6 +23,7 @@ function parseSvg(svg) {
 
 export function molSvgParts(smiles) {
   const mol = OCL.Molecule.fromSmiles(smiles);
+  if (/=\[O\+\]|\[O\+\]=/.test(smiles)) for (let i = 0; i < mol.getAllBonds(); i++) if (mol.getBondType(i) === OCL.Molecule.cBondTypeCross) mol.setBondType(i, OCL.Molecule.cBondTypeDouble); // an oxonium has no E or Z worth drawing
   const n = mol.getAllAtoms();
   let avg = mol.getAverageBondLength();
   if (!avg || avg < 0.1) avg = 1.5;

@@ -551,5 +551,186 @@ export const UNITS = [
    "How big? And carbon-13",
    "Solve one"
   ]
+ },
+ {
+  "id": "r1",
+  "n": 1,
+  "name": "Spectroscopy Toolkit: NMR, IR, and MS for Every Functional Group",
+  "q": "What does each functional group look like to a machine?",
+  "ideas": [
+   "The C=O ladder",
+   "Where the H's live now",
+   "Reading rings",
+   "Solve the mystery"
+  ]
+ },
+ {
+  "id": "r2",
+  "n": 2,
+  "name": "Conjugation, Dienes, and the Diels–Alder Reaction",
+  "q": "What happens when double bonds sit side by side?",
+  "ideas": [
+   "Conjugated is comfortable",
+   "Two products from one cation",
+   "Fast or stable? Temperature decides",
+   "Diels–Alder: snap",
+   "Why carrots are orange"
+  ]
+ },
+ {
+  "id": "r3",
+  "n": 3,
+  "name": "Aromaticity and Benzene",
+  "q": "Why is benzene so calm?",
+  "ideas": [
+   "The missing heat",
+   "Hückel's rule: the membership test",
+   "Rings with N, O and S",
+   "Naming, and the ortho/meta/para code",
+   "The carbon next to the ring"
+  ]
+ },
+ {
+  "id": "r4",
+  "n": 4,
+  "name": "Electrophilic Aromatic Substitution",
+  "q": "How do you talk benzene into reacting?",
+  "ideas": [
+   "One mechanism, five reactions",
+   "Directors: where does the next one go?",
+   "Why it works that way",
+   "Diazonium: the swap shop",
+   "Order matters"
+  ]
+ },
+ {
+  "id": "r5",
+  "n": 5,
+  "name": "Aldehydes and Ketones: Nucleophilic Addition",
+  "q": "What does everybody want with the C=O carbon?",
+  "ideas": [
+   "Who's more reactive?",
+   "Hydride and carbon: attack and stop",
+   "Nitrogen: add, then lose water",
+   "Acetals: the raincoat",
+   "Wittig, and the far-end attack"
+  ]
+ },
+ {
+  "id": "r6",
+  "n": 6,
+  "name": "Carboxylic Acids and Their Derivatives",
+  "q": "What if the C=O carbon is holding something that can leave?",
+  "ideas": [
+   "Why these acids are acids",
+   "The ladder",
+   "Attack, then kick out",
+   "Making acids, and what they become",
+   "Esters, soap, aspirin"
+  ]
+ },
+ {
+  "id": "r7",
+  "n": 7,
+  "name": "Enolates and Alpha-Carbon Chemistry",
+  "q": "How does a carbonyl compound become the attacker?",
+  "ideas": [
+   "Keto and enol",
+   "Making enolates",
+   "Aldol: the big one",
+   "Claisen: the ester version",
+   "Helpers and far ends"
+  ]
+ },
+ {
+  "id": "r8",
+  "n": 8,
+  "name": "Amines",
+  "q": "What does nitrogen do with that lone pair?",
+  "ideas": [
+   "Is the lone pair free?",
+   "Sorting a mixture with a pH trick",
+   "Making amines without the mess",
+   "Reductive amination: the favorite",
+   "Making nitrogen leave"
+  ]
+ },
+ {
+  "id": "r9",
+  "n": 9,
+  "name": "Carbohydrates",
+  "q": "What is a sugar, really, underneath all those OH's?",
+  "ideas": [
+   "Fischer projections and D or L",
+   "The family",
+   "Closing the ring: α and β",
+   "What sugars do",
+   "Two at a time, or two thousand"
+  ]
+ },
+ {
+  "id": "r10",
+  "n": 10,
+  "name": "Amino Acids, Peptides, and Proteins",
+  "q": "How do twenty small molecules turn into you?",
+  "ideas": [
+   "The twenty, by personality",
+   "Charge depends on pH",
+   "Peptide bonds",
+   "Reading a peptide, building a peptide",
+   "Folding, and unfolding"
+  ]
+ },
+ {
+  "id": "r11",
+  "n": 11,
+  "name": "Lipids, Nucleic Acids, and Steroids",
+  "q": "How do butter, steroids and DNA end up in the same chapter?",
+  "ideas": [
+   "Why oil pours",
+   "Soap and membranes",
+   "Fives and rings: terpenoids and steroids",
+   "Bases that pair",
+   "Copy, read, build"
+  ]
+ },
+ {
+  "id": "r12",
+  "n": 12,
+  "name": "The Organic Chemistry of Metabolism",
+  "q": "Is your body doing organic chemistry right now?",
+  "ideas": [
+   "The cell's reagent shelf",
+   "Burning fat: β-oxidation",
+   "Splitting sugar: glycolysis",
+   "The citric acid cycle",
+   "Moving nitrogen around"
+  ]
+ },
+ {
+  "id": "r13",
+  "n": 13,
+  "name": "Alcohols, Phenols, Ethers, and Epoxides",
+  "q": "How do you get an oxygen to do what you want?",
+  "ideas": [
+   "How acidic is that OH?",
+   "Make the OH leave",
+   "Ethers, both ways",
+   "Epoxides: which side?",
+   "Sulfur, oxygen's smelly cousin"
+  ]
+ },
+ {
+  "id": "r14",
+  "n": 14,
+  "name": "Carbonyl Toolkit: Oxidation, Reduction, Grignard Reagents, and Organometallics",
+  "q": "Can you build whatever molecule you want?",
+  "ideas": [
+   "Up: oxidation",
+   "Down: hydrides",
+   "Bigger: Grignards",
+   "Gentler metals: copper and palladium",
+   "Think backward"
+  ]
  }
 ];

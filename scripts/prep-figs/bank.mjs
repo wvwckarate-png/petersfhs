@@ -1,6 +1,7 @@
 // Draws every molecule the organic gym skills use, and recomputes their answers with a chemistry library.
 import OCL from "openchemlib";
 import * as O from "../../src/hubs/college/prep/gym-o.js";
+import * as R from "../../src/hubs/college/prep/gym-r.js";
 import { inline } from "../lib/orgo-figs.mjs";
 const mol = (s) => { const m = OCL.Molecule.fromSmiles(s); m.ensureHelperArrays(OCL.Molecule.cHelperCIP); return m; };
 const canon = (s) => mol(s).getIDCode(), formula = (s) => mol(s).getMolecularFormula().formula;
@@ -12,16 +13,48 @@ export const degree = (s, re) => { const m = mol(s); for (let i = 0; i < m.getAl
 export const signals = (s) => { const m = mol(s), k = new Set(); m.ensureHelperArrays(OCL.Molecule.cHelperSymmetrySimple); for (let i = 0; i < m.getAllAtoms(); i++) if (H(m, i)) k.add(m.getSymmetryRank(i)); return k.size; };
 export const rsOf = (s) => { const m = mol(s), o = []; for (let i = 0; i < m.getAllAtoms(); i++) { const p = m.getAtomCIPParity(i); if (p === 1 || p === 2) o.push("RS"[p - 1]); } return o.join(""); };
 export function ozone(s) { const m = mol(s); for (let b = 0; b < m.getAllBonds(); b++) if (m.getBondOrder(b) === 2 && !m.isAromaticBond(b) && [0, 1].every((k) => m.getAtomLabel(m.getBondAtom(k, b)) === "C")) { const [x, y] = [m.getBondAtom(0, b), m.getBondAtom(1, b)]; m.deleteBond(b); for (const a of [x, y]) { const o = m.addAtom(8); m.setBondOrder(m.addBond(a, o), 2); } return m.toSmiles().split(".").map(canon).sort().join(); } }
+const plus = (f, add) => { const c = {}; for (const [, e, n] of (f + add).matchAll(/([A-Z][a-z]?)(\d*)/g)) c[e] = (c[e] || 0) + (Number(n) || 1); return Object.entries(c).sort().map(([e, n]) => e + n).join(""); };
+/** b minus a, as a readable formula. null if anything would have to go negative */
+const gain = (a, b) => { const c = {}; const add = (f, k) => { for (const [, e, n] of f.matchAll(/([A-Z][a-z]?)(\d*)/g)) c[e] = (c[e] || 0) + k * (Number(n) || 1); }; add(b, 1); add(a, -1); return Object.entries(c).filter(([, v]) => v).sort().map(([e, v]) => `${v > 0 ? "+" : "-"}${Math.abs(v)}${e}`).join(" ") || "same"; };
+const strip = (f, el) => f.replace(new RegExp(`${el}\\d*`), "");
+const rings = (s) => { const m = mol(s); return m.getAllBonds() - m.getAllAtoms() + s.split(".").length; };
+/** Pi electrons in the ring system, the way you'd count them by hand */
+export const piCount = (s) => { const m = mol(s); let n = 0; for (let i = 0; i < m.getAllAtoms(); i++) { if (!m.getAtomRingSize(i)) continue; const q = m.getAtomCharge(i), L = m.getAtomLabel(i), db = nb(m, i).some(([a, b], k) => b === 2 || m.isDelocalizedBond(m.getConnBond(i, k))); if (q === -1) n += 2; else if (q === 1) n += 0; else if (L === "O" || L === "S") n += 2; else if (L === "N" && H(m, i)) n += 2; else if (db) n += 1; } return n; };
+/** H's on carbons next to a C=O */
+export const alphaH = (s) => { const m = mol(s), seen = new Set(); let n = 0; for (let i = 0; i < m.getAllAtoms(); i++) { if (m.getAtomLabel(i) !== "C" || !nb(m, i).some(([a, b]) => b === 2 && m.getAtomLabel(a) === "O")) continue; for (const [a] of nb(m, i)) if (m.getAtomLabel(a) === "C" && !seen.has(a) && !nb(m, a).some(([z, b]) => b === 2 && m.getAtomLabel(z) === "O")) { seen.add(a); n += H(m, a); } } return n; };
+const DAW = (p) => R.DA.find((d) => d[2] === p)[3];
 export function check() {
   const bad = [], no = (k, ...a) => bad.push(`gym ${k}: ${a.join(" ")}`);
   for (const [s, g] of O.FG) if (groups(s).join() !== g) no("fg", s, g, "computed", groups(s)); for (const a of O.RS) if (rsOf(a.s) !== a.a) no("rs", a.s, a.a, "computed", rsOf(a.s));
   for (const a of O.ALK) { const n = a.n + a.subs.reduce((t, [, g]) => t + (g === "ethyl" ? 2 : 1), 0); if (formula(a.s) !== `C${n}H${2 * n + 2}`) no("alkname", a.s); }
   if (new Set(O.ALK.map((a) => canon(a.s))).size !== O.ALK.length) no("alkname", "duplicate"); O.CAT.forEach((l, i) => l.forEach((s) => degree(s) !== i + 1 && no("cation", s, degree(s)))); for (const [s, k] of O.HAL) if (degree(s, /Br|Cl/) !== k) no("halide", s, degree(s, /Br|Cl/)); for (const [s, k] of O.ALC) if (degree(s, /O/) !== k) no("alcohol", s);
   for (const [s, k] of O.SIG) if (signals(s) !== k) no("signals", s, k, "computed", signals(s)); for (const [s, p] of O.OZ) if (ozone(s) !== p.map(canon).sort().join()) no("ozone", s); for (const [s, p] of O.ADD) if (ozone(s) !== p[6].split(".").map(canon).sort().join()) no("ozone", s);
-  const plus = (f, add) => { const c = {}; for (const [, e, n] of (f + add).matchAll(/([A-Z][a-z]?)(\d*)/g)) c[e] = (c[e] || 0) + (Number(n) || 1); return Object.entries(c).sort().join(); };
   for (const [a, p] of O.ADD) ["HBr", "H2O", "H2O", "Br2", "H2", "H2O2"].forEach((x, i) => plus(formula(a), x) !== plus(formula(p[i]), "") && no("alkeneadd", a, x, p[i])); for (const [a, r, p, w] of O.MARK) { const x = /Br/.test(r) ? "HBr" : /Cl/.test(r) ? "HCl" : "H2O"; if (plus(formula(a), x) !== plus(formula(p), "")) no("markov", a, p); if (new Set([p, ...w].map(canon)).size !== 4) no("markov", a, "choices repeat"); }
   for (const [F, , r, w] of O.NMRQ) { for (const x of [r, ...w]) if (plus(formula(x), "") !== plus(F, "")) no("nmr", F, x, formula(x)); if (new Set([r, ...w].map(canon)).size !== w.length + 1) no("nmr", r, "repeat"); }
   for (const [a, b, c, d] of O.ALC) if (c && (groups(c)[0] !== (b === 1 ? "Aldehyde" : "Ketone") || (b === 1 && groups(d)[0] !== "Carboxylic acid"))) no("oxid", a);
+  // ---- Organic 2
+  const F = formula, four = (id, r, w) => { if (new Set([r, ...w]).size !== 4) no(id, r, "choices repeat"); };
+  for (const [, x, w] of R.LADDER) if (new Set([x, ...w].map(canon)).size !== 4) no("ladder", x, "choices repeat");
+  for (const [d, dp, p] of R.DA) { if (plus(F(d), F(dp)) !== plus(F(p), "")) no("diels", d, dp, p, gain(plus(F(d), F(dp)), F(p))); if (rings(p) !== rings(d) + rings(dp) + 1) no("diels", p, "ring count"); if (new Set([p, ...DAW(p)].map(canon)).size !== 4) no("diels", p, "choices repeat"); }
+  if (new Set(R.DA.map((d) => canon(d[2]))).size !== R.DA.length) no("diels", "two rows give the same product");
+  for (const [x, v, n] of R.AROM) { const pi = piCount(x), want = v === "Aromatic" ? 2 : v === "Antiaromatic" ? 0 : null, sp3 = /sp³/.test(v), has3 = (() => { const q = mol(x); for (let i = 0; i < q.getAllAtoms(); i++) if (q.getAtomRingSize(i) && q.getAtomLabel(i) === "C" && q.getAtomCharge(i) === 0 && nb(q, i).every(([, b], k) => b === 1 && !q.isDelocalizedBond(q.getConnBond(i, k)))) return true; return false; })(); if (pi !== n) no("huckel", x, `says ${n}, computed ${pi}`); if (sp3 !== has3) no("huckel", x, "sp3 atom check"); if (want !== null && n % 4 !== want) no("huckel", x, v, n); }
+  for (const [x, k] of R.AH) if (alphaH(x) !== k) no("alpha", x, `says ${k}, computed ${alphaH(x)}`);
+  const RINGS = { "`Br2`, `FeBr3`": "+1Br -1H", "`HNO3`, `H2SO4`": "-1H +1N +2O", "`CH3CH2COCl`, `AlCl3`": "+3C +4H +1O", "`CH3Cl`, `AlCl3`": "+1C +2H", "Fe, HCl": "+2H -2O", "`KMnO4`, heat": "-2H +2O" };
+  for (const [a, r, p] of R.EASR) if (gain(F(a), F(p)) !== RINGS[r]) no("easr", a, r, p, gain(F(a), F(p)));
+  const CO = { "1. `NaBH4` 2. `H3O^+`": "+2H", "1. `CH3MgBr` 2. `H3O^+`": "+1C +4H", "HCN, KCN": "+1C +1H +1N", "`CH3NH2`, mild acid": "+1C +3H +1N -1O", "`(CH3)2NH`, mild acid": "+2C +5H +1N -1O", "`HOCH2CH2OH`, acid": "+2C +4H +1O", "`Ph3P=CH2`": "+1C +2H -1O", "`H2O`, acid (trace)": "+2H +1O" };
+  for (const [a, r, p] of R.COADD) if (gain(F(a), F(p)) !== CO[r]) no("coadd", a, r, p, gain(F(a), F(p)));
+  for (const [a, b, p, name] of R.ALPHA) { const g = gain(plus(F(a), F(b)), F(p)); const ok = { "Aldol": "same", "Aldol condensation": "-2H -1O", "Claisen condensation": "-2C -6H -1O", "Michael reaction": "same" }[name]; if (g !== ok) no("alpha", p, name, g); }
+  for (const x of R.ACYL.map((y) => y[0]).concat(R.BASIC.map((y) => y[0]))) F(x);
+  for (const [a, b, r, w] of [...R.ACIDR, ...R.AMINE, ...R.REDOX]) { four("reagent row", r, w); if (canon(a) === canon(b)) no("reagent row", a, b, "nothing happens"); }
+  const NHYD = { "1. `NaN3` 2. `LiAlH4`, then `H2O`": "-1Br +2H +1N", "1. `NaCN` 2. `LiAlH4`, then `H2O`": "-1Br +1C +4H +1N", "`Br2`, NaOH, `H2O`": "-1C -1O", "Fe, HCl": "+2H -2O", "1. excess `CH3I` 2. `Ag2O`, `H2O`, heat": "-3H -1N" };
+  for (const [a, b, r] of R.AMINE) if (NHYD[r] && gain(F(a), F(b)) !== NHYD[r]) no("amine", a, b, r, gain(F(a), F(b)));
+  for (const [e, base, acid, , w] of R.EPOX) { if (new Set([base, acid, ...w].map(canon)).size !== 4) no("epoxr", e, "choices repeat"); for (const p of [base, acid]) if (gain(F(e), F(p)) !== "+1C +4H +1O") no("epoxr", e, p, gain(F(e), F(p))); if (canon(base) === canon(acid)) no("epoxr", e, "acid and base agree"); }
+  for (const [al, co, g, k] of R.GRIG) { const r = strip(strip(F(g), "Mg"), "Br"); if (plus(plus(F(co), r), "H") !== plus(F(al), "")) no("grignard", al, co, g, gain(plus(F(co), r), F(al))); if (k && degree(al, /O/) !== k) no("grignard", al, `class ${k}`, degree(al, /O/)); }
+  for (const [n, pat] of R.SUG) if (n[0] !== "D" || pat.slice(-1) !== "R" || pat.length !== 4) no("sugar", n, pat);
+  if (R.SUG.find((y) => y[0] === "D-Glucose")[1] !== "RLRR") no("sugar", "glucose is not RLRR");
+  if (new Set(R.AA.map((y) => y[0])).size !== 20) no("charge2", "not twenty amino acids");
   return bad;
 }
-export const bank = () => { const o = {}, src = JSON.stringify([O.FG.map((x) => x[0]), O.PKA, O.ALK.map((a) => a.s), O.RS.map((a) => a.s), O.TYPE, O.CAT, O.HAL.map((x) => x[0]), O.VINYL, O.MARK.map((x) => [x[0], x[2], x[3]]), O.ADD.map((x) => [x[0], x[1].slice(0, 6)]), O.OZ, O.ALKY.map((x) => x.slice(0, 2)), O.ALCR.map((x) => x.slice(0, 2)), O.ALC, O.IRQ.map((x) => [x[1], x[2]]), O.NMRQ.map((x) => [x[2], x[3]]), O.SIG.map((x) => x[0]), O.NPOOL, "CC(C)=O", "CC(C)C(=O)O", "CC(C)C=O", "CCC(=O)O"].filter(Boolean)); const skip = new Set(["Addition", "Elimination", "Substitution", "Rearrangement", ""]); JSON.parse(src, (k, v) => { if (typeof v === "string" && !skip.has(v)) o[v] ||= inline(v); return v; }); return o; };
+/** Every {{molecule}} mentioned anywhere in the gym data */
+const inText = (o) => [...JSON.stringify(o).matchAll(/\{\{(.+?)\}\}/g)].map((x) => JSON.parse(`"${x[1]}"`));
+export const bank = () => { const o = {}, src = JSON.stringify([O.FG.map((x) => x[0]), O.PKA, O.ALK.map((a) => a.s), O.RS.map((a) => a.s), O.TYPE, O.CAT, O.HAL.map((x) => x[0]), O.VINYL, O.MARK.map((x) => [x[0], x[2], x[3]]), O.ADD.map((x) => [x[0], x[1].slice(0, 6)]), O.OZ, O.ALKY.map((x) => x.slice(0, 2)), O.ALCR.map((x) => x.slice(0, 2)), O.ALC, O.IRQ.map((x) => [x[1], x[2]]), O.NMRQ.map((x) => [x[2], x[3]]), O.SIG.map((x) => x[0]), O.NPOOL, "CC(C)=O", "CC(C)C(=O)O", "CC(C)C=O", "CCC(=O)O", R.LADDER.map((x) => [x[1], x[2]]), R.DA, R.AROM.map((x) => x[0]), R.EASR.map((x) => [x[0], x[2], x[4] || x[2]]), R.COADD.map((x) => [x[0], x[2]]), R.ACYL.map((x) => x[0]), R.ACIDR.map((x) => x.slice(0, 2)), R.AMINE.map((x) => x.slice(0, 2)), R.REDOX.map((x) => x.slice(0, 2)), R.ALPHA.map((x) => x.slice(0, 3)), R.AH.map((x) => x[0]), R.BASIC.map((x) => x[0]), R.EPOX.map((x) => [x.slice(0, 3), x[4]]), R.GRIG.map((x) => x.slice(0, 3)), inText([R.ACIDR, R.AMINE])].filter(Boolean)); const skip = new Set(["Addition", "Elimination", "Substitution", "Rearrangement", ""]); JSON.parse(src, (k, v) => { if (typeof v === "string" && !skip.has(v)) o[v] ||= inline(v); return v; }); return o; };

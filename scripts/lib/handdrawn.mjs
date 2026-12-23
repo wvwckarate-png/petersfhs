@@ -78,7 +78,8 @@ function chair({ opts, flags }) {
       dx = (sign * dx) / n; dy = (sign * dy) / n;
       const x2 = V[k][0] + dx * 24, y2 = V[k][1] + dy * 24;
       out += line(V[k][0], V[k][1], x2, y2, 1.6);
-      labels.push([x2 + (dx > 0 ? 3 : -3), y2 + 5, eq, dx > 0 ? "start" : "end"]);
+      if (opts.above === String(k + 1)) labels.push([x2 - 2, y2 - 4, eq, "start"]); // label over the bond, clear of an axial neighbor
+      else labels.push([x2 + (dx > 0 ? 3 : -3), y2 + 5, eq, dx > 0 ? "start" : "end"]);
     }
   }
   let minX = 0, maxX = 100, minY = Math.min(...ys), maxY = Math.max(...ys);

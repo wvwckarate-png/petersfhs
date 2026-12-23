@@ -2,6 +2,7 @@
 // make() returns { q, a: number, show, unit?, exact?, s: [[step, work], ...] } or { q, ch: [right, wrong, wrong, wrong], s }.   c = course, u = unit
 import { chem } from "./chem";
 import { GYM_O } from "./gym-o";
+import { GYM_R } from "./gym-r";
 
 const R = String.raw, rnd = Math.random, int = (a, b) => a + Math.floor(rnd() * (b - a + 1)), of = (a) => a[int(0, a.length - 1)], sig = (x, n = 3) => Number(x.toPrecision(n)), dec = (a, b, d = 1) => Number((a + rnd() * (b - a)).toFixed(d));
 const sci = (x, n = 3) => { const [m, e] = x.toExponential(n - 1).split("e"); return `${m} \\times 10^{${Number(e)}}`; };
@@ -125,4 +126,5 @@ export const GYM = {
     if (v === 0 || v === 1) return null; const pool = [1, 2, 3, 4, 6, 8, 9, 12].map((z) => fr(z / 16)), r = fr(v); return { q: `Parents are ${p[0]}${b(q[0])} and ${p[1]}${b(q[1])}. The genes are on different chromosomes. What is the chance a child shows the ${d1 ? "dominant" : "recessive"} A trait and the ${d2 ? "dominant" : "recessive"} B trait?`, ch: [r, ...wrong(r, pool)], s: [[`Gene A alone: ${p[0]} × ${p[1]}`, `Chance of ${d1 ? "dominant" : "recessive"}: ${fr(P1)}`], [`Gene B alone: ${b(q[0])} × ${b(q[1])}`, `Chance of ${d2 ? "dominant" : "recessive"}: ${fr(P2)}`], ["Both have to happen, so multiply", r]] }; } },
   codon: { c: "b", u: 15, name: "From gene to protein", about: "Transcribe it, then translate it", tip: R`Read the template 3′ to 5′ and build RNA 5′ to 3′, with **U instead of T**. Then read three letters at a time.`, make() { const k = Object.keys(COD), c = ["AUG", of(k), of(k), of(k)], r = c.join(""), tpl = [...r].map((z) => ({ A: "T", U: "A", G: "C", C: "G" }[z])).join(""), aa = (l) => ["Met", ...l.map((z) => COD[z])].join("-"), right = aa(c.slice(1)), key = [...new Set([...c.slice(1), of(k), of(k)])].sort(); return { q: `The template strand is 3′-${tpl.match(/.../g).join(" ")}-5′. What does it code for?\nCodons: AUG Met, ${key.map((z) => `${z} ${COD[z]}`).join(", ")}`, ch: [right, ["Met", ...c.slice(1).map((z) => COD[z]).reverse()].join("-"), aa([c[1], c[3], c[2]]), aa([c[2], c[1], c[3]])], s: [["Build the mRNA: A→U, T→A, G→C, C→G", `5′-${c.join(" ")}-3′`], ["Read it three letters at a time", c.map((z) => `${z} = ${z === "AUG" ? "Met" : COD[z]}`).join(", ")]] }; } },
   ...GYM_O,
+  ...GYM_R,
 };
