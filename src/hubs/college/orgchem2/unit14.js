@@ -381,7 +381,7 @@ export default {
     ["TMS ether", "R–O–Si(CH₃)₃, from ROH + (CH₃)₃SiCl, Et₃N", "Inert to Grignards, bases, hydrides."],
     ["TMS removal", "H₃O⁺ or Bu₄N⁺F⁻ (TBAF)", "Si–F is one of the strongest single bonds."],
     ["Triethylamine (in TMS protection)", "Base that removes the HCl formed", "Et₃N → Et₃NH⁺Cl⁻."],
-    ["When to protect an OH", "When a Grignard, RLi, cuprate, acetylide, or strong base will be made from or added to the molecule", "WVU handout: When to Use an Alcohol Protecting Group."],
+    ["When to protect an OH", "When a Grignard, RLi, cuprate, acetylide, or strong base will be made from or added to the molecule", "A free O–H would destroy the reagent by giving it a proton. Protect it as a TMS ether, react, then remove the group."],
     ["Acetal protecting group", "Hides an aldehyde or ketone from Grignards and hydrides", "Ethylene glycol, H⁺; removed by H₃O⁺ (Unit 5)."],
     ["Gilman reagent", "Lithium diorganocopper, R₂CuLi", "Made from 2 RLi + CuI."],
     ["Gilman coupling", "R₂CuLi + R′X → R–R′", "R′X: methyl, 1° alkyl, vinyl, aryl halide."],
