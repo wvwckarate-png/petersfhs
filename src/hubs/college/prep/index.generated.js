@@ -1069,5 +1069,145 @@ export const UNITS = [
    "Gentler metals: copper and palladium",
    "Think backward"
   ]
+ },
+ {
+  "id": "p1",
+  "n": 1,
+  "name": "Units, Measurement, and the Math You Need",
+  "q": "How do you catch a wrong answer without the answer key?",
+  "ideas": [
+   "Three base units run the show",
+   "Multiply by a fancy version of 1",
+   "Let the units tattle",
+   "SOH CAH TOA"
+  ]
+ },
+ {
+  "id": "p2",
+  "n": 2,
+  "name": "Motion in One Dimension",
+  "q": "At the very top of a throw, is the ball accelerating?",
+  "ideas": [
+   "Distance isn't displacement",
+   "Read the slope",
+   "Acceleration has a direction, too",
+   "Three equations, one trick",
+   "Falling: 9.80, always, everyone"
+  ]
+ },
+ {
+  "id": "p3",
+  "n": 3,
+  "name": "Vectors and Projectile Motion",
+  "q": "Fire one bullet and drop another. Which lands first?",
+  "ideas": [
+   "Arrows, tip to tail",
+   "Two shadows of one arrow",
+   "Sideways doesn't care about down",
+   "The whole flight",
+   "Velocity compared with what?"
+  ]
+ },
+ {
+  "id": "p4",
+  "n": 4,
+  "name": "Forces and Newton's Laws",
+  "q": "If you push on the wall and it pushes back, why does anything ever move?",
+  "ideas": [
+   "Things keep doing what they're doing",
+   "Net force makes acceleration",
+   "Weight isn't mass, and the floor pushes back",
+   "Forces come in pairs",
+   "Friction: matches you, until it can't",
+   "Ramps: tilt your head"
+  ]
+ },
+ {
+  "id": "p5",
+  "n": 5,
+  "name": "Work and Energy",
+  "q": "Why does going twice as fast take four times as far to stop?",
+  "ideas": [
+   "Work: only the part that helps",
+   "Kinetic energy, and why speeding is expensive",
+   "Height is money in the bank",
+   "The total never changes",
+   "Springs, heat and horsepower"
+  ]
+ },
+ {
+  "id": "p6",
+  "n": 6,
+  "name": "Momentum and Collisions",
+  "q": "Why do airbags work, when they stop you just as completely as the dashboard?",
+  "ideas": [
+   "Momentum has a direction",
+   "Impulse: force times time",
+   "The total stays the same",
+   "Bounce, crunch or stick"
+  ]
+ },
+ {
+  "id": "p7",
+  "n": 7,
+  "name": "Circular Motion and Gravity",
+  "q": "If the car is turning left, what's pushing you right?",
+  "ideas": [
+   "Measuring turns",
+   "Turning is accelerating",
+   "Somebody has to do the job",
+   "Gravity goes all the way up"
+  ]
+ },
+ {
+  "id": "p8",
+  "n": 8,
+  "name": "Torque and Rotation",
+  "q": "Why does a skater spin faster when they pull in their arms?",
+  "ideas": [
+   "Torque: push where it counts",
+   "Balance: nobody wins",
+   "Some things are harder to spin",
+   "The great rolling race",
+   "Angular momentum: the skater's secret"
+  ]
+ },
+ {
+  "id": "p9",
+  "n": 9,
+  "name": "Vibrations and Waves",
+  "q": "Do heavier kids swing faster?",
+  "ideas": [
+   "Back and forth",
+   "What the clock ignores",
+   "Waves carry energy, not stuff",
+   "When waves meet",
+   "Sirens and storms"
+  ]
+ },
+ {
+  "id": "p10",
+  "n": 10,
+  "name": "Solids and Fluids",
+  "q": "How does a steel ship float when a steel nail sinks?",
+  "ideas": [
+   "Pressure: force, spread out",
+   "Deeper means more",
+   "Floating, thanks to Archimedes",
+   "Fast fluid, low pressure",
+   "Solids stretch, too"
+  ]
+ },
+ {
+  "id": "p11",
+  "n": 11,
+  "name": "Temperature and Heat",
+  "q": "Why does metal feel colder than wood in the same room?",
+  "ideas": [
+   "Temperature, and things that grow",
+   "Some things are slow to warm",
+   "Melting and boiling take a toll",
+   "Three ways to travel"
+  ]
  }
 ];

@@ -11,16 +11,16 @@ import { FIGS } from "../src/hubs/college/figures.js";
 import { chem, macros } from "../src/hubs/college/prep/chem.js";
 import { checkMech, drawFig, inline } from "./lib/orgo-figs.mjs";
 import { bank, canon, check as checkBank } from "./prep-figs/bank.mjs";
-const P = new URL("../src/hubs/college/prep/", import.meta.url), C = { c: "chem115", b: "bio115", a: "bio117", d: "chem116", o: "orgchem1", r: "orgchem2" }, full = {}, st = {};
+const P = new URL("../src/hubs/college/prep/", import.meta.url), C = { c: "chem115", b: "bio115", a: "bio117", d: "chem116", o: "orgchem1", r: "orgchem2", p: "phys101", q: "phys102" }, full = {}, st = {};
 const load = async (k) => (full[k] ||= (await import(`../src/hubs/college/${C[k[0]]}/unit${k.slice(1)}.js`)).default);
 const own = {}; for (const k of ["o", "r"]) own[k] = (await import(`./prep-figs/${k}.mjs`)).default;
-st.a = {}; st.d = {}; for (const k of ["c", "b"]) st[k] = (await import(`../src/hubs/college/${C[k]}/structures.generated.js`)).default;
+st.a = {}; st.d = {}; st.p = {}; st.q = {}; for (const k of ["c", "b"]) st[k] = (await import(`../src/hubs/college/${C[k]}/structures.generated.js`)).default;
 fs.writeFileSync(new URL("bank.generated.js", P), "// Made by scripts/build-prep.mjs from scripts/prep-figs/bank.mjs. Do not edit.\nexport default " + JSON.stringify(bank()) + ";\n");
 const { GYM } = await import("../src/hubs/college/prep/gym.js"), usedOwn = new Set();
 let bad = 0, nd = 0, ndq = 0, nq = 0, nw = 0, longest = 0; const no = (m) => { bad++; console.log("PROBLEM", m); }, list = [];
 checkBank().forEach(no);
 fs.mkdirSync(new URL("figs/", P), { recursive: true });
-for (const f of fs.readdirSync(new URL("units/", P)).filter((x) => /^[abcdor]\d\d\.js$/.test(x)).sort((a, b) => ("cbador".indexOf(a[0]) - "cbador".indexOf(b[0]) || a.localeCompare(b)))) {
+for (const f of fs.readdirSync(new URL("units/", P)).filter((x) => /^[abcdopqr]\d\d\.js$/.test(x)).sort((a, b) => ("cbadorpq".indexOf(a[0]) - "cbadorpq".indexOf(b[0]) || a.localeCompare(b)))) {
   const key = f.slice(0, 3), id = key[0] + Number(key.slice(1)), u = { ...(await import(new URL("units/" + f, P))).default }, figs = {}, src = await load(key), used = [u.fig, u.draw?.fig, ...u.ideas.flatMap((x) => [x.fig?.[0], x.fig2?.[0]])].filter(Boolean);
   const df = new URL("drills/" + f, P); if (fs.existsSync(df)) u.drills = (await import(df)).default;
   for (const x of new Set(used)) {

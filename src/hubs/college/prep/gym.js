@@ -5,6 +5,7 @@ import { GYM_O } from "./gym-o";
 import { GYM_R } from "./gym-r";
 import { GYM_A } from "./gym-a";
 import { GYM_D } from "./gym-d";
+import { GYM_P } from "./gym-p";
 
 const R = String.raw, rnd = Math.random, int = (a, b) => a + Math.floor(rnd() * (b - a + 1)), of = (a) => a[int(0, a.length - 1)], sig = (x, n = 3) => Number(x.toPrecision(n)), dec = (a, b, d = 1) => Number((a + rnd() * (b - a)).toFixed(d));
 const sci = (x, n = 3) => { const [m, e] = x.toExponential(n - 1).split("e"); return `${m} \\times 10^{${Number(e)}}`; };
@@ -137,4 +138,5 @@ export const GYM = {
   ...GYM_R,
   ...GYM_A,
   ...GYM_D,
+  ...GYM_P,
 };
