@@ -11,7 +11,8 @@ import { questionList } from "./newMaterial";
     2. Otherwise the question's words (topic, stem, correct answer, explanation) are matched against each
        section of its unit's guide (BM25-style, with section titles weighted up). Practice questions whose
        topic names their section are added to that section's text, so exam questions match the way similar
-       practice questions are filed. When the runner-up section scores close to the winner, both are offered.
+       practice questions are filed. Questions that share a topic label ("Hormones") were written for the same
+       section, so the whole group also votes. When the runner-up scores close to the winner, both are offered.
   Matchers are built lazily, one unit at a time, and cached per guide.
 */
 
@@ -32,7 +33,7 @@ function tokens(s) {
 }
 
 // Sections that summarize a whole unit would win too many matches; they are skipped when the unit has others.
-const SUMMARY_RE = /exam prep|game plan|practice|answer key|unit review|review questions|what .* will ask/i;
+const SUMMARY_RE = /exam prep|how to prepare|game plan|practice|answer key|unit review|review questions|what .* will ask/i;
 const SECNUM_RE = /^(\d+\.\d+)\b/;
 
 function sectionsOf(html) {
@@ -50,7 +51,9 @@ function sectionsOf(html) {
   });
 }
 
-function buildUnitMatcher(html, labeled) {
+const VOTE = 0.7; // how much a question's topic group counts next to its own words
+
+function buildUnitMatcher(html, labeled, bank) {
   const all = sectionsOf(html);
   const usable = all.filter((s) => !SUMMARY_RE.test(s.title));
   const secs = usable.length ? usable : all;
@@ -68,7 +71,7 @@ function buildUnitMatcher(html, labeled) {
   const df = {};
   docs.forEach((d) => Object.keys(d.tf).forEach((w) => { df[w] = (df[w] || 0) + 1; }));
   const idf = (w) => Math.log(1 + (N - (df[w] || 0) + 0.5) / ((df[w] || 0) + 0.5));
-  return (q) => {
+  const score = (q) => {
     const qtf = {};
     const add = (t, k) => tokens(t).forEach((w) => { qtf[w] = (qtf[w] || 0) + k; });
     add(q.topic, 3); add(q.stem, 2); add(correctText(q), 3); add(q.explanation, 0.5);
@@ -81,7 +84,15 @@ function buildUnitMatcher(html, labeled) {
         s += Math.sqrt(c) * idf(w) * ((f * 2.2) / (f + 1.2 * (0.25 + 0.75 * d.len / avg)) + (inTitle ? 3 : 0));
       }
       return { id: d.id, title: d.title, s };
-    }).sort((a, b) => b.s - a.s);
+    });
+  };
+  const groups = {}, votes = {};
+  (bank || []).forEach((q) => { if (q.topic) (groups[q.topic] = groups[q.topic] || []).push(q); });
+  const share = (rows) => { const top = Math.max(...rows.map((x) => x.s)) || 1; return rows.map((x) => x.s / top); };
+  const vote = (t) => (votes[t] = votes[t] || groups[t].map((q) => share(score(q))).reduce((a, r) => a.map((v, i) => v + r[i] / groups[t].length), docs.map(() => 0)));
+  return (q) => {
+    const own = score(q), sh = share(own), v = groups[q.topic]?.length > 2 ? vote(q.topic) : null;
+    return own.map((x, i) => ({ ...x, s: x.s <= 0 ? 0 : v ? sh[i] + VOTE * v[i] : sh[i] })).sort((a, b) => b.s - a.s);
   };
 }
 
@@ -114,10 +125,10 @@ export function studySectionsFor(content, questions, q, unitId) {
       const s = num && secs.find((t) => t.title.startsWith(num + " "));
       if (s) (labeled[s.id] = labeled[s.id] || []).push(x);
     });
-    cache[uid] = { secs, match: buildUnitMatcher(html, labeled) };
+    cache[uid] = { secs, match: buildUnitMatcher(html, labeled, questionList(bank)) };
   }
   const { secs, match } = cache[uid];
-  const num = (String(q.topic || "").match(SECNUM_RE) || [])[1];
+  const num = (String(q.topic || "").match(SECNUM_RE) || String(q.stem || "").match(/\bSection (\d+\.\d+)/) || [])[1]; // the label, or a stem that names its section
   const exact = num && secs.find((s) => s.title.startsWith(num + " "));
   if (exact) return [{ unitId: key, id: exact.id, title: exact.title }];
   if (!match) return [];
@@ -128,21 +139,20 @@ export function studySectionsFor(content, questions, q, unitId) {
   return out;
 }
 
-/** The "Study this in the guide" line under a question's explanation. */
+/** The "Review this in the study guide" buttons under a question's explanation, for right and wrong answers alike. */
 export function StudyLink({ content, questions, q, unitId, onStudy, accent = "#5B4A7A" }) {
   const secs = studySectionsFor(content, questions, q, unitId);
   if (!secs.length || !onStudy) return null;
-  const link = (s) => (
-    <button key={s.id} type="button" className="study-link-btn" style={{ ...L.btn, color: accent }} onClick={() => onStudy(s.unitId, s.id, q)}>
-      {s.title}
-    </button>
-  );
   return (
     <div style={L.row}>
-      <span style={L.icon} aria-hidden="true">📖</span>
-      <span style={L.label}>Study this:</span>
-      {link(secs[0])}
-      {secs[1] && <><span style={L.or}>or</span>{link(secs[1])}</>}
+      <div style={L.label}>Want the full picture? Review this in the study guide:</div>
+      <div style={L.btns}>
+        {secs.map((s) => (
+          <button key={s.id} type="button" className="study-link-btn" style={{ ...L.btn, color: accent, borderColor: accent }} onClick={() => onStudy(s.unitId, s.id, q)}>
+            <span aria-hidden="true">📖</span><span>{s.title}</span><span aria-hidden="true">→</span>
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
@@ -197,11 +207,10 @@ export function StudyBackBar({ jump, onBack }) {
 }
 
 const L = {
-  row: { display: "flex", alignItems: "baseline", flexWrap: "wrap", gap: "4px 8px", marginTop: 12, paddingTop: 10, borderTop: "1px dashed rgba(0,0,0,.12)", fontSize: 14 },
-  icon: { fontSize: 14 },
-  label: { fontWeight: 700, color: "#4A4F47" },
-  btn: { background: "none", border: "none", padding: 0, font: "inherit", fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 3, cursor: "pointer", textAlign: "left" },
-  or: { color: "#767F73" },
+  row: { marginTop: 14, paddingTop: 12, borderTop: "1px dashed rgba(0,0,0,.18)" },
+  label: { fontWeight: 700, fontSize: 14.5, color: "#4A4F47", marginBottom: 8 },
+  btns: { display: "flex", flexWrap: "wrap", gap: 8 },
+  btn: { display: "inline-flex", alignItems: "center", gap: 9, background: "#fff", border: "1.5px solid", borderRadius: 12, padding: "10px 15px", minHeight: 44, font: "inherit", fontSize: 15.5, fontWeight: 800, lineHeight: 1.3, cursor: "pointer", textAlign: "left" },
   barWrap: { position: "fixed", left: 0, right: 0, bottom: 22, display: "flex", justifyContent: "center", zIndex: 60, pointerEvents: "none" },
   bar: { pointerEvents: "auto", fontFamily: "'Nunito',sans-serif", fontWeight: 800, fontSize: 15, color: "#fff", background: "#2E332E", border: "none", borderRadius: 100, padding: "12px 22px", boxShadow: "0 6px 22px rgba(0,0,0,.25)", cursor: "pointer" },
 };

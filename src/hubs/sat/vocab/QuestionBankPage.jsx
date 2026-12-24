@@ -1,13 +1,14 @@
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { storage } from "../../../lib/storage";
 import { Link } from "react-router-dom";
-import { DIFFICULTIES, DECKS, QUESTIONS } from "./core";
+import { DIFFICULTIES, DECKS, QUESTIONS, WORDS } from "./core";
 import BrandLogo from "../../../components/BrandLogo";
 import ProfileSlot from "../../../components/ProfileSlot";
 import ChoiceHotkeys from "../../shared/ChoiceHotkeys";
 
 const PROGRESS_KEY = "vocab-question-progress-v1";
 const NAV_KEY = "vocab-question-nav-v1";
+const WORD = Object.fromEntries(Object.values(WORDS).flat().map((w) => [w.id, w])); // each question teaches one word from the decks
 
 export default function QuestionBankPage() {
   const [view, setView] = useState("difficulties"); // "difficulties" | "decks" | "quiz" | "missedReview" | "dashboard"
@@ -354,6 +355,13 @@ function QuestionRunner({ title, questions, deckLabels, answered, qIndex, setQIn
           <div style={S.explanation}>
             <div style={S.explanationLabel}>Explanation</div>
             <p style={S.explanationText}>{q.explanation}</p>
+            {WORD[q.wordId] && (
+              <details key={q.id} style={{ marginTop: 14 }}>
+                <summary style={{ display: "inline-flex", alignItems: "center", gap: 9, listStyle: "none", background: "#fff", color: "#3D3470", border: "1.5px solid #3D3470", borderRadius: 12, padding: "10px 15px", minHeight: 44, boxSizing: "border-box", fontWeight: 800, fontSize: 15.5, cursor: "pointer" }}><span aria-hidden="true">📖</span>Review the word: {WORD[q.wordId].word}</summary>
+                <p style={{ ...S.explanationText, marginTop: 12 }}><b>{WORD[q.wordId].word}</b> ({WORD[q.wordId].partOfSpeech}) {WORD[q.wordId].definition}</p>
+                <p style={{ ...S.explanationText, fontStyle: "italic", marginTop: 6 }}>{WORD[q.wordId].example}</p>
+              </details>
+            )}
           </div>
         )}
       </div>

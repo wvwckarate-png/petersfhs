@@ -1,5 +1,6 @@
 // The center of the SAT course: what to review today, what to learn today, and five words.
 //   /sat/today   /sat/today/review   /sat/today/words
+import LessonLink from "../LessonLink";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import Shell, { openDesmos } from "../math/Shell";
@@ -145,6 +146,6 @@ function Round({ again }) {
   return <section className="sm-card"><div className="qz-bar"><p className="sm-kick">Part 2: Prove it. Question {j + 1} of {p.qs.length}</p>{!rw && <button className="qz-tool" onClick={openDesmos}>Calculator</button>}</div>
     {rw ? <><Passage q={q} /><p style={{ fontWeight: 700 }}>{q.q}</p></> : <><Fig fig={q.fig} /><p className="qz-stem"><Rich>{q.q}</Rich></p></>}
     <Answer key={j} q={q} value={a} locked={locked} onChange={setA} onEnter={check} T={T} />
-    {locked && <div className={`qz-fb ${right ? "y" : "n"}`} role="status"><h3>{quip(right, j)}{!right && <> The answer is {q.ch ? "ABCD"[q.ans] : <Rich>{q.show}</Rich>}.</>}</h3><ol>{q.ex.map((e, n) => <li key={n}><T>{e}</T></li>)}</ol><p style={{ margin: "10px 0 0" }}>This was: <Link to={skill(id).to} style={{ color: "#3D3470", fontWeight: 800 }}>{skill(id).name}</Link></p></div>}
+    {locked && <div className={`qz-fb ${right ? "y" : "n"}`} role="status"><h3>{quip(right, j)}{!right && <> The answer is {q.ch ? "ABCD"[q.ans] : <Rich>{q.show}</Rich>}.</>}</h3><ol>{q.ex.map((e, n) => <li key={n}><T>{e}</T></li>)}</ol><LessonLink to={skill(id).to} name={skill(id).name} /></div>}
     <div className="qz-nav"><span />{locked ? <button className="sm-btn" onClick={() => { setJ(j + 1); setA(undefined); setLocked(false); }}>{j < p.qs.length - 1 ? "Next question" : "See how you did"}</button> : <button className="sm-btn" disabled={!answered(a)} onClick={check}>Check answer</button>}</div></section>;
 }

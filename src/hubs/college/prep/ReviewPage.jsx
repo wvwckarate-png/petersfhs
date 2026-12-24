@@ -10,11 +10,11 @@ import { UNITS } from "./index.generated";
 import { loadUnit } from "./load";
 import { due, grade, read, saw, usePrep } from "./store";
 import Txt from "./Txt";
-import Shell, { Ask, WK, mix } from "./ui";
-import { pick } from "./UnitPage";
+import Shell, { Ask, mix } from "./ui";
+import { Look, css as UCSS, pick } from "./UnitPage";
 
 const IDEAS = 8, WORDS = 20, unitOf = (id) => id.slice(2).split(".")[0], known = (id) => (id[0] === "g" ? !!GYM[id.slice(2)] : UNITS.some((u) => u.id === unitOf(id)));
-const css = WK + `.rv-ans{background:#E9F6EE; border-radius:14px; padding:15px 19px; margin:0 0 16px;} .rv-ans p:last-child{margin:0;} .rv-l{list-style:none; margin:14px 0 0; padding:0;} .rv-l li{display:flex; flex-wrap:wrap; justify-content:space-between; gap:3px 16px; border-top:1px solid #E2E6EE; padding:10px 0;}`;
+const css = UCSS + `.rv-ans{background:#E9F6EE; border-radius:14px; padding:15px 19px; margin:0 0 16px;} .rv-ans p:last-child{margin:0;} .rv-l{list-style:none; margin:14px 0 0; padding:0;} .rv-l li{display:flex; flex-wrap:wrap; justify-content:space-between; gap:3px 16px; border-top:1px solid #E2E6EE; padding:10px 0;}`;
 export default function ReviewPage() {
   const [round, setRound] = useState(0);
   return <Shell title="Daily review" css={css}><Round key={round} again={() => { setRound(round + 1); window.scrollTo(0, 0); }} /></Shell>;
@@ -44,5 +44,5 @@ function Word({ w, fin, next, head }) {
 function IdeaCard({ id, u, n, fin, next, head }) {
   const k = Number(id.split(".")[1]), x = u.ideas[k], [st, setSt] = useState(0), [blank, setBlank] = useState(false), [q] = useState(() => pick(u, k, 1)[0]);
   if (st < 2) return <section className="cp-card">{head}<p className="cp-kick">Say it</p><h2 style={{ marginBottom: 14 }}><Txt>{x.ask}</Txt></h2>{!st ? <><p>Out loud, no notes. Give it a full ten seconds before you give up.</p><button className="cp-btn" onClick={() => setSt(1)}>Show me</button></> : <><div className="rv-ans"><p><Txt>{x.ans}</Txt></p></div><p style={{ fontWeight: 800 }}>Be honest. How did it go?</p><div className="cp-row"><button className="cp-btn" onClick={() => setSt(2)}>I had it</button><button className="cp-btn lite" onClick={() => setSt(2)}>Part of it</button><button className="cp-btn lite" onClick={() => { setBlank(true); setSt(2); }}>Blank</button></div></>}</section>;
-  return <section className="cp-card">{head}<p className="cp-kick">Prove it</p><Ask q={q.q} n={n} onDone={(r) => { saw(q.id); fin(!r ? "miss" : blank ? "hold" : "pass"); }}><p style={{ margin: "16px 0 0" }}><button className="cp-btn" onClick={next}>Next</button></p></Ask></section>;
+  return <section className="cp-card">{head}<p className="cp-kick">Prove it</p><Ask q={q.q} n={n} onDone={(r) => { saw(q.id); fin(!r ? "miss" : blank ? "hold" : "pass"); }}><Look u={u} k={k} /><p style={{ margin: "16px 0 0" }}><button className="cp-btn" onClick={next}>Next</button></p></Ask></section>;
 }

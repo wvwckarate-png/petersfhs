@@ -8,6 +8,7 @@ import Reference from "./Reference";
 import { AREAS, TYPES, TYPE, make, newSeed } from "./types";
 import { QZ as css, answered, isRight } from "./quiz";
 import Answer from "./Answer";
+import LessonLink from "../LessonLink";
 import { learn } from "../review/store";
 import Memory from "../review/Memory";
 import { quip } from "../review/coach";
@@ -100,7 +101,7 @@ function Run({ mode, id, qs, info, again }) {
       <section className="sm-card"><span className="qz-num">{i + 1}</span><Fig fig={q.fig} /><p className="qz-stem"><Rich>{q.q}</Rich></p>
         <Answer key={i} q={q} value={a} locked={!!locked[i]} onChange={(v) => setAns({ ...ans, [i]: v })} onEnter={info.live ? lock : () => !last && go(i + 1)} />
         {info.unsure && <button className="qz-tool" style={{ marginTop: 6 }} onClick={() => { const n = { ...ans }; delete n[i]; setAns(n); if (!last) go(i + 1); else setAsk(true); }}>I don't know this yet</button>}
-        {locked[i] && <div className={`qz-fb ${right ? "y" : "n"}`} role="status"><h3>{quip(right, i)}{!right && <> The answer is <Rich>{q.ch ? `${L[q.ans]}` : q.show}</Rich>.</>}</h3><Explain q={q} />{mode !== "practice" && <p style={{ margin: "10px 0 0" }}>This type: <Link to={`/sat/math/${q.type}`} style={{ color: "#3D3470", fontWeight: 800 }}>{TYPE[q.type].name}</Link></p>}</div>}
+        {locked[i] && <div className={`qz-fb ${right ? "y" : "n"}`} role="status"><h3>{quip(right, i)}{!right && <> The answer is <Rich>{q.ch ? `${L[q.ans]}` : q.show}</Rich>.</>}</h3><Explain q={q} /><LessonLink to={`/sat/math/${q.type}`} name={TYPE[q.type].name} /></div>}
         {ask && <div className="qz-fb n" role="alert"><b>{open === 1 ? "1 question is" : `${open} questions are`} still blank.</b> {info.unsure ? "Blank ones count as “I don't know this yet”." : "Blank ones count as wrong. On the real test there is no penalty for guessing, so put something down."}</div>}
         <div className="qz-nav">{i > 0 ? <button className="sm-btn lite" onClick={() => go(i - 1)}>Back</button> : <span />}
           {info.live ? !locked[i] ? <button className="sm-btn" disabled={!answered(a)} onClick={lock}>Check answer</button> : last ? <button className="sm-btn" onClick={finish}>See results</button> : <button className="sm-btn" onClick={() => go(i + 1)}>Next question</button>
@@ -131,7 +132,7 @@ function Results({ mode, id, qs, ans, late, again }) {
         <details key={j} className="sm-card qz-rev" open={!r && qs.length <= 5}><summary><span className="qz-tag" style={r ? { background: "#DDF1E2", color: "#1D6237" } : { background: "#FCE6DA", color: "#8A3B12" }}>{r ? "Right" : "Missed"}</span><span>{j + 1}. {TYPE[q.type].name}</span></summary>
           <div className="in"><Fig fig={q.fig} /><p className="qz-stem"><Rich>{q.q}</Rich></p>
             {q.ch ? <Answer q={q} value={a} locked /> : <p>You typed <b>{answered(a) ? a : "nothing"}</b>. The answer is <b><Rich>{q.show}</Rich></b>.</p>}{q.ch && !answered(a) && <p>You left this one blank.</p>}
-            <div className={`qz-fb ${r ? "y" : "n"}`}><Explain q={q} /></div>{mode !== "practice" && mode !== "check" && <p style={{ margin: "12px 0 0" }}><Link to={`/sat/math/${q.type}`} style={{ color: "#3D3470", fontWeight: 800 }}>Open the lesson: {TYPE[q.type].name}</Link></p>}</div></details>); })}
+            <div className={`qz-fb ${r ? "y" : "n"}`}><Explain q={q} /></div><LessonLink to={`/sat/math/${q.type}`} name={TYPE[q.type].name} /></div></details>); })}
     </div>
   );
 }

@@ -11,6 +11,7 @@ import { AREAS, TYPES, TYPE, Q } from "./types";
 import Memory from "../review/Memory";
 import Hook from "../review/Hook";
 import Watch from "../Watch";
+import LessonLink from "../LessonLink";
 import { HOME_VIDEOS, RW_VIDEOS } from "../videos";
 import { quip } from "../review/coach";
 import { learn } from "../review/store";
@@ -96,11 +97,11 @@ function Run({ mode, id, qs, again }) {
     const score = qs.filter((x, j) => ans[j] === x.ans).length, all = score === qs.length, n = TYPES[TYPES.findIndex((t) => t.id === id) + 1];
     return <><section className="sm-card" role="status"><div className="rd-score">{score} of {qs.length}</div><p className="sm-lead">{check ? all ? "Mastered. This type is green on your map." : late ? "Time ran out. You need all 5 inside the time." : "You need all 5. Read why, then try again." : all ? "All right. Nice work." : "Read the ones you missed. They are saved in “Redo my misses.”"}</p>
       <div className="sm-row" style={{ marginTop: 16 }}>{mode === "practice" && <Link className="sm-btn" to={`${HOME}/${id}/check`}>Mastery check</Link>}{check && all && n && <Link className="sm-btn" to={`${HOME}/${n.id}`}>Next type: {n.name}</Link>}{!(check && all) && mode !== "misses" && <button className={check || !id ? "sm-btn" : "sm-btn lite"} onClick={again}>{check ? "Try again" : "Do another set"}</button>}<Link className="sm-btn lite" to={HOME}>Reading map</Link></div></section>{id && (!check || all) && <Memory id={"r:" + id} done />}
-      {qs.map((x, j) => ans[j] !== x.ans && <section key={j} className="sm-card"><p className="sm-kick">Question {j + 1}, {TYPE[x.type].name}</p><Passage q={x} /><p className="rd-ask">{x.q}</p><Choices q={x} a={ans[j]} locked /><div className="rd-fb n"><Why q={x} /></div>{!id && <p style={{ margin: "12px 0 0" }}><Link className="rd-link" to={`${HOME}/${x.type}`}>Open the lesson</Link></p>}</section>)}</>;
+      {qs.map((x, j) => ans[j] !== x.ans && <section key={j} className="sm-card"><p className="sm-kick">Question {j + 1}, {TYPE[x.type].name}</p><Passage q={x} /><p className="rd-ask">{x.q}</p><Choices q={x} a={ans[j]} locked /><div className="rd-fb n"><Why q={x} /></div><LessonLink to={`${HOME}/${x.type}`} name={TYPE[x.type].name} /></section>)}</>;
   }
   const lock = () => { record(q, a === q.ans, mode); setLocked(true); };
   return <div ref={top}><div className="rd-bar"><h2>{check ? "Mastery check: " : mode === "practice" ? "Practice: " : ""}{id ? TYPE[id].name : mode === "mixed" ? "Mixed review" : "Redo my misses"}</h2>{check && <span className="rd-time" role="timer">{mmss(left)}</span>}</div>
     <section className="sm-card"><p className="sm-kick">Question {i + 1} of {qs.length}</p><Passage q={q} /><p className="rd-ask">{q.q}</p><Choices q={q} a={a} locked={locked} onPick={(k) => setAns({ ...ans, [i]: k })} />
-      {locked && <div className={`rd-fb ${a === q.ans ? "y" : "n"}`} role="status"><h3>{quip(a === q.ans, i)}{a !== q.ans && ` The answer is ${L[q.ans]}.`}</h3><Why q={q} /></div>}
+      {locked && <div className={`rd-fb ${a === q.ans ? "y" : "n"}`} role="status"><h3>{quip(a === q.ans, i)}{a !== q.ans && ` The answer is ${L[q.ans]}.`}</h3><Why q={q} /><LessonLink to={`${HOME}/${q.type}`} name={TYPE[q.type].name} /></div>}
       <div className="rd-nav">{check && i > 0 ? <button className="sm-btn lite" onClick={() => go(i - 1)}>Back</button> : <span />}{!check && !locked ? <button className="sm-btn" disabled={a === undefined} onClick={lock}>Check answer</button> : last ? <button className="sm-btn gold" onClick={finish}>{check ? "Finish" : "See results"}</button> : <button className="sm-btn" onClick={() => go(i + 1)}>{check ? "Next" : "Next question"}</button>}</div></section></div>;
 }
