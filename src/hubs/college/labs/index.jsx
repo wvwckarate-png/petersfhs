@@ -3,7 +3,10 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 import { CSS } from "./kit";
-import { LABS } from "./chem116";
+import { LABS as CHEM116 } from "./chem116";
+import { LABS as BIO115 } from "./bio115";
+
+const LABS = { ...CHEM116, ...BIO115 };
 
 if (typeof window !== "undefined" && !customElements.get("college-lab")) {
   const style = document.createElement("style"); style.textContent = CSS; document.head.appendChild(style);

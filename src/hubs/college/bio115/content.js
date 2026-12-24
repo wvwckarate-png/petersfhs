@@ -17,6 +17,7 @@ import unit14 from "./unit14";
 import unit15 from "./unit15";
 import unit16 from "./unit16";
 import unit17 from "./unit17";
+import unit18 from "./unit18";
 
 export const BIO115_CONTENT = buildCourseContent("Principles of Biology", [
   unit01,
@@ -36,4 +37,5 @@ export const BIO115_CONTENT = buildCourseContent("Principles of Biology", [
   unit15,
   unit16,
   unit17,
+  unit18,
 ], STRUCTS);
