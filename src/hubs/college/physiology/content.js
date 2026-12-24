@@ -13,6 +13,7 @@ import unit10 from "./unit10";
 import unit11 from "./unit11";
 import unit12 from "./unit12";
 import unit13 from "./unit13";
+import unit14 from "./unit14";
 
 export const PSIO_CONTENT = buildCourseContent("Elementary Physiology", [
   unit01,
@@ -28,4 +29,5 @@ export const PSIO_CONTENT = buildCourseContent("Elementary Physiology", [
   unit11,
   unit12,
   unit13,
+  unit14,
 ], STRUCTS);

@@ -403,4 +403,45 @@ function Heat() {
   );
 }
 
-export const LABS = { thermostat: Thermostat, cellbath: CellBath, engines: Engines, nerve: Nerve, ansboard: AnsBoard, cochlea: Cochlea, sugar: Sugar, sarcomere: Sarcomere, heartpump: HeartPump, faucets: Faucets, o2curve: O2Curve, urine: Urine, heat: Heat };
+/* 14. A month of hormones */
+const MONTH = {
+  LH: [[1, 8], [10, 10], [12, 20], [13.5, 95], [15, 20], [17, 10], [28, 7]], FSH: [[1, 18], [4, 22], [8, 15], [12, 12], [13.5, 38], [15, 14], [20, 7], [26, 8], [28, 16]],
+  E: [[1, 8], [6, 15], [10, 45], [12.5, 88], [14.5, 40], [17, 35], [21, 55], [25, 35], [28, 8]], P: [[1, 3], [13, 4], [15, 15], [18, 60], [21, 88], [24, 70], [27, 15], [28, 5]], L: [[1, 9], [5, 2], [13, 9], [21, 12], [28, 11]],
+};
+const EXPECT = { LH: [[17, 10], [21, 5], [35, 4]], FSH: [[17, 9], [21, 6], [35, 4]], E: [[21, 55], [28, 62], [35, 72]], P: [[21, 88], [28, 90], [35, 94]], L: [[21, 12], [35, 15]], H: [[21, 0], [28, 25], [35, 80]] };
+const PILL = { LH: 6, FSH: 7, E: 8, P: 4 }, PL = [[1, 4], [5, 2], [21, 4], [28, 4]];
+const level = (who, k, d) => (k === "H" ? (who === "preg" ? lerp(EXPECT.H, d) : 0) : who === "preg" && d >= EXPECT[k][0][0] ? lerp(EXPECT[k], d) : who === "pill" ? (k === "L" ? lerp(PL, d > 28 ? d - 28 : d) : PILL[k]) : lerp(MONTH[k], d > 28 ? d - 28 : d));
+function Cycle() {
+  const [s, set] = useLab("cycle", { who: "month", d: 3 });
+  const { who, d } = s, at = (k) => level(who, k, d), day = d > 28 && who !== "preg" ? d - 28 : d, lining = at("L"), bleed = day <= 5 && d !== 28, egg = who !== "pill" && (d === 14 || d === 15), luteal = who !== "pill" && day > 15, LINES = [["LH", RED], ["FSH", GOLD], ["E", BLUE], ["P", GREEN], ...(who === "preg" ? [["H", "#6B4FA0"]] : [])];
+  const word = (v) => (v > 70 ? "High" : v > 30 ? "Medium" : "Low"), ov = who === "pill" ? "Resting" : egg ? "Egg released" : luteal ? "Corpus luteum" : day < 6 ? "Small follicles" : "One big follicle";
+  return (
+    <Lab id="cycle" title="Five weeks of hormones" intro="Slide through the days. Then change the story and slide through them again. The heights are relative, and real cycles vary a lot." missions={[
+      ["In an ordinary month, stop on the LH surge.", who === "month" && (d === 13 || d === 14)],
+      ["Find the days when progesterone runs the show.", who === "month" && d >= 19 && d <= 23],
+      ["Go to day 14 on the pill, and look for the surge.", who === "pill" && (d === 13 || d === 14)],
+      ["Start a pregnancy, and get past day 30 with the lining still in place.", who === "preg" && d > 30],
+    ]}>
+      <Pick label="Story" value={who} on={(w) => set({ who: w })} options={[["month", "Ordinary month"], ["pill", "On the pill"], ["preg", "Pregnancy"]]} />
+      <Slider label="Day" show={d > 28 && who !== "preg" ? `Day ${d} (day ${day} of the next cycle)` : `Day ${d}`} value={d} min={1} max={35} step={1} on={(v) => set({ d: v })} />
+      <Out items={[["LH", word(at("LH"))], ["Estrogen", word(at("E"))], ["Progesterone", word(at("P"))], ["Ovary", ov]]} />
+      <div style={WIDE}><Plot w={520} h={260} x={[1, 35]} y={[0, 100]} xt={[1, 7, 14, 21, 28, 35]} yt={[]} xl="Day" yl="Hormone level" label="Hormone levels over 35 days">{(X, Y) => <>
+        <line x1={X(d)} x2={X(d)} y1={Y(100)} y2={Y(0)} stroke={GREY} strokeWidth="2" strokeDasharray="4 4" />
+        {LINES.map(([k, c]) => <g key={k}><path d={curve((v) => level(who, k, v), 1, 35, X, Y, 272)} fill="none" stroke={c} strokeWidth="3" /><circle cx={X(d)} cy={Y(at(k))} r="5" fill={c} /></g>)}</>}</Plot></div>
+      <div style={WIDE}><svg viewBox="0 0 520 150" role="img" aria-label={`Ovary: ${ov}. Lining: ${fix(lining, 0)} millimeters${bleed ? ", being shed" : ""}.`}>
+        {[["LH", RED], ["FSH", GOLD], ["estrogen", BLUE], ["progesterone", GREEN], ...(who === "preg" ? [["hCG", "#6B4FA0"]] : [])].map(([t, c], i) => <g key={t}><circle cx={[52, 100, 156, 240, 350][i]} cy="11" r="5" fill={c} /><T x={[62, 110, 166, 250, 360][i]} y={16} a="start" s={13.5}>{t}</T></g>)}
+        <ellipse cx="120" cy="80" rx="84" ry="46" fill="#F7E3DD" stroke="#C98C7C" strokeWidth="2.5" />
+        {[[72, 66], [84, 100], [160, 104], [172, 70]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="5" fill="#fff" stroke={BLUE} strokeWidth="2" />)}
+        {who !== "pill" && (luteal ? <circle cx="122" cy="80" r={who === "preg" ? 21 : clamp(21 - Math.max(0, day - 23) * 2.6, 7, 21)} fill={GOLD} stroke="#8A6500" strokeWidth="2.5" /> : egg ? <><path d="M104 92a22 22 0 1 0 6-32" fill="none" stroke={BLUE} strokeWidth="4" /><circle cx="98" cy="46" r="7" fill={RED} /></> : <><circle cx="122" cy="80" r={6 + day * 1.3} fill="#DCEAFB" stroke={BLUE} strokeWidth="2.5" /><circle cx="122" cy="80" r="4" fill={RED} /></>)}
+        <T x={120} y={144} s={13.5}>{ov}</T>
+        <rect x="270" y="106" width="220" height="18" rx="4" fill="#B5695B" />
+        <rect x="270" y={106 - lining * 4.6} width="220" height={lining * 4.6} fill="#F0A79B" stroke={RED} strokeWidth="1.5" />
+        {bleed && [300, 345, 390, 435, 470].map((x, i) => <circle key={x} cx={x} cy={94 - lining * 4.6 - (i % 2) * 8} r="4" fill={RED} />)}
+        <T x={380} y={144} s={13.5}>{`Lining: about ${fix(lining, 0)} mm${bleed ? ", being shed" : ""}`}</T>
+      </svg></div>
+      {say(who === "pill" ? "Flat as a pancake. Steady hormones from a pill keep the brain quiet: no big follicle, no estrogen peak, no surge, no egg. Only the ovary's own hormones are drawn here." : who === "preg" && d > 21 ? "hCG just called the ovary: “Don't quit.” The corpus luteum keeps making progesterone, so the lining stays and there's no day 1." : egg || d === 13 ? "Estrogen stayed high long enough to flip the switch. LH shoots up, and the egg is out about a day and a half after the surge begins." : day <= 5 ? "Hormones are low, so the old lining goes. Notice that FSH is a little higher. It's already starting next month." : day < 13 ? "One follicle is winning, and it's pouring out estrogen. The lining is being rebuilt." : day < 24 ? "The empty follicle got a new job as the corpus luteum. Progesterone keeps the lining ready for company." : "No company came. The corpus luteum is fading, and progesterone goes with it. You can guess what happens next.")}
+    </Lab>
+  );
+}
+
+export const LABS = { thermostat: Thermostat, cellbath: CellBath, engines: Engines, nerve: Nerve, ansboard: AnsBoard, cochlea: Cochlea, sugar: Sugar, sarcomere: Sarcomere, heartpump: HeartPump, faucets: Faucets, o2curve: O2Curve, urine: Urine, heat: Heat, cycle: Cycle };

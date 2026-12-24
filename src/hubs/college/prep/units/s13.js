@@ -1,7 +1,7 @@
 export default {
   n: 13, name: "Digestion, Absorption, and Thermoregulation", q: "How does a sandwich become you?",
   open: ["There's a tube running right through you, from one end to the other. Technically, the inside of that tube is **outside** your body. A sandwich in your stomach hasn't entered you yet.", "To get in, it has to be cut into pieces small enough to go through a cell. That's digestion. Then your body burns it, and most of the energy turns into **heat**, which is a whole other problem. We'll finish with that one."],
-  link: "This is the last unit, and it's a reunion: transporters, hormones, reflexes, enzymes and blood flow all show up to eat.",
+  link: "This one's a reunion: transporters, hormones, reflexes, enzymes and blood flow all show up to eat.",
   fig: "p:digestive", cap: "About 9 meters of plumbing, folded into you.",
   story: ["Every organ in this unit does one of four things: **move it, melt it, soak it up, or store it**. Match the organ to the verb and you're most of the way there.", "The gut also has its own nervous system, with more neurons than your spinal cord. It doesn't need your advice. That's lucky, since you've been giving it pizza."],
   ideas: [
