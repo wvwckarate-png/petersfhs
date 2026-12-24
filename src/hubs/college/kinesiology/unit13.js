@@ -4,7 +4,7 @@ const T = (headers, rows) => ({ table: { headers, rows } });
 export default {
   id: 13,
   name: "Gait, Running, and Fundamental Movement Patterns",
-  intro: "Walking is controlled falling, a feat of timing so well rehearsed that you do it while texting. Running is the same thing with a flight phase added for drama. This final unit pulls the course together: the phases of gait, what changes from walking to running, and how the squat, hinge, jump, and throw all use the same joint-by-joint and muscle-by-muscle rules you have learned.",
+  intro: "Walking is controlled falling, a feat of timing so well rehearsed that you do it while texting. Running is the same thing with a flight phase added for drama. This unit pulls the course together: the phases of gait, what changes from walking to running, and how the squat, hinge, jump, and throw all use the same joint-by-joint and muscle-by-muscle rules you have learned.",
   sections: [
     {
       id: "s131", num: "13.1", title: "The Walking Gait Cycle",

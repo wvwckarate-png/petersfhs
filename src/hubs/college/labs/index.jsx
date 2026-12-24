@@ -10,8 +10,9 @@ import { LABS as PHYS102 } from "./phys102";
 import { LABS as PSIO241 } from "./psio241";
 import { LABS as BIO117 } from "./bio117";
 import { LABS as BIO219 } from "./bio219";
+import { LABS as KIN } from "./kin";
 
-const LABS = { ...CHEM116, ...BIO115, ...PHYS101, ...PHYS102, ...PSIO241, ...BIO219, ...BIO117 };
+const LABS = { ...CHEM116, ...BIO115, ...PHYS101, ...PHYS102, ...PSIO241, ...BIO219, ...BIO117, ...KIN };
 
 if (typeof window !== "undefined" && !customElements.get("college-lab")) {
   const style = document.createElement("style"); style.textContent = CSS; document.head.appendChild(style);

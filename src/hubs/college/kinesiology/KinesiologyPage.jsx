@@ -1,5 +1,6 @@
 import React from "react";
 import CourseHubTemplate from "../CourseHubTemplate";
+import "../labs"; // turns <college-lab> tags in the study guides into working labs
 import { KIN_CONTENT } from "./content";
 
 export default function KinesiologyPage({ course }) {
