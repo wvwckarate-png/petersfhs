@@ -54,6 +54,7 @@ export const PREP_COURSES = [
   { id: "prep-chem233", full: "organic-chemistry-1", name: "Organic Chemistry 1", code: "CHEM 233", k: "o", ready: true },
   { id: "prep-chem234", full: "organic-chemistry-2", name: "Organic Chemistry 2", code: "CHEM 234", k: "r", ready: true },
   { id: "prep-phys101", full: "introductory-physics-1", name: "Introductory Physics 1", code: "PHYS 101", k: "p", ready: true },
+  { id: "prep-phys102", full: "introductory-physics-2", name: "Introductory Physics 2", code: "PHYS 102", k: "q", ready: true },
 ];
 
 export const FOUNDATION_COURSES = [

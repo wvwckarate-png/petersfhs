@@ -1209,5 +1209,134 @@ export const UNITS = [
    "Melting and boiling take a toll",
    "Three ways to travel"
   ]
+ },
+ {
+  "id": "q1",
+  "n": 1,
+  "name": "Electric Forces and Fields",
+  "q": "How can a balloon beat the gravity of the whole planet?",
+  "ideas": [
+   "Plus, minus and the electrons that move",
+   "Coulomb's law",
+   "More than one push",
+   "The electric field",
+   "Conductors: hiding inside metal"
+  ]
+ },
+ {
+  "id": "q2",
+  "n": 2,
+  "name": "Electric Energy and Capacitance",
+  "q": "Why won't a 5000-volt doorknob kill you?",
+  "ideas": [
+   "Volts: energy per coulomb",
+   "Speed without forces",
+   "Contour maps for charges",
+   "Capacitors: saving up charge",
+   "Teams of capacitors, and their energy"
+  ]
+ },
+ {
+  "id": "q3",
+  "n": 3,
+  "name": "Current and Resistance",
+  "q": "If electrons are slower than snails, why does the light come on instantly?",
+  "ideas": [
+   "Current: the flow",
+   "Ohm's law",
+   "What makes a wire resist",
+   "Power, and the bill"
+  ]
+ },
+ {
+  "id": "q4",
+  "n": 4,
+  "name": "Direct-Current Circuits",
+  "q": "Why does one dead bulb kill the whole string of lights?",
+  "ideas": [
+   "Series and parallel",
+   "Fold, solve, unfold",
+   "Kirchhoff's two rules",
+   "RC circuits: patience",
+   "Batteries, meters and not getting hurt"
+  ]
+ },
+ {
+  "id": "q5",
+  "n": 5,
+  "name": "Magnetism",
+  "q": "What's a magnet really doing?",
+  "ideas": [
+   "Poles come in pairs",
+   "The sideways shove",
+   "Going in circles",
+   "Wires, loops and motors",
+   "Currents make fields"
+  ]
+ },
+ {
+  "id": "q6",
+  "n": 6,
+  "name": "Induced Voltages and Generators",
+  "q": "Where does the electricity in your wall come from?",
+  "ideas": [
+   "Flux: how much field goes through",
+   "Faraday: only change counts",
+   "Lenz: the stubborn toddler",
+   "Sliding rods and generators",
+   "Transformers"
+  ]
+ },
+ {
+  "id": "q7",
+  "n": 7,
+  "name": "Electromagnetic Waves",
+  "q": "What do your radio, your toaster and an X-ray machine have in common?",
+  "ideas": [
+   "Two fields, chasing each other",
+   "The whole family",
+   "Photons: why the sun burns and the radio doesn't",
+   "Fading with distance",
+   "What's in the wall: AC"
+  ]
+ },
+ {
+  "id": "q8",
+  "n": 8,
+  "name": "Reflection and Refraction of Light",
+  "q": "Why is the pool always deeper than it looks?",
+  "ideas": [
+   "Bouncing",
+   "Light slows down",
+   "Bending: Snell's law",
+   "Trapped: total internal reflection",
+   "Rainbows"
+  ]
+ },
+ {
+  "id": "q9",
+  "n": 9,
+  "name": "Mirrors and Lenses",
+  "q": "Why does a spoon turn you upside down?",
+  "ideas": [
+   "Real and virtual",
+   "One equation, a few signs",
+   "Curved mirrors",
+   "Lenses",
+   "Your eyes"
+  ]
+ },
+ {
+  "id": "q10",
+  "n": 10,
+  "name": "Wave Optics",
+  "q": "How can light plus light make dark?",
+  "ideas": [
+   "Two slits",
+   "Soap bubbles",
+   "Squeeze a wave and it spreads",
+   "Thousands of slits",
+   "Sunglasses: polarization"
+  ]
  }
 ];
