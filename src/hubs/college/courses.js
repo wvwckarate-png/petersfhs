@@ -38,7 +38,7 @@ export const COURSES = [
   { id: "advanced-physiology-2", section: "exph", kind: "new", name: "Advanced Physiology of Exercise 2", code: "EXPH 387", description: "Continuation of advanced exercise physiology." },
   { id: "pathophysiology", section: "exph", kind: "new", name: "Pathophysiology", code: "EXPH 460", description: "How disease disrupts normal physiology." },
   { id: "biochemistry", section: "support", kind: "new", name: "Introduction to Human Biochemistry", code: "BMM 339", description: "The chemistry of the molecules and pathways of the body." },
-  { id: "cell-molecular-biology", section: "support", kind: "new", name: "Cellular and Molecular Biology", code: "BIOL 219", description: "Cell structure, genes, and molecular processes." },
+  { id: "cell-molecular-biology", section: "support", kind: "new", name: "Cellular and Molecular Biology", code: "BIOL 219", description: "How cells run: energy, membranes, metabolism, genes, signals and cancer. The third core biology course." },
   { id: "genetics", section: "support", kind: "new", name: "Principles of Genetics", code: "GEN 371", description: "Inheritance, genes, and variation." },
   { id: "statistics", section: "support", kind: "new", name: "Elementary Statistical Inference", code: "STAT 211", description: "Statistics for interpreting data and research." },
 ];
