@@ -14,6 +14,8 @@ import unit12 from "./unit12";
 import unit13 from "./unit13";
 import unit14 from "./unit14";
 import unit15 from "./unit15";
+import unit16 from "./unit16";
+import unit17 from "./unit17";
 
 // Units follow the chapter order of WVU BIOL 117. No drawn molecules in this course, so no structures file.
 export const BIO117_CONTENT = buildCourseContent("Introductory Physiology", [
@@ -32,4 +34,6 @@ export const BIO117_CONTENT = buildCourseContent("Introductory Physiology", [
   unit13,
   unit14,
   unit15,
+  unit16,
+  unit17,
 ], {});

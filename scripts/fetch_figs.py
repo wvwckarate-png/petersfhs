@@ -5,7 +5,7 @@ import json, glob, importlib.util, os, re, time, urllib.parse, urllib.request
 ROOT = "/Users/gregorypeters/Desktop/petersfhs/"
 OUT = ROOT + "public/college-figs/"; MAN = ROOT + "src/hubs/college/figures.js"
 WIDTH = 960  # a standard Commons thumbnail size (non-standard sizes are rate limited); shrunk locally with sips
-UA = {"User-Agent": "petersfhs-study-site/1.0 (family study site)"}
+UA = {"User-Agent": "figure-fetch/1.0"}
 OK = re.compile(r"^(public domain|pd|cc0|cc by(-sa)? [\d.]+|cc by(-sa)?)", re.I)
 def api(titles, width=None):
     u = "https://commons.wikimedia.org/w/api.php?format=json&action=query&prop=imageinfo&iiprop=url|extmetadata|size&iiurlwidth=" + str(width or WIDTH) + "&titles=" + urllib.parse.quote("|".join(titles))

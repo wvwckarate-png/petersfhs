@@ -7027,5 +7027,103 @@ export const FIGS = {
   "license": "CC BY 4.0",
   "author": "OpenStax",
   "page": "https://commons.wikimedia.org/wiki/File:CNX_Chem_21_06_Damage2.png"
+ },
+ "b117-u16-phytochrome": {
+  "src": "/college-figs/b117-u16-phytochrome.jpg",
+  "alt": "Phytochrome switching between its red and far-red forms",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_30_06_01.jpg"
+ },
+ "b117-u17-inflame": {
+  "src": "/college-figs/b117-u17-inflame.jpg",
+  "alt": "White blood cells leaving a vessel to reach bacteria at a cut",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_42_01_04.jpg"
+ },
+ "b117-u17-complement": {
+  "src": "/college-figs/b117-u17-complement.jpg",
+  "alt": "The complement cascade ending in a pore in a pathogen",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_42_01_06.jpg"
+ },
+ "b117-u17-tcell": {
+  "src": "/college-figs/b117-u17-tcell.png",
+  "alt": "Helper and cytotoxic T cell activation",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_42_02_04.png"
+ },
+ "b117-u17-antibody": {
+  "src": "/college-figs/b117-u17-antibody.jpg",
+  "alt": "Antibody gene rearrangement and antibody structure",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_42_03_01.jpg"
+ },
+ "b117-u17-work": {
+  "src": "/college-figs/b117-u17-work.jpg",
+  "alt": "Neutralization, opsonization and complement activation by antibodies",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_42_03_03.jpg"
+ },
+ "b117-u17-allergy": {
+  "src": "/college-figs/b117-u17-allergy.jpg",
+  "alt": "First and second exposure to ragweed pollen in an allergy",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_42_04_01.jpg"
+ },
+ "b117-u16-grapes": {
+  "src": "/college-figs/b117-u16-grapes.jpg",
+  "alt": "A bunch of large red seedless grapes on the vine",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_30_06_03.jpg"
+ },
+ "b117-u17-blood": {
+  "src": "/college-figs/b117-u17-blood.jpg",
+  "alt": "Electron micrograph of blood cells, numbered 1 to 5",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_42_01_02.jpg"
+ },
+ "b117-u17-nk": {
+  "src": "/college-figs/b117-u17-nk.png",
+  "alt": "A natural killer cell sparing a healthy cell and killing one without MHC I",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_42_02_07.png"
+ },
+ "b117-u17-tcr": {
+  "src": "/college-figs/b117-u17-tcr.jpg",
+  "alt": "Structure of a T cell receptor",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_42_02_05.jpg"
+ },
+ "b117-u17-gut": {
+  "src": "/college-figs/b117-u17-gut.jpg",
+  "alt": "Immune cells in the lining of the intestine",
+  "license": "CC BY 4.0",
+  "author": "CNX OpenStax",
+  "page": "https://commons.wikimedia.org/wiki/File:Figure_42_02_08.jpg"
+ },
+ "b117-u16-photo": {
+  "src": "/college-figs/b117-u16-photo.jpg",
+  "alt": "Oak seedlings bending toward light",
+  "license": "CC BY-SA 3.0",
+  "author": "Lequerik",
+  "page": "https://commons.wikimedia.org/wiki/File:Positive_phototropism_in_Quercus_humboldtii_seedlings.jpg"
+ },
+ "b117-u16-flytrap": {
+  "src": "/college-figs/b117-u16-flytrap.jpg",
+  "alt": "An open Venus flytrap with trigger hairs",
+  "license": "CC BY-SA 2.5",
+  "author": "Noah Elhardt",
+  "page": "https://commons.wikimedia.org/wiki/File:Venus_Flytrap_showing_trigger_hairs.jpg"
  }
 };
