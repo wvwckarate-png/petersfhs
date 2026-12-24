@@ -4,6 +4,7 @@ import { noteVisit } from "./lib/progress";
 import HomePage from "./HomePage";
 import NotFoundPage from "./NotFoundPage";
 import ErrorBoundary from "./ErrorBoundary";
+const DemoPage = lazy(() => import("./DemoPage"));
 const ApHubPage = lazy(() => import("./hubs/ap/ApHubPage"));
 const Physics2Page = lazy(() => import("./hubs/physics2/Physics2Page"));
 const BiologyPage = lazy(() => import("./hubs/biology/BiologyPage"));
@@ -47,6 +48,7 @@ export default function App() {
       <Suspense fallback={<div style={{ margin: "auto", padding: 24, fontFamily: "sans-serif", color: "#767F73" }}>Loading…</div>}>
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/demo" element={<DemoPage />} />
         <Route path="/ap" element={<ApHubPage />} />
         <Route path="/ap/physics2" element={<Physics2Page />} />
         <Route path="/ap/biology" element={<BiologyPage />} />

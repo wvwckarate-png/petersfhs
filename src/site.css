@@ -132,6 +132,11 @@
   border-radius: 100px; border: 1px solid #DAD7CC; background: #fff; color: var(--pf-ink); padding: 8px 14px;
 }
 .btn-ghost:hover { border-color: #B9B5A6; }
+.demo-link { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; box-sizing: border-box; padding: 0 16px; border-radius: 100px; background: #E8A33D; color: #1D1A12; font: 800 14.5px 'Nunito', sans-serif; text-decoration: none; white-space: nowrap; }
+.demo-link:hover { background: #F2B453; }
+@media (max-width: 600px) { .demo-link { padding: 0 12px; font-size: 14px; } .demo-long { display: none; } .btn-ghost.cust { padding: 8px 11px; min-height: 40px; } .btn-ghost.cust .pf-label { display: none; } .topbar-actions { gap: 8px; } }
+.demo-link { gap: 7px; } .demo-w { margin-right: -7px; white-space: pre; }
+@media (max-width: 360px) { .demo-w { display: none; } .demo-link span { text-transform: capitalize; } }
 .btn-ghost.on { background: var(--pf-ink); border-color: var(--pf-ink); color: #fff; }
 .edit-bar {
   position: sticky; top: 84px; z-index: 6; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 26px;

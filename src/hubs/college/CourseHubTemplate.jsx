@@ -723,7 +723,7 @@ export default function CourseHubTemplate({ course, content, brand }) {
                         </button>
                         {isOpen && (
                           <div style={S.qBody}>
-                            <div style={S.retryNote}>You missed this one previously ({UNITS.find((u) => u.id === qUnitId)?.label}: {unitName}). Pick a new answer below to try again.</div>
+                            <div style={S.retryNote}>You missed this one ({UNITS.find((u) => u.id === qUnitId)?.label}: {unitName}). Read the discussion below, then pick the right answer to clear it.</div>
                             <p style={S.qStem}><RichText text={q.stem} /></p>
                             <ChoiceHotkeys q={q} onPick={selectChoice} />
                             <div style={S.choices}>
@@ -835,7 +835,7 @@ export default function CourseHubTemplate({ course, content, brand }) {
                       </div>
                       <div style={S.qBody}>
                         {isRetriable && (
-                          <div style={S.retryNote}>You missed this one previously. Pick a new answer below to try again — your explanation from last time is shown after you submit.</div>
+                          <div style={S.retryNote}>You missed this one. Read the discussion below, then pick the right answer to clear it.</div>
                         )}
                         <p style={S.qStem}><RichText text={q.stem} /></p>
                         <ChoiceHotkeys q={q} onPick={selectChoice} />

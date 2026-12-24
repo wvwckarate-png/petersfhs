@@ -431,7 +431,7 @@ export default function ChemistryPage() {
                               </div>
                             )}
                             <div style={S.retryNote}>
-                              You missed this one previously (Unit {qUnitId}: {unitName}). Pick a new answer below to try again.
+                              You missed this one (Unit {qUnitId}: {unitName}). Read the discussion below, then pick the right answer to clear it.
                             </div>
                             <p style={S.qStem}><RichText text={q.stem} /></p>
                             <ChoiceHotkeys q={q} onPick={selectChoice} />
@@ -588,7 +588,7 @@ export default function ChemistryPage() {
                         )}
                         {isRetriable && (
                           <div style={S.retryNote}>
-                            You missed this one previously. Pick a new answer below to try again — your explanation from last time is shown after you submit.
+                            You missed this one. Read the discussion below, then pick the right answer to clear it.
                           </div>
                         )}
                         <p style={S.qStem}><RichText text={q.stem} /></p>

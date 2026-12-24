@@ -160,7 +160,11 @@ export default function HomePage() {
         <div className="site-header-inner">
           <BrandLogo height={46} />
           <div className="topbar-actions">
-            <button className={edit ? "btn-ghost on" : "btn-ghost"} onClick={() => setEdit((e) => !e)} aria-pressed={edit} title="Choose what this page shows and in what order">
+            <Link to="/demo" className="demo-link" title="A two-minute tour of the site">
+              <svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true"><path d="M1.5 1.2v11.6L12 7Z" fill="currentColor" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" /></svg>
+              <span className="demo-w">Watch <span className="demo-long">the </span></span><span>demo</span>
+            </Link>
+            <button className={edit ? "btn-ghost cust on" : "btn-ghost cust"} onClick={() => setEdit((e) => !e)} aria-pressed={edit} aria-label={edit ? "Done customizing" : "Customize this page"} title="Choose what this page shows and in what order">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h10M18 7h2M4 12h3M11 12h9M4 17h12M20 17h0" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round"/><circle cx="16" cy="7" r="2" stroke="currentColor" strokeWidth="1.9"/><circle cx="9" cy="12" r="2" stroke="currentColor" strokeWidth="1.9"/><circle cx="18" cy="17" r="2" stroke="currentColor" strokeWidth="1.9"/></svg>
               <span className="pf-label">{edit ? "Done" : "Customize"}</span>
             </button>
