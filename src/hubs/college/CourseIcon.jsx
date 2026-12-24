@@ -116,6 +116,16 @@ export default function CourseIcon({ id, color = "#002855", accent = "#EAAA00", 
       </svg>
     );
   }
+  if (id === "introductory-physics-1") {
+    // a ball launched off a ramp
+    return (
+      <svg {...c}>
+        <path d="M3 20H21M3 20L10 13V20" {...stroke} />
+        <path d="M11 11.5C13.5 5.5 17.5 5.5 20 14" stroke={accent} strokeWidth="1.7" strokeLinecap="round" strokeDasharray="2.4 2.6" fill="none" />
+        <circle cx="10.4" cy="10.4" r="2" fill={accent} />
+      </svg>
+    );
+  }
   if (id === "physics1" || id === "physics2") {
     const n = id.endsWith("2") ? "2" : "1";
     return (
