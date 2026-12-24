@@ -23,6 +23,7 @@ import QuestionScrubber from "../shared/QuestionScrubber";
 import ChoiceHotkeys from "../shared/ChoiceHotkeys";
 import { StudyLink, StudyBackBar, useStudyReturn } from "../shared/studyLinks";
 import CourseIcon from "./CourseIcon";
+import StudyPath from "./StudyPath";
 import BrandLogo from "../../components/BrandLogo";
 import ProfileSlot from "../../components/ProfileSlot";
 
@@ -38,6 +39,9 @@ const MODES = [
   { id: "dashboard", label: "Dashboard" },
 ];
 
+// Shown only in courses with a second reading order (content.PATH)
+const PATH_MODE = { id: "path", label: "Class Order" };
+
 function ModeIcon({ id, size = 16 }) {
   const common = { width: size, height: size, viewBox: "0 0 24 24", fill: "none" };
   if (id === "study") {
@@ -45,6 +49,15 @@ function ModeIcon({ id, size = 16 }) {
       <svg {...common}>
         <path d="M12 6.5C12 6.5 9.2 4.5 4 4.5V17.5C9.2 17.5 12 19.5 12 19.5C12 19.5 14.8 17.5 20 17.5V4.5C14.8 4.5 12 6.5 12 6.5Z" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/>
         <path d="M12 6.5V19.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/>
+      </svg>
+    );
+  }
+  if (id === "path") {
+    return (
+      <svg {...common}>
+        <path d="M9.5 6.5H20M9.5 12H20M9.5 17.5H20" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/>
+        <path d="M4 5.5L5.2 6.7L7 4.6M4 11L5.2 12.2L7 10.1" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
+        <circle cx="5.4" cy="17.5" r="1.2" fill="currentColor"/>
       </svg>
     );
   }
@@ -258,7 +271,8 @@ function CardExample({ text, structs, RichText }) {
 }
 
 export default function CourseHubTemplate({ course, content, brand }) {
-  const { UNITS, STUDY_CONTENT, QUESTIONS, FLASHCARDS, STRUCTS } = content;
+  const { UNITS, STUDY_CONTENT, QUESTIONS, FLASHCARDS, STRUCTS, PATH } = content;
+  const modes = useMemo(() => (PATH ? [MODES[0], PATH_MODE, ...MODES.slice(1)] : MODES), [PATH]);
   const RichText = useMemo(() => function RichText(props) { return <StructText text={props.text} structs={STRUCTS} />; }, [STRUCTS]);
   const hubKey = `${brand?.keyPrefix || "college"}-${course.id}`; // saved-progress prefix: never change it
   const MCQ_STORAGE_KEY = `${hubKey}-mcq-progress-v1`;
@@ -299,13 +313,13 @@ export default function CourseHubTemplate({ course, content, brand }) {
         const r = await storage.get(NAV_STORAGE_KEY, false);
         if (r && r.value) {
           const nav = JSON.parse(r.value);
-          if (!brand?.alwaysOpenStudy && nav.mode && MODES.some((m) => m.id === nav.mode)) setMode(nav.mode);
+          if (!brand?.alwaysOpenStudy && nav.mode && modes.some((m) => m.id === nav.mode)) setMode(nav.mode);
           if (nav.unitId && UNITS.some((u) => u.id === nav.unitId)) setUnitId(nav.unitId);
         }
       } catch { /* storage unavailable or unreadable — ignore */ }
       setNavLoaded(true);
     })();
-  }, [MCQ_STORAGE_KEY, CARD_STORAGE_KEY, NAV_STORAGE_KEY, UNITS]);
+  }, [MCQ_STORAGE_KEY, CARD_STORAGE_KEY, NAV_STORAGE_KEY, UNITS, modes]);
 
   useEffect(() => {
     if (!navLoaded) return;
@@ -470,7 +484,7 @@ export default function CourseHubTemplate({ course, content, brand }) {
     if (cardIndex < deck.length - 1 && (cardFilter === "all" || value === "learn")) setCardIndex(cardIndex + 1);
   }
 
-  const showSidebar = mode !== "dashboard" && !globalReview;
+  const showSidebar = mode !== "dashboard" && mode !== "path" && !globalReview;
 
   return (
     <div style={brand ? { ...S.page, ...brand.vars } : S.page}>
@@ -498,7 +512,7 @@ export default function CourseHubTemplate({ course, content, brand }) {
 
       <div style={S.modeBar}>
         <div style={S.modeBarInner} className="app-container mode-bar-inner">
-          {MODES.map((m) => (
+          {modes.map((m) => (
             <button
               key={m.id}
               onClick={() => { setMode(m.id); setGlobalReview(false); }}
@@ -580,6 +594,8 @@ export default function CourseHubTemplate({ course, content, brand }) {
           {mode === "study" && (
             <div data-study-pane style={S.studyPane} dangerouslySetInnerHTML={studyHtml} />
           )}
+
+          {mode === "path" && PATH && <StudyPath path={PATH} units={UNITS} sp={sectionProgress} onOpen={(u, s) => openStudy(u, s, "the class order")} />}
 
           {mode === "cards" && (() => {
             const total = cards.length;

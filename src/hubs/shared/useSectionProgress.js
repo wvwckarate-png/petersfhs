@@ -255,5 +255,5 @@ export function useSectionProgress({ hubKey, content, unitId, active }) {
     return () => document.removeEventListener("click", onClick);
   }, [active, unitId, toggle, markSeen, resetUnit]);
 
-  return { progress, newSections, jumpTo, loaded };
+  return { progress, newSections, jumpTo, loaded, sections, done, toggle };
 }

@@ -13,8 +13,9 @@ import unit10 from "./unit10";
 import unit11 from "./unit11";
 import unit12 from "./unit12";
 import unit13 from "./unit13";
+import { ORGO1_PATH } from "./path";
 
-export const ORGO1_CONTENT = buildCourseContent("Organic Chemistry 1", [
+export const ORGO1_CONTENT = { ...buildCourseContent("Organic Chemistry 1", [
   unit01,
   unit02,
   unit03,
@@ -28,4 +29,4 @@ export const ORGO1_CONTENT = buildCourseContent("Organic Chemistry 1", [
   unit11,
   unit12,
   unit13,
-], STRUCTS);
+], STRUCTS), PATH: ORGO1_PATH };

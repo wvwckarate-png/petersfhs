@@ -181,6 +181,9 @@ body.is-dragging-card, body.is-dragging-card * { cursor: grabbing !important; us
   .topbar-back { padding: 7px 12px !important; font-size: 13px !important; }
   .mode-bar-inner { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px !important; }
   .mode-bar-inner:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mode-bar-inner:has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .mode-bar-inner:has(> :nth-child(5):last-child) > * { grid-column: span 2; }
+  .mode-bar-inner:has(> :nth-child(5):last-child) > :nth-child(n+4) { grid-column: span 3; }
   .mode-bar-inner > .mode-pill-hover { justify-content: center; padding: 8px 4px !important; font-size: 12.5px !important; white-space: nowrap; }
   .mode-bar-inner > .mode-pill-hover > span:first-child { display: none !important; }
   .app-body { padding-bottom: 64px !important; }
