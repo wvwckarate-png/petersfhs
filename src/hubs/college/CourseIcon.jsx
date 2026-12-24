@@ -126,6 +126,16 @@ export default function CourseIcon({ id, color = "#002855", accent = "#EAAA00", 
       </svg>
     );
   }
+  if (id === "introductory-physics-2") {
+    // a horseshoe magnet with a spark
+    return (
+      <svg {...c}>
+        <path d="M5 20V12a7 7 0 0 1 14 0V20H15V12a3 3 0 0 0-6 0V20Z" {...stroke} />
+        <path d="M5 16.5H9M15 16.5H19" {...stroke} />
+        <path d="M12.8 15L11 18.2H13.2L11.4 21.5" stroke={accent} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      </svg>
+    );
+  }
   if (id === "physics1" || id === "physics2") {
     const n = id.endsWith("2") ? "2" : "1";
     return (

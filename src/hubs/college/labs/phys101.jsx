@@ -410,3 +410,4 @@ function Mix() {
 }
 
 export const LABS = { triangle: Triangle, motion: Motion, projectile: Projectile, incline: Incline, coaster: Coaster, collide: Collide, curve: CurveLab, seesaw: Seesaw, oscillator: Oscillator, float: Float, mix: Mix };
+export { Arrow, useRun, Go, say, near, clamp };
