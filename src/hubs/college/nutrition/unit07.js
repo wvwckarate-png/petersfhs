@@ -68,7 +68,7 @@ export default {
         { p: "Other drinks have their own place. <strong>Milk</strong> is an effective recovery drink because it contains protein, carbohydrate, and sodium. <strong>Caffeinated drinks</strong> contribute to hydration for habitual users. <strong>Alcohol</strong> impairs rehydration and recovery. <strong>Energy drinks</strong> combine caffeine and sugar and are not hydration drinks." },
         { skill: { label: "Skill: Build a Personal Hydration Plan", text: "Weigh yourself (nude or in dry clothing) before and after a typical workout in the same conditions, record fluid drunk and any bathroom use, and calculate the sweat rate in L/h. Then aim to drink about enough to keep the loss under 2%, and add sodium if sessions run long or you are a salty sweater." } },
         // visuals:begin s73
-        { figId: "carb-digestion", caption: "Sodium and glucose are absorbed together by SGLT1, and water follows." },
+        { figId: "carb-digestion", caption: "Digestion ends with single sugars. Glucose then enters the intestinal wall together with sodium (through SGLT1), and water follows." },
         { svg: "bars; title=Carbohydrate in drinks (%); y=% carbohydrate; data=Water:0:#2E6BC6, Sports drink:6:#2E7D32, Fruit juice:11:#C99700, Soda:11:#C0392B; max=13; unit=%", caption: "A 6–8% carbohydrate solution is absorbed quickly; stronger solutions slow gastric emptying." },
         // visuals:end s73
         { recap: [
@@ -133,7 +133,7 @@ export default {
     ["Post-exercise fluid", "125–150% of weight lost", null, "A 70 kg athlete lost 1.4 kg: drink 1.25–1.5 × 1.4 = 1.75–2.1 L over the next few hours (the extra covers ongoing urine losses)."],
     ["Sports drink carbohydrate", "6–8%", null, "{{svg:bars; title=Carbohydrate in drinks (%); y=% carbohydrate; data=Water:0:#2E6BC6, Sports drink:6:#2E7D32, Fruit juice:11:#C99700, Soda:11:#C0392B; max=13; unit=%}} Drinks with 6–8% carbohydrate (60–80 g/L) are absorbed fast: higher concentrations slow gastric emptying."],
     ["Sports drink sodium", "About 10–25 mmol/L", null, "10–25 mmol/L (about 230–575 mg/L) sodium helps fluid retention and taste; it's still much lower than the sodium in a heavy sweater's sweat."],
-    ["SGLT1 co-transport", "Sodium and glucose speed water absorption", null, "{{fig:carb-digestion}} Na⁺ and glucose enter together through SGLT1 in the small intestine, and water follows by osmosis (the basis of oral rehydration solutions)."],
+    ["SGLT1 co-transport", "Sodium and glucose speed water absorption", null, "{{fig:carb-digestion}} Once digestion has freed glucose (bottom row), Na⁺ and glucose enter together through SGLT1 in the small intestine, and water follows by osmosis (the basis of oral rehydration solutions)."],
     ["Milk for recovery", "Protein, carbohydrate, sodium, and fluid", null, "A pint (500 mL) of low-fat chocolate milk gives about 25 g carbohydrate + 8 g protein + sodium + 500 mL of fluid: a convenient recovery drink."],
     ["Alcohol and rehydration", "Impairs rehydration and recovery", null, "Alcohol inhibits ADH, so the kidneys excrete more water; beer at 4% alcohol has little diuretic effect, but stronger drinks do, and they impair glycogen resynthesis and recovery."],
     ["Exercise-associated hyponatremia", "Dilution of plasma sodium from over-drinking", null, "A slow marathoner drinks 1 L every 30 minutes for 5 hours (10 L) while sweating 5 L: the plasma sodium falls from 140 to 125 mmol/L: headache, confusion, seizures."],

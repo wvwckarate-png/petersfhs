@@ -18,9 +18,9 @@ export default {
         { p: "<strong>Bone mass</strong> accumulates through the teens and twenties, peaks at about 25–30, and then slowly declines. Adequate calcium, vitamin D, weight-bearing exercise, protein, and energy in the growth years bank bone for later life. <strong>Osteoporosis</strong> is the loss of bone density that makes fractures likely, particularly in postmenopausal women. Some athletes, particularly female distance runners, dancers, and gymnasts, develop low bone density from low energy availability and menstrual disruption (see the unit on weight management)." },
         { key: "<strong>Calcium absorption</strong> is about 30% of what is eaten, helped by vitamin D, and best in doses of 500 mg or less at a time. Oxalates (spinach) and phytates (whole grains) bind calcium and reduce absorption; calcium in dairy, fortified foods, and low-oxalate greens (kale, bok choy) is well absorbed." },
         // visuals:begin s61
-        { figId: "bone-class", caption: "Bone is the body's calcium reservoir (99% of calcium)." },
+        { figId: "bone-class", caption: "Bones come in every shape: long, short, flat, irregular and sesamoid. Together they hold 99% of the body's calcium." },
         { svg: "plot; title=Bone mass across life; x=Age (years); y=Bone mass (relative); xlim=0:90; ylim=0:100; xticks=0,20,30,50,70,90; yticks=0; line=0,10 10,40 20,85 30,100 45,98 55,88 70,68 90,50 | #C0392B; vline=30 Peak ≈ 25–30 | #002855", caption: "Peak bone mass is reached at about 25–30; what you build early determines your reserve." },
-        { figId: "osteoporosis-spine", caption: "Osteoporosis: vertebrae can collapse." },
+        { figId: "osteoporosis-spine", caption: "Normal vertebrae (left) and vertebrae weakened by osteoporosis (right), which collapse into wedges and bend the spine forward." },
         // visuals:end s61
         { recap: [
           "State the roles, RDAs, and sources of calcium, phosphorus, and magnesium.",
@@ -67,7 +67,7 @@ export default {
         // visuals:begin s63
         { figId: "hemoglobin", caption: "Iron sits in heme at the center of each hemoglobin chain." },
         { figId: "goiter", caption: "Iodine deficiency causes a goiter." },
-        { figId: "rbc-shape", caption: "Iron-deficiency anemia: small, pale red cells." },
+        { figId: "rbc-shape", caption: "Healthy red cells. Each is packed with hemoglobin, which needs iron. In iron-deficiency anemia the cells turn out small and pale." },
         // visuals:end s63
         { recap: [
           "Describe the roles and RDAs of iron, zinc, and iodine.",
@@ -90,7 +90,7 @@ export default {
         { worked: { label: "Worked Example 1", q: "A vegetarian female runner has fatigue, a low ferritin, and eats fortified cereal and spinach. How can she improve her iron status?", a: "She should have her ferritin and hemoglobin confirmed by a clinician and supplement if indicated. To improve absorption she can eat non-heme sources (beans, lentils, fortified cereal) <strong>with vitamin C</strong> (citrus, peppers, strawberries), drink tea and coffee <strong>away from meals</strong>, and separate calcium supplements from iron-rich meals. Spinach is a poor iron source because oxalates bind its iron." } },
         // visuals:begin s64
         { figId: "bone-vitd", caption: "Vitamin D and calcium work together for bone mineralization." },
-        { figId: "fracture-repair", caption: "Stress fractures and the stages of bone repair." },
+        { figId: "fracture-repair", caption: "How a broken bone heals: a blood clot, a soft callus of cartilage, a hard callus of bone, then remodeling. The hard callus needs calcium and vitamin D." },
         // visuals:end s64
         { recap: [
           "List mineral concerns, at-risk groups, and strategies.",
@@ -131,7 +131,7 @@ export default {
     ["Non-heme iron", "From plants; absorption varies", null, "Beans, spinach, fortified cereals: absorbed at 2–20%, depending on what else is eaten (vitamin C increases it; tea, coffee, and phytate reduce it)."],
     ["Vitamin C and iron", "Enhances non-heme iron absorption", null, "Adding a glass of orange juice (about 70 mg of vitamin C) to a bean meal can double or triple non-heme iron absorption."],
     ["Ferritin", "Iron storage protein; marker of iron status", null, "Ferritin below 30 ng/mL suggests depleted iron stores (below 12 means severe depletion), even before hemoglobin falls; endurance athletes should be screened."],
-    ["Iron-deficiency anemia", "Low hemoglobin from lack of iron", null, "{{fig:rbc-shape}} Hemoglobin below about 12 g/dL (women) or 13.5 g/dL (men), with small, pale (microcytic, hypochromic) red cells, fatigue, and low endurance."],
+    ["Iron-deficiency anemia", "Low hemoglobin from lack of iron", null, "{{fig:rbc-shape}} Healthy red cells are shown for comparison. In iron deficiency: hemoglobin below about 12 g/dL (women) or 13.5 g/dL (men), with small, pale (microcytic, hypochromic) red cells, fatigue, and low endurance."],
     ["Zinc", "Enzymes, immunity, wound healing", null, "Zinc is in over 300 enzymes (DNA synthesis, wound healing, taste, and immunity): oysters (about 74 mg per 100 g) are the richest source, then beef, pumpkin seeds."],
     ["Iodine", "Needed for thyroid hormone", null, "{{fig:goiter}} Iodine is needed to make thyroid hormone; a deficiency swells the thyroid (goiter) and causes hypothyroidism."],
     ["Iodized salt", "Source of iodine", null, "Iodized salt supplies about 76 μg of iodine per gram: ½ teaspoon (3 g) supplies about 230 μg, more than the 150 μg RDA."],

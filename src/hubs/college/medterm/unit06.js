@@ -99,7 +99,7 @@ export default {
         { p: "Every muscle has an <strong>origin</strong>, the attachment to the bone that stays fixed, and an <strong>insertion</strong>, the attachment to the bone that moves. The muscle that does the primary work is the <strong>agonist</strong> (prime mover), and the muscle that opposes it is the <strong>antagonist</strong>. When the biceps flexes the elbow, the biceps is the agonist and the triceps is the antagonist." },
         // visuals:begin s63
         { figId: "muscles-ant-post", caption: "Major muscles, front and back." },
-        { figId: "muscle-names", caption: "Muscles are named for location, shape, action, number of heads, and direction of fibers." },
+        { figId: "muscle-names", caption: "Two muscle names taken apart, one word at a time. Abductor digiti minimi: moves away, finger or toe, little. Change ab- to ad- and the muscle pulls the other way." },
         // visuals:end s63
         { recap: [
           "Match the major muscles to their location and action.",

@@ -141,6 +141,14 @@ export default {
         ] },
       ],
     },
+    {
+      id: "s46", added: "2026-12-24", num: "4.6", title: "Lab: Poke a Neuron, Twice",
+      blocks: [
+        { p: "Give a neuron one poke, wait, and give it another. <strong>Predict first:</strong> if a 20 mV poke fires it, will a 40 mV poke make a taller spike?" },
+        { html: '<college-lab name="nerve"></college-lab>' },
+        { key: "<strong>What you just saw.</strong> The spike is <strong>all or none</strong>: past threshold, a bigger poke gives exactly the same spike. Timing is what matters. In the absolute refractory period nothing works, because the Na⁺ channels are inactivated. In the relative refractory period you can fire it again, but you need a bigger poke, since K⁺ is still leaving." },
+      ],
+    },
   ],
   practice: [
     ["What is the primary cause of the resting membrane potential?", "Potassium leaking out through open K⁺ leak channels along its gradient, with the Na⁺/K⁺ pump maintaining the gradients and trapped anions adding to the negative interior."],

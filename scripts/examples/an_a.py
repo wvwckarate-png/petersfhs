@@ -25,7 +25,7 @@ EX[("anatomy", 1)] = {
  "Transitional epithelium": fig("epithelium") + " Cells that change shape from cuboidal to flat as the bladder fills.",
  "Pseudostratified ciliated columnar": fig("pseudostratified") + " Looks layered, but every cell touches the basement membrane; cilia sweep mucus along the airways.",
  "Collagen": fig("connective") + " The thick pink fibers in connective tissue: collagen is the most abundant protein in the body and resists pulling (tensile) forces.",
- "Dense regular connective tissue": fig("connective") + " Parallel collagen bundles with rows of fibroblasts: tendons and ligaments, strong in one direction.",
+ "Dense regular connective tissue": fig("connective") + " Loose tissue is shown for comparison; the dense regular kind trades that open weave for parallel collagen bundles with rows of fibroblasts: tendons and ligaments, strong in one direction.",
  "Hyaline cartilage": fig("cartilage-types") + " Glassy matrix with chondrocytes in lacunae: articular cartilage, costal cartilage, the nose, and the trachea.",
  "Fibrocartilage": fig("cartilage-types") + " Thick collagen bundles: it absorbs shock in the intervertebral discs, the menisci, and the pubic symphysis.",
  "Elastic cartilage": fig("cartilage-types") + " Elastic fibers give flexibility: the external ear and the epiglottis.",

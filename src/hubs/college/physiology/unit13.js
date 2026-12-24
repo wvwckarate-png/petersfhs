@@ -149,6 +149,14 @@ export default {
         ] },
       ],
     },
+    {
+      id: "s136", added: "2026-12-24", num: "13.6", title: "Lab: Beat the Heat",
+      blocks: [
+        { p: "Choose a day and an effort and see whether the body can keep up. <strong>Predict first:</strong> when the air is hotter than your skin, which way does heat move by radiation and convection?" },
+        { html: '<college-lab name="heat"></college-lab>' },
+        { key: "<strong>What you just saw.</strong> Into you. Once the air is hotter than skin, <strong>evaporation is the only way out</strong>, and humidity closes that door. That's why a humid 32 °C can be more dangerous than a dry 38 °C, and why sweat that drips off you cools almost nothing." },
+      ],
+    },
   ],
   practice: [
     ["Why does a high-fat meal trigger gallbladder contraction?", "Fat in the duodenum stimulates release of <strong>CCK</strong>, which contracts the gallbladder (releasing bile for emulsification) and stimulates pancreatic enzyme secretion."],

@@ -155,6 +155,14 @@ export default {
         ] },
       ],
     },
+    {
+      id: "s86", added: "2026-12-24", num: "8.6", title: "Lab: Stretch a Sarcomere",
+      blocks: [
+        { p: "Change the length and watch the force and the bands. <strong>Predict first:</strong> as a sarcomere shortens, which gets narrower: the A band, the I band or both?" },
+        { html: '<college-lab name="sarcomere"></college-lab>' },
+        { key: "<strong>What you just saw.</strong> The <strong>A band never changes</strong>, because it's as long as the thick filament, and filaments slide without shrinking. The I band and H zone narrow. Force peaks near 2.0–2.2 μm, where overlap is best. Too long and the heads can't reach. Too short and the filaments collide." },
+      ],
+    },
   ],
   practice: [
     ["During contraction, which sarcomere regions shorten and which stay constant?", "The <strong>I band and H zone</strong> shorten; the <strong>A band</strong> stays the same because the filaments slide rather than shorten."],

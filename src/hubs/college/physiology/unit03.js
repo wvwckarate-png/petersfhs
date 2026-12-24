@@ -131,6 +131,14 @@ export default {
         ] },
       ],
     },
+    {
+      id: "s36", added: "2026-12-24", num: "3.6", title: "Lab: Which Engine Is Running?",
+      blocks: [
+        { p: "Slide the clock through an all-out effort and watch three energy systems trade places. <strong>Predict first:</strong> at what time does the aerobic system overtake the anaerobic ones: 20 seconds, about a minute, or five minutes?" },
+        { html: '<college-lab name="engines"></college-lab>' },
+        { key: "<strong>What you just saw.</strong> All three systems start at the same moment. What changes is the share. Phosphocreatine rules the first seconds, glycolysis the first minute or so, and oxygen everything after that. An 800 m runner is living on all three." },
+      ],
+    },
   ],
   practice: [
     ["Why does a cell need oxygen to make most of its ATP if oxygen is not itself a fuel?", "Oxygen is the <strong>final electron acceptor</strong> of the electron transport chain. Without it the chain backs up, NADH cannot be reoxidized, and oxidative ATP production stops."],

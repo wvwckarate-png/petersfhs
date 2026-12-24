@@ -200,7 +200,7 @@ export default {
         { p: "{{wp:hemat/o=blood|-uria=urine}} <strong>Hematuria</strong>" },
         { p: "{{wp:dys-=painful|-uria=urination}} <strong>Dysuria</strong>" },
         { p: "{{wp:cyst/o=bladder|-itis=inflammation}} <strong>Cystitis</strong>" },
-        { figId: "ureter", caption: "Kidney stones in the ureter." },
+        { figId: "ureter", caption: "A healthy ureter in cross section, with a narrow, star-shaped opening and a muscular wall. Now picture a stone going through it." },
         // visuals:end s115
         { recap: [
           "Distinguish cystitis from pyelonephritis.",
@@ -258,7 +258,7 @@ export default {
     ["Anuria", "No urine output", null, "{{wp:an-=without|-uria=urine}} No urine output (under about 100 mL per day), a sign of kidney failure."],
     ["Cystitis", "Inflammation of the bladder", null, "{{wp:cyst/o=bladder|-itis=inflammation}} Bladder inflammation: urgency, burning, and frequent urination."],
     ["Pyelonephritis", "Infection of the kidney and renal pelvis", null, "{{wp:pyel/o=renal pelvis|nephr/o=kidney|-itis=inflammation}} Infection of the kidney and renal pelvis, often an ascending UTI."],
-    ["Dialysis", "Artificial cleaning of the blood when the kidneys fail", null, "A machine (hemodialysis) or the abdominal lining (peritoneal dialysis) filters waste and extra fluid from the blood when the kidneys fail. {{fig:tubule-transport}}"],
+    ["Dialysis", "Artificial cleaning of the blood when the kidneys fail", null, "A machine (hemodialysis) or the abdominal lining (peritoneal dialysis) filters waste and extra fluid from the blood when the kidneys fail. The healthy kidney tubule shown here normally does that job. {{fig:tubule-transport}}"],
   ],
   questions: [
     ["Digestive path", "In which part of the GI tract does most nutrient absorption occur?", ["Small intestine", "Stomach", "Esophagus", "Large intestine"], "The small intestine absorbs most nutrients. The large intestine mainly absorbs water."],

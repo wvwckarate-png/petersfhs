@@ -65,8 +65,8 @@ export default {
         ]),
         { p: "<strong>Aging</strong> brings <strong>sarcopenia</strong> (loss of muscle mass and strength), <strong>osteoporosis</strong>, reduced appetite and thirst, lower stomach acid (reducing B12 absorption), and reduced skin synthesis of vitamin D. Resistance training plus adequate protein (at least 1.0–1.2 g/kg, spread across meals) and sufficient vitamin D and calcium are the foundations of healthy aging. Master athletes should pay particular attention to protein, hydration, and recovery." },
         // visuals:begin s123
-        { figId: "bone-age", caption: "Bone mass across life: calcium needs peak in adolescence." },
-        { figId: "tissue-repair", caption: "Sarcopenia and tissue repair in older adults." },
+        { figId: "bone-age", caption: "Bone mass across life. It climbs steeply in the teens, peaks around age 30, and then falls, faster in women after menopause. That climb is why calcium needs are highest in adolescence." },
+        { figId: "tissue-repair", caption: "How a wound heals: clot, inflammation, new tissue, scar. Repair takes protein, vitamin C and zinc, and it slows with age." },
         // visuals:end s123
         { recap: [
           "List nutrition priorities for children and adolescents and why supplements are discouraged.",
@@ -91,8 +91,8 @@ export default {
         { skill: { label: "Skill: Treat Hypoglycemia (the 15–15 Rule)", text: "If a person with diabetes shows signs of low blood glucose and is conscious, give about <strong>15 g of fast-acting carbohydrate</strong> (glucose tablets, juice, or regular soda), wait 15 minutes, check again, and repeat if still low. If they are unconscious or cannot swallow, call emergency services." } },
         { key: "A practical truth runs through the course: the best nutrition plan is the one the person can <strong>actually follow</strong>, built on whole foods, adequate energy, enough protein, carbohydrates matched to training, steady hydration, and tested strategies. Everything else is refinement." },
         // visuals:begin s124
-        { figId: "fetal-circulation", caption: "Pregnancy raises needs for folate, iron, and energy." },
-        { figId: "si-histology", caption: "Celiac disease damages the villi of the small intestine." },
+        { figId: "fetal-circulation", caption: "The fetus gets everything through the umbilical cord. All its oxygen and nutrients come from the mother's blood, which is why pregnancy raises needs for folate, iron and energy." },
+        { figId: "si-histology", caption: "Healthy intestinal lining, with tall villi to absorb nutrients. In untreated celiac disease the villi flatten, and absorption drops." },
         // visuals:end s124
         { recap: [
           "List the nutrients to monitor in vegetarian and vegan athletes.",
@@ -146,7 +146,7 @@ export default {
     ["15–15 rule", "15 g fast carbohydrate, wait 15 minutes, recheck", null, "Blood glucose below 70 mg/dL: eat 15 g of fast carbohydrate (4 glucose tablets or ½ cup of juice), wait 15 minutes, recheck, and repeat if still under 70."],
     ["Type 2 diabetes", "Exercise improves insulin sensitivity", null, "A 30-minute walk after meals lowers blood glucose for hours by moving GLUT4 to the muscle surface, and regular training improves insulin sensitivity."],
     ["DASH diet", "Lowers blood pressure", null, "Fruits and vegetables (8–10 servings a day), low-fat dairy, whole grains, less than 2,300 mg sodium: lowers systolic blood pressure by 8–14 mmHg."],
-    ["Celiac disease", "Lifelong gluten-free diet", null, "{{fig:si-histology}} Gluten damages the villi of the small intestine: lifelong strict avoidance of wheat, barley, and rye."],
+    ["Celiac disease", "Lifelong gluten-free diet", null, "{{fig:si-histology}} Healthy villi are shown. In celiac disease, gluten damages the villi of the small intestine: lifelong strict avoidance of wheat, barley, and rye."],
     ["Food allergy", "Avoid allergens; epinephrine plan", null, "A peanut allergy needs strict avoidance and a written emergency plan including epinephrine auto-injectors; read labels every time."],
     ["Best plan", "The one the person can follow", null, "The 'best' diet is the one that meets the person's needs, preferences, culture, and budget, and that they can follow consistently."],
   ],

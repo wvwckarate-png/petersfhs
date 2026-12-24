@@ -49,7 +49,7 @@ export default {
         { trap: "Students often assume a movement in the sagittal plane happens around a sagittal axis. It does not. A movement in the sagittal plane turns around the <strong>mediolateral</strong> axis, because the axis must be perpendicular to the plane. Say it out loud: a biceps curl happens <em>in</em> the sagittal plane <em>around</em> a mediolateral axis." },
         { worked: { label: "Worked Example 1", q: "Name the plane and axis for a jumping jack's arm movement.", a: "The arms rise out to the sides, which is <strong>abduction</strong>. Abduction happens in the <strong>frontal plane</strong>, around the <strong>anteroposterior axis</strong> that runs front to back through the shoulder joint." } },
         // visuals:begin s12
-        { figId: "planes", caption: "The three cardinal planes: sagittal, frontal (coronal), and transverse. Each movement happens in a plane around an axis." },
+        { figId: "planes", caption: "The three cardinal planes: (a) sagittal, (b) frontal (coronal), and (c) transverse. Each movement happens in a plane around an axis." },
         // visuals:end s12
         { recap: [
           "Name the three cardinal planes and the movements that occur in each.",
@@ -78,7 +78,7 @@ export default {
         // visuals:begin s13
         { figId: "flexion-extension", caption: "Flexion and extension happen in the sagittal plane." },
         { figId: "abduction-adduction", caption: "Abduction, adduction, and circumduction happen in the frontal plane (and around it)." },
-        { figId: "body-movements", caption: "Rotation and other movements in the transverse plane." },
+        { figId: "body-movements", caption: "Movements by plane. Flexion and extension are sagittal, abduction and adduction are frontal, and the rotations in the last panel are transverse." },
         { figId: "pronation-supination", caption: "Pronation and supination of the forearm." },
         { figId: "dorsi-plantar", caption: "Dorsiflexion and plantarflexion of the ankle." },
         { figId: "inversion-eversion", caption: "Inversion and eversion of the foot." },
@@ -156,8 +156,8 @@ export default {
     ["Pronation", "Palm down or backward", null, "{{fig:pronation-supination}} Palm down (typing at a keyboard)."],
     ["Inversion", "Sole of the foot turns inward", null, "{{fig:inversion-eversion}} The sole turns inward (rolling the ankle 'in' is the usual sprain)."],
     ["Eversion", "Sole of the foot turns outward", null, "{{fig:inversion-eversion}} The sole turns outward."],
-    ["Protraction", "Scapula moves forward, away from the spine", null, "{{fig:body-movements}} The scapula moves forward around the rib cage (reaching forward, pushing in a push-up plus)."],
-    ["Retraction", "Scapula moves toward the spine", null, "{{fig:body-movements}} The scapulae move toward the spine ('squeeze your shoulder blades together' in a row)."],
+    ["Protraction", "Scapula moves forward, away from the spine", null, "{{fig:scapula}} The scapula moves forward around the rib cage (reaching forward, pushing in a push-up plus)."],
+    ["Retraction", "Scapula moves toward the spine", null, "{{fig:back-muscles}} The trapezius and rhomboids pull the scapulae toward the spine ('squeeze your shoulder blades together' in a row)."],
     ["Opposition", "Thumb touches the fingertips", null, "{{fig:hand-bones}} The thumb touches the tip of each finger, a movement unique to primates that makes precision grip possible."],
     ["Kinematics", "Description of motion without forces", null, "Describing a sprinter's motion: the velocity is 10 m/s at 40 m, stride length 2.4 m, 4.2 steps per second. (Kinematics describes motion without asking what caused it.)"],
     ["Kinetics", "Study of forces that cause or resist motion", null, "Explaining the same sprint by forces: the ground reaction force at push-off is 3× body weight, and the net horizontal force produces the acceleration."],

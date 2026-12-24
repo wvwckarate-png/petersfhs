@@ -136,6 +136,14 @@ export default {
         ] },
       ],
     },
+    {
+      id: "s126", added: "2026-12-24", num: "12.6", title: "Lab: Make Some Urine",
+      blocks: [
+        { p: "Set ADH and blood sugar and see what the kidney sends out. <strong>Predict first:</strong> with ADH at zero, is the urine a little diluted, or are there many liters of it?" },
+        { html: '<college-lab name="urine"></college-lab>' },
+        { key: "<strong>What you just saw.</strong> Many liters. Without ADH the collecting duct is waterproof, so the water has no way back (<strong>diabetes insipidus</strong>). High blood sugar gives large volumes for another reason: glucose stays in the tubule and holds water there (<strong>osmotic diuresis</strong>). Same symptom, two mechanisms, and a sugar test tells them apart." },
+      ],
+    },
   ],
   practice: [
     ["Calculate the amount of plasma filtered per day if GFR is 125 mL/min.", "125 mL/min × 1,440 min ≈ <strong>180,000 mL, or 180 L/day</strong>."],

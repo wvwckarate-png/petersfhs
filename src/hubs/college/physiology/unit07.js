@@ -140,6 +140,14 @@ export default {
         ] },
       ],
     },
+    {
+      id: "s76", added: "2026-12-24", num: "7.6", title: "Lab: Follow One Meal",
+      blocks: [
+        { p: "Same meal, different bodies. Compare no diabetes, type 1 and type 2, then add a walk or a shot of insulin. <strong>Predict first:</strong> above what blood glucose does sugar start to appear in the urine?" },
+        { html: '<college-lab name="sugar"></college-lab>' },
+        { key: "<strong>What you just saw.</strong> Type 1 lacks insulin. Type 2 has insulin and doesn't respond to it well, and in both the curve rises higher and stays up longer. Around <strong>180 mg/dL</strong> the kidney's transporters are full, and sugar spills. A walk helps because working muscle takes up glucose with very little insulin." },
+      ],
+    },
   ],
   practice: [
     ["Why do steroid hormones act more slowly than peptide hormones?", "Steroids bind intracellular receptors and alter <strong>gene transcription</strong> and protein synthesis, which takes hours. Peptide hormones act through second messengers on existing proteins, within seconds to minutes."],

@@ -38,7 +38,7 @@ EX[("medterm", 8)] = {
  "Emphysema": fig("alveoli") + " The alveolar walls are destroyed, merging many small sacs into a few large ones that exchange gas poorly.",
  "Pneumonia": wp("pneumon/o=lung|-ia=condition") + " Infection that fills alveoli with fluid and pus, so oxygen can't cross.",
  "Pneumothorax": wp("pneum/o=air|-thorax=chest") + " Air in the pleural space: the lung collapses. " + fig("pleura"),
- "Pleural effusion": fig("pleura") + " Excess fluid in the pleural space between the lung and chest wall (effusion = pouring out).",
+ "Pleural effusion": fig("pleura") + " The pleural cavity is normally a thin film. Excess fluid in the pleural space between the lung and chest wall (effusion = pouring out).",
  "Pulmonary embolism": fig("pulmonary-circuit") + " A clot (often from a leg vein) lodges in a pulmonary artery and blocks flow to part of the lung.",
  "Spirometry": fig("spirometry") + " Spirometry measures lung volumes and airflow, and a tracing like this shows tidal volume, vital capacity, and more.",
  "Pulse oximetry": "A clip on the fingertip shines light through the finger to estimate the percent of hemoglobin carrying oxygen (SpO₂, normally 95–100%).",
@@ -168,7 +168,7 @@ EX[("medterm", 11)] = {
  "Anuria": wp("an-=without|-uria=urine") + " No urine output (under about 100 mL per day), a sign of kidney failure.",
  "Cystitis": wp("cyst/o=bladder|-itis=inflammation") + " Bladder inflammation: urgency, burning, and frequent urination.",
  "Pyelonephritis": wp("pyel/o=renal pelvis|nephr/o=kidney|-itis=inflammation") + " Infection of the kidney and renal pelvis, often an ascending UTI.",
- "Dialysis": "A machine (hemodialysis) or the abdominal lining (peritoneal dialysis) filters waste and extra fluid from the blood when the kidneys fail. " + fig("tubule-transport"),
+ "Dialysis": "A machine (hemodialysis) or the abdominal lining (peritoneal dialysis) filters waste and extra fluid from the blood when the kidneys fail. The healthy kidney tubule shown here normally does that job. " + fig("tubule-transport"),
 }
 EX[("medterm", 12)] = {
  "Plasma": fig("blood-composition") + " Plasma is the straw-colored liquid (about 55% of blood) that carries cells, nutrients, and hormones.",

@@ -144,6 +144,14 @@ export default {
         ] },
       ],
     },
+    {
+      id: "s56", added: "2026-12-24", num: "5.6", title: "Lab: The Autonomic Control Board",
+      blocks: [
+        { p: "Two sliders run your heart and pupils, and a few drugs interfere. <strong>Predict first:</strong> atropine blocks muscarinic receptors. At rest, will the heart speed up or slow down?" },
+        { html: '<college-lab name="ansboard"></college-lab>' },
+        { key: "<strong>What you just saw.</strong> Atropine doesn't push the heart. It takes away the foot that was on the brake. The resting heart is held down by vagal tone, so blocking the parasympathetic side speeds it up. A beta blocker does the reverse, and matters most when the sympathetic side is busy." },
+      ],
+    },
   ],
   practice: [
     ["Trace the events of synaptic transmission from action potential to postsynaptic response.", "Action potential → voltage-gated Ca²⁺ channels open → Ca²⁺ enters → vesicles fuse and release transmitter → transmitter crosses the cleft and binds receptors → postsynaptic channels open or second messengers act → transmitter is cleared."],

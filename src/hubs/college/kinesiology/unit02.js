@@ -87,7 +87,7 @@ export default {
         { p: "<strong>Flexibility</strong> is the available ROM at a joint or group of joints. <strong>Static stretching</strong> holds a position, <strong>dynamic stretching</strong> moves through the ROM, and <strong>PNF</strong> (proprioceptive neuromuscular facilitation) alternates contraction and stretch, using reflexes to relax the muscle. Research suggests that long static stretching immediately before maximal power events can slightly reduce performance, while dynamic stretching in a warm-up does not, and regular stretching over weeks increases ROM mainly by increasing stretch tolerance." },
         { key: "<strong>Passive insufficiency</strong> occurs when a two-joint muscle is stretched over both joints at once and limits motion (tight hamstrings blocking a toe touch with straight knees). <strong>Active insufficiency</strong> occurs when a two-joint muscle shortens over both joints and cannot generate force (you cannot make a strong fist with the wrist fully flexed)." },
         // visuals:begin s23
-        { figId: "body-movements", caption: "Range of motion is measured in degrees with a goniometer." },
+        { figId: "body-movements", caption: "Each arrow is a motion with its own normal range, measured in degrees with a goniometer." },
         // visuals:end s23
         { recap: [
           "Define ROM and distinguish active from passive ROM.",

@@ -53,7 +53,7 @@ export default {
         // visuals:begin s32
         { figId: "lipid-absorption", caption: "Fat digestion and absorption: bile salts, micelles, chylomicrons, and the lacteal." },
         { figId: "chylomicron", caption: "A chylomicron: triglycerides, cholesterol, and other lipids." },
-        { figId: "lipid-metabolism", caption: "Lipoprotein metabolism: LDL delivers cholesterol; HDL returns it." },
+        { figId: "chylomicron", caption: "The basic design of a lipoprotein: fat in the middle, a phospholipid coat, and proteins on the surface. This one is a chylomicron. VLDL, LDL and HDL are built the same way with different cargo." },
         // visuals:end s32
         { recap: [
           "Trace fat digestion and absorption through chylomicrons.",
@@ -136,9 +136,9 @@ export default {
     ["Micelle", "Delivers fat digestion products to enterocytes", null, "{{fig:lipid-absorption}} Bile salts form tiny micelles that carry fatty acids and monoglycerides to the enterocyte's surface."],
     ["Chylomicron", "Carries dietary fat via the lymph", null, "{{fig:chylomicron}} Fat is repackaged into chylomicrons (mostly triglyceride) that enter the lymph, not the blood capillaries."],
     ["Lacteal", "Lymph capillary in a villus", null, "{{fig:lipid-absorption}} The lymph capillary at the center of each villus carries the chylomicrons."],
-    ["VLDL", "Carries liver triglycerides", null, "{{fig:lipid-metabolism}} The liver exports triglycerides in VLDL particles; as the triglycerides are removed, VLDL becomes LDL."],
-    ["LDL", "Delivers cholesterol to tissues", null, "{{fig:lipid-metabolism}} LDL ('bad' cholesterol) delivers cholesterol to tissues; high LDL deposits cholesterol in artery walls."],
-    ["HDL", "Returns cholesterol to the liver", null, "{{fig:lipid-metabolism}} HDL ('good' cholesterol) picks up excess cholesterol and returns it to the liver."],
+    ["VLDL", "Carries liver triglycerides", null, "{{fig:chylomicron}} A lipoprotein (a chylomicron is shown; VLDL has the same design). The liver exports triglycerides in VLDL particles; as the triglycerides are removed, VLDL becomes LDL."],
+    ["LDL", "Delivers cholesterol to tissues", null, "{{fig:chylomicron}} A lipoprotein (a chylomicron is shown; LDL is far smaller and carries mostly cholesterol). LDL ('bad' cholesterol) delivers cholesterol to tissues; high LDL deposits cholesterol in artery walls."],
+    ["HDL", "Returns cholesterol to the liver", null, "{{fig:chylomicron}} A lipoprotein (a chylomicron is shown; HDL is the smallest and densest). HDL ('good' cholesterol) picks up excess cholesterol and returns it to the liver."],
     ["Total cholesterol goal", "Below 200 mg/dL", null, "{{svg:bars; title=Blood lipid goals (mg/dL); y=mg/dL; data=Total chol (<):200:#C99700, LDL (<):100:#C0392B, HDL men (>):40:#2E7D32, TG (<):150:#7A3FB8; max=220}} Goal: below 200 mg/dL (desirable)."],
     ["LDL goal", "Below 100 mg/dL", null, "Below 100 mg/dL is optimal; 160 and above is high. People with heart disease aim lower (under 70)."],
     ["HDL goal", "Above 40 (men) or 50 (women) mg/dL", null, "Above 40 mg/dL in men and 50 in women; above 60 is protective."],

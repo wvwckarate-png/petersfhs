@@ -20,7 +20,7 @@ export default {
         { p: "The <strong>lungs</strong> are covered by the <strong>pleura</strong>. The right lung has three lobes and the left lung has two, because the heart takes up space on the left. The <strong>diaphragm</strong> is the main muscle of breathing. When it contracts it flattens and pulls air in (<strong>inspiration</strong>, inhalation); when it relaxes, air flows out (<strong>expiration</strong>, exhalation)." },
         { key: "Gas exchange happens in the <strong>alveoli</strong>. Oxygen crosses the thin alveolar wall into the capillary blood, and carbon dioxide crosses the other way to be exhaled. Everything else in the respiratory tract is there to deliver air to this point." },
         // visuals:begin s81
-        { figId: "resp-organs", caption: "The respiratory tract from nose to alveoli." },
+        { figId: "resp-organs", caption: "The respiratory organs, from the nose to the lungs. The alveoli are far too small to see here." },
         { figId: "larynx", caption: "The larynx with the epiglottis." },
         { figId: "alveoli", caption: "Alveoli: gas exchange." },
         // visuals:end s81
@@ -116,7 +116,7 @@ export default {
         { p: "Common symptoms and signs include <strong>dyspnea</strong> (shortness of breath), <strong>wheezing</strong> (high-pitched whistling), <strong>rales (crackles)</strong>, <strong>cough</strong>, <strong>hemoptysis</strong> (coughing up blood), <strong>sputum</strong> (material coughed up), and <strong>cyanosis</strong>." },
         { trap: "<strong>Pneumothorax</strong> (air in the pleural space) and <strong>pleural effusion</strong> (fluid in the pleural space) both compress the lung, but the contents are different. <em>Pneum/o</em> is air and <em>-thorax</em> is chest; <em>effusion</em> means fluid pouring out." },
         // visuals:begin s84
-        { figId: "pleura", caption: "Pneumothorax and pleural effusion." },
+        { figId: "pleura", caption: "Healthy pleura: two thin layers with a film of fluid between them. Air in that space is a pneumothorax. Extra fluid in it is a pleural effusion." },
         { p: "{{wp:pneum/o=air|-thorax=chest}} <strong>Pneumothorax</strong>: air in the chest (pleural space)." },
         // visuals:end s84
         { recap: [
@@ -200,7 +200,7 @@ export default {
     ["Emphysema", "Destruction of the alveolar walls", null, "{{fig:alveoli}} The alveolar walls are destroyed, merging many small sacs into a few large ones that exchange gas poorly."],
     ["Pneumonia", "Infection of the lungs", null, "{{wp:pneumon/o=lung|-ia=condition}} Infection that fills alveoli with fluid and pus, so oxygen can't cross."],
     ["Pneumothorax", "Air in the pleural space; collapsed lung", null, "{{wp:pneum/o=air|-thorax=chest}} Air in the pleural space: the lung collapses. {{fig:pleura}}"],
-    ["Pleural effusion", "Fluid in the pleural space", null, "{{fig:pleura}} Excess fluid in the pleural space between the lung and chest wall (effusion = pouring out)."],
+    ["Pleural effusion", "Fluid in the pleural space", null, "{{fig:pleura}} The pleural cavity is normally a thin film. Excess fluid in the pleural space between the lung and chest wall (effusion = pouring out)."],
     ["Pulmonary embolism", "A clot blocking a pulmonary artery", null, "{{fig:pulmonary-circuit}} A clot (often from a leg vein) lodges in a pulmonary artery and blocks flow to part of the lung."],
     ["Spirometry", "Measurement of lung volumes and airflow", null, "{{fig:spirometry}} Spirometry measures lung volumes and airflow, and a tracing like this shows tidal volume, vital capacity, and more."],
     ["Pulse oximetry", "Estimates the oxygen saturation of the blood", null, "A clip on the fingertip shines light through the finger to estimate the percent of hemoglobin carrying oxygen (SpO₂, normally 95–100%)."],

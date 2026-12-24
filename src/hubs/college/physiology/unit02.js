@@ -128,6 +128,14 @@ export default {
         ] },
       ],
     },
+    {
+      id: "s26", added: "2026-12-24", num: "2.6", title: "Lab: One Red Cell, Any Bath You Like",
+      blocks: [
+        { p: "Section 2.3 separated osmolarity (count everything) from tonicity (count only what stays out). Mix a bath and see which one the cell obeys. <strong>Predict first:</strong> 300 mM urea has the same osmolarity as the cell. Will the cell stay the same size?" },
+        { html: '<college-lab name="cellbath"></college-lab>' },
+        { key: "<strong>What you just saw.</strong> The cell obeys <strong>tonicity</strong>. Salt counts double, since NaCl splits into two ions, and it stays outside. Urea crosses the membrane, so in the end it pulls no water at all. A 300 mM urea solution is isosmotic and still bursts the cell, which is a favorite exam question for good reason." },
+      ],
+    },
   ],
   practice: [
     ["Why can oxygen cross the membrane without help but sodium cannot?", "Oxygen is small and nonpolar, so it dissolves in the lipid bilayer. Sodium is a charged ion, which cannot dissolve in the hydrophobic core and needs a channel or carrier."],

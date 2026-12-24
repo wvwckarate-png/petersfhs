@@ -100,8 +100,8 @@ export default {
         ]),
         { key: "<strong>Red flags</strong> in back pain (fever, unexplained weight loss, history of cancer, severe trauma, progressive neurologic deficits, and bladder or bowel changes) require urgent medical evaluation. Most back pain has no red flags and gets better with activity, reassurance, and graded exercise." },
         // visuals:begin s124
-        { figId: "herniated-disk", caption: "Disc herniation, sciatica, and spinal stenosis." },
-        { figId: "lumbar", caption: "Spondylolysis and spondylolisthesis in the lumbar spine." },
+        { figId: "herniated-disk", caption: "The nucleus pushes through the annulus and presses on a nerve root. At L4–S1 the pain can travel down the leg (sciatica)." },
+        { figId: "lumbar", caption: "Normal lumbar vertebrae. Spondylolysis is a stress fracture of the pars, the narrow bridge of bone between the upper and lower joint surfaces. If both sides break, the vertebra can slip forward (spondylolisthesis)." },
         // visuals:end s124
         { recap: [
           "Describe common back conditions and their features.",
@@ -151,8 +151,8 @@ export default {
     ["Herniated disc", "Nucleus bulges through the annulus", null, "{{fig:herniated-disk}} The nucleus pushes through a tear in the annulus and may press on a nerve root."],
     ["Sciatica", "Radiating leg pain from sciatic nerve irritation", null, "Pain from the low back radiating below the knee along the sciatic nerve path: usually from nerve root irritation (L4–S1), often by a herniated disc."],
     ["Spinal stenosis", "Narrowed canal; pain with walking, eased by flexion", null, "A narrowed spinal canal: leg pain and weakness when walking (neurogenic claudication), relieved by sitting or leaning forward (flexion opens the canal)."],
-    ["Spondylolysis", "Stress fracture of the pars interarticularis", null, "{{fig:lumbar}} A stress fracture of the pars interarticularis (the neck of the 'Scotty dog'): in young athletes with repeated lumbar extension (gymnasts, football linemen)."],
-    ["Spondylolisthesis", "Forward slippage of a vertebra", null, "{{fig:lumbar}} When both sides of the pars are broken, the vertebra slips forward over the one below."],
+    ["Spondylolysis", "Stress fracture of the pars interarticularis", null, "{{fig:lumbar}} A normal vertebra is shown. Spondylolysis is a stress fracture of the pars interarticularis (the neck of the 'Scotty dog'): in young athletes with repeated lumbar extension (gymnasts, football linemen)."],
+    ["Spondylolisthesis", "Forward slippage of a vertebra", null, "{{fig:lumbar}} Normal alignment is shown. When both sides of the pars are broken, the vertebra slips forward over the one below."],
     ["Cauda equina syndrome", "Emergency with saddle numbness and bladder changes", null, "A large central disc herniation compresses the nerve roots below the cord's end: saddle numbness, new bladder or bowel changes, and leg weakness: an emergency needing urgent surgery."],
     ["Red flags", "Fever, cancer history, trauma, progressive deficits", null, "Back pain with fever, a history of cancer, trauma, unexplained weight loss, or progressive weakness needs imaging and further evaluation."],
     ["Nonspecific low back pain", "Most common type; usually self-limiting", null, "No clear structural cause: about 90% of back pain; most people are better within 6 weeks, and staying active is better than bed rest."],

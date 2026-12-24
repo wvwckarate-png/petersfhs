@@ -74,7 +74,7 @@ export default {
         { p: "<strong>Why depth matters</strong>: deeper squats require greater ankle, knee, and hip range and recruit more glute and adductor activity. Anatomy varies: hip socket depth and femoral angles mean one person's perfect squat stance is another person's pinch. A stance width and toe angle that is comfortable at depth is the right one." },
         { skill: { label: "Skill: Read the Bar Path", text: "In a barbell squat or deadlift, the efficient path is a vertical line over the mid-foot. If the bar drifts forward, the moment arm from the load to the hip or knee grows, and the lift gets harder. Coaches look for the bar to travel straight up and down." } },
         // visuals:begin s133
-        { figId: "gluteal-muscles", caption: "The hip hinge and squat load the hip extensors (gluteus maximus) and the quadriceps." },
+        { figId: "gluteal-muscles", caption: "Hip and thigh muscles. The squat and hip hinge load the hip extensors (gluteus maximus and hamstrings), and the squat also loads the quadriceps." },
         { figId: "knee-joint", caption: "Keep the knees tracking over the toes in a squat or lunge." },
         // visuals:end s133
         { recap: [
@@ -93,7 +93,7 @@ export default {
         { p: "<strong>Overhead throwing</strong> follows a <strong>proximal-to-distal sequence</strong>: the legs and hips begin, then the trunk rotates, then the upper arm, the forearm, and finally the hand, each segment accelerating in turn as the previous one decelerates. This transfers momentum from large, slow segments to small, fast ones, and the hand ends with the highest speed. A break in the chain (for example, a stiff trunk) forces the arm to do more, and the shoulder and elbow get injured." },
         { key: "Almost every skilled athletic movement follows the same two rules: a <strong>stable base</strong> and a <strong>proximal-to-distal sequence</strong>. Force starts at the ground and flows up through the legs, trunk, and limbs, which is why strong legs and a strong core make throwers, hitters, and swimmers better." },
         // visuals:begin s134
-        { figId: "knee-injury", caption: "Landing with the knees collapsing inward (valgus) increases ACL strain." },
+        { figId: "knee-injury", caption: "A blow from the side forces the knee inward (valgus) and tears the MCL and ACL. Landing with the knees caving inward strains the ACL in the same direction." },
         { figId: "humerus-muscles", caption: "Throwing: energy flows from the legs and trunk up through the shoulder and arm (the kinetic chain)." },
         // visuals:end s134
         { recap: [

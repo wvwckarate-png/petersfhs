@@ -144,7 +144,7 @@ export default {
         ] } },
         { key: "During exercise, <strong>insulin falls and glucagon rises</strong>. This keeps blood glucose from dropping, because working muscle takes up glucose even with little insulin." },
         // visuals:begin s105
-        { figId: "glucose-regulation", caption: "Exercise lowers blood glucose without more insulin: muscle contraction moves GLUT4 to the surface." },
+        { figId: "glucose-regulation", caption: "The insulin and glucagon loop. Exercise adds a shortcut that is not drawn here: working muscle takes up glucose without needing more insulin." },
         // visuals:end s105
         { recap: [
           "Explain which hormones rise and which fall during exercise.",

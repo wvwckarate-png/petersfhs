@@ -153,7 +153,7 @@ export default {
         ] } },
         { key: "<strong>Concentric</strong> and <strong>eccentric</strong> describe what the muscle is doing while it works. In a bicep curl, lifting the weight is concentric (the biceps shortens) and lowering it slowly is eccentric (the biceps lengthens while under load)." },
         // visuals:begin s145
-        { figId: "spirometry", caption: "Spirometry and VO₂ max testing in exercise physiology." },
+        { figId: "spirometry", caption: "A spirometry tracing: quiet breaths, then the deepest breath in and out. VO₂ max is a different test, which measures the oxygen used during hard exercise." },
         { figId: "contraction-types", caption: "Concentric, eccentric, and isometric contractions." },
         // visuals:end s145
         { recap: [

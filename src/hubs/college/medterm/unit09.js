@@ -25,7 +25,7 @@ export default {
         { key: "<strong>Afferent</strong> nerves <em>arrive</em> at the CNS (sensory), and <strong>efferent</strong> nerves <em>exit</em> it (motor). A <em>reflex arc</em> loops sensory input through the spinal cord to a motor output without waiting for the brain." },
         // visuals:begin s91
         { figId: "nervous-overview", caption: "The CNS and PNS." },
-        { figId: "neuron-shapes", caption: "The neuron." },
+        { figId: "neuron-shapes", caption: "Three shapes of neuron: unipolar, bipolar and multipolar. All have a cell body, and most in the brain and spinal cord are multipolar." },
         { figId: "meninges", caption: "The meninges." },
         { figId: "brainstem", caption: "The brainstem." },
         { figId: "cerebellum", caption: "The cerebellum." },
@@ -171,7 +171,7 @@ export default {
         ] } },
         { key: "Glasgow Coma Scale (GCS) scores a patient's responsiveness by eye opening, verbal response, and motor response. Scores range from <strong>3 to 15</strong>, and a lower score means a more serious level of impairment." },
         // visuals:begin s95
-        { figId: "csf", caption: "A lumbar puncture collects CSF from the space around the spinal cord." },
+        { figId: "csf", caption: "Where CSF flows: out of the ventricles, around the brain, and down around the spinal cord. A lumbar puncture collects it low in the back, below the end of the cord." },
         // visuals:end s95
         { recap: [
           "Distinguish an EEG from an EMG.",

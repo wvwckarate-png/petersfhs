@@ -136,6 +136,14 @@ export default {
         ] },
       ],
     },
+    {
+      id: "s16", added: "2026-12-24", num: "1.6", title: "Lab: Be the Thermostat",
+      blocks: [
+        { p: "Section 1.3 described a feedback loop. Now run one. <strong>Predict first:</strong> if you go outside in the snow and your control center works, does body temperature stay exactly at 37 °C, or does it settle a little below? Then switch the control center off, and finally wire it backward." },
+        { html: '<college-lab name="thermostat"></college-lab>' },
+        { key: "<strong>What you just saw.</strong> A working loop doesn't hold a value perfectly. It lets a small error remain, because the error is the signal that keeps the correction going. Wire the loop backward and every error makes the next one bigger: that's positive feedback, and it runs away. A <strong>fever</strong> is different again. The loop works fine, but the set point moved, so a person at 37 °C shivers." },
+      ],
+    },
   ],
   practice: [
     ["Why is the extracellular fluid called the internal environment?", "Cells are bathed by the interstitial fluid (part of the ECF), so that fluid, not the outside world, is the environment each cell actually experiences. Homeostasis keeps it stable."],

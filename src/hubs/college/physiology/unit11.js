@@ -132,6 +132,14 @@ export default {
         ] },
       ],
     },
+    {
+      id: "s116", added: "2026-12-24", num: "11.6", title: "Lab: Load and Unload Oxygen",
+      blocks: [
+        { p: "Set the oxygen in the lungs, the oxygen in the tissue, and how hard the muscle is working. <strong>Predict first:</strong> drop lung oxygen from 100 to 70 mmHg, a 30% fall. Will loading fall by 30%?" },
+        { html: '<college-lab name="o2curve"></college-lab>' },
+        { key: "<strong>What you just saw.</strong> It barely moves, because the top of the curve is flat. That is your safety margin at moderate altitude. The steep part is where the tissues live, so a small drop there unloads a lot. Heat, acid and CO₂ push the curve to the right (the <strong>Bohr effect</strong>), and working muscle gets more oxygen exactly when it needs it." },
+      ],
+    },
   ],
   practice: [
     ["Why does the diaphragm's contraction cause air to enter the lungs?", "Contraction flattens the diaphragm and expands the thorax, which raises volume and lowers alveolar pressure below atmospheric pressure (<strong>Boyle's law</strong>), so air flows in."],

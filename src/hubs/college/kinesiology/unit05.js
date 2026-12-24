@@ -65,7 +65,7 @@ export default {
         { p: "The Third Law has a subtlety that surprises beginners. The action and reaction forces <em>act on different bodies</em>, so they never cancel each other. When you jump, the ground does not 'push back less.' The ground force acts on you, and your push acts on the ground. You accelerate because the ground's force on you is larger than your weight." },
         { trap: "Newton's Third Law pairs are on <strong>different objects</strong>. If both forces were on the same object, they would cancel, and nothing could ever accelerate." },
         // visuals:begin s53
-        { figId: "pressures", caption: "Newton's third law: when the lungs push air out, the air pushes back; in running, the ground pushes you forward as you push it back." },
+        { figId: "foot-bones", caption: "Newton's third law starts here. When this foot pushes back on the ground, the ground pushes forward on you with exactly the same force." },
         // visuals:end s53
         { recap: [
           "State each of Newton's laws with an example.",

@@ -144,6 +144,14 @@ export default {
         ] },
       ],
     },
+    {
+      id: "s96", added: "2026-12-24", num: "9.6", title: "Lab: Run the Heart",
+      blocks: [
+        { p: "Four controls: rate, preload, contractility and afterload. <strong>Predict first:</strong> raise only the preload. Does the extra blood stay in the ventricle, or does it get pumped out?" },
+        { html: '<college-lab name="heartpump"></college-lab>' },
+        { key: "<strong>What you just saw.</strong> It gets pumped out. That's <strong>Frank–Starling</strong>: fill it more and it ejects more. Higher contractility also raises stroke volume, by leaving less behind (a lower ESV). Higher afterload does the reverse. The labels make a useful test: preload changes EDV, while the other two change ESV." },
+      ],
+    },
   ],
   practice: [
     ["Why does the AV node delay conduction?", "The delay (about 0.1 s) lets the atria finish contracting and fill the ventricles before ventricular contraction begins."],

@@ -43,7 +43,7 @@ export default {
         { p: "The <strong>femoral triangle</strong> (bounded by the inguinal ligament, the sartorius, and the adductor longus) contains, from lateral to medial, the femoral <strong>N</strong>erve, <strong>A</strong>rtery, <strong>V</strong>ein, and <strong>E</strong>mpty space with lymphatics (<strong>NAVEL</strong>). The femoral pulse is felt here, and it is the site of cardiac catheterization. The <strong>adductor canal</strong> carries the femoral vessels down the thigh to the popliteal fossa." },
         { trap: "The <strong>adductor magnus</strong> has two parts supplied by two nerves: the adductor part by the obturator nerve and the hamstring part by the sciatic (tibial) nerve. That split supply makes it a favorite exam question. (The biceps femoris is also split: tibial part of the sciatic for the long head, common fibular for the short head.)" },
         // visuals:begin s82
-        { figId: "muscles-ant-post", caption: "The muscles of the thigh." },
+        { figId: "muscles-ant-post", caption: "Superficial muscles, front and back. For this unit, look at the thighs: quadriceps, sartorius and adductors in front, hamstrings behind." },
         // visuals:end s82
         { recap: [
           "Name the muscles of the three thigh compartments and their nerves.",

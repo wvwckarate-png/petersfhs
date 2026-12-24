@@ -42,7 +42,7 @@ export default {
         ]),
         { trap: "Eating extra protein does not build muscle on its own. Muscle growth needs a <strong>training stimulus</strong> plus enough amino acids plus enough total energy. Surplus protein is oxidized for energy or converted to fat, and the nitrogen is excreted." },
         // visuals:begin s42
-        { figId: "peptide-bond", caption: "A peptide bond joins two amino acids." },
+        { figId: "peptide-bond", caption: "Peptide bonds link amino acids into a chain (a). The chain then coils or pleats (b), folds (c), and may join other chains (d)." },
         { figId: "protein-digestion", caption: "Protein digestion: pepsin, trypsin, and brush-border peptidases." },
         { figId: "urea-cycle", caption: "The urea cycle converts ammonia to urea." },
         { mol: "NC(N)=O", caption: "Urea: the main nitrogen waste." },

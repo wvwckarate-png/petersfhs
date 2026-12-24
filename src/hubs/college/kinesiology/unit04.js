@@ -139,7 +139,7 @@ export default {
     ["Peak torque", "Maximum torque a joint can produce at a given angle", null, "In an isokinetic test, an athlete's quadriceps peak torque is 240 N·m at 60° of knee flexion: the angle where the torque is greatest."],
     ["Newton", "Force that accelerates 1 kg at 1 m/s²", null, "A 1 kg mass accelerated at 1 m/s² requires 1 N. An apple weighs about 1 N."],
     ["Weight", "Force of gravity on a mass; W = m × g", null, "Mass 80 kg: weight = 80 × 9.81 = 785 N. On the Moon (g = 1.62): 130 N (the mass is still 80 kg)."],
-    ["Center of gravity", "Point where weight can be considered to act", null, "{{fig:body-movements}} The point where the body's weight acts: in a standing adult about 55–57% of height, near the navel."],
+    ["Center of gravity", "Point where weight can be considered to act", null, "{{fig:planes}} The three planes cross close to it. It is the point where the body's weight acts: in a standing adult about 55–57% of height, near the navel."],
     ["Compressive joint force", "Force pressing joint surfaces together", null, "Carrying a 20 kg backpack adds compression along the spine; the muscles that stabilize the spine add several times more."],
     ["Perpendicular", "Required for the moment arm measurement", null, "Measure the moment arm at 90° to the line of force: a force pulling along the length of the bone has zero moment arm and zero torque."],
   ],

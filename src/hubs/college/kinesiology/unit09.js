@@ -73,7 +73,7 @@ export default {
         // visuals:begin s93
         { figId: "pelvis", caption: "The pelvis: the sacroiliac joints and the pubic symphysis." },
         { figId: "pelvic-ligaments", caption: "The ligaments of the pelvis." },
-        { figId: "pelvis-sex", caption: "The female pelvis (right) is wider, with a larger subpubic angle." },
+        { figId: "pelvis-sex", caption: "The female pelvis (left) is wider and shallower than the male (right), with a larger subpubic angle." },
         // visuals:end s93
         { recap: [
           "Describe anterior and posterior pelvic tilt and the muscles responsible.",
@@ -97,7 +97,7 @@ export default {
         ]),
         { p: "Most hamstring strains occur in the late swing phase of sprinting, when the muscle is lengthening eccentrically at high speed to slow the leg before foot strike. The best prevention is eccentric strengthening, such as the Nordic hamstring curl, which has strong evidence for reducing strain rates." },
         // visuals:begin s94
-        { figId: "hip-oa", caption: "Hip osteoarthritis: joint-space narrowing and bone spurs." },
+        { figId: "hip-oa", caption: "Hip osteoarthritis: the cartilage wears away, the joint space narrows, and bone is left exposed. Bone spurs often form too." },
         // visuals:end s94
         { recap: [
           "List common hip and groin injuries and their mechanisms.",

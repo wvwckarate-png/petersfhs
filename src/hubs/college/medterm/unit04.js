@@ -84,7 +84,7 @@ export default {
         { p: "Several words describe color or surface changes that a clinician notices on a first look: <strong>erythema</strong> (redness), <strong>pallor</strong> (paleness), <strong>cyanosis</strong> (a bluish tint from low oxygen), <strong>jaundice</strong> (yellow skin from excess bilirubin), <strong>pruritus</strong> (itching), and <strong>diaphoresis</strong> (profuse sweating)." },
         { trap: "<strong>Vesicle</strong> and <strong>bulla</strong> are both blisters, and <strong>macule</strong> and <strong>papule</strong> are both small spots. The difference is <em>size and texture</em>: a macule is flat, a papule is raised; a vesicle is under 1 cm, a bulla is over 1 cm." },
         // visuals:begin s43
-        { figId: "burns", caption: "Degrees of burns: first, second (blisters), and third (full thickness)." },
+        { figId: "burns", caption: "The rule of nines estimates how much of the body is burned: each arm is 9%, each leg 18%, the front and the back of the trunk 18% each. How deep a burn goes is its degree: first, second (blisters) or third (full thickness)." },
         { figId: "acne", caption: "Acne: blocked follicles become papules and pustules." },
         // visuals:end s43
         { recap: [
@@ -143,7 +143,7 @@ export default {
         ] } },
         { key: "Injection routes use the prefixes you already know: <strong>intra-dermal</strong> (within the skin), <strong>sub-cutaneous</strong> (under the skin), and <strong>trans-dermal</strong> (through the skin, as with a patch). Intramuscular and intravenous follow the same pattern." },
         // visuals:begin s45
-        { figId: "tissue-repair", caption: "Wound healing: debridement removes dead tissue so healthy tissue can repair." },
+        { figId: "tissue-repair", caption: "The stages of wound healing: clot, inflammation, new tissue, scar. Debridement removes dead tissue that would hold up these stages." },
         // visuals:end s45
         { recap: [
           "Define biopsy, debridement, graft, and incision and drainage.",
@@ -184,7 +184,7 @@ export default {
     ["myc/o", "Fungus", null, "{{wp:myc/o=fungus|-osis=condition}} Mycosis: any fungal infection (such as athlete's foot)."],
     ["Macule", "Flat, discolored spot under 1 cm (freckle)", null, "A flat, discolored spot under 1 cm, level with the skin: a freckle. (Macule means 'spot'.)"],
     ["Papule", "Small, solid, raised bump under 1 cm", null, "A small solid raised bump under 1 cm, like a pimple without pus. A cluster of papules is a rash."],
-    ["Vesicle", "Small fluid-filled blister under 1 cm", null, "{{fig:burns}} A small fluid-filled blister under 1 cm (a second-degree burn often forms vesicles, and larger bullae)."],
+    ["Vesicle", "Small fluid-filled blister under 1 cm", null, "{{fig:skin}} Fluid collects within or just under the epidermis. A small fluid-filled blister under 1 cm (a second-degree burn often forms vesicles, and larger bullae)."],
     ["Bulla", "Large fluid-filled blister over 1 cm", null, "A large fluid-filled blister over 1 cm, like a friction blister on the heel (plural: bullae)."],
     ["Pustule", "Raised lesion filled with pus", null, "{{fig:acne}} A raised lesion filled with pus, as in acne."],
     ["Wheal", "Raised, itchy red area (hive)", null, "A raised, red, itchy patch from an allergic reaction (a hive or a mosquito bite) that comes and goes within hours."],

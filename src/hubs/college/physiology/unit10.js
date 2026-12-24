@@ -148,6 +148,14 @@ export default {
         ] },
       ],
     },
+    {
+      id: "s106", added: "2026-12-24", num: "10.6", title: "Lab: The Fourth Power",
+      blocks: [
+        { p: "Turn the arterioles to muscle and gut like two faucets. <strong>Predict first:</strong> widen an arteriole from 100% to 119% of its radius. Does flow rise by 19%, by half, or does it double?" },
+        { html: '<college-lab name="faucets"></college-lab>' },
+        { key: "<strong>What you just saw.</strong> It doubles, because 1.19⁴ is about 2. A small change in radius is a large change in flow. Notice also that widening one bed lowers the pressure for everybody unless the heart pumps more or another bed tightens. During exercise your body does both." },
+      ],
+    },
   ],
   practice: [
     ["If an arteriole's radius falls by half, by what factor does its resistance change?", "Resistance is proportional to 1/r⁴, so it rises <strong>16-fold</strong> (2⁴)."],

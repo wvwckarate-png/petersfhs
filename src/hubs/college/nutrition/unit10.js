@@ -30,7 +30,7 @@ export default {
         { key: "<strong>Where fat is stored matters</strong>. Visceral (abdominal) fat around the organs is strongly linked to insulin resistance, hypertension, and cardiovascular disease, while subcutaneous fat in the hips and thighs carries less risk. Waist circumference and waist-to-height ratio (aim for under 0.5) capture it better than BMI." },
         // visuals:begin s101
         { svg: "bars; title=BMI categories; y=BMI; data=Underweight (<18.5):18:#C99700, Normal (18.5–24.9):22:#2E7D32, Overweight (25–29.9):27:#E67E22, Obesity (≥30):33:#C0392B; max=38", caption: "BMI categories: weight (kg) ÷ height² (m²)." },
-        { figId: "osteoporosis-spine", caption: "DEXA measures bone density as well as fat and lean mass." },
+        { figId: "osteoporosis-spine", caption: "Normal vertebrae (left) and vertebrae after bone loss (right). A DEXA scan measures bone density, so it can catch the loss before this happens." },
         // visuals:end s101
         { recap: [
           "List the methods of measuring body composition and their limits.",
@@ -84,7 +84,7 @@ export default {
         { key: "<strong>Loss of a regular menstrual cycle is not a sign of 'training hard'.</strong> It is a warning that energy intake is too low for the energy demands. Amenorrhea (absence of periods for three months or more) in athletes needs medical evaluation, and bone loss may not fully reverse." },
         // visuals:begin s103
         { svg: "bars; title=Energy availability (kcal/kg FFM/day); y=kcal/kg FFM/day; data=Optimal:45:#2E7D32, Threshold:30:#C99700, Example athlete:28:#C0392B; max=50", caption: "Energy availability below about 30 kcal/kg FFM/day risks RED-S." },
-        { figId: "osteoporosis-spine", caption: "Low energy availability leads to low bone density and stress fractures." },
+        { figId: "osteoporosis-spine", caption: "Normal vertebrae (left) and vertebrae after severe bone loss (right). In athletes who eat too little, bone loss usually shows up first as stress fractures." },
         // visuals:end s103
         { recap: [
           "Calculate energy availability and state the thresholds.",
@@ -108,7 +108,7 @@ export default {
         { p: "<strong>Weight-class sports</strong> bring a related risk: <strong>rapid weight cutting</strong> by fluid and food restriction, saunas, diuretics, or sweating. Dehydration of 3–5% (or more) in the final days reduces strength and endurance, impairs thermoregulation, and has led to deaths in wrestlers. Healthy practices include setting a weight class based on a measured minimum healthy weight (with body fat not below about 5% in males and 12% in females in most sport guidelines), losing weight gradually over weeks to months, and limiting acute weight cuts to a small percentage with proper rehydration time." },
         { skill: { label: "Skill: Respond to a Concern", text: "If you suspect an athlete is struggling, speak privately, use 'I' statements about specific observations (such as 'I've noticed you are skipping meals and seem tired'), avoid commenting on weight or shape, listen, and help them reach a qualified professional. Do not try to diagnose or to solve it alone." } },
         // visuals:begin s104
-        { figId: "fracture-repair", caption: "Repeated stress fractures and menstrual changes are warning signs of RED-S." },
+        { figId: "fracture-repair", caption: "How a fracture heals, step by step. Every step takes energy and nutrients. Repeated stress fractures are a warning sign of RED-S, and so are menstrual changes." },
         // visuals:end s104
         { recap: [
           "Describe anorexia, bulimia, binge eating disorder, orthorexia, and muscle dysmorphia.",
@@ -136,7 +136,7 @@ export default {
     ["Skinfold calipers", "Estimate body fat by subcutaneous thickness", null, "Pinch a fold of skin and fat at 3–7 sites (triceps, chest, abdomen, thigh...) and use the sum in an equation: accuracy ±3–4% in trained hands."],
     ["BIA", "Estimates body fat from electrical resistance; hydration dependent", null, "A device sends a small current through the body; fat resists current more than water-rich muscle, but hydration status can change the reading by several percent."],
     ["Hydrostatic weighing", "Density method using underwater weight", null, "Body density = dry weight ÷ (dry weight − underwater weight) (corrected for water density and residual lung volume): fat floats, muscle sinks."],
-    ["DEXA", "Measures fat, lean mass, and bone density", null, "{{fig:osteoporosis-spine}} A low-dose X-ray scan that separates fat, lean, and bone mineral, region by region."],
+    ["DEXA", "Measures fat, lean mass, and bone density", null, "{{fig:osteoporosis-spine}} The bone loss on the right is what a DEXA scan can catch early: a low-dose X-ray scan that separates fat, lean, and bone mineral, region by region."],
     ["Visceral fat", "Abdominal fat; higher disease risk", null, "Fat inside the abdominal cavity, around the organs, is more metabolically active than subcutaneous fat; it raises inflammation and insulin resistance. Exercise reduces it even before the weight changes."],
     ["Safe weight loss", "0.25–0.5 kg per week", null, "0.25–0.5 kg (0.5–1 lb) per week: for a 75 kg athlete, that's under 1% of body weight per week, which helps protect muscle."],
     ["Daily deficit for safe loss", "About 250–500 kcal", null, "250–500 kcal/day × 7 = 1,750–3,500 kcal/week ≈ 0.25–0.45 kg of fat per week."],

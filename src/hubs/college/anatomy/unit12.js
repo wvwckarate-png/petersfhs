@@ -158,7 +158,7 @@ export default {
     ["Zona glomerulosa", "Aldosterone", null, "{{fig:adrenal}} The outermost adrenal cortex layer: aldosterone (the 'salt')."],
     ["Zona fasciculata", "Cortisol", null, "{{fig:adrenal}} The middle (and thickest) layer: cortisol (the 'sugar')."],
     ["Zona reticularis", "Androgens", null, "{{fig:adrenal}} The inner layer: androgens (the 'sex'): 'GFR: salt, sugar, sex'."],
-    ["Bitemporal hemianopia", "Pituitary tumor pressing on the optic chiasm", null, "{{fig:rods-cones}} A pituitary tumor presses on the optic chiasm and cuts the crossing nasal fibers: the loss of both outer (temporal) visual fields."],
+    ["Bitemporal hemianopia", "Pituitary tumor pressing on the optic chiasm", null, "{{fig:hypothalamus-pituitary}} The pituitary hangs just below the crossing of the optic nerves, so a pituitary tumor presses on the optic chiasm and cuts the crossing nasal fibers: the loss of both outer (temporal) visual fields."],
     ["Seminiferous tubules", "Sperm production", null, "{{fig:spermatogenesis}} Coiled tubes in the testis where spermatogenesis takes place (the male reproductive system figure shows the testis and ducts)."],
     ["Leydig cells", "Make testosterone", null, "{{fig:spermatogenesis}} Interstitial cells between the seminiferous tubules: they make testosterone in response to LH."],
     ["Epididymis", "Sperm maturation and storage", null, "{{fig:testis}} A comma-shaped coiled tube on the back of the testis, where sperm mature (about 12 days) and are stored."],

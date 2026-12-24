@@ -25,9 +25,9 @@ V[("medterm", 3)] = {
 V[("medterm", 4)] = {
  "s41": [F("skin", "The layers of the skin: epidermis, dermis, and hypodermis, with hair follicles and glands."), F("epidermis", "The layers of the epidermis, from the stratum basale to the stratum corneum."), F("hair-follicle", "A hair follicle with its sebaceous gland."), F("nails", "The nail.")],
  "s42": [Wp("dermat/o=skin|-itis=inflammation", "<strong>Dermatitis</strong>"), Wp("onych/o=nail|myc/o=fungus|-osis=condition", "<strong>Onychomycosis</strong>"), Wp("hidr/o=sweat|aden/o=gland|-itis=inflammation", "<strong>Hidradenitis</strong>"), Wp("xer/o=dry|-derma=skin", "<strong>Xeroderma</strong>"), Wp("erythr/o=red|-derma=skin", "<strong>Erythroderma</strong>"), Wp("leuk/o=white|-derma=skin", "<strong>Leukoderma</strong>"), Wp("cyan/o=blue|-osis=abnormal condition", "<strong>Cyanosis</strong>")],
- "s43": [F("burns", "Degrees of burns: first, second (blisters), and third (full thickness)."), F("acne", "Acne: blocked follicles become papules and pustules.")],
+ "s43": [F("burns", "The rule of nines estimates how much of the body is burned: each arm is 9%, each leg 18%, the front and the back of the trunk 18% each. How deep a burn goes is its degree: first, second (blisters) or third (full thickness)."), F("acne", "Acne: blocked follicles become papules and pustules.")],
  "s44": [F("melanoma", "Melanoma: an asymmetric pigmented lesion with irregular borders and color."), F("bcc", "Basal cell carcinoma."), F("scc", "Squamous cell carcinoma."), F("eczema", "Eczema (atopic dermatitis).")],
- "s45": [F("tissue-repair", "Wound healing: debridement removes dead tissue so healthy tissue can repair.")],
+ "s45": [F("tissue-repair", "The stages of wound healing: clot, inflammation, new tissue, scar. Debridement removes dead tissue that would hold up these stages.")],
 }
 V[("medterm", 5)] = {
  "s51": [F("long-bone", "A long bone: diaphysis, epiphyses, periosteum, medullary cavity, and articular cartilage."), F("bone-cells", "Bone cells: osteoblasts build, osteocytes maintain, osteoclasts resorb."), F("bone-class", "Types of bone: long, short, flat, and irregular.")],
@@ -39,7 +39,7 @@ V[("medterm", 5)] = {
 V[("medterm", 6)] = {
  "s61": [F("muscle-types", "Skeletal, smooth, and cardiac muscle."), Wp("my/o=muscle|-algia=pain", "<strong>Myalgia</strong>"), Wp("tend/o=tendon|-itis=inflammation", "<strong>Tendinitis</strong>"), Wp("fasci/o=fascia|-itis=inflammation", "<strong>Fasciitis</strong>"), Wp("rhabd/o=rod-shaped|my/o=muscle|-lysis=breakdown", "<strong>Rhabdomyolysis</strong>")],
  "s62": [F("flexion-extension", "Flexion and extension."), F("abduction-adduction", "Abduction, adduction, and circumduction."), F("pronation-supination", "Pronation and supination."), F("dorsi-plantar", "Dorsiflexion and plantar flexion."), F("inversion-eversion", "Inversion and eversion.")],
- "s63": [F("muscles-ant-post", "Major muscles, front and back."), F("muscle-names", "Muscles are named for location, shape, action, number of heads, and direction of fibers.")],
+ "s63": [F("muscles-ant-post", "Major muscles, front and back."), F("muscle-names", "Two muscle names taken apart, one word at a time. Abductor digiti minimi: moves away, finger or toe, little. Change ab- to ad- and the muscle pulls the other way.")],
  "s64": [F("atrophy", "Atrophy: muscle fibers shrink."), F("hypertrophy", "Hypertrophy: muscle fibers enlarge."), F("knee-injury", "A sprain injures a ligament; a strain injures a muscle or tendon.")],
  "s65": [Wp("electr/o=electricity|my/o=muscle|-graphy=process of recording", "<strong>Electromyography</strong>: the process of recording the electrical activity of muscle."), Wp("goni/o=angle|-meter=instrument", "<strong>Goniometer</strong>: an instrument that measures joint angles.")],
 }
@@ -51,32 +51,32 @@ V[("medterm", 7)] = {
  "s75": [F("ecg-electrodes", "ECG electrode placement."), F("stethoscope", "Auscultation: stethoscope placement over the heart valves.")],
 }
 V[("medterm", 8)] = {
- "s81": [F("resp-organs", "The respiratory tract from nose to alveoli."), F("larynx", "The larynx with the epiglottis."), F("alveoli", "Alveoli: gas exchange.")],
+ "s81": [F("resp-organs", "The respiratory organs, from the nose to the lungs. The alveoli are far too small to see here."), F("larynx", "The larynx with the epiglottis."), F("alveoli", "Alveoli: gas exchange.")],
  "s82": [Wp("rhin/o=nose|-plasty=surgical repair", "<strong>Rhinoplasty</strong>"), Wp("bronch/o=bronchus|-scopy=visual exam", "<strong>Bronchoscopy</strong>"), Wp("pleur/o=pleura|-itis=inflammation", "<strong>Pleuritis</strong>"), Wp("thorac/o=chest|-centesis=puncture to remove fluid", "<strong>Thoracentesis</strong>"), Wp("spir/o=breathing|-metry=measurement", "<strong>Spirometry</strong>")],
  "s83": [F("spirometry", "Lung volumes and capacities: tidal volume, vital capacity, residual volume.")],
- "s84": [F("pleura", "Pneumothorax and pleural effusion."), Wp("pneum/o=air|-thorax=chest", "<strong>Pneumothorax</strong>: air in the chest (pleural space).")],
+ "s84": [F("pleura", "Healthy pleura: two thin layers with a film of fluid between them. Air in that space is a pneumothorax. Extra fluid in it is a pleural effusion."), Wp("pneum/o=air|-thorax=chest", "<strong>Pneumothorax</strong>: air in the chest (pleural space).")],
  "s85": [F("lungs", "The lungs: right (three lobes) and left (two lobes).")],
 }
 V[("medterm", 9)] = {
- "s91": [F("nervous-overview", "The CNS and PNS."), F("neuron-shapes", "The neuron."), F("meninges", "The meninges."), F("brainstem", "The brainstem."), F("cerebellum", "The cerebellum."), F("cortex-lobes", "The lobes of the cerebral cortex.")],
+ "s91": [F("nervous-overview", "The CNS and PNS."), F("neuron-shapes", "Three shapes of neuron: unipolar, bipolar and multipolar. All have a cell body, and most in the brain and spinal cord are multipolar."), F("meninges", "The meninges."), F("brainstem", "The brainstem."), F("cerebellum", "The cerebellum."), F("cortex-lobes", "The lobes of the cerebral cortex.")],
  "s92": [Wp("neur/o=nerve|-logy=study of", "<strong>Neurology</strong>"), Wp("encephal/o=brain|-itis=inflammation", "<strong>Encephalitis</strong>"), Wp("mening/o=meninges|-itis=inflammation", "<strong>Meningitis</strong>"), Wp("hemi-=half|-plegia=paralysis", "<strong>Hemiplegia</strong>"), Wp("an-=without|-esthesia=sensation", "<strong>Anesthesia</strong>")],
  "s93": [F("stroke", "A hemorrhagic stroke."), F("basal-nuclei", "The basal nuclei (Parkinson disease damages them)."), F("myelin", "Myelin (damaged in multiple sclerosis).")],
  "s94": [F("eye", "The eye."), F("ear", "The ear.")],
- "s95": [F("csf", "A lumbar puncture collects CSF from the space around the spinal cord.")],
+ "s95": [F("csf", "Where CSF flows: out of the ventricles, around the brain, and down around the spinal cord. A lumbar puncture collects it low in the back, below the end of the cord.")],
 }
 V[("medterm", 10)] = {
  "s101": [F("endocrine", "The endocrine glands."), F("hypothalamus-pituitary", "The hypothalamus and pituitary."), F("adrenal", "The adrenal gland.")],
  "s102": [Wp("thyr/o=thyroid|-itis=inflammation", "<strong>Thyroiditis</strong>"), Wp("pancreat/o=pancreas|-itis=inflammation", "<strong>Pancreatitis</strong>"), Wp("adren/o=adrenal gland|-ectomy=surgical removal", "<strong>Adrenalectomy</strong>"), Wp("hyper-=excessive|kali/o=potassium|-emia=blood condition", "<strong>Hyperkalemia</strong>"), Wp("hypo-=below|natr/o=sodium|-emia=blood condition", "<strong>Hyponatremia</strong>")],
  "s103": [F("glucose-regulation", "Insulin and glucagon regulate blood glucose."), F("pancreas", "The pancreas and the islets of Langerhans."), Wp("poly-=many|dips/o=thirst|-ia=condition", "<strong>Polydipsia</strong>"), Wp("poly-=many|-uria=urine", "<strong>Polyuria</strong>"), Wp("poly-=many|-phagia=eating", "<strong>Polyphagia</strong>")],
  "s104": [F("goiter", "A goiter."), F("posterior-pituitary", "The posterior pituitary releases ADH and oxytocin.")],
- "s105": [F("glucose-regulation", "Exercise lowers blood glucose without more insulin: muscle contraction moves GLUT4 to the surface.")],
+ "s105": [F("glucose-regulation", "The insulin and glucagon loop. Exercise adds a shortcut that is not drawn here: working muscle takes up glucose without needing more insulin.")],
 }
 V[("medterm", 11)] = {
  "s111": [F("digestive", "The digestive tract."), F("esophagus", "The esophagus."), F("stomach", "The stomach."), F("small-intestine", "The small intestine: duodenum, jejunum, ileum."), F("large-intestine", "The large intestine (colon)."), F("accessory-organs", "The liver, gallbladder, and pancreas.")],
  "s112": [Wp("gastr/o=stomach|-itis=inflammation", "<strong>Gastritis</strong>"), Wp("chol/e=bile|lith/o=stone|-iasis=condition", "<strong>Cholelithiasis</strong>"), Wp("col/o=colon|-scopy=visual exam", "<strong>Colonoscopy</strong>"), Wp("append/o=appendix|-itis=inflammation", "<strong>Appendicitis</strong>")],
  "s113": [F("anabolic-catabolic", "Metabolism: catabolism releases energy; anabolism builds molecules.")],
  "s114": [F("kidney", "The kidney."), F("nephron-flow", "The nephron."), F("bladder", "The bladder and urethra.")],
- "s115": [Wp("pyel/o=renal pelvis|nephr/o=kidney|-itis=inflammation", "<strong>Pyelonephritis</strong>"), Wp("hemat/o=blood|-uria=urine", "<strong>Hematuria</strong>"), Wp("dys-=painful|-uria=urination", "<strong>Dysuria</strong>"), Wp("cyst/o=bladder|-itis=inflammation", "<strong>Cystitis</strong>"), F("ureter", "Kidney stones in the ureter.")],
+ "s115": [Wp("pyel/o=renal pelvis|nephr/o=kidney|-itis=inflammation", "<strong>Pyelonephritis</strong>"), Wp("hemat/o=blood|-uria=urine", "<strong>Hematuria</strong>"), Wp("dys-=painful|-uria=urination", "<strong>Dysuria</strong>"), Wp("cyst/o=bladder|-itis=inflammation", "<strong>Cystitis</strong>"), F("ureter", "A healthy ureter in cross section, with a narrow, star-shaped opening and a muscular wall. Now picture a stone going through it.")],
 }
 V[("medterm", 12)] = {
  "s121": [F("blood-composition", "Components of blood: plasma, red cells, white cells, platelets."), F("rbc-shape", "Red blood cells."), F("granulocytes", "White blood cells (granulocytes)."), F("platelets", "Platelets.")],
@@ -92,5 +92,5 @@ V[("medterm", 13)] = {
 }
 V[("medterm", 14)] = {
  "s144": [F("planes", "CT and MRI produce images in transverse, sagittal, and coronal planes."), F("bp-measure", "Vital signs include blood pressure.")],
- "s145": [F("spirometry", "Spirometry and VO₂ max testing in exercise physiology."), F("contraction-types", "Concentric, eccentric, and isometric contractions.")],
+ "s145": [F("spirometry", "A spirometry tracing: quiet breaths, then the deepest breath in and out. VO₂ max is a different test, which measures the oxygen used during hard exercise."), F("contraction-types", "Concentric, eccentric, and isometric contractions.")],
 }

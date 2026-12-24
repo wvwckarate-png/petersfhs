@@ -124,6 +124,14 @@ export default {
         ] },
       ],
     },
+    {
+      id: "s66", added: "2026-12-24", num: "6.6", title: "Lab: Play the Cochlea",
+      blocks: [
+        { p: "Change the pitch and the loudness and watch where the basilar membrane moves. <strong>Predict first:</strong> does a high note shake the end near the oval window or the far end?" },
+        { html: '<college-lab name="cochlea"></college-lab>' },
+        { key: "<strong>What you just saw.</strong> <strong>Place is pitch.</strong> High notes peak at the stiff, narrow base by the oval window, and low notes travel to the wide, floppy tip. Loudness changes how far the membrane moves, not where. Every sound enters at the base, so those hair cells take the most wear, and high pitches are the first to go." },
+      ],
+    },
   ],
   practice: [
     ["Why does the sensation of clothing fade after a few minutes while pain persists?", "Touch receptors are <strong>phasic</strong> (rapidly adapting) and report change; nociceptors are <strong>tonic</strong> (slowly adapting) so a damaging stimulus keeps being reported."],

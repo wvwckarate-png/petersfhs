@@ -44,7 +44,7 @@ export default {
         ]),
         { trap: "A high GI is not automatically 'bad.' During and just after hard exercise, high-GI carbohydrate is useful because it is absorbed quickly and restores muscle glycogen fast. The GI matters most for everyday blood sugar control, particularly in people with diabetes or insulin resistance." },
         // visuals:begin s22
-        { figId: "carb-digestion", caption: "Carbohydrate digestion and absorption." },
+        { figId: "carb-digestion", caption: "Carbohydrate digestion: amylase cuts starch into disaccharides, then maltase, sucrase and lactase finish the job. Only single sugars are absorbed." },
         { figId: "glucose-regulation", caption: "Insulin and glucagon regulate blood glucose." },
         { svg: "plot; title=Blood glucose after 50 g carbohydrate; x=Minutes after eating; y=Blood glucose (mg/dL); xlim=0:120; ylim=70:180; xticks=0,30,60,90,120; yticks=90,140; line=0,90 15,130 30,165 60,125 90,95 120,90 | #C0392B | High GI (white bread); line=0,90 30,110 60,125 90,115 120,95 | #2E7D32 | Low GI (lentils)", caption: "Glycemic index: a high-GI food raises blood glucose quickly and sharply; a low-GI food produces a slower, lower rise." },
         // visuals:end s22

@@ -63,7 +63,7 @@ EX[("medterm", 4)] = {
  "myc/o": wp("myc/o=fungus|-osis=condition") + " Mycosis: any fungal infection (such as athlete's foot).",
  "Macule": "A flat, discolored spot under 1 cm, level with the skin: a freckle. (Macule means 'spot'.)",
  "Papule": "A small solid raised bump under 1 cm, like a pimple without pus. A cluster of papules is a rash.",
- "Vesicle": fig("burns") + " A small fluid-filled blister under 1 cm (a second-degree burn often forms vesicles, and larger bullae).",
+ "Vesicle": fig("skin") + " Fluid collects within or just under the epidermis. A small fluid-filled blister under 1 cm (a second-degree burn often forms vesicles, and larger bullae).",
  "Bulla": "A large fluid-filled blister over 1 cm, like a friction blister on the heel (plural: bullae).",
  "Pustule": fig("acne") + " A raised lesion filled with pus, as in acne.",
  "Wheal": "A raised, red, itchy patch from an allergic reaction (a hive or a mosquito bite) that comes and goes within hours.",

@@ -67,7 +67,7 @@ export default {
         { trap: "'Recovery shakes' are not mandatory. A normal meal with carbohydrate, protein, and fluid works just as well, and total daily intake across several days is what determines how well you adapt." },
         // visuals:begin s93
         { svg: "bars; title=Refuel (g carbohydrate per hour, 70 kg); y=g per hour; data=First 4 h:80:#2E7D32; max=100", caption: "Refuel at 1.0–1.2 g/kg/h for the first 4 hours after hard exercise." },
-        { figId: "carb-digestion", caption: "Carbohydrate and sodium are absorbed together." },
+        { figId: "carb-digestion", caption: "Different sugars at the bottom row use different doors: glucose enters with sodium, and fructose has its own transporter. That is why mixing the two lets you absorb more per hour." },
         // visuals:end s93
         { recap: [
           "List the four R's of recovery nutrition.",
@@ -92,8 +92,8 @@ export default {
         { p: "<strong>Gastrointestinal complaints</strong> affect many endurance athletes: reduced blood flow to the gut, mechanical jostling, dehydration, high-concentration drinks, and pre-race nerves all contribute. Strategies include reducing fiber, fat, and caffeine before racing, trying <strong>low-FODMAP</strong> approaches under guidance, avoiding NSAIDs, and training the gut with gradually higher carbohydrate intakes during exercise." },
         { skill: { label: "Skill: Write a Fueling Plan", text: "Pick the longest session of the week. Decide the pre-session meal and timing, the carbohydrate and fluid per hour, the sodium plan, and the post-session meal. Test it in training, adjust, and write it down. Athletes who write plans make fewer race-day mistakes." } },
         // visuals:begin s94
-        { figId: "gastric-phases", caption: "Gastric emptying and phases of digestion influence how soon after eating you can exercise." },
-        { figId: "segmentation", caption: "Gut movement and blood flow to the gut during exercise." },
+        { figId: "gastric-phases", caption: "What speeds stomach secretion (red and orange) and what slows it (blue). In the last blue box, fat in the duodenum tells the stomach to slow down, which is why a fatty meal needs a longer gap before exercise." },
+        { figId: "segmentation", caption: "Segmentation: the intestine squeezes back and forth to mix food with digestive juices. During hard exercise the gut gets less blood, so this work slows down." },
         // visuals:end s94
         { recap: [
           "Plan a full day of eating for a training athlete.",

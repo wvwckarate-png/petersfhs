@@ -58,7 +58,7 @@ export default {
         { trap: "Cartilage is <strong>avascular</strong>, and tendons and ligaments have poor blood supply. They are not 'dead' tissue, but they heal slowly because nutrients arrive by diffusion. This single fact explains much of sports-medicine rehabilitation." },
         // visuals:begin s12
         { figId: "epithelium", caption: "Epithelial tissue types." },
-        { figId: "connective", caption: "Connective tissue types." },
+        { figId: "connective", caption: "Loose (areolar) connective tissue: a drawing and a real slide. Fibroblasts, fat cells and macrophages sit among scattered collagen and elastic fibers. Pack the fibers tightly and you get dense connective tissue." },
         { figId: "cartilage-types", caption: "Hyaline, fibrous, and elastic cartilage." },
         // visuals:end s12
         { recap: [
@@ -80,7 +80,7 @@ export default {
         { p: "Tissue membranes combine epithelium and connective tissue. <strong>Mucous membranes</strong> line passages open to the outside (digestive, respiratory, urinary). <strong>Serous membranes</strong> line closed cavities. The <strong>cutaneous membrane</strong> is the skin. <strong>Synovial membranes</strong> line joint cavities and make lubricating fluid." },
         { key: "<strong>Fascia</strong> is a continuous sheet of connective tissue wrapping muscles, nerves, vessels, and organs. Fascia compartments in the forearm and leg matter clinically: swelling or bleeding inside a tight compartment can crush the muscle and nerves inside it (<strong>compartment syndrome</strong>), which is a surgical emergency." },
         // visuals:begin s13
-        { figId: "muscle-types", caption: "Skeletal, cardiac, and smooth muscle." },
+        { figId: "muscle-types", caption: "Top to bottom: skeletal muscle (long striped fibers), smooth muscle (no stripes), and cardiac muscle (striped and branched)." },
         { figId: "neuron-tissue", caption: "Nervous tissue: a neuron." },
         // visuals:end s13
         { recap: [
@@ -154,7 +154,7 @@ export default {
     ["Transitional epithelium", "Stretches; bladder", null, "{{fig:epithelium}} Cells that change shape from cuboidal to flat as the bladder fills."],
     ["Pseudostratified ciliated columnar", "Respiratory tract lining", null, "{{fig:pseudostratified}} Looks layered, but every cell touches the basement membrane; cilia sweep mucus along the airways."],
     ["Collagen", "Strong protein fiber in connective tissue", null, "{{fig:connective}} The thick pink fibers in connective tissue: collagen is the most abundant protein in the body and resists pulling (tensile) forces."],
-    ["Dense regular connective tissue", "Tendons and ligaments", null, "{{fig:connective}} Parallel collagen bundles with rows of fibroblasts: tendons and ligaments, strong in one direction."],
+    ["Dense regular connective tissue", "Tendons and ligaments", null, "{{fig:connective}} Loose tissue is shown for comparison; the dense regular kind trades that open weave for parallel collagen bundles with rows of fibroblasts: tendons and ligaments, strong in one direction."],
     ["Hyaline cartilage", "Articular cartilage, costal cartilage", null, "{{fig:cartilage-types}} Glassy matrix with chondrocytes in lacunae: articular cartilage, costal cartilage, the nose, and the trachea."],
     ["Fibrocartilage", "Intervertebral discs and menisci", null, "{{fig:cartilage-types}} Thick collagen bundles: it absorbs shock in the intervertebral discs, the menisci, and the pubic symphysis."],
     ["Elastic cartilage", "External ear and epiglottis", null, "{{fig:cartilage-types}} Elastic fibers give flexibility: the external ear and the epiglottis."],

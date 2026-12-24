@@ -90,8 +90,8 @@ export default {
           ["External-to-internal rotation (shoulder)", "External rotators about 66–75% as strong as internal rotators"],
         ] } },
         // visuals:begin s34
-        { figId: "gluteal-muscles", caption: "Hip flexors and extensors: tight iliopsoas and weak glutes are part of lower crossed syndrome." },
-        { figId: "back-muscles", caption: "Upper crossed syndrome: tight upper trapezius and weak deep neck flexors and lower trapezius." },
+        { figId: "gluteal-muscles", caption: "Hip and thigh muscles. Find the iliacus and psoas major (hip flexors) in front and the gluteals (extensors and abductors) behind. Tight flexors with weak glutes are part of lower crossed syndrome." },
+        { figId: "back-muscles", caption: "Neck and back muscles. In upper crossed syndrome the upper trapezius and levator scapulae are tight, while the lower trapezius and rhomboids (and the deep neck flexors, not shown) are weak." },
         // visuals:end s34
         { recap: [
           "Give examples of two-joint muscles and explain how they transfer energy.",

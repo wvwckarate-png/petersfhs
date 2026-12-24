@@ -49,7 +49,7 @@ export default {
         // visuals:begin s52
         { mols: [["Cc1ncc(C[n+]2csc(CCO)c2C)c(N)n1", "Thiamin (B₁)", "carbohydrate metabolism"], ["CC1=CC2=C(C=C1C)N(C3=NC(=O)NC(=O)C3=N2)CC(C(C(CO)O)O)O", "Riboflavin (B₂)", "FAD"], ["NC(=O)c1cccnc1", "Niacin (B₃)", "NAD⁺"], ["CC(C)(CO)[C@@H](O)C(=O)NCCC(=O)O", "Pantothenic acid (B₅)", "coenzyme A"]] },
         { mols: [["Cc1ncc(CO)c(CO)c1O", "Pyridoxine (B₆)", "amino acid metabolism"], ["O=C(O)CCCC[C@@H]1SC[C@@H]2NC(=O)N[C@H]12", "Biotin (B₇)", "carboxylation"], ["Nc1nc2ncc(CNc3ccc(cc3)C(=O)N[C@@H](CCC(=O)O)C(=O)O)nc2c(=O)[nH]1", "Folate (B₉)", "DNA synthesis"], ["OC[C@H](O)[C@H]1OC(=O)C(O)=C1O", "Vitamin C", "collagen, antioxidant"]] },
-        { figId: "hdn", caption: "Anemia from B₁₂ or folate deficiency: large immature red cells (megaloblastic anemia)." },
+        { figId: "hemopoiesis", caption: "Every blood cell starts as a stem cell in the bone marrow and divides many times. Dividing takes new DNA, and new DNA takes folate and B₁₂. Without them, red cell precursors grow large but cannot divide (megaloblastic anemia)." },
         // visuals:end s52
         { recap: [
           "Match each B vitamin and vitamin C with its role and deficiency disease.",
@@ -128,11 +128,11 @@ export default {
     ["Folate", "B9; DNA synthesis; neural tube defects", null, "{{mol:Nc1nc2ncc(CNc3ccc(cc3)C(=O)N[C@@H](CCC(=O)O)C(=O)O)nc2c(=O)[nH]1}} Folic acid (B₉): needed for DNA synthesis; low folate in early pregnancy raises the risk of neural tube defects (spina bifida)."],
     ["Vitamin B12", "Nerve and red blood cell health; needs intrinsic factor", null, "B₁₂ (cobalamin) has a cobalt atom at the center of a ring system, and is the only vitamin containing a metal. It is found only in animal foods (and fortified foods), and is absorbed with intrinsic factor in the ileum."],
     ["Vitamin C", "Collagen, antioxidant, iron absorption", null, "{{mol:OC[C@H](O)[C@H]1OC(=O)C(O)=C1O}} Ascorbic acid: hydroxylates proline in collagen, regenerates other antioxidants, and boosts non-heme iron absorption."],
-    ["Scurvy", "Vitamin C deficiency", null, "{{fig:skin-aging}} Without vitamin C, collagen is weak: bleeding gums, bruising, poor wound healing, and loose teeth (sailors on long voyages)."],
+    ["Scurvy", "Vitamin C deficiency", null, "{{fig:connective}} Find the collagen fibers in this connective tissue. Without vitamin C, collagen is weak: bleeding gums, bruising, poor wound healing, and loose teeth (sailors on long voyages)."],
     ["Beriberi", "Thiamin deficiency", null, "Thiamin deficiency (polished-rice diets, alcoholism): in 'dry' beriberi the nerves are affected (weak legs); in 'wet' beriberi the heart fails and the legs swell."],
     ["Pellagra", "Niacin deficiency: dermatitis, diarrhea, dementia", null, "Niacin deficiency (corn-based diets without nixtamalization): the 3 Ds: dermatitis, diarrhea, dementia (and death)."],
-    ["Pernicious anemia", "B12 deficiency from lack of intrinsic factor", null, "{{fig:hdn}} Lack of intrinsic factor means B₁₂ isn't absorbed: large immature red cells and nerve damage, treated with B₁₂ injections."],
-    ["Megaloblastic anemia", "Folate or B12 deficiency", null, "{{fig:rbc-shape}} With folate or B₁₂ deficiency, DNA synthesis fails, so red cell precursors grow big but can't divide: fewer, larger red cells (macrocytes)."],
+    ["Pernicious anemia", "B12 deficiency from lack of intrinsic factor", null, "{{fig:stomach}} The stomach lining makes intrinsic factor. Without it, B₁₂ isn't absorbed: large immature red cells and nerve damage, treated with B₁₂ injections."],
+    ["Megaloblastic anemia", "Folate or B12 deficiency", null, "{{fig:hemopoiesis}} With folate or B₁₂ deficiency, DNA synthesis fails, so red cell precursors grow big but can't divide: fewer, larger red cells (macrocytes)."],
     ["Folic acid recommendation", "400 μg per day for women who may become pregnant", null, "400 μg (0.4 mg) per day for all women who may become pregnant, starting at least a month before conception, because the neural tube closes by day 28 (often before pregnancy is known)."],
     ["Vitamin A", "Vision and epithelial health", null, "{{mol:CC1=C(/C=C/C(/C)=C/C=C/C(/C)=C/CO)C(C)(C)CCC1}} Retinol: the alcohol form. Retinal (the aldehyde) is used in vision and retinoic acid regulates gene expression and epithelial health."],
     ["Night blindness", "Vitamin A deficiency", null, "Without vitamin A, rhodopsin can't be made: you can't see well in dim light (the first sign of deficiency)."],

@@ -163,7 +163,7 @@ export default {
     ["Ventricles", "Four CSF-filled cavities in the brain", null, "{{fig:csf}} The two lateral ventricles, the third ventricle, and the fourth ventricle are linked by channels that carry CSF."],
     ["Circle of Willis", "Arterial ring at the base of the brain", null, "{{fig:circle-willis}} The arterial anastomosis at the base of the brain (from the internal carotid and the basilar arteries): it gives backup blood flow if one vessel is blocked."],
     ["Basilar artery", "Formed by the vertebral arteries", null, "{{fig:circle-willis}} Formed by the two vertebral arteries at the pons: it supplies the brainstem and cerebellum and splits into the posterior cerebral arteries."],
-    ["Ischemic stroke", "Blocked vessel; most common", null, "{{fig:stroke}} A blocked cerebral artery (clot or embolus) starves a region of the brain: the most common type (about 87% of strokes)."],
+    ["Ischemic stroke", "Blocked vessel; most common", null, "{{fig:circle-willis}} These arteries feed the brain. A blocked cerebral artery (clot or embolus) starves a region of the brain: the most common type (about 87% of strokes)."],
     ["CN I olfactory", "Smell", null, "{{fig:cranial-nerves}} Smell: passes through the cribriform plate to the olfactory bulb."],
     ["CN II optic", "Vision", null, "{{fig:cranial-nerves}} Vision: from the retina through the optic canal to the chiasm."],
     ["CN III oculomotor", "Most eye movements; pupil constriction", null, "{{fig:cranial-nerves}} Moves the eye (superior, inferior, medial rectus, inferior oblique), lifts the eyelid, constricts the pupil."],

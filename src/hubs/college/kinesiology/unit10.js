@@ -96,7 +96,7 @@ export default {
         ]),
         { trap: "The ACL is rarely injured by a direct hit. Most ACL tears occur without contact, during a quick stop, cut, or awkward landing. That is why prevention is built around landing mechanics and neuromuscular control rather than protective gear." },
         // visuals:begin s104
-        { figId: "knee-injury", caption: "ACL and PCL injuries and the meniscus: the 'unhappy triad' injures the ACL, MCL, and medial meniscus." },
+        { figId: "knee-injury", caption: "A blow to the outside of the knee tears the MCL and the ACL. Add the medial meniscus and you have the 'unhappy triad'." },
         { figId: "tibia-fibula", caption: "Osgood–Schlatter disease: the tibial tuberosity." },
         // visuals:end s104
         { recap: [
