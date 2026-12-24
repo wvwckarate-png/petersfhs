@@ -49,7 +49,7 @@ export default {
         ] } },
         // visuals:begin s132
         { figId: "salivary", caption: "The salivary glands." },
-        { figId: "stomach", caption: "The stomach and its cell types." },
+        { figId: "stomach", caption: "The stomach: its regions and its three layers of muscle." },
         { figId: "gastric-phases", caption: "The cephalic, gastric, and intestinal phases of gastric secretion." },
         { figId: "small-intestine", caption: "The small intestine." },
         { figId: "si-histology", caption: "Villi and microvilli multiply the absorptive area." },

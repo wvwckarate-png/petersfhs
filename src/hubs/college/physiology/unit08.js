@@ -28,7 +28,7 @@ export default {
         ] } },
         { key: "In a contraction, the <strong>A band stays the same length</strong> while the <strong>I band and H zone shrink</strong>. The filaments themselves do not get shorter: they slide past each other, which is the sliding filament theory." },
         // visuals:begin s81
-        { figId: "muscle-types", caption: "Skeletal, cardiac, and smooth muscle." },
+        { figId: "muscle-types", caption: "The three muscle types, top to bottom: skeletal, smooth, and cardiac." },
         { figId: "muscle-fiber", caption: "Skeletal muscle organization: muscle, fascicle, fiber, myofibril, sarcomere." },
         { svg: "sarcomere; relaxed", caption: "The sarcomere at rest: Z lines, thin (actin) and thick (myosin) filaments, A and I bands." },
         // visuals:end s81
@@ -147,7 +147,7 @@ export default {
         ] } },
         // visuals:begin s85
         { figId: "smooth-muscle", caption: "Smooth muscle: spindle-shaped cells with a single nucleus." },
-        { figId: "motor-units", caption: "Single-unit smooth muscle contracts as a unit through gap junctions." },
+        { figId: "motor-units", caption: "Autonomic neurons release transmitter onto smooth muscle from swellings along the axon (varicosities)." },
         // visuals:end s85
         { recap: [
           "Compare smooth muscle contraction with skeletal muscle contraction.",

@@ -79,7 +79,7 @@ export default {
         { p: "Three numbers describe the volume story. <strong>End-diastolic volume (EDV)</strong> is the volume in the ventricle when it is full (about 120–130 mL). <strong>End-systolic volume (ESV)</strong> is what remains after contraction (about 50–60 mL). <strong>Stroke volume (SV)</strong> is the difference: SV = EDV − ESV, about 70 mL. The <strong>ejection fraction (EF)</strong> is SV/EDV, normally about 55–70%. A low EF signals a weak pump." },
         { worked: { label: "Worked Example 1", q: "A ventricle has an EDV of 140 mL and an ESV of 56 mL. Find the stroke volume and ejection fraction.", a: "SV = EDV − ESV = 140 − 56 = <strong>84 mL</strong>. EF = SV ÷ EDV = 84 ÷ 140 = <strong>0.60, or 60%</strong>. This is a normal ejection fraction." } },
         // visuals:begin s93
-        { figId: "heart-sounds", caption: "The cardiac cycle with the ECG and heart sounds S1 and S2." },
+        { figId: "heart-sounds", caption: "The cardiac cycle: pressures in the aorta, ventricle and atrium, lined up with the heart sounds." },
         { figId: "flow-relaxed", caption: "Diastole: the ventricles fill." },
         { figId: "flow-contracted", caption: "Systole: the ventricles eject blood." },
         // visuals:end s93

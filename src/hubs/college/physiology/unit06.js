@@ -20,7 +20,7 @@ export default {
         { p: "<strong>Adaptation</strong> is the decline of firing during a constant stimulus. <strong>Phasic receptors</strong> adapt quickly and report <em>changes</em> (the feel of your shirt vanishes within minutes). <strong>Tonic receptors</strong> adapt slowly or not at all and report ongoing conditions (pain, joint position, blood pressure)." },
         { trap: "Pain receptors adapt very little by design. If your body stopped reporting a burn after a few seconds, you would simply keep your hand on the stove." },
         // visuals:begin s61
-        { figId: "receptor-types", caption: "Sensory receptors by type of stimulus." },
+        { figId: "receptor-types", caption: "Two ways a receptor opens a channel: directly (ionotropic), or through a G protein and a second messenger (metabotropic)." },
         { svg: "plot; title=Phasic receptor (adapts); x=Time during stimulus; y=Firing rate; xlim=0:10; ylim=0:100; xticks=0; yticks=0; line=0,0 0.5,95 2,40 4,10 10,0 | #C0392B | Phasic; line=0,0 0.5,90 2,80 6,72 10,70 | #002855 | Tonic", caption: "Phasic receptors adapt quickly and signal change; tonic receptors keep firing and signal ongoing conditions." },
         // visuals:end s61
         { recap: [
@@ -72,8 +72,8 @@ export default {
         { p: "At the <strong>optic chiasm</strong> fibers from the nasal half of each retina cross, so the right visual cortex receives the <em>left</em> visual field from both eyes. Damage to the optic nerve before the chiasm blinds one eye; damage after it removes half the visual field in both eyes." },
         // visuals:begin s63
         { figId: "eye", caption: "The eye: the cornea and lens focus light on the retina; the fovea gives the sharpest vision." },
-        { figId: "rods-cones", caption: "Rods (dim light) and cones (color and detail) in the retina." },
-        { figId: "pupil", caption: "The iris and pupil: autonomic control of pupil size." },
+        { figId: "rods-cones", caption: "Rods (dim light) and cones (color and detail) in the retina. The labels are in Spanish: bastones are rods, conos are cones, and luz is light." },
+        { figId: "pupil", caption: "Autonomic control of pupil size. One label is wrong: the parasympathetic neuron releases acetylcholine, not norepinephrine, and it makes the pupil constrict." },
         // visuals:end s63
         { recap: [
           "Trace the path of light and explain accommodation.",
@@ -98,7 +98,7 @@ export default {
         { figId: "ear", caption: "The outer, middle, and inner ear: the ossicles pass vibrations from the eardrum to the cochlea." },
         { figId: "cochlea", caption: "The cochlea: pressure waves move the basilar membrane." },
         { figId: "hair-cell", caption: "Hair cells in the organ of Corti convert bending into an electrical signal." },
-        { figId: "semicircular", caption: "The semicircular canals and the otolith organs detect head rotation and linear acceleration." },
+        { figId: "semicircular", caption: "A semicircular canal detects rotation: the fluid lags behind the turning head and bends the cupula." },
         // visuals:end s64
         { recap: [
           "Trace sound from the pinna to the auditory nerve.",

@@ -102,7 +102,7 @@ export default {
         { figId: "cerebellum", caption: "The cerebellum coordinates movement and balance." },
         { figId: "meninges", caption: "The three meninges: dura, arachnoid, and pia mater." },
         { figId: "csf", caption: "Cerebrospinal fluid is made in the ventricles and circulates around the brain and cord." },
-        { figId: "reflexes", caption: "A reflex arc: receptor, sensory neuron, integrating center, motor neuron, effector." },
+        { figId: "reflexes", caption: "Motor output two ways: an autonomic pathway uses two neurons in a row, and a somatic pathway uses one." },
         // visuals:end s54
         { recap: [
           "List the major brain regions and their functions.",

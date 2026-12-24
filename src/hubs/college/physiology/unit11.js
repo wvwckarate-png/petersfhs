@@ -78,7 +78,7 @@ export default {
         ] } },
         { p: "<strong>Carbon dioxide transport</strong>: about 70% as <strong>bicarbonate</strong> (HCO₃⁻) formed in red cells by carbonic anhydrase (CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻), about 20–25% bound to hemoglobin (carbamino compounds), and about 5–10% dissolved. <strong>Carbon monoxide</strong> is dangerous because it binds hemoglobin about 200 times more tightly than O₂ and shifts the curve left; the blood can be full of CO and still be red, with the person starved of oxygen." },
         // visuals:begin s113
-        { figId: "partial-pressure", caption: "Partial pressures drive gas exchange: each gas moves down its own gradient." },
+        { figId: "partial-pressure", caption: "Partial pressure: each gas in a mixture pushes as if it were alone, and the pushes add up to the total." },
         { svg: "plot; title=Oxygen–hemoglobin dissociation; x=PO₂ (mmHg); y=Hb saturation (%); xlim=0:100; ylim=0:100; xticks=0,20,40,60,80,100; yticks=0,50,75,98; line=0,0 10,12 20,35 30,57 40,75 50,86 60,92 80,96 100,98 | #C0392B | Normal; line=0,0 10,8 20,22 30,42 40,60 50,74 60,84 80,93 100,96 | #E67E22 | Right shift | dash; line=0,0 10,22 20,55 30,80 40,90 50,95 60,97 100,99 | #2E7D32 | Left shift | dash; vline=40 Tissues | #002855; vline=100 Lungs | #002855", caption: "The oxygen–hemoglobin dissociation curve, and its shifts with CO₂, H⁺, temperature, and 2,3-BPG (right) or the opposite (left)." },
         { figId: "fetal-hemoglobin", caption: "Fetal hemoglobin has a higher O₂ affinity than adult hemoglobin." },
         // visuals:end s113
@@ -123,8 +123,8 @@ export default {
         { p: "<strong>Ventilation–perfusion (V/Q) matching</strong> is the principle behind many lung diseases. Gas exchange is most efficient when ventilation (air) and perfusion (blood) match. In a blocked airway, perfusion without ventilation causes low O₂ (<strong>shunt</strong>); in a blocked vessel, ventilation without perfusion wastes air (<strong>dead space</strong>). The lung also protects itself by constricting vessels to poorly ventilated areas (<strong>hypoxic pulmonary vasoconstriction</strong>), unlike systemic vessels, which dilate in hypoxia." },
         { trap: "Hypoxia constricts <em>pulmonary</em> vessels (to redirect blood to well-ventilated alveoli) but dilates <em>systemic</em> vessels (to bring more blood to starved tissue). The same stimulus gives opposite responses because the jobs differ." },
         // visuals:begin s115
-        { figId: "pleura", caption: "Pneumothorax and pleural effusion affect the pleural space." },
-        { figId: "lung-tissue", caption: "Lung tissue: normal alveoli." },
+        { figId: "pleura", caption: "The pleural cavity lies between the two pleurae. Air there is a pneumothorax, and fluid there is an effusion." },
+        { figId: "lung-tissue", caption: "The wall of an airway: normal (a), and in asthma (b), with more mucus and many inflammatory cells." },
         // visuals:end s115
         { recap: [
           "Compare asthma, COPD, and fibrosis.",
@@ -152,10 +152,10 @@ export default {
     ["Elastic recoil", "Lung's tendency to return to resting size", null, "{{fig:inspiration-expiration}} Quiet exhalation is passive: the stretched lungs and chest wall spring back to their resting size."],
     ["Tidal volume", "Air in one quiet breath; about 500 mL", null, "{{fig:spirometry}} About 500 mL for each quiet breath."],
     ["Inspiratory reserve volume", "Extra air inhaled after a normal breath", null, "{{fig:spirometry}} IRV (about 3,000 mL) is the extra air you can inhale after a normal inhalation."],
-    ["Expiratory reserve volume", "Extra air exhaled after a normal breath", null, "{{fig:spirometry}} ERV (about 1,200 mL) is the extra air you can exhale after a normal exhalation."],
+    ["Expiratory reserve volume", "Extra air exhaled after a normal breath", null, "{{fig:spirometry}} ERV (about 1,100 mL) is the extra air you can exhale after a normal exhalation."],
     ["Residual volume", "Air left after maximal exhalation", null, "{{fig:spirometry}} RV (about 1,200 mL) can't be exhaled; it keeps the alveoli open."],
-    ["Vital capacity", "TV + IRV + ERV", null, "{{fig:spirometry}} VC = TV + IRV + ERV = 500 + 3,000 + 1,200 = 4,700 mL."],
-    ["Total lung capacity", "VC + RV", null, "{{fig:spirometry}} TLC = VC + RV = 4,700 + 1,200 = 5,900 mL (about 6 L)."],
+    ["Vital capacity", "TV + IRV + ERV", null, "{{fig:spirometry}} VC = TV + IRV + ERV = 500 + 3,000 + 1,100 = 4,600 mL."],
+    ["Total lung capacity", "VC + RV", null, "{{fig:spirometry}} TLC = VC + RV = 4,600 + 1,200 = 5,800 mL (about 6 L)."],
     ["Minute ventilation", "Tidal volume × respiratory rate", null, "VE = tidal volume × respiratory rate = 500 mL × 12 breaths/min = 6,000 mL/min. In hard exercise: 3,000 mL × 40 = 120 L/min."],
     ["Alveolar ventilation", "(Tidal volume − dead space) × rate", null, "VA = (500 − 150) × 12 = 4,200 mL/min. Shallow breathing (250 mL × 24/min) gives the same minute ventilation but only (250 − 150) × 24 = 2,400 mL/min of fresh air reaching the alveoli."],
     ["FEV₁/FVC", "Reduced in obstructive disease", null, "A person exhales 3.2 L in the first second out of a forced vital capacity of 4.0 L: FEV₁/FVC = 80% (normal). Below 70% suggests obstruction."],

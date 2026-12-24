@@ -55,7 +55,7 @@ export default {
         { trap: "The Na⁺/K⁺ pump is <strong>not</strong> the main cause of the resting potential. Pumps set up the concentration gradients; the potential itself comes mostly from K⁺ leaking out through open channels. Poisoning the pump does not collapse the RMP instantly; it dies down gradually as the gradients run down." },
         // visuals:begin s42
         { figId: "resting-potential", caption: "The resting membrane potential: K⁺ leak channels and the Na⁺/K⁺ pump keep the inside about −70 mV." },
-        { figId: "membrane-channels", caption: "Leak, ligand-gated, mechanically gated, and voltage-gated channels." },
+        { figId: "membrane-channels", caption: "Channel proteins span the membrane and give ions a pore to pass through." },
         // visuals:end s42
         { recap: [
           "State the approximate resting potential and its main ionic cause.",
@@ -88,7 +88,7 @@ export default {
         { p: "Only a tiny number of ions cross during each action potential, so the concentration gradients barely change. The Na⁺/K⁺ pump restores them slowly over time; this is why a neuron can fire thousands of times before the pump needs to catch up." },
         // visuals:begin s43
         { svg: "plot; title=Action potential; x=Time (ms); y=Membrane potential (mV); xlim=0:6; ylim=-90:60; yticks=-70,-55,0,30; xticks=0,1,2,3,4,5,6; line=0,-70 0.6,-70 0.9,-60 1.15,-40 1.4,20 1.75,35 2.1,10 2.5,-50 3,-80 3.6,-76 4.5,-71 6,-70 | #C0392B; hline=-55 Threshold | #2E7D32; hline=-70 Resting | #888; band=0.6,1.75 Depolarization | #FDE8A0; band=1.75,3 Repolarization | #D6E6F7; band=3,4.8 Hyperpolarization | #E4F1E0", caption: "The action potential: depolarization (Na⁺ in), repolarization (K⁺ out), and hyperpolarization." },
-        { figId: "voltage-gated", caption: "Voltage-gated Na⁺ and K⁺ channels open and close in sequence to shape the spike." },
+        { figId: "voltage-gated", caption: "A voltage-gated channel: closed at rest (left), open when the membrane depolarizes (right)." },
         { figId: "graded-potentials", caption: "Graded potentials vary in size and fade with distance; action potentials are all-or-none." },
         // visuals:end s43
         { recap: [

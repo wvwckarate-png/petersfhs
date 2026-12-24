@@ -52,7 +52,7 @@ export default {
         ] } },
         { trap: "Pressure is <strong>not</strong> the same as flow. A patient can have a normal pressure while cardiac output is low, if resistance has risen to compensate. Always ask which variable moved." },
         // visuals:begin s102
-        { figId: "bp-graph", caption: "Arterial pressure through the cardiac cycle: systolic, diastolic, pulse pressure, and MAP." },
+        { figId: "bp-graph", caption: "Taking blood pressure with a cuff: the first sound marks systolic pressure, and the last one marks diastolic." },
         { figId: "bp-measure", caption: "Measuring blood pressure with a cuff and stethoscope." },
         { figId: "bp-relationships", caption: "Pressure falls along the vascular tree from the aorta to the vena cava." },
         // visuals:end s102
@@ -80,7 +80,7 @@ export default {
         // visuals:begin s103
         { figId: "baroreflex", caption: "The baroreceptor reflex adjusts heart rate and vessel tone to keep blood pressure steady." },
         { figId: "raas-pathway", caption: "The renin–angiotensin–aldosterone system raises blood pressure and volume." },
-        { figId: "blood-distribution", caption: "Distribution of cardiac output at rest: the muscles' share rises greatly in exercise." },
+        { figId: "blood-distribution", caption: "Where the blood volume sits at rest: the systemic veins hold about 64% of it." },
         // visuals:end s103
         { recap: [
           "Explain active hyperemia and autoregulation.",

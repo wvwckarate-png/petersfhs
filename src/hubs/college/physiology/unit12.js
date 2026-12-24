@@ -127,7 +127,7 @@ export default {
         ] } },
         { p: "Creatinine, a breakdown product of muscle, is used to estimate GFR; because it comes from muscle, a very muscular person can have a normal-for-them but 'high' creatinine. During exercise, renal blood flow falls and transient proteinuria or blood in the urine can occur after very hard or prolonged efforts. Severe muscle breakdown (rhabdomyolysis) can clog the tubules with myoglobin and injure the kidney." },
         // visuals:begin s125
-        { figId: "ureter", caption: "Kidney stones can block the ureter." },
+        { figId: "ureter", caption: "A cross section of the ureter. A kidney stone can block the narrow lumen." },
         { figId: "urine-color", caption: "Urine color is a rough hydration guide." },
         // visuals:end s125
         { recap: [
