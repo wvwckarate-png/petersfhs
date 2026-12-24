@@ -25,8 +25,8 @@ export default function DemoPage() {
         <h1>See how it works</h1>
         <p>A two-minute tour with sound. Captions are in the player.</p>
         <video ref={v} controls playsInline preload="metadata" poster="/demo/poster.jpg" onError={() => setBad(true)} aria-label="Narrated tour of Peters Family Homeschool">
-          <source src="/demo/tour.mp4" type="video/mp4" onError={() => setBad(true)} />
-          <track kind="captions" src="/demo/tour.vtt" srcLang="en" label="English" />
+          <source src="/demo/tour.mp4?v=2" type="video/mp4" onError={() => setBad(true)} />
+          <track kind="captions" src="/demo/tour.vtt?v=2" srcLang="en" label="English" />
         </video>
         {bad && <p role="alert" style={{ color: "#fff", marginTop: 14 }}>The video didn't load. Check the internet connection and refresh the page.</p>}
         <ul className="dv-ch" aria-label="Jump to a part">{CHAPTERS.map(([t, name]) => <li key={t}><button type="button" onClick={() => jump(t)}>{name} <small>{clock(t)}</small></button></li>)}</ul>
