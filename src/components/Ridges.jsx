@@ -28,7 +28,7 @@ export default function Ridges({ tone = "home", house }) {
     <svg className="ridges" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <defs><linearGradient id={`sky-${tone}`} x1="0" y1="0" x2="0" y2="1">{t.sky.map((c, i) => <stop key={c} offset={[0, 0.42, 0.68][i]} stopColor={c} />)}</linearGradient></defs>
       <rect width={W} height={H - 24} fill={`url(#sky-${tone})`} />
-      {t.sun && <circle cx="930" cy="84" r="37" fill={t.sun} />}
+      {t.sun && <circle className="ridge-sun" cx={tone === "home" ? 930 : 1250} cy="84" r="37" fill={t.sun} />}
       {PATHS.map((d, i) => <g key={i}><path d={d} fill={t.ridges[i]} />
         {i === 3 && house && <g transform={`translate(${hx} ${hy.toFixed(1)})`}><path d="M-22 6V-17L0-34 22-17V6Z" fill="#17302F" /><path d="M-28-13 0-36 28-13" fill="none" stroke="#17302F" strokeWidth="5" strokeLinejoin="round" /><path d="M10-40h7v12h-7z" fill="#17302F" /><path d="M-13-13h9v9h-9zM4-13h9v9H4z" fill="#FFD27A" /></g>}
         {i === 4 && <path d={FOREST} fill={t.ridges[4]} />}</g>)}

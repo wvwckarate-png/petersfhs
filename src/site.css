@@ -33,7 +33,7 @@
 @keyframes pf-float-in { from { opacity: 0; } to { opacity: 1; } }
 
 /* ---------- version badge ---------- */
-.version-badge .vb-founded { display: inline; }
+.foot-version { display: none; }
 
 /* ---------- page shell ---------- */
 .site-page { min-height: 100svh; background: var(--pf-bg); color: var(--pf-ink); font-family: var(--pf-body); display: flex; flex-direction: column; }
@@ -205,8 +205,8 @@ body.is-dragging-card, body.is-dragging-card * { cursor: grabbing !important; us
   .pf-btn-in { padding: 3px; border-color: transparent; background: transparent; }
   .pf-btn-in .pf-name { display: none; }
   .pf-btn-out { padding: 8px 12px 8px 10px; font-size: 13px; }
-  .version-badge .vb-founded { display: none; }
-  .version-badge { opacity: .78; }
+  .version-badge { display: none; } /* it covered text on phones; there the home page footer shows the version instead */
+  .foot-version { display: inline; }
   .pf-float { opacity: .9; }
 }
 
@@ -264,6 +264,7 @@ a.door:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 720px) {
   .home-hello { padding: 14px 16px 0; } .home-hello .home-quote { display: none; }
   .scenery .ridges { top: 54px; }
+  .ridges .ridge-sun { cx: 1012px; } /* clear of the title */
   .pickup { grid-template-columns: minmax(0, 1fr); } .pickup-card:nth-child(n+2) { display: none; }
 }
 @media (max-width: 560px) {

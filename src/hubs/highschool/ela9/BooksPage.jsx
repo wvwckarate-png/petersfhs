@@ -17,6 +17,7 @@ const CSS = `
   .hsb-book:focus-visible{outline:3px solid #E9A04F; outline-offset:2px;}
   .hsb-spine{width:18px; flex-shrink:0; background:var(--book); border-right:3px double rgba(255,255,255,.55);}
   .hsb-body{flex:1; min-width:0; padding:18px 18px 16px; display:flex; flex-direction:column;}
+  @media (max-width:560px){ .hsb-book{min-height:0;} }
   .hsb-name{font-family:'Manrope',sans-serif; font-weight:800; font-size:18.5px; line-height:1.3; color:var(--book);}
   .hsb-about{font-size:14.5px; line-height:1.45; margin-top:4px; color:#4D564E;}
   .hsb-foot{margin-top:auto; padding-top:16px;}

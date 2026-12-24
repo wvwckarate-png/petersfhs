@@ -45,7 +45,7 @@ function List({ s }) {
   return (
     <Shell narrow title="Practice tests" css={css} backTo="/sat" backLabel="← SAT Hub"><section className="sm-card"><h2>Practice like it's test day</h2><p className="sm-lead">Real timing, a break in the middle, a module 2 that adjusts to you, and an estimated score out of 1600. Take one, study what you missed, then take the next.</p></section>
       {TESTS.map((t) => { const cur = s.cur && s.cur.test === t.id ? s.cur : null, b = bestTotal(s.done, t.id), r = best(s.done, t.id, "rw"), m = best(s.done, t.id, "math"), any = r || m; return (
-        <section key={t.id} className="sm-card"><div className="sm-row" style={{ justifyContent: "space-between" }}><div><h3>{t.name}</h3><p style={{ margin: "4px 0 0" }}>{cur ? `In progress: ${left(cur)}` : b ? `Best score: ${b}` : any ? [r && `Reading ${r}`, m && `Math ${m}`].filter(Boolean).join(", ") : "98 questions, 1600 points"}</p></div><Link className={any && !cur ? "sm-btn lite" : "sm-btn"} to={`/sat/tests/${t.id}`}>{cur ? "Continue" : any ? "Scores and retake" : "Take the test"}</Link></div></section>); })}
+        <section key={t.id} className="sm-card"><div className="sm-row" style={{ justifyContent: "space-between", flexWrap: "nowrap" }}><div><h3>{t.name}</h3><p style={{ margin: "4px 0 0" }}>{cur ? `In progress: ${left(cur)}` : b ? `Best score: ${b}` : any ? [r && `Reading ${r}`, m && `Math ${m}`].filter(Boolean).join(", ") : "98 questions, 1600 points"}</p></div><Link className={any && !cur ? "sm-btn lite" : "sm-btn"} style={{ flexShrink: 0 }} to={`/sat/tests/${t.id}`}>{cur ? "Continue" : any ? "Scores and retake" : "Take the test"}</Link></div></section>); })}
     </Shell>
   );
 }

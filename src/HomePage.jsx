@@ -13,6 +13,7 @@ import { useFavorites } from "./hubs/recipes/favorites";
 import { useLayout } from "./lib/layoutPrefs";
 import { Scenery } from "./components/Ridges";
 import DoorArt from "./components/DoorArt";
+import { VERSION, FOUNDED } from "./version";
 import { useReview } from "./hubs/sat/review/store";
 import { today } from "./hubs/sat/review/schedule";
 import { SAT_TOTALS, MODE_LABELS, loadApProgress, loadOtherProgress, pct, timeAgo } from "./lib/progress";
@@ -220,6 +221,7 @@ export default function HomePage() {
           <span>{signedIn ? `Signed in as ${session.name}. Progress saves to your profile automatically.` : "Progress saves on this device automatically."}</span>
           {hiddenCount > 0 && !edit && <button className="link-btn" onClick={() => { setEdit(true); window.scrollTo(0, 0); }}>{hiddenCount} hidden · show or rearrange</button>}
           <button className="link-btn" onClick={downloadBackup}>Download a backup file</button>
+          <span className="foot-version">v{VERSION} · Founded {FOUNDED}</span>
         </footer>
       </main>
     </div>

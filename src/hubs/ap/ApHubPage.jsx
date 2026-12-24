@@ -21,7 +21,7 @@ export default function ApHubPage() {
   return (
     <div style={styles.page}>
       <HubTopBar title="AP Hub" titleColor="#2E332E" tagColor="#767F73" border="#ECEAE3" pillBg="#EEF1EC" pillColor="#4A5A47" />
-      <HubHero tone="ap" title="Pick a subject">Study guides, practice questions, free-response practice and full exams for each one.</HubHero>
+      <HubHero tone="ap" title="Pick a subject">Study guides, practice and full exams for each one.</HubHero>
       <div className="hub-wrap">
         <div className="tiles">
           {Object.entries(AP).map(([id, s]) => {
