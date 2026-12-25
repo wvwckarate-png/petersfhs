@@ -1,5 +1,5 @@
 // Saved spaced repetition progress: one key, "sat-review-v1" (never rename it).
-// { c: { [skill]: { d0, step, due, n, miss, last } }, log: { [day]: { r, n, w } }, pace: new skills a day (0 = work it out), test: "YYYY-MM-DD", why: { [test attempt:question]: reason }, ts }
+// { c: { [skill]: { d0, step, due, n, miss, last } }, log: { [day]: { r, n, w } }, pace: new skills a day (0 = work it out), test: "YYYY-MM-DD", plan: the day-by-day plan (see plan.js), only once it is set up, why: { [test attempt:question]: reason }, ts }
 //   skill = "m:<math type>" | "r:<reading type>" | "d:<Desmos move>" | "w:<vocabulary word>". Days are whole numbers from schedule.js.
 import { useCallback, useEffect, useState } from "react";
 import { storage } from "../../../lib/storage";

@@ -17,6 +17,7 @@ import NotFoundPage from "../../../NotFoundPage";
 import { COACH, quip } from "./coach";
 import { PATH, skill } from "./path";
 import { LAST, STAGES, dayDate, forecast, stage, streak, today } from "./schedule";
+import { build } from "./plan";
 import { adopt, grade, read, update, useReview } from "./store";
 import { when } from "./Memory";
 import Words, { newWords } from "./Words";
@@ -57,8 +58,9 @@ const dueSkills = (s, day) => Object.entries(s.c).filter(([id, c]) => !isWord(id
 
 function Home() {
   const s = useReview(), day = today(), due = dueSkills(s, day), log = s.log[day] || { r: 0, n: 0, w: 0 };
-  const did = PATH.filter((id) => s.c[id]?.d0 === day), left = PATH.filter((id) => !s.c[id]), n = pace(s, left.length + did.length, day), more = left.slice(0, Math.max(0, n - did.length));
-  const wDue = Object.entries(s.c).filter(([id, c]) => isWord(id) && c.due <= day).length, wNew = newWords(s, day).length, run = streak(s.log, day), known = PATH.length - left.length;
+  const P = build(s, day); // the day-by-day plan (/sat/plan), if there is one
+  const did = PATH.filter((id) => s.c[id]?.d0 === day), left = P ? P.left : PATH.filter((id) => !s.c[id]), n = P ? P.now + did.length : pace(s, left.length + did.length, day), more = left.slice(0, Math.max(0, n - did.length)), off = P && left.length > 0 && !n;
+  const wDue = Object.entries(s.c).filter(([id, c]) => isWord(id) && c.due <= day).length, wNew = newWords(s, day).length, run = streak(s.log, day), known = PATH.filter((id) => s.c[id]).length;
   const step = due.length ? 1 : more.length ? 2 : wDue + wNew ? 3 : 0, ms = readMath(), rs = readRw();
   const go = (id) => { const k = skill(id), x = id.slice(2), ready = (id[0] === "m" && statusOf(ms, x) === "ready") || (id[0] === "r" && rwStatus(rs, x) === "ready"); return { ...k, to: ready ? `${k.to}/check` : k.to, word: ready ? "Take the check" : "Learn it" }; };
   const cards = Object.entries(s.c).filter(([id]) => !isWord(id) && skill(id)), bars = forecast(cards.map(([, c]) => c), day, 14), top = Math.max(4, ...bars), days = s.test ? today(new Date(s.test + "T12:00")) - day : 0;
@@ -68,7 +70,7 @@ function Home() {
         <h2>{step ? "Three things today. Then go outside." : "You're done for today. Seriously, stop."}</h2>
         <p className="sm-lead td-lead">{step ? "Pull the old stuff back out of your head, put something new in, and learn a few words. In that order." : "Cramming more tonight buys you nothing. Sleep is when the filing gets done. Come back tomorrow."}</p>
         <div className="td-row"><span className={`td-n${!due.length ? " ok" : ""}`}>{due.length ? 1 : "✓"}</span><div><h3>Review</h3><p>{due.length ? `${due.length} ${due.length === 1 ? "skill is" : "skills are"} due. Answer from memory first, then prove it.${due.length > ROUND ? ` We'll do ${ROUND} at a time.` : ""}` : log.r ? `Done. ${log.r} ${log.r === 1 ? "skill" : "skills"} pulled back out and put away again.` : known ? "Nothing is due today." : "Nothing yet. You have to learn something before you can forget it."}</p></div>{due.length > 0 && <Link className="sm-btn" to={`${HOME}/review`}>Start reviewing</Link>}</div>
-        <div className="td-row"><span className={`td-n${!more.length ? " ok" : ""}`}>{more.length ? 2 : "✓"}</span><div><h3>Learn something new</h3><p>{left.length + did.length ? `Today is Day 0 for ${n === 1 ? "this one" : "these"}. Do the lesson and its practice, and it goes on your schedule.` : "You've learned every skill in the course. Now it's all about keeping them."}</p></div>
+        <div className="td-row"><span className={`td-n${!more.length ? " ok" : ""}`}>{more.length ? 2 : "✓"}</span><div><h3>Learn something new</h3><p>{off ? <>Nothing new today{P.nextNew ? `. The plan picks up again ${when(P.nextNew, day)}` : ""}. Feeling ahead of the game? <Link to={go(left[0]).to}>{skill(left[0]).name}</Link> is next in line.</> : left.length + did.length ? `Today is Day 0 for ${n === 1 ? "this one" : "these"}. Do the lesson and its practice, and it goes on your schedule.` : P ? "You've learned every skill on your plan. Now it's all about keeping them." : "You've learned every skill in the course. Now it's all about keeping them."}</p></div>
           <div className="td-new">{[...did, ...more].map((id) => { const k = go(id), ok = !!s.c[id]; return <Link key={id} className={ok ? "ok" : ""} to={k.to}><span><small>{k.kind}</small>{k.name}</span><em>{ok ? "Day 0 done" : k.word}</em></Link>; })}</div></div>
         <div className="td-row"><span className={`td-n${!(wDue + wNew) ? " ok" : ""}`}>{wDue + wNew ? 3 : "✓"}</span><div><h3>Words</h3><p>{wDue + wNew ? [wNew && `${wNew} new`, wDue && `${wDue} to remember`].filter(Boolean).join(", ") + ". About three minutes." : "Done for today."}</p></div>{wDue + wNew > 0 && <Link className={step === 3 ? "sm-btn" : "sm-btn lite"} to={`${HOME}/words`}>Do the words</Link>}</div>
       </section>
@@ -80,9 +82,10 @@ function Home() {
         <ul className="td-bars">{bars.map((b, i) => <li key={i} aria-label={`${when(day + i)}: ${b}`}><b>{b || ""}</b><i style={{ height: b ? Math.max(5, (b / top) * 82) : 2 }} />{i ? dayDate(day + i).toLocaleDateString(undefined, { weekday: "narrow" }) : "Now"}<span>{dayDate(day + i).getDate()}</span></li>)}</ul></section>}
       {cards.length > 0 && <section className="sm-card"><h3>Your memory ladder</h3><p style={{ margin: "3px 0 0", color: "#5F5B73" }}>{known} of {PATH.length} skills are on it. Each one climbs a step when you pass its review.</p>
         <div className="td-lad">{[...STAGES, "Locked in"].map((name, i) => { const xs = cards.filter(([, c]) => Math.min(c.step, LAST) === i); return xs.length > 0 && <section key={name}><h4><span>{i === LAST ? name : `Waiting for ${name}`}</span><span>{xs.length}</span></h4><ul>{xs.sort((a, b) => a[1].due - b[1].due).map(([id, c]) => <li key={id}><Link to={skill(id).to}>{skill(id).name}</Link>, {when(c.due)}</li>)}</ul></section>; })}</div></section>}
-      <section className="sm-card"><h3 style={{ marginBottom: 12 }}>Your pace</h3><div className="td-set"><label>Test date<input type="date" value={s.test} onChange={(e) => update((x) => { x.test = e.target.value; })} /></label>
+      {P ? <section className="sm-card"><h3>Your plan</h3><p style={{ margin: "6px 0 14px", color: "#5F5B73" }}>{left.length ? `${left.length} skills to go. Last new one: ${when(P.last, day)}.` : "Every skill is learned."}{P.late.length > 0 && " Time is getting tight, so have a look at the plan."}</p><Link className="sm-btn lite" to="/sat/plan">See the whole calendar</Link></section>
+      : <section className="sm-card"><h3 style={{ marginBottom: 12 }}>Your pace</h3><div className="td-set"><label>Test date<input type="date" value={s.test} onChange={(e) => update((x) => { x.test = e.target.value; })} /></label>
         <label>New skills a day<select value={s.pace} onChange={(e) => update((x) => { x.pace = Number(e.target.value); })}><option value={0}>{`Set it for me (${pace({ ...s, pace: 0 }, left.length + did.length, day)})`}</option>{[1, 2, 3, 4].map((x) => <option key={x} value={x}>{x}</option>)}</select></label></div>
-        <p style={{ margin: "12px 0 0", color: "#5F5B73" }}>{left.length ? `${left.length} skills to go. At ${n} a day, you'll have seen everything by ${dayDate(day + Math.ceil(left.length / n)).toLocaleDateString(undefined, { month: "long", day: "numeric" })}.` : "Every skill is learned."}{!s.test && " Put in your test date and the pace sets itself, with the last two weeks kept free for review and practice tests."}</p></section>
+        <p style={{ margin: "12px 0 0", color: "#5F5B73" }}>{left.length ? `${left.length} skills to go. At ${n} a day, you'll have seen everything by ${dayDate(day + Math.ceil(left.length / n)).toLocaleDateString(undefined, { month: "long", day: "numeric" })}.` : "Every skill is learned."}{!s.test && " Put in your test date and the pace sets itself, with the last two weeks kept free for review and practice tests."}</p><p style={{ margin: "12px 0 0" }}><Link className="sm-btn lite" to="/sat/plan">See it on a calendar</Link></p></section>}
     </Shell>
   );
 }
