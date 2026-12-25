@@ -1,6 +1,6 @@
 export default {
   n: 15, name: "Animal Reproduction and Development", q: "How does one cell turn into a person?",
-  open: ["You were once a single cell, smaller than the period at the end of this sentence. You didn't have a brain, a heart or an opinion. About 38 weeks later you came out yelling.", "Nobody was in there with a blueprint and a clipboard. It ran on signals, timing and a lot of cell division. This is the last unit, and it uses practically everything you've learned all year."],
+  open: ["You were once a single cell, smaller than the period at the end of this sentence. You didn't have a brain, a heart or an opinion. About 38 weeks later you came out yelling.", "Nobody was in there with a blueprint and a clipboard. It ran on signals, timing and a lot of cell division. This is the last stop in the preview, and it uses practically everything that came before it."],
   link: "Meiosis from BIOL 115, and the chain of command from Unit 13. Hold on to both.",
   fig: "1.1", cap: "Same meiosis, two styles. One makes four small ones. The other makes one very good one.",
   story: ["Some animals clone themselves. It's fast, and there's no need to get dressed up. But most go to the trouble of **sex**, because varied kids do better when the world or its parasites change.", "In humans, hormones time everything: a monthly cycle that prepares one **egg** and one room for a guest. If the guest arrives, a new hormone says “keep the room.” If not, the room gets redecorated."],

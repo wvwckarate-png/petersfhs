@@ -667,7 +667,7 @@ export default function CourseHubTemplate({ course, content, brand }) {
                         <div className="cflip-face cflip-back" style={{ ...F.card, ...F.cardBack }} aria-hidden={!flipped}>
                           <div style={F.cardSide} className="card-side">{card.sides?.[1] || "Meaning"}</div>
                           <div style={F.cardMeaning} className="card-meaning"><RichText text={card.meaning} /></div>
-                          {card.note && <div style={F.cardNote}>{card.note}</div>}
+                          {card.note && <div style={F.cardNote}><RichText text={card.note} /></div>}
                           {card.ex && <div style={F.cardEx}><div style={F.cardExLabel}>Example</div><CardExample text={card.ex} structs={STRUCTS} RichText={RichText} /></div>}
                           <div style={F.cardHint} className="card-hint">Tap to flip back</div>
                           {mark === "know" && <div style={F.knownBadge}>✓ known</div>}

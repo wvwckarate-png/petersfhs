@@ -3,6 +3,8 @@
 // Shared by every College Hub course.
 
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+// Section titles may use simple formatting (V<sub>max</sub>, <em>lac</em>); anything else in them is shown as typed.
+const escTitle = (t) => esc(t).replace(/&lt;(\/?)(sub|sup|em|i|b|strong)&gt;/g, "<$1$2>");
 
 // Deterministic PRNG so shuffled choice order is stable between loads.
 function hashSeed(str) {
@@ -102,9 +104,9 @@ function renderBlock(b) {
 
 /** Build one unit's study-guide HTML from authored data. */
 export function buildStudyHtml(courseLabel, unit, qCount) {
-  const toc = unit.sections.map((s) => `    <li><a href="#${s.id}">${s.num} ${esc(s.title)}</a></li>`).join("\n");
+  const toc = unit.sections.map((s) => `    <li><a href="#${s.id}">${s.num} ${escTitle(s.title)}</a></li>`).join("\n");
   const sections = unit.sections.map((s) => {
-    return `  <h2 id="${s.id}"${s.added ? ` data-added="${s.added}"` : ""}><span class="num">${s.num}</span>${esc(s.title)}</h2>\n${s.blocks.map(renderBlock).join("\n\n")}`;
+    return `  <h2 id="${s.id}"${s.added ? ` data-added="${s.added}"` : ""}><span class="num">${s.num}</span>${escTitle(s.title)}</h2>\n${s.blocks.map(renderBlock).join("\n\n")}`;
   }).join("\n\n");
   const practice = unit.practice.map((p, i) => `  <div class="practice-item"><span class="qnum-badge">${i + 1}</span><span>${p[0]}</span></div>`).join("\n");
   const answers = unit.practice.map((p, i) => `        <p><strong>${i + 1}.</strong> ${p[1]}</p>`).join("\n");

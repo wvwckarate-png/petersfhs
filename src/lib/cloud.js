@@ -135,8 +135,12 @@ export function flush(opts = {}) {
     const items = keys.map((k) => ({ k, v: lsGet(prefix() + k) })).filter((i) => i.v !== null).map((i) => ({ k: i.k, v: i.v }));
     try {
       for (let i = 0; i < items.length; i += 40) await authed("pfhs_set_many", { p_items: items.slice(i, i + 40) }, opts);
-      writeDirty(dirtyKeys().filter((k) => !keys.includes(k)));
-      setState({ status: "saved", error: "", lastSync: Date.now() });
+      // A key that changed again while it was being sent stays in the queue, so its newest value goes up next.
+      const sent = new Map(items.map((i) => [i.k, i.v]));
+      const left = dirtyKeys().filter((k) => !keys.includes(k) || (sent.has(k) && lsGet(prefix() + k) !== sent.get(k)));
+      writeDirty(left);
+      setState({ status: left.length ? "saving" : "saved", error: "", lastSync: Date.now() });
+      if (left.length) { clearTimeout(timer); timer = setTimeout(() => flush().catch(() => {}), 1200); }
     } catch (e) {
       if (e.notSignedIn) { setSession({ ...s, expired: true }); setState({ status: "error", error: "Please sign in again to keep saving." }); }
       else setState({ status: e.offline ? "offline" : "error", error: e.message });
@@ -171,8 +175,9 @@ export async function syncDown() {
     if (key.startsWith("__") || (server && key in server)) continue;
     missing.push(key);
   }
-  if (missing.length) { const d = new Set(dirtyKeys()); missing.forEach((k) => d.add(k)); writeDirty([...d]); await flush(); }
-  setState({ status: "saved", error: "", lastSync: Date.now() });
+  if (missing.length) { const d = new Set(dirtyKeys()); missing.forEach((k) => d.add(k)); writeDirty([...d]); }
+  if (dirtyKeys().length) await flush(); // also anything left over from last time (offline, or closed before it was saved)
+  if (!dirtyKeys().length) setState({ status: "saved", error: "", lastSync: Date.now() });
   return { changed, serverCount: Object.keys(server || {}).length };
 }
 
