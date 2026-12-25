@@ -3,7 +3,7 @@ import katex from "katex";
 import { PATH, skill } from "../src/hubs/sat/review/path.js";
 import { COACH } from "../src/hubs/sat/review/coach.js";
 import { fresh, next, forecast, streak, stage, today, dayDate, STAGES } from "../src/hubs/sat/review/schedule.js";
-import { build } from "../src/hubs/sat/review/plan.js";
+import { bonus, build, canEase, rough } from "../src/hubs/sat/review/plan.js";
 import { TYPES } from "../src/hubs/sat/math/types/index.js";
 import { MOVES } from "../src/hubs/sat/math/desmosMoves.js";
 import { TYPES as RW } from "../src/hubs/sat/rw/types.js";
@@ -29,7 +29,16 @@ no(STAGES.length === 6, "stages");
   P = build(mk({}, { "m:lin-eq": fresh(D) }), D); no(P.left.length === 68 && ds(P.last) === "Feb 11", "plan counts what is learned " + ds(P.last));
   P = build(mk({ per: 1 }), D); no(P.late.length === 69 - 44, "one a day is too slow: " + P.late.length);
   const wk = build(mk({ days: [0, 1, 2, 3, 4, 5, 6], per: 1, start: D }, {}, "2027-03-06"), D); no(wk.late.length === 69 - 63, "Feb 25 is the last safe day: " + wk.late.length);
-  P = build(mk({ per: 0 }), D); no(P.per === 2, "plan sets its own pace"); no(build(mk({}), D + 71) === null && build({ c: {}, log: {}, test: "" }, D) === null, "no plan on test day or without one"); }
+  P = build(mk({ per: 0 }), D); no(P.per === 2, "plan sets its own pace"); 
+  const M = D + 3, two = (n, d = M) => Object.fromEntries(["m:lin-eq", ...build(mk({}), D).left.filter((x) => x !== "m:lin-eq").slice(0, n - 1)].map((id, i) => [id, { ...fresh(i ? d : D), due: d + 1 }]));
+  const at = (c, log = {}, x = {}) => ({ ...mk({}, c), log, ...x }), pb = (s) => build(s, M);
+  no(pb(at(two(1))).ahead === 0 && pb(at(two(3))).ahead === 0, "on schedule: " + pb(at(two(3))).ahead); no(pb(at(two(5))).ahead === 1 && ds(pb(at(two(5))).last) === "Feb 10", "two extra = a day ahead");
+  no(build(at(two(1)), M + 1).ahead === -1, "a missed day is a day behind");
+  const good = { [M]: { r: 5, n: 2, w: 0, x: 1 } }, bad = { [M]: { r: 5, n: 0, w: 0, x: 2 } }, B = (s, due = 0) => bonus(s, pb(s), M, due);
+  no(B(at(two(3), good)) && !B(at(two(3), good), 1) && !B(at(two(2), good)) && !B(at(two(3), bad)), "bonus only when caught up, done and doing well"); no(B(at(two(4), good)) && !B(at(two(5), good)), "bonus stops at four a day");
+  no(rough(at({}, bad), M) && !rough(at({}, good), M), "rough week"); let e = at(two(1), bad); no(canEase(e, pb(e), M), "offers to ease off"); e = { ...e, ease: M }; no(pb(e).now === 1 && !canEase(e, pb(e), M) && build(e, M + 1).now === 2, "one today, two tomorrow");
+  e = { ...at(two(1), { [D + 54]: { r: 5, n: 0, w: 0, x: 4 } }) }; no(rough(e, D + 54) && !canEase(e, build(e, D + 54), D + 54), "no easing when there is no time left");
+  no(build(mk({}), D + 71) === null && build({ c: {}, log: {}, test: "" }, D) === null, "no plan on test day or without one"); }
 // the teaching order and the tutor text cover every skill exactly once
 const all = [...TYPES.map((t) => "m:" + t.id), ...RW.map((t) => "r:" + t.id), ...MOVES.map((m) => "d:" + m.id)];
 for (const x of all) { no(PATH.filter((p) => p === x).length === 1, "teaching order: " + x); no(COACH[x], "no tutor text: " + x); }

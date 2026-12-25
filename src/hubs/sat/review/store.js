@@ -1,5 +1,5 @@
 // Saved spaced repetition progress: one key, "sat-review-v1" (never rename it).
-// { c: { [skill]: { d0, step, due, n, miss, last } }, log: { [day]: { r, n, w } }, pace: new skills a day (0 = work it out), test: "YYYY-MM-DD", plan: the day-by-day plan (see plan.js), only once it is set up, why: { [test attempt:question]: reason }, ts }
+// { c: { [skill]: { d0, step, due, n, miss, last } }, log: { [day]: { r, n, w, x: reviews missed or blanked on } }, pace: new skills a day (0 = work it out), test: "YYYY-MM-DD", plan: the day-by-day plan (see plan.js), only once it is set up, ease: a day cut to one new skill, why: { [test attempt:question]: reason }, ts }
 //   skill = "m:<math type>" | "r:<reading type>" | "d:<Desmos move>" | "w:<vocabulary word>". Days are whole numbers from schedule.js.
 import { useCallback, useEffect, useState } from "react";
 import { storage } from "../../../lib/storage";
@@ -23,7 +23,7 @@ const mark = (s, day, k) => { const l = (s.log[day] ||= { r: 0, n: 0, w: 0 }); l
 /** Day 0: a skill was just learned, so its reviews get scheduled. Does nothing if it is already on the schedule. */
 export function learn(id) { if (read().c[id]) return; update((s) => { const d = today(); s.c[id] = fresh(d); mark(s, d, id.startsWith("w:") ? "w" : "n"); }); }
 /** The result of one review: "pass", "hold" or "miss". */
-export function grade(id, result) { update((s) => { const d = today(); if (!s.c[id]) return; s.c[id] = next(s.c[id], result, d); mark(s, d, id.startsWith("w:") ? "w" : "r"); }); }
+export function grade(id, result) { update((s) => { const d = today(); if (!s.c[id]) return; s.c[id] = next(s.c[id], result, d); mark(s, d, id.startsWith("w:") ? "w" : "r"); if (result !== "pass" && !id.startsWith("w:")) s.log[d].x = (s.log[d].x || 0) + 1; }); }
 /** Puts skills learned before spaced repetition existed on the schedule. at = when each was learned (milliseconds). */
 export function adopt(list) {
   const s = read(), d = today(), add = list.filter(([id]) => !s.c[id]); if (!add.length) return;

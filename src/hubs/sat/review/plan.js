@@ -1,10 +1,12 @@
 // The day-by-day SAT Prep Plan: which skills to learn on which day, and which reviews come back, from now to the test.
 // Pure functions only (no saving), so scripts/check-sat-review.mjs can test them. Saved in "sat-review-v1" as
-//   plan: { days: [1,2,3,4,5] (0 = Sunday), per: new skills a day (0 = work it out), rw: include Reading and Writing, start: first day of new skills, made: day it was set up }
+//   plan: { days: [1,2,3,4,5] (0 = Sunday), per: new skills a day (0 = work it out), rw: include Reading and Writing, start: first day of new skills, made: day it was set up, goal: when the last new skill was due at that point }
+// and ease: a day the student chose to learn one new skill instead of the usual number.
 import { PATH } from "./path.js";
 import { fresh, next, stage, today } from "./schedule.js";
 
 export const SPARE = 2; // every Day 7 review should be done at least this many days before the test
+export const MOST = 4; // new skills in one day, bonus included, so next week's reviews don't pile up
 export const weekday = (d) => (d + 4) % 7; // day 0 was a Thursday
 export const dayOf = (iso) => (iso ? today(new Date(iso + "T12:00")) : 0);
 export const inPlan = (p) => PATH.filter((id) => p.rw || id[0] !== "r");
@@ -13,7 +15,7 @@ export const inPlan = (p) => PATH.filter((id) => p.rw || id[0] !== "r");
 export function build(s, day) {
   const p = s.plan, test = dayOf(s.test); if (!p || test <= day) return null;
   const ids = inPlan(p), left = ids.filter((id) => !s.c[id]), did = ids.filter((id) => s.c[id]?.d0 === day);
-  const quota = (d, per) => (d >= p.start && p.days.includes(weekday(d)) ? Math.max(0, per - (d === day ? did.length : 0)) : 0);
+  const quota = (d, per) => (d >= p.start && p.days.includes(weekday(d)) ? Math.max(0, (s.ease === d ? 1 : per) - (d === day ? did.length : 0)) : 0);
   const lay = (per) => { const fresh_ = {}; let i = 0, last = 0; for (let d = day; d < test && i < left.length; d++) { const n = quota(d, per); if (n) { fresh_[d] = left.slice(i, i + n); i += n; last = d; } } return { fresh_, last, rest: left.slice(i) }; };
   let per = p.per, plan;
   if (per) plan = lay(per);
@@ -29,5 +31,28 @@ export function build(s, day) {
   };
   ids.concat(PATH.filter((id) => !ids.includes(id))).forEach((id) => { if (s.c[id]) follow(id, s.c[id]); });
   for (const [d, list] of Object.entries(learn)) list.forEach((id) => follow(id, fresh(+d)));
-  return { test, per, left, did, learn, review, late, last: plan.last, sure, now: quota(day, per), total: ids.length, nextNew: Object.keys(learn).map(Number).sort((a, b) => a - b)[0] };
+  // ahead (or behind, below zero) in learning days, against the date the plan first aimed for
+  const goal = p.goal || aim(s, per, test), end = plan.last || Math.max(0, ...ids.map((id) => s.c[id]?.d0 || 0)); let ahead = 0;
+  if (goal && end && !plan.rest.length) for (let d = Math.min(goal, end) + 1; d <= Math.max(goal, end); d++) if (p.days.includes(weekday(d))) ahead += end < goal ? 1 : -1;
+  return { ahead, end, test, per, left, did, learn, review, late, last: plan.last, sure, now: quota(day, per), total: ids.length, nextNew: Object.keys(learn).map(Number).sort((a, b) => a - b)[0] };
+}
+
+/** Where the last new skill fell when the plan was made, for plans saved without a goal. */
+function aim(s, per, test) {
+  const p = s.plan; let n = inPlan(p).filter((id) => !(s.c[id]?.d0 <= p.made)).length;
+  for (let d = Math.max(p.made + 1, p.start); d < test; d++) if (p.days.includes(weekday(d))) { n -= per; if (n <= 0) return d; }
+  return 0;
+}
+/** How reviews went over the last n days: { r: how many, x: how many were missed or blanked on }. */
+export function recent(log, day, n) { let r = 0, x = 0; for (let d = day - n + 1; d <= day; d++) { r += log[d]?.r || 0; x += log[d]?.x || 0; } return { r, x }; }
+export const rough = (s, day) => { const { r, x } = recent(s.log, day, 7); return r >= 5 && x / r >= 0.4; };
+/** A good day (reviews caught up, today's new skills done, nearly everything right): the next skill, or null. due = reviews still waiting. */
+export function bonus(s, P, day, due) {
+  const { r, x } = recent(s.log, day, 1);
+  return P && P.left.length && !P.now && !due && P.did.length < MOST && s.ease !== day && x <= r * 0.2 && !rough(s, day) ? P.left[0] : null;
+}
+/** A rough week: true if learning one skill today instead of more still leaves time for everything. */
+export function canEase(s, P, day) {
+  if (!P || s.ease === day || P.now < 1 || P.now + P.did.length < 2 || !rough(s, day)) return false;
+  return build({ ...s, ease: day }, day).late.length === 0;
 }
