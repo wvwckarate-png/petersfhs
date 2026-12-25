@@ -1,23 +1,35 @@
-// The big card at the top of the SAT Hub: the student's prep plan, and what it says for today.
+// The big card at the top of the SAT Hub: the student's prep plan and what it says for today, or, without a plan, the questions that build one.
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { getSession, onSession } from "../../../lib/cloud";
 import { skill } from "./path";
-import { today } from "./schedule";
-import { build } from "./plan";
+import { dayDate, today } from "./schedule";
+import { build, starter } from "./plan";
 import { when } from "./Memory";
-import { useReview } from "./store";
+import { update, useReview } from "./store";
+import When from "./When";
 
-const css = `.pc{box-sizing:border-box; display:flex; flex-wrap:wrap; align-items:center; gap:18px 28px; background:#FFF6E0; border:3px solid #E8A33D; color:#2A2350; border-radius:22px; padding:26px 30px; text-decoration:none; box-shadow:0 14px 38px rgba(20,14,50,.42); min-height:150px; margin:0 0 14px;} .pc:hover{background:#FFF1CF;} .pc:focus-visible{outline:4px solid #fff; outline-offset:3px;}
-.pc>div{flex:1 1 340px; min-width:0;} .pc h2{font:800 31px/1.2 'Manrope',sans-serif; margin:0; color:#2A2350;} .pc p{font-size:17.5px; line-height:1.5; margin:7px 0 0; color:#4A3B12;} .pc-go{background:#3D3470; color:#fff; font-weight:800; font-size:18px; border-radius:100px; padding:15px 30px;}
+const css = `.pc{box-sizing:border-box; display:flex; flex-wrap:wrap; align-items:center; gap:18px 28px; background:#FFF6E0; border:3px solid #E8A33D; color:#2A2350; border-radius:22px; padding:26px 30px; text-decoration:none; box-shadow:0 14px 38px rgba(20,14,50,.42); min-height:150px; margin:0 0 14px;} a.pc:hover{background:#FFF1CF;} .pc:focus-visible{outline:4px solid #fff; outline-offset:3px;}
+.pc>div{flex:1 1 340px; min-width:0;} .pc h2{font:800 31px/1.2 'Manrope',sans-serif; margin:0; color:#2A2350;} .pc p{font-size:17.5px; line-height:1.5; margin:7px 0 0; color:#4A3B12;} .pc-go{background:#3D3470; color:#fff; font-weight:800; font-size:18px; border-radius:100px; padding:15px 30px; border:0; font-family:'Nunito',sans-serif; line-height:1.3;} button.pc-go{cursor:pointer; margin-top:16px;} button.pc-go:hover{background:#2A2350;} .pc-look{background:#fff; border-radius:14px; padding:13px 17px; margin:16px 0 0 !important;} .pc small{display:block; font-size:14.5px; margin:12px 0 0; color:#5F4E1E;}
 @media (max-width:620px){ .pc{padding:20px;} .pc h2{font-size:25px;} .pc-go{flex:1 1 100%; text-align:center;} }`;
+function Start({ s, day, who }) {
+  const [v, setV] = useState({ mode: "", test: "", frame: 0 }), go = useNavigate(), made = v.test ? starter(s, v, day) : null, P = made?.P, every = made?.plan.days.length === 7;
+  const date = (d) => dayDate(d).toLocaleDateString(undefined, { month: "long", day: "numeric" });
+  return <section className="pc"><style>{css}</style><div><h2>{who ? `${who}, let's build your SAT Prep Plan` : "Build your SAT Prep Plan"}</h2>
+    <p style={{ marginBottom: 16 }}>{s.plan ? "Your last plan has run its course. Ready for the next one?" : "Answer one question and get your own calendar: what to learn each day, what to review, and a finish that lands before the test."}</p>
+    <When value={v} onChange={setV} day={day} />
+    {v.test && !P && <p className="pc-look" role="status">Pick a day after today.</p>}
+    {P && <p className="pc-look" role="status">{!P.left.length ? "You've already learned every skill, so this plan is all reviews." : <><b>{P.per} new {P.per === 1 ? "skill" : "skills"} {every ? "every day" : "each weekday"}</b>{P.rest ? "." : `, all of them learned by ${date(P.last)}.`}{every ? "" : " Weekends are just for reviews."}</>}{P.late.length > 0 && ` That's a tight squeeze: ${P.late.length} ${P.late.length === 1 ? "skill" : "skills"} won't get every review in time. You can still go for it, or give yourself longer.`}</p>}
+    {P && <button type="button" className="pc-go" onClick={() => { update((x) => { x.plan = made.plan; x.test = v.test; }); go("/sat/plan"); }}>Build my plan</button>}
+    <small>You can change the days, the pace and what's included any time.{!who && " Sign in first if you want your plan on every device."}</small></div></section>;
+}
 export default function PlanCard() {
   const s = useReview(), day = today(), P = build(s, day), [who, setWho] = useState(() => getSession()?.name);
   useEffect(() => onSession((x) => setWho(x?.name)), []);
   const names = (P?.learn[day] || []).map((id) => skill(id).name), due = (P?.review[day] || []).length, days = P ? P.test - day : 0;
+  if (!P) return <Start {...{ s, day, who }} />;
   return <Link to="/sat/plan" className="pc"><style>{css}</style><div><h2>{who ? `${who}'s` : "My"} SAT Prep Plan</h2>
-    {!P ? <p>Put in your test date and get a calendar of what to learn and what to review, every day until the test.</p>
-      : <><p><b>{days} {days === 1 ? "day" : "days"} to the test. {P.total - P.left.length} of {P.total} skills learned{P.ahead > 0 && !P.late.length ? `, ${P.ahead} ${P.ahead === 1 ? "day" : "days"} ahead` : ""}.</b></p>
-        <p>{names.length ? <>Learn today: <b>{names.join(", ")}</b>.</> : P.did.length ? "Today's new skills are done." : P.left.length ? `No new skills today. The next ones come ${when(P.nextNew, day)}.` : "Every skill is learned."}{due > 0 && ` ${due} ${due === 1 ? "review" : "reviews"} due.`}</p></>}</div>
-    <span className="pc-go">{P ? "Open my plan" : "Make my plan"}</span></Link>;
+    <p><b>{days} {days === 1 ? "day" : "days"} to {s.plan.frame ? "go" : "the test"}. {P.total - P.left.length} of {P.total} skills learned{P.ahead > 0 && !P.late.length ? `, ${P.ahead} ${P.ahead === 1 ? "day" : "days"} ahead` : ""}.</b></p>
+        <p>{names.length ? <>Learn today: <b>{names.join(", ")}</b>.</> : P.did.length ? "Today's new skills are done." : P.left.length ? `No new skills today. The next ones come ${when(P.nextNew, day)}.` : "Every skill is learned."}{due > 0 && ` ${due} ${due === 1 ? "review" : "reviews"} due.`}</p></div>
+    <span className="pc-go">Open my plan</span></Link>;
 }

@@ -58,7 +58,7 @@ function TodayCard() {
   return <Link to="/sat/today" style={styles.today}><div style={{ flex: "1 1 320px" }}><div style={styles.todayName}>Today's workout</div>
     <div style={styles.todayAbout}>{!list.length ? "This is the heart of the course. Learn a little each day, and it comes back after 1, 3 and 7 days so you never lose it."
       : due || words ? `${[due && `${due} ${due === 1 ? "skill" : "skills"} to review`, words && `${words} ${words === 1 ? "word" : "words"} to remember`].filter(Boolean).join(" and ")}. Catch ${due + words === 1 ? "it" : "them"} before ${due + words === 1 ? "it leaks" : "they leak"} out.`
-      : log ? "Nothing else is due today. Your brain is on filing duty." : "Nothing is due, so it's a good day to learn something new."}{n > 0 && !s.plan && ` ${n} of 80 skills on your ladder.`}{run > 1 ? ` ${run} days in a row.` : ""}</div></div><span style={styles.todayBtn}>{list.length ? "Go" : "Start here"}</span></Link>;
+      : log ? "Nothing else is due today. Your brain is on filing duty." : "Nothing is due, so it's a good day to learn something new."}{n > 0 && !s.plan && ` ${n} of 80 skills on your ladder.`}{run > 1 ? ` ${run} days in a row.` : ""}</div></div><span style={styles.todayBtn}>Go</span></Link>;
 }
 
 export default function SatHubPage() {

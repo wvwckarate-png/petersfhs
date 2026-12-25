@@ -1,6 +1,7 @@
 // The day-by-day SAT Prep Plan: which skills to learn on which day, and which reviews come back, from now to the test.
 // Pure functions only (no saving), so scripts/check-sat-review.mjs can test them. Saved in "sat-review-v1" as
 //   plan: { days: [1,2,3,4,5] (0 = Sunday), per: new skills a day (0 = work it out), rw: include Reading and Writing, start: first day of new skills, made: day it was set up, goal: when the last new skill was due at that point }
+// frame: weeks, if the student picked a time frame instead of a test date (s.test is then the finish line);
 // and ease: a day the student chose to learn one new skill instead of the usual number.
 import { PATH } from "./path.js";
 import { fresh, next, stage, today } from "./schedule.js";
@@ -34,7 +35,7 @@ export function build(s, day) {
   // ahead (or behind, below zero) in learning days, against the date the plan first aimed for
   const goal = p.goal || aim(s, per, test), end = plan.last || Math.max(0, ...ids.map((id) => s.c[id]?.d0 || 0)); let ahead = 0;
   if (goal && end && !plan.rest.length) for (let d = Math.min(goal, end) + 1; d <= Math.max(goal, end); d++) if (p.days.includes(weekday(d))) ahead += end < goal ? 1 : -1;
-  return { ahead, end, test, per, left, did, learn, review, late, last: plan.last, sure, now: quota(day, per), total: ids.length, nextNew: Object.keys(learn).map(Number).sort((a, b) => a - b)[0] };
+  return { rest: plan.rest.length, ahead, end, test, per, left, did, learn, review, late, last: plan.last, sure, now: quota(day, per), total: ids.length, nextNew: Object.keys(learn).map(Number).sort((a, b) => a - b)[0] };
 }
 
 /** Where the last new skill fell when the plan was made, for plans saved without a goal. */
@@ -63,4 +64,11 @@ export function level(c) {
   if (c.step >= 3) return c.step > 3 ? 5 : 4;
   if (c.miss && (c.step === 0 || c.miss > 1)) return 1; // just missed, or missed more than once and not through Day 7 yet
   return c.step ? 3 : 2;
+}
+/** A first plan for a test date or a time frame (weeks): everything in the course, weekdays if that leaves enough time, otherwise every day. */
+export function starter(s, { test, frame }, day) {
+  const make = (days) => ({ days, per: 0, rw: true, start: day, made: day, ...(frame ? { frame } : {}) }), look = (p) => build({ ...s, plan: p, test }, day);
+  let plan = make([1, 2, 3, 4, 5]), P = look(plan); if (!P) return null;
+  if (P.late.length) { plan = make([1, 2, 3, 4, 5, 6, 0]); P = look(plan); }
+  return { plan: { ...plan, goal: P.last }, P };
 }
