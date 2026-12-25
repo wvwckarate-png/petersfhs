@@ -3,7 +3,7 @@ import katex from "katex";
 import { PATH, skill } from "../src/hubs/sat/review/path.js";
 import { COACH } from "../src/hubs/sat/review/coach.js";
 import { fresh, next, forecast, streak, stage, today, dayDate, STAGES } from "../src/hubs/sat/review/schedule.js";
-import { bonus, build, canEase, rough } from "../src/hubs/sat/review/plan.js";
+import { bonus, build, canEase, level, rough } from "../src/hubs/sat/review/plan.js";
 import { TYPES } from "../src/hubs/sat/math/types/index.js";
 import { MOVES } from "../src/hubs/sat/math/desmosMoves.js";
 import { TYPES as RW } from "../src/hubs/sat/rw/types.js";
@@ -20,6 +20,9 @@ no(forecast([{ ...fresh(1) }], 10, 3)[0] === 1, "overdue counts for today");
 no(streak({ 5: 1, 6: 1, 7: 1 }, 8) === 3 && streak({ 5: 1, 7: 1, 8: 1 }, 8) === 2 && streak({}, 8) === 0, "streak");
 for (const h of [0, 5, 12, 19, 23]) { const d = new Date(2027, 2, 14, h, 30); no(dayDate(today(d)).getDate() === 14, "day number at " + h); } // the day the clocks change
 no(STAGES.length === 6, "stages");
+// strength colors
+{ let k = fresh(0); const seen = [level(undefined), level(k)]; for (let i = 0; i < 4; i++) { k = next(k, "pass", k.due); seen.push(level(k)); } no(seen.join() === "0,2,3,3,4,5", "levels " + seen);
+  k = next(k, "miss", 40); no(level(k) === 1, "a miss needs work"); k = next(k, "pass", 41); no(level(k) === 3, "one miss, then a pass"); k = next(next(k, "miss", 44), "pass", 45); no(level(k) === 1, "two misses stay flagged"); k = next(next(k, "pass", 47), "pass", 51); no(level(k) === 4, "until Day 7 is passed"); }
 // the day-by-day plan
 { const D = today(new Date(2026, 11, 25, 12)), mk = (plan, c = {}, test = "2027-03-06") => ({ c, log: {}, test, plan: { days: [1, 2, 3, 4, 5], per: 2, rw: false, start: D + 3, made: D, ...plan } }), ds = (d) => dayDate(d).toDateString().slice(4, 10);
   let P = build(mk({}), D); no(P.total === 69 && !P.late.length && ds(P.last) === "Feb 12" && ds(P.sure) === "Feb 19" && P.now === 0 && P.nextNew === D + 3, "plan 69 " + ds(P.last) + ds(P.sure));

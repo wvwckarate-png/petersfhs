@@ -1,10 +1,12 @@
-import React from "react";
+import React, { Suspense, lazy } from "react";
 import { Link } from "react-router-dom";
 import HubTopBar from "../../components/HubTopBar";
 import { streak, today } from "./review/schedule";
 import { useReview } from "./review/store";
 import { useTests } from "./tests/store";
 import { HubHero } from "../../components/Ridges";
+
+const PlanCard = lazy(() => import("./review/PlanCard"));
 
 const GROUPS = [
   ["Learn it", [
@@ -15,16 +17,13 @@ const GROUPS = [
     { id: "tests", name: "Practice Tests", about: "Six full tests, timed and scored out of 1600" },
     { id: "vocab", name: "Flash Cards", about: "The 250 words worth knowing" },
     { id: "vocab-questions", name: "Vocabulary Questions", about: "One question for each word" }]],
-  ["Beat it", [
-    { id: "plan", name: "My Prep Plan", about: "Every day from now to the test, on a calendar" },
-    { id: "playbook", name: "The Playbook", about: "How the test really works, and how to beat it" }]],
+  ["Beat it", [{ id: "playbook", name: "The Playbook", about: "How the test really works, and how to beat it" }]],
 ];
 
 function SubjectIcon({ id, color }) {
   const common = { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none" };
   if (id === "math") return <svg {...common}><path d="M4 4v16h16" stroke={color} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /><path d="M7 7c1.6 10.5 8.4 10.5 11-2" stroke="#E8A33D" strokeWidth="1.8" strokeLinecap="round" /><path d="M6.5 17.5 18.5 9.5" stroke={color} strokeWidth="1.5" strokeLinecap="round" /></svg>;
   if (id === "desmos") return <svg {...common}><rect x="4" y="3" width="16" height="18" rx="2.500" stroke={color} strokeWidth="1.600" /><path d="M7 10.500c2.500-6 4.500 1.500 10-4.500" stroke="#E8A33D" strokeWidth="1.800" strokeLinecap="round" /><path d="M7.500 14.500h1.500m2.300 0h1.500m2.300 0h1.500M7.500 17.800h1.500m2.300 0h1.500m2.300 0h1.500" stroke={color} strokeWidth="1.700" strokeLinecap="round" /></svg>;
-  if (id === "plan") return <svg {...common}><rect x="4" y="5" width="16" height="15.500" rx="2.500" stroke={color} strokeWidth="1.600" /><path d="M4 9.800h16M8.500 3v3.500m7-3.500v3.500" stroke={color} strokeWidth="1.600" strokeLinecap="round" /><path d="m8.800 14.800 2.300 2.200 4.200-4.400" stroke="#E8A33D" strokeWidth="1.900" strokeLinecap="round" strokeLinejoin="round" /></svg>;
   if (id === "playbook") return <svg {...common}><circle cx="7" cy="7" r="2.8" stroke={color} strokeWidth="1.6" /><path d="m14.500 14.500 5 5m0-5-5 5" stroke="#E8A33D" strokeWidth="1.900" strokeLinecap="round" /><path d="M7 12.500c0 5 2.500 7 5 4s2-8 7-10.500m0 0-3.200-.3M19 6l-.8 3.100" stroke={color} strokeWidth="1.500" strokeLinecap="round" strokeLinejoin="round" /></svg>;
   if (id === "reading") return <svg {...common}><path d="M12 6.5C10 5 7 4.6 3.5 5v13.5c3.500-.4 6.500 0 8.500 1.500 2-1.500 5-1.900 8.500-1.500V5C17 4.600 14 5 12 6.500Z" stroke={color} strokeWidth="1.6" strokeLinejoin="round" /><path d="M12 6.500V20" stroke={color} strokeWidth="1.400" /><path d="M14.500 9.500h3.300M14.500 12.800h3.300" stroke="#E8A33D" strokeWidth="1.600" strokeLinecap="round" /></svg>;
   if (id === "tests") return <svg {...common}><path d="M6 3.5h9l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" stroke={color} strokeWidth="1.6" strokeLinejoin="round" /><circle cx="12" cy="13.5" r="4" stroke="#E8A33D" strokeWidth="1.6" /><path d="M12 11.3v2.3l1.5 1" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
@@ -59,7 +58,7 @@ function TodayCard() {
   return <Link to="/sat/today" style={styles.today}><div style={{ flex: "1 1 320px" }}><div style={styles.todayName}>Today's workout</div>
     <div style={styles.todayAbout}>{!list.length ? "This is the heart of the course. Learn a little each day, and it comes back after 1, 3 and 7 days so you never lose it."
       : due || words ? `${[due && `${due} ${due === 1 ? "skill" : "skills"} to review`, words && `${words} ${words === 1 ? "word" : "words"} to remember`].filter(Boolean).join(" and ")}. Catch ${due + words === 1 ? "it" : "them"} before ${due + words === 1 ? "it leaks" : "they leak"} out.`
-      : log ? "Nothing else is due today. Your brain is on filing duty." : "Nothing is due, so it's a good day to learn something new."}{n > 0 && ` ${n} of 80 skills on your ladder.`}{run > 1 ? ` ${run} days in a row.` : ""}</div></div><span style={styles.todayBtn}>{list.length ? "Go" : "Start here"}</span></Link>;
+      : log ? "Nothing else is due today. Your brain is on filing duty." : "Nothing is due, so it's a good day to learn something new."}{n > 0 && !s.plan && ` ${n} of 80 skills on your ladder.`}{run > 1 ? ` ${run} days in a row.` : ""}</div></div><span style={styles.todayBtn}>{list.length ? "Go" : "Start here"}</span></Link>;
 }
 
 export default function SatHubPage() {
@@ -68,7 +67,7 @@ export default function SatHubPage() {
     <div style={styles.page}>
       <HubTopBar title="SAT Hub" titleColor="#2A2350" tagColor="#8A84A8" border="#E5E2F0" pillBg="#EFEDFA" pillColor="#3D3470" />
       <HubHero tone="sat" title="SAT">A little every day beats a lot on Sunday.</HubHero>
-      <div style={styles.lift}><TodayCard />
+      <div style={styles.lift}><Suspense fallback={<div style={{ minHeight: 150, marginBottom: 14, borderRadius: 22, background: "#FFF6E0" }} />}><PlanCard /></Suspense><TodayCard />
         {cur && <Link to={`/sat/tests/${cur.test}`} style={styles.test}><span><b>Practice test in progress.</b> Your place is saved.</span><b>Continue →</b></Link>}
         {GROUPS.map(([title, list]) => <section key={title}><h3 style={styles.group}>{title}</h3><div style={styles.grid}>
           {list.map((s) => <Link key={s.id} to={`/sat/${s.id}`} style={styles.card}><span style={styles.cardIconBadge}><SubjectIcon id={s.icon || s.id} color="#3D3470" /></span>
@@ -83,9 +82,9 @@ const styles = {
   page: { minHeight: "100vh", background: "#FAFAF7", fontFamily: "'Nunito', sans-serif", padding: "40px 24px 90px", boxSizing: "border-box" },
   lift: { position: "relative", maxWidth: 940, margin: "0 auto" },
   today: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "14px 24px", background: "#fff", color: "#2A2350", borderRadius: 20, padding: "20px 26px", textDecoration: "none", boxShadow: "0 12px 34px rgba(42,35,80,.34)" },
-  todayName: { fontFamily: "'Manrope', sans-serif", fontSize: 25, fontWeight: 800 },
+  todayName: { fontFamily: "'Manrope', sans-serif", fontSize: 21, fontWeight: 800 },
   todayAbout: { fontSize: 16.5, lineHeight: 1.5, color: "#5F5B73", marginTop: 3 },
-  todayBtn: { background: "#E8A33D", color: "#2A1C00", fontWeight: 800, fontSize: 16.5, borderRadius: 100, padding: "12px 26px" },
+  todayBtn: { background: "#EFEDFA", color: "#3D3470", fontWeight: 800, fontSize: 16.5, borderRadius: 100, padding: "12px 26px" },
   test: { display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "6px 20px", marginTop: 14, background: "#FFF1D6", border: "1.5px solid #E8A33D", color: "#4A3000", borderRadius: 16, padding: "14px 20px", fontSize: 16, textDecoration: "none" },
   group: { fontFamily: "'Manrope', sans-serif", fontSize: 19, fontWeight: 800, color: "#fff", margin: "20px 0 9px" },
   grid: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: 14 },

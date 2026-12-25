@@ -5,7 +5,7 @@ import Shell from "../math/Shell";
 import { getSession, onSession } from "../../../lib/cloud";
 import { skill } from "./path";
 import { dayDate, today } from "./schedule";
-import { SPARE, build, dayOf, inPlan, weekday } from "./plan";
+import { LEVELS, SPARE, build, dayOf, inPlan, level, weekday } from "./plan";
 import { update, useReview } from "./store";
 
 const WEEK = [[1, "Mon"], [2, "Tue"], [3, "Wed"], [4, "Thu"], [5, "Fri"], [6, "Sat"], [0, "Sun"]];
@@ -17,24 +17,30 @@ const css = `
 .pl-set{display:flex; flex-wrap:wrap; gap:16px 24px; align-items:end; margin:14px 0 0;} .pl-set>label,.pl-set fieldset{font-weight:800; font-size:15px; display:grid; gap:5px; border:0; padding:0; margin:0; min-width:0;} .pl-set legend{padding:0; margin:0 0 5px;} .pl-set input[type=date],.pl-set select{font:400 16px 'Nunito',sans-serif; border:1.5px solid #8D87A8; border-radius:10px; padding:9px 12px; background:#fff; color:#2A2350; min-height:44px;}
 .pl-days{display:flex; flex-wrap:wrap; gap:6px;} .pl-days button{font:800 15px 'Nunito',sans-serif; min-width:50px; min-height:44px; border-radius:12px; border:1.5px solid #8D87A8; background:#fff; color:#3D3470; cursor:pointer;} .pl-days button[aria-pressed=true]{background:#3D3470; border-color:#3D3470; color:#fff;}
 .pl-set .pl-tick{display:flex; align-items:center; gap:10px; min-height:44px; cursor:pointer;} .pl-tick input{width:21px; height:21px; accent-color:#3D3470;}
-.pl-key{display:flex; flex-wrap:wrap; gap:8px 18px; font-size:15px; margin:0 0 14px;} .pl-key span{display:flex; align-items:center; gap:7px;} .pl-key i{width:15px; height:15px; border-radius:4px; border:1.5px solid;}
-.pl-Math{background:#EFEDFA; border-color:#B9B0E2 !important;} .pl-Desmos{background:#E3F3E7; border-color:#9FD1AE !important;} .pl-Reading{background:#FFF1D6; border-color:#EBCB82 !important;}
+.pl-key{display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:14px 0 0; padding:0;} .pl-key li{flex:1 1 125px; border:1.5px solid; border-radius:11px; padding:8px 11px; font-weight:800; font-size:14.5px; line-height:1.3;} .pl-key b{display:block; font:800 20px/1.2 'Manrope',sans-serif;}
+.pl-l0{background:#fff; border-color:#CBC7DA !important; color:#2A2350;} .pl-l1{background:#F8C9B8; border-color:#D9704A !important; color:#5E2008;} .pl-l2{background:#FFEDB0; border-color:#DDB64A !important; color:#4A3600;} .pl-l3{background:#DCEFB9; border-color:#9CC05A !important; color:#2C4208;} .pl-l4{background:#93D3A2; border-color:#4E9E63 !important; color:#0F3A1C;} .pl-l5{background:#1F6B3A; border-color:#1F6B3A !important; color:#fff;}
+.pl-bars{display:inline-flex; gap:2px; margin-left:6px; vertical-align:1px;} .pl-bars i{width:6px; height:9px; border-radius:2px; border:1px solid currentColor;} .pl-bars i.on{background:currentColor;}
+.pl-weak{margin:16px 0 0;} .pl-weak>div{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 0;} .pl-weak .pl-new{margin:0;}
 .pl-old{margin:0 0 18px;} .pl-old>summary{cursor:pointer; font-weight:800; color:#3D3470; padding:8px 0;} .pl-week{margin:0 0 20px;} .pl-week h3{font-size:17px; margin:0 0 7px;} .pl-grid{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:7px;}
 .pl-day{background:#fff; border:1px solid #E5E2F0; border-radius:12px; padding:9px 9px 11px; min-width:0; font-size:14px; line-height:1.35;} .pl-day.past{background:#F5F4F0;} .pl-day.now{border:2.5px solid #E8A33D;} .pl-day.test{background:#3D3470; color:#fff;} .pl-day h4{margin:0 0 7px; font:800 14px 'Manrope',sans-serif; color:#2A2350;} .pl-day.test h4{color:#fff;} .pl-day p{margin:0; color:#5F5B73;} .pl-day.test p{color:#fff; font-weight:800; font-size:15px;}
-.pl-new{display:block; border:1.5px solid; border-radius:9px; padding:6px 8px; margin:0 0 6px; color:#2A2350; font-weight:700; text-decoration:none; overflow-wrap:anywhere;} .pl-new:hover{text-decoration:underline;}
-.pl-day summary{cursor:pointer; font-weight:800; color:#3D3470; padding:4px 0;} .pl-day ul{list-style:none; margin:4px 0 0; padding:0;} .pl-day li{margin:0 0 6px; overflow-wrap:anywhere;} .pl-day li small{display:block; color:#5F5B73; font-size:13px;}
+.pl-new{display:block; border:1.5px solid; border-radius:9px; padding:6px 8px; margin:0 0 6px; font-weight:700; text-decoration:none; overflow-wrap:anywhere;} .pl-new small{display:block; font-size:12px; font-weight:700; line-height:1.4; opacity:.9;} .pl-new:hover{text-decoration:underline;}
+.pl-day summary{cursor:pointer; font-weight:800; color:#3D3470; padding:4px 0;} .pl-day ul{list-style:none; margin:4px 0 0; padding:0;} .pl-day li{margin:0;}
 @media (max-width:820px){ .pl-grid{grid-template-columns:1fr;} .pl-day{display:grid; grid-template-columns:92px minmax(0,1fr); gap:0 12px; font-size:15.5px;} .pl-day h4{grid-row:1/99; font-size:15px;} .pl-day>*:not(h4){grid-column:2;} .pl-day.empty{padding:7px 9px;} .pl-day.empty h4{margin:0;} .pl-day.past.empty{display:none;} .pl-stats{grid-template-columns:1fr 1fr;} .pl-stats b{font-size:18px;} }`;
 
-const kindClass = (k) => `pl-${k.kind.split(" ")[0]}`;
+/** One skill, colored by how strong it is right now. The bars say the same thing without color. */
+function Chip({ id, s, note, tick }) {
+  const k = skill(id), l = level(s.c[id]);
+  return <Link className={`pl-new pl-l${l}`} to={k.to} title={LEVELS[l]}><small>{k.kind === "Reading and Writing" ? "Reading" : k.kind}{note ? `, ${note}` : ""}{l > 0 && <span className="pl-bars" role="img" aria-label={LEVELS[l]}>{[1, 2, 3, 4, 5].map((n) => <i key={n} className={n <= l ? "on" : ""} />)}</span>}</small>{tick && "✓ "}{k.name}</Link>;
+}
 function Day({ d, s, P, day }) {
   const past = d < day, on = P.test === d, made = past || d === day ? inPlan({ rw: true }).filter((id) => s.c[id]?.d0 === d) : [], fresh = P.learn[d] || [], rev = P.review[d] || [], done = past ? s.log[d]?.r || 0 : 0;
   const empty = !on && !made.length && !fresh.length && !rev.length && !done;
   return <div className={`pl-day${past ? " past" : ""}${d === day ? " now" : ""}${on ? " test" : ""}${empty ? " empty" : ""}`}><h4>{fmt(d)}{d === day ? " (today)" : ""}</h4>
     {on && <p>SAT day. You've got this.</p>}
-    {made.map((id) => { const k = skill(id); return <Link key={id} className={`pl-new ${kindClass(k)}`} to={k.to}>✓ {k.name}</Link>; })}
-    {fresh.map((id) => { const k = skill(id); return <Link key={id} className={`pl-new ${kindClass(k)}`} to={k.to}>{k.name}</Link>; })}
+    {made.map((id) => <Chip key={id} {...{ id, s }} tick />)}
+    {fresh.map((id) => <Chip key={id} {...{ id, s }} />)}
     {done > 0 && <p>✓ {done} {done === 1 ? "review" : "reviews"}</p>}
-    {rev.length > 0 && <details><summary>{rev.length} {rev.length === 1 ? "review" : "reviews"}</summary><ul>{rev.map((r) => <li key={r.id}>{skill(r.id).name}<small>{r.stage}</small></li>)}</ul></details>}
+    {rev.length > 0 && <details open={d === day}><summary>{rev.length} {rev.length === 1 ? "review" : "reviews"}</summary><ul>{rev.map((r) => <li key={r.id}><Chip id={r.id} s={s} note={r.stage} /></li>)}</ul></details>}
     {empty && <p>{past ? "" : "Nothing planned"}</p>}</div>;
 }
 
@@ -48,6 +54,7 @@ export default function PlanPage() {
   const flip = (w) => { const days = p.days.includes(w) ? p.days.filter((x) => x !== w) : [...p.days, w]; if (days.length) set({ ...p, days }); };
   const weeks = []; if (P) for (let m = Math.min(day, p.made) - ((weekday(Math.min(day, p.made)) + 6) % 7); m <= P.test; m += 7) weeks.push(m);
   const old = (m) => m + 6 < day, week = (m) => <section className="pl-week" key={m}><h3>Week of {fmt(m, { month: "long", day: "numeric" })}</h3><div className="pl-grid">{[0, 1, 2, 3, 4, 5, 6].map((i) => m + i).map((d) => (d <= P.test ? <Day key={d} {...{ d, s, P, day }} /> : null))}</div></section>;
+  const mine = inPlan({ rw: true }).filter((id) => s.c[id] || p.rw || id[0] !== "r"), weak = mine.filter((id) => level(s.c[id]) === 1);
   const settings = <><div className="pl-set">
     <label>Test date<input type="date" value={test} onChange={(e) => set(p, e.target.value)} /></label>
     <label>Start new skills on<input type="date" value={iso(p.start)} onChange={(e) => e.target.value && set({ ...p, start: dayOf(e.target.value) })} /></label>
@@ -67,7 +74,9 @@ export default function PlanPage() {
       {s.plan ? <><div className="sm-row" style={{ marginTop: 18 }}><Link className="sm-btn" to="/sat/today">Go to today's workout</Link></div>
         <details style={{ marginTop: 16 }} open={!P}><summary style={{ cursor: "pointer", fontWeight: 800, color: "#3D3470" }}>Change the plan</summary>{settings}<button type="button" className="sm-btn lite" style={{ marginTop: 14 }} onClick={() => { setDraft({ plan: s.plan, test: s.test }); update((x) => { delete x.plan; }); }}>Turn the plan off</button></details></>
         : <>{settings}<button type="button" className="sm-btn gold" style={{ marginTop: 16 }} disabled={!P} onClick={() => { update((x) => { x.plan = aimed({ ...p, made: day }, test); x.test = test; }); window.scrollTo(0, 0); }}>Use this plan</button></>}</section>
-    {P && <><div className="pl-key"><span><i className="pl-Math" />Math</span><span><i className="pl-Desmos" />Desmos</span>{p.rw && <span><i className="pl-Reading" />Reading and Writing</span>}<span>Tap “reviews” to see which ones.</span></div>
+    {P && <><section className="sm-card"><h3>Strong spots and weak spots</h3><p style={{ margin: "4px 0 0", color: "#5F5B73" }}>A skill changes color as you pass its reviews. Miss one and it drops back. More bars means stronger.</p>
+        <ul className="pl-key">{[1, 2, 3, 4, 5, 0].map((l) => <li key={l} className={`pl-l${l}`}><b>{mine.filter((id) => level(s.c[id]) === l).length}</b>{LEVELS[l]}</li>)}</ul>
+        {weak.length > 0 && <div className="pl-weak"><b>Work on these first</b><div>{weak.map((id) => <Chip key={id} {...{ id, s }} />)}</div></div>}</section>
       {weeks.some(old) && <details className="pl-old"><summary>Earlier weeks</summary>{weeks.filter(old).map(week)}</details>}{weeks.filter((m) => !old(m)).map(week)}</>}
   </Shell>;
 }

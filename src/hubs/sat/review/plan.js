@@ -56,3 +56,11 @@ export function canEase(s, P, day) {
   if (!P || s.ease === day || P.now < 1 || P.now + P.did.length < 2 || !rough(s, day)) return false;
   return build({ ...s, ease: day }, day).late.length === 0;
 }
+/** How strong a skill is, from its reviews: 0 not started, 1 needs work, 2 just learned, 3 getting there (Day 1 passed), 4 strong (Day 7 passed), 5 locked in (two weeks and up). */
+export const LEVELS = ["Not started", "Needs work", "Just learned", "Getting there", "Strong", "Locked in"];
+export function level(c) {
+  if (!c) return 0;
+  if (c.step >= 3) return c.step > 3 ? 5 : 4;
+  if (c.miss && (c.step === 0 || c.miss > 1)) return 1; // just missed, or missed more than once and not through Day 7 yet
+  return c.step ? 3 : 2;
+}
