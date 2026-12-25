@@ -200,9 +200,9 @@ export default {
   ],
   questions: [
     ["Neurons", "The region of a neuron that normally receives incoming signals is the:", ["Dendrite", "Axon terminal", "Node of Ranvier", "Axon hillock"], "Dendrites receive input. The hillock initiates action potentials and terminals release neurotransmitter."],
-    ["Neurons", "Myelin in the central nervous system is made by:", ["Oligodendrocytes", "Schwann cells", "Astrocytes", "Microglia"], "Schwann cells make myelin in the PNS."],
-    ["Neurons", "A neuron carrying information from the skin to the spinal cord is:", ["Afferent", "Efferent", "An interneuron", "A motor neuron"], "Afferent neurons conduct toward the CNS."],
-    ["Neurons", "Which glial cells serve as the immune cells of the CNS?", ["Microglia", "Astrocytes", "Ependymal cells", "Oligodendrocytes"], "Microglia act as resident macrophages."],
+    ["Neurons", "Myelin in the central nervous system is made by:", ["Oligodendrocytes", "Schwann cells", "Astrocytes", "Microglia"], "Each oligodendrocyte wraps parts of many CNS axons, while in the peripheral nervous system each Schwann cell wraps a segment of just one. Astrocytes support neurons and the blood–brain barrier, and microglia are immune cells."],
+    ["Neurons", "A neuron carrying information from the skin to the spinal cord is:", ["Afferent", "Efferent", "An interneuron", "A motor neuron"], "Afferent signals arrive at the CNS and efferent signals exit it: A for arrive, E for exit. Motor neurons are efferent, and interneurons stay entirely within the CNS."],
+    ["Neurons", "Which glial cells serve as the immune cells of the CNS?", ["Microglia", "Astrocytes", "Ependymal cells", "Oligodendrocytes"], "Microglia patrol the brain and spinal cord like resident macrophages, engulfing debris and germs. Astrocytes support neurons, ependymal cells line the ventricles, and oligodendrocytes make myelin."],
     ["RMP", "The resting membrane potential of a typical neuron is closest to:", ["−70 mV", "0 mV", "+30 mV", "−150 mV"], "Typical neurons rest around −70 mV, close to but less negative than E<sub>K</sub>."],
     ["RMP", "The resting potential is mainly determined by the membrane's high permeability to:", ["K⁺", "Na⁺", "Ca²⁺", "Cl⁻ only"], "At rest, K⁺ leak channels dominate, driving the potential toward E<sub>K</sub>."],
     ["RMP", "Increasing extracellular K⁺ will:", ["Depolarize the resting membrane", "Hyperpolarize the resting membrane", "Have no effect on the potential", "Increase the K⁺ gradient"], "Less K⁺ leaves the cell, so the interior becomes less negative."],
@@ -215,7 +215,7 @@ export default {
     ["Conduction", "Action potentials do not travel backward because:", ["The region behind is refractory", "K⁺ channels are held open ahead of it", "Myelin physically prevents backward spread", "Na⁺ channels are absent behind the signal"], "The just-fired region has inactivated Na⁺ channels."],
     ["Conduction", "Stronger stimuli are coded by:", ["Higher firing frequency", "Larger action potentials", "Longer action potentials", "Slower conduction"], "Because amplitude is fixed, intensity is signaled by rate and by recruitment."],
     ["Conduction", "Saltatory conduction occurs at:", ["Nodes of Ranvier", "The axon terminal", "Dendritic spines", "The soma"], "The action potential regenerates only at the nodes, jumping across insulated segments."],
-    ["Conduction", "Multiple sclerosis is characterized by:", ["Autoimmune destruction of CNS myelin", "Loss of motor neurons only", "Excess neurotransmitter release", "Overactive Na⁺ pumps"], "Loss of myelin slows or blocks conduction."],
+    ["Conduction", "Multiple sclerosis is characterized by:", ["Autoimmune destruction of CNS myelin", "Loss of motor neurons only", "Excess neurotransmitter release", "Overactive Na⁺ pumps"], "In multiple sclerosis the immune system attacks CNS myelin. Bare patches let current leak away, so signals slow or fail, and symptoms depend on where the damage falls. Loss of motor neurons describes ALS."],
     ["Clinical", "Local anesthetics work by blocking:", ["Voltage-gated Na⁺ channels", "Voltage-gated K⁺ channels", "The Na⁺/K⁺ pump", "Chloride leak channels"], "Without Na⁺ entry no action potential can propagate."],
   ],
 };
