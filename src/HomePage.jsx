@@ -63,7 +63,7 @@ export default function HomePage() {
   const layout = useLayout("home-layout-v1", SECTIONS);
   const recipeFavs = useFavorites().favs.length;
   const { isHidden } = layout;
-  const review = useReview(), day = today(), satDue = Object.values(review.c).filter((c) => c.due <= day).length;
+  const review = useReview(), day = today(), satDue = Object.entries(review.c).filter(([id, c]) => c.due <= day && !(id.startsWith("w:") && review.plan?.words === false)).length;
 
   useEffect(() => onSession(setSession), []);
   useEffect(() => {

@@ -5,18 +5,16 @@ import Shell from "../math/Shell";
 import { getSession, onSession } from "../../../lib/cloud";
 import { skill } from "./path";
 import { dayDate, today } from "./schedule";
-import { LEVELS, SPARE, build, dayOf, inPlan, level, weekday } from "./plan";
+import { LEVELS, SPARE, build, dayOf, inPlan, level, partsOf, weekday } from "./plan";
 import { update, useReview } from "./store";
+import What from "./What";
 import When, { iso } from "./When";
 
-const WEEK = [[1, "Mon"], [2, "Tue"], [3, "Wed"], [4, "Thu"], [5, "Fri"], [6, "Sat"], [0, "Sun"]];
 const fmt = (d, o = { weekday: "short", month: "short", day: "numeric" }) => dayDate(d).toLocaleDateString(undefined, o);
 const css = `
 .pl-stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:18px 0 0;} .pl-stats div{background:#F6F5FC; border-radius:14px; padding:13px 16px; line-height:1.4; font-size:15px; color:#4E4B5E;} .pl-stats b{display:block; font:800 21px/1.3 'Manrope',sans-serif; color:#2A2350;}
 .pl-ahead{background:#FFF1D6; color:#4A3000;} .pl-ok,.pl-bad,.pl-ahead{border-radius:14px; padding:13px 17px; margin:16px 0 0 !important; line-height:1.5;} .pl-ok{background:#EAF6ED; color:#1D4A2B;} .pl-bad{background:#FCE6DA; color:#6E2C0B;} .pl-bad ul{margin:6px 0 0; padding-left:20px;}
 .pl-set{display:flex; flex-wrap:wrap; gap:16px 24px; align-items:end; margin:14px 0 0;} .pl-set>label,.pl-set fieldset{font-weight:800; font-size:15px; display:grid; gap:5px; border:0; padding:0; margin:0; min-width:0;} .pl-set legend{padding:0; margin:0 0 5px;} .pl-set input[type=date],.pl-set select{font:400 16px 'Nunito',sans-serif; border:1.5px solid #8D87A8; border-radius:10px; padding:9px 12px; background:#fff; color:#2A2350; min-height:44px;}
-.pl-days{display:flex; flex-wrap:wrap; gap:6px;} .pl-days button{font:800 15px 'Nunito',sans-serif; min-width:50px; min-height:44px; border-radius:12px; border:1.5px solid #8D87A8; background:#fff; color:#3D3470; cursor:pointer;} .pl-days button[aria-pressed=true]{background:#3D3470; border-color:#3D3470; color:#fff;}
-.pl-set .pl-tick{display:flex; align-items:center; gap:10px; min-height:44px; cursor:pointer;} .pl-tick input{width:21px; height:21px; accent-color:#3D3470;}
 .pl-key{display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:14px 0 0; padding:0;} .pl-key li{flex:1 1 125px; border:1.5px solid; border-radius:11px; padding:8px 11px; font-weight:800; font-size:14.5px; line-height:1.3;} .pl-key b{display:block; font:800 20px/1.2 'Manrope',sans-serif;}
 .pl-l0{background:#fff; border-color:#CBC7DA !important; color:#2A2350;} .pl-l1{background:#F8C9B8; border-color:#D9704A !important; color:#5E2008;} .pl-l2{background:#FFEDB0; border-color:#DDB64A !important; color:#4A3600;} .pl-l3{background:#DCEFB9; border-color:#9CC05A !important; color:#2C4208;} .pl-l4{background:#93D3A2; border-color:#4E9E63 !important; color:#0F3A1C;} .pl-l5{background:#1F6B3A; border-color:#1F6B3A !important; color:#fff;}
 .pl-bars{display:inline-flex; gap:2px; margin-left:6px; vertical-align:1px;} .pl-bars i{width:6px; height:9px; border-radius:2px; border:1px solid currentColor;} .pl-bars i.on{background:currentColor;}
@@ -30,10 +28,10 @@ const css = `
 /** One skill, colored by how strong it is right now. The bars say the same thing without color. */
 function Chip({ id, s, note, tick }) {
   const k = skill(id), l = level(s.c[id]);
-  return <Link className={`pl-new pl-l${l}`} to={k.to} title={LEVELS[l]}><small>{k.kind === "Reading and Writing" ? "Reading" : k.kind}{note ? `, ${note}` : ""}{l > 0 && <span className="pl-bars" role="img" aria-label={LEVELS[l]}>{[1, 2, 3, 4, 5].map((n) => <i key={n} className={n <= l ? "on" : ""} />)}</span>}</small>{tick && "✓ "}{k.name}</Link>;
+  return <Link className={`pl-new pl-l${l}`} to={k.to} title={LEVELS[l]}><small>{k.kind === "Reading and Writing" ? "English" : k.kind}{note ? `, ${note}` : ""}{l > 0 && <span className="pl-bars" role="img" aria-label={LEVELS[l]}>{[1, 2, 3, 4, 5].map((n) => <i key={n} className={n <= l ? "on" : ""} />)}</span>}</small>{tick && "✓ "}{k.name}</Link>;
 }
 function Day({ d, s, P, day }) {
-  const past = d < day, on = P.test === d, made = past || d === day ? inPlan({ rw: true }).filter((id) => s.c[id]?.d0 === d) : [], fresh = P.learn[d] || [], rev = P.review[d] || [], done = past ? s.log[d]?.r || 0 : 0;
+  const past = d < day, on = P.test === d, made = past || d === day ? inPlan({ parts: "mdr" }).filter((id) => s.c[id]?.d0 === d) : [], fresh = P.learn[d] || [], rev = P.review[d] || [], done = past ? s.log[d]?.r || 0 : 0;
   const empty = !on && !made.length && !fresh.length && !rev.length && !done;
   return <div className={`pl-day${past ? " past" : ""}${d === day ? " now" : ""}${on ? " test" : ""}${empty ? " empty" : ""}`}><h4>{fmt(d)}{d === day ? " (today)" : ""}</h4>
     {on && <p>{s.plan?.frame ? "The finish line. Look how far you came." : "SAT day. You've got this."}</p>}
@@ -47,20 +45,17 @@ function Day({ d, s, P, day }) {
 export default function PlanPage() {
   const s = useReview(), day = today(), [who, setWho] = useState(() => getSession()?.name), [draft, setDraft] = useState(null), [pick, setPick] = useState(null);
   useEffect(() => { window.scrollTo(0, 0); return onSession((x) => setWho(x?.name)); }, []);
-  const p = s.plan || draft?.plan || { days: [1, 2, 3, 4, 5], per: 0, rw: true, start: day, made: day }, test = s.plan ? s.test : draft?.test ?? s.test;
+  const p = s.plan || draft?.plan || { days: [1, 2, 3, 4, 5], per: 0, parts: "mdr", start: day, made: day }, test = s.plan ? s.test : draft?.test ?? s.test;
   const aimed = (np, t) => ({ ...np, goal: build({ ...s, plan: { ...np, goal: 0 }, test: t }, day)?.last || 0 }); // a changed plan gets a new finish date to be ahead of
   const set = (np, t = test) => (s.plan ? update((x) => { x.plan = aimed(np, t); x.test = t; }) : setDraft({ plan: np, test: t }));
   const P = build({ ...s, plan: p, test }, day), title = who ? `${who}'s SAT Prep Plan` : "My SAT Prep Plan";
-  const flip = (w) => { const days = p.days.includes(w) ? p.days.filter((x) => x !== w) : [...p.days, w]; if (days.length) set({ ...p, days }); };
   const weeks = []; if (P) for (let m = Math.min(day, p.made) - ((weekday(Math.min(day, p.made)) + 6) % 7); m <= P.test; m += 7) weeks.push(m);
   const old = (m) => m + 6 < day, week = (m) => <section className="pl-week" key={m}><h3>Week of {fmt(m, { month: "long", day: "numeric" })}</h3><div className="pl-grid">{[0, 1, 2, 3, 4, 5, 6].map((i) => m + i).map((d) => (d <= P.test ? <Day key={d} {...{ d, s, P, day }} /> : null))}</div></section>;
-  const mine = inPlan({ rw: true }).filter((id) => s.c[id] || p.rw || id[0] !== "r"), weak = mine.filter((id) => level(s.c[id]) === 1);
+  const mine = inPlan({ parts: "mdr" }).filter((id) => s.c[id] || partsOf(p).includes(id[0])), weak = mine.filter((id) => level(s.c[id]) === 1);
   const [mode, setMode] = [pick ?? (p.frame ? "frame" : test ? "date" : ""), setPick];
   const settings = <><div style={{ margin: "16px 0 0" }}><When day={day} value={{ mode, test: mode === "date" && p.frame ? "" : test, frame: p.frame || 0 }} onChange={(v) => { setMode(v.mode); if (v.test) { const { frame: _, ...rest } = p; set(v.frame ? { ...rest, frame: v.frame } : rest, v.test); } }} /></div><div className="pl-set">
-    <label>Start new skills on<input type="date" value={iso(p.start)} onChange={(e) => e.target.value && set({ ...p, start: dayOf(e.target.value) })} /></label>
-    <label>New skills a day<select value={p.per} onChange={(e) => set({ ...p, per: Number(e.target.value) })}><option value={0}>{`Set it for me${P && !p.per ? ` (${P.per})` : ""}`}</option>{[1, 2, 3, 4].map((x) => <option key={x} value={x}>{x}</option>)}</select></label>
-    <fieldset><legend>Learn new skills on</legend><div className="pl-days">{WEEK.map(([w, n]) => <button key={w} type="button" aria-pressed={p.days.includes(w)} onClick={() => flip(w)}>{n}</button>)}</div></fieldset>
-    <label className="pl-tick"><input type="checkbox" checked={p.rw} onChange={(e) => set({ ...p, rw: e.target.checked })} />Include Reading and Writing</label></div>
+    <label>Start new skills on<input type="date" value={iso(p.start)} onChange={(e) => e.target.value && set({ ...p, start: dayOf(e.target.value) })} /></label></div>
+    <What value={{ parts: partsOf(p), words: p.words !== false, days: p.days, per: p.per }} auto={P?.per} onChange={(x) => { const { rw: _, ...rest } = p; set({ ...rest, ...x }); }} />
     <p style={{ margin: "14px 0 0", color: "#5F5B73" }}>Changing these never touches what you've already learned. It only moves what's left.</p></>;
   return <Shell title={title} css={css} backTo="/sat" backLabel="← SAT Hub">
     <section className="sm-card"><h2>{title}</h2>

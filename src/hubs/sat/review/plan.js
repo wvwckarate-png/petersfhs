@@ -1,6 +1,6 @@
 // The day-by-day SAT Prep Plan: which skills to learn on which day, and which reviews come back, from now to the test.
 // Pure functions only (no saving), so scripts/check-sat-review.mjs can test them. Saved in "sat-review-v1" as
-//   plan: { days: [1,2,3,4,5] (0 = Sunday), per: new skills a day (0 = work it out), rw: include Reading and Writing, start: first day of new skills, made: day it was set up, goal: when the last new skill was due at that point }
+//   plan: { days: [1,2,3,4,5] (0 = Sunday), per: new skills a day (0 = work it out), parts: what it covers ("mdr"), words: false to leave out the daily vocabulary, start: first day of new skills, made: day it was set up, goal: when the last new skill was due at that point }
 // frame: weeks, if the student picked a time frame instead of a test date (s.test is then the finish line);
 // and ease: a day the student chose to learn one new skill instead of the usual number.
 import { PATH } from "./path.js";
@@ -10,7 +10,9 @@ export const SPARE = 2; // every Day 7 review should be done at least this many 
 export const MOST = 4; // new skills in one day, bonus included, so next week's reviews don't pile up
 export const weekday = (d) => (d + 4) % 7; // day 0 was a Thursday
 export const dayOf = (iso) => (iso ? today(new Date(iso + "T12:00")) : 0);
-export const inPlan = (p) => PATH.filter((id) => p.rw || id[0] !== "r");
+/** What the plan covers, as letters: m math, d Desmos, r reading and writing. The first plans saved only rw (yes or no). */
+export const partsOf = (p) => p.parts || (p.rw ? "mdr" : "md");
+export const inPlan = (p) => { const x = partsOf(p); return PATH.filter((id) => x.includes(id[0])); };
 
 /** s = saved reviews (with s.plan and s.test), day = today. Always planned from today on, so a missed day reshuffles by itself. */
 export function build(s, day) {
@@ -65,10 +67,10 @@ export function level(c) {
   if (c.miss && (c.step === 0 || c.miss > 1)) return 1; // just missed, or missed more than once and not through Day 7 yet
   return c.step ? 3 : 2;
 }
-/** A first plan for a test date or a time frame (weeks): everything in the course, weekdays if that leaves enough time, otherwise every day. */
-export function starter(s, { test, frame }, day) {
-  const make = (days) => ({ days, per: 0, rw: true, start: day, made: day, ...(frame ? { frame } : {}) }), look = (p) => build({ ...s, plan: p, test }, day);
-  let plan = make([1, 2, 3, 4, 5]), P = look(plan); if (!P) return null;
-  if (P.late.length) { plan = make([1, 2, 3, 4, 5, 6, 0]); P = look(plan); }
+/** A first plan for a test date or a time frame (weeks). Days the student didn't choose: weekdays if that leaves enough time, otherwise every day. */
+export function starter(s, { test, frame, parts = "mdr", words = true, days: own, per = 0 }, day) {
+  const make = (days) => ({ days, per, parts, words, start: day, made: day, ...(frame ? { frame } : {}) }), look = (p) => build({ ...s, plan: p, test }, day);
+  let plan = make(own || [1, 2, 3, 4, 5]), P = look(plan); if (!P) return null;
+  if (P.late.length && !own) { plan = make([1, 2, 3, 4, 5, 6, 0]); P = look(plan); }
   return { plan: { ...plan, goal: P.last }, P };
 }

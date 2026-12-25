@@ -53,7 +53,7 @@ function SubjectIcon({ id, color }) {
 }
 
 function TodayCard() {
-  const s = useReview(), day = today(), list = Object.entries(s.c), due = list.filter(([id, c]) => c.due <= day && !id.startsWith("w:")).length, words = list.filter(([id, c]) => c.due <= day && id.startsWith("w:")).length, run = streak(s.log, day), log = s.log[day];
+  const s = useReview(), day = today(), list = Object.entries(s.c), due = list.filter(([id, c]) => c.due <= day && !id.startsWith("w:")).length, words = s.plan?.words === false ? 0 : list.filter(([id, c]) => c.due <= day && id.startsWith("w:")).length, run = streak(s.log, day), log = s.log[day];
   const n = list.filter(([id]) => !id.startsWith("w:")).length;
   return <Link to="/sat/today" style={styles.today}><div style={{ flex: "1 1 320px" }}><div style={styles.todayName}>Today's workout</div>
     <div style={styles.todayAbout}>{!list.length ? "This is the heart of the course. Learn a little each day, and it comes back after 1, 3 and 7 days so you never lose it."
