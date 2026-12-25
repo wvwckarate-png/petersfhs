@@ -3,7 +3,7 @@ export default {
   id: 10,
   name: "DNA, Chromosomes, and the Nucleus",
   companion: {"items":[["Becker's World of the Cell 10e","Ch. 16 The Structural Basis of Cellular Information: DNA, Chromosomes, and the Nucleus"],["OpenStax Biology 2e (free)","Ch. 14 DNA Structure and Function: 14.1 and 14.2; Ch. 4.3"],["Khan Academy","AP/College Biology: DNA structure; Chromosomes"]],"note":"The evidence in 10.1 is a favorite for short answer, so practice telling each experiment in three sentences: what they did, what they saw, what it meant. After that, focus on nucleosomes and nuclear import."},
-  intro: "Take the DNA from one of your cells and lay it end to end: about <strong>two meters</strong>. Now put it back in a nucleus five or six micrometers wide. It's like packing 40 kilometers of very thin thread into a tennis ball, and you have to be able to find any given inch of it on short notice. This unit is about the molecule, the packing job, and the building it's kept in.",
+  intro: "Take the DNA from one of your cells and lay it end to end: about <strong>two meters</strong>. Now put it back in a nucleus five or six micrometers wide. It's like packing about 25 kilometers of very thin thread into a tennis ball, and you have to be able to find any given inch of it on short notice. This unit is about the molecule, the packing job, and the building it's kept in.",
   sections: [
     {id: "s101", num: "10.1", title: "How We Know Genes Are DNA", blocks: [
       {"p":"In the early 1900s most biologists bet on protein. It has twenty letters and DNA has four, so DNA looked too dull to run a living thing. Three sets of experiments changed their minds."},

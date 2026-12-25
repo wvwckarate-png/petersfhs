@@ -8,7 +8,7 @@ export default {
     {id: "s151", num: "15.1", title: "Three Kinds of Filament", blocks: [
       {"figId":"cytoskeleton","caption":"Microtubules (a), microfilaments (b) and intermediate filaments (c), with their widths."},
       {"table":{"headers":["","Microtubules","Microfilaments (actin)","Intermediate filaments"],"rows":[["Width","25 nm, hollow","7 nm","8 to 12 nm"],["Built from","α- and β-tubulin","Actin","Keratin, vimentin, lamins and others"],["Fuel","GTP","ATP","None"],["Has a + and − end?","Yes","Yes","<strong>No</strong>"],["Motors","Kinesin, dynein","Myosin","None"],["Main jobs","Tracks, spindle, cilia","Shape, crawling, muscle","Strength against pulling"]]}},
-      {"stick":"Microtubules are the <strong>highways</strong>, actin is the <strong>muscle and skin</strong>, and intermediate filaments are the <strong>ropes</strong>. Ropes don't need an engine, and that's why they've no fuel, no direction and no motors."},
+      {"stick":"Microtubules are the <strong>highways</strong>, actin is the <strong>muscle and skin</strong>, and intermediate filaments are the <strong>ropes</strong>. Ropes don't need an engine, and that's why they have no fuel, no direction and no motors."},
       {"p":"When intermediate filaments fail, tissue tears. People with faulty keratin in the skin (epidermolysis bullosa simplex) blister at a light rub."},
       {"recap":["Fill in the table from memory.","Explain why intermediate filaments have no motors."]},
     ]},

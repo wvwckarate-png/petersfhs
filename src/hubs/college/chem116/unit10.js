@@ -6,7 +6,7 @@ export default {
   intro: "For nine units, the nucleus has sat in the middle of the atom doing nothing, like a paperweight. Chemistry is about electrons, and we've told you many times that atoms never change into other atoms. Well. Here they do. Lead can come from uranium, carbon turns into nitrogen inside old bones, and the sun fuses about 600 million tons of hydrogen each second to keep you warm. The energies are around a million times bigger than in chemical reactions. And the arithmetic is easier than anything since Unit 1. Consider it a reward.",
   sections: [
     {id: "s101", num: "10.1", title: "Inside the Nucleus", blocks: [
-      {"p": "A nucleus is made of <strong>nucleons</strong>: protons and neutrons. A particular combination is a <strong>nuclide</strong>. We write it with the <strong>mass number <em>A</strong></em> on top and the <strong>atomic number <em>Z</strong></em> below: ²³⁸₉₂U has 92 protons and 238 − 92 = 146 neutrons."},
+      {"p": "A nucleus is made of <strong>nucleons</strong>: protons and neutrons. A particular combination is a <strong>nuclide</strong>. We write it with the <strong>mass number <em>A</em></strong> on top and the <strong>atomic number <em>Z</em></strong> below: ²³⁸₉₂U has 92 protons and 238 − 92 = 146 neutrons."},
       {"p": "Protons repel one another. The <strong>strong nuclear force</strong> holds them together, but only at very short range. Neutrons add glue without adding repulsion, so big nuclei need more of them."},
       {"figId": "c116-u10-band", "caption": "Every known nuclide. Blue is stable, and green is radioactive. For light atoms the stable ones lie near one neutron per proton (the black line). Heavier ones bend upward to about 1.5. Off the blue strip, a nucleus decays to get closer to it."},
       {"key": "<strong>Band of stability.</strong> Light nuclei: n/p ≈ 1. Heavy: n/p ≈ 1.5. <strong>Above <em>Z</em> = 83 (bismuth), nothing is completely stable.</strong>"},
@@ -34,7 +34,7 @@ export default {
     ]},
     {id: "s104", num: "10.4", title: "Half-Life", blocks: [
       {"p": "All radioactive decay is <strong>first order</strong>, so you already know the math from Unit 2."},
-      {"key": "<strong><em>t</em>½ = 0.693 ÷ <em>λ</strong></em>   and   <strong>ln(<em>N</em>₀/<em>N</em>) = <em>λt</strong></em>. (<em>λ</em>, the decay constant, is <em>k</em> with a Greek accent.) The half-life <strong>doesn't depend</strong> on amount, temperature, pressure or chemical form."},
+      {"key": "<strong><em>t</em>½ = 0.693 ÷ <em>λ</em></strong>   and   <strong>ln(<em>N</em>₀/<em>N</em>) = <em>λt</em></strong>. (<em>λ</em>, the decay constant, is <em>k</em> with a Greek accent.) The half-life <strong>doesn't depend</strong> on amount, temperature, pressure or chemical form."},
       {"figId": "c116-u10-halflife", "caption": "Cobalt-60: 10 g, then 5, then 2.5. Every 5.27 years half of what's <em>left</em> goes. It never quite reaches zero."},
       {"table": {"headers": ["Half-lives passed", "0", "1", "2", "3", "4", "5", "10"], "rows": [["Fraction left", "1", "1/2", "1/4", "1/8", "1/16", "1/32", "about 1/1000"]]}},
       {"worked": {"label": "Worked Example 1: Whole half-lives", "q": "Iodine-131 has <em>t</em>½ = 8.02 days. How much of an 80.0 mg dose is left after 32.1 days?", "a": "32.1 ÷ 8.02 = 4.00 half-lives. 80.0 × (1/2)⁴ = <strong>5.00 mg</strong>. <strong>Check:</strong> 80, 40, 20, 10, 5. ✓"}},

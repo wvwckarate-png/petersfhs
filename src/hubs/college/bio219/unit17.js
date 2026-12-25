@@ -29,7 +29,7 @@ export default {
       {"figId":"b115-u10-pip2","caption":"PIP₂ is cut into DAG, which stays in the membrane, and IP₃, which floats away."},
       {"table":{"headers":["Messenger","Goes","Does"],"rows":[["<strong>IP₃</strong>","Into the cytosol","Opens Ca²⁺ channels in the ER"],["<strong>DAG</strong>","Stays in the membrane","Helps turn on protein kinase C"],["<strong>Ca²⁺</strong>","Everywhere, briefly","Binds <strong>calmodulin</strong>, which turns on enzymes"]]}},
       {"p":"Calcium makes a good signal because cells keep it amazingly low, around 0.1 µM inside and over 1 mM outside: a ten-thousand-fold difference. Open a gate for an instant and the level jumps. At fertilization a wave of calcium sweeps across the egg and tells it that someone has arrived."},
-      {"p":"Even a gas can be a messenger. <strong>Nitric oxide</strong> (NO) drifts out of the cells lining a blood vessel into the muscle around it, raises <strong>cGMP</strong>, and relaxes it. Nitroglycerin for chest pain works by releasing NO. Workers in old dynamite factories noticed that their chest pain went away at work and came back at weekends."},
+      {"p":"Even a gas can be a messenger. <strong>Nitric oxide</strong> (NO) drifts out of the cells lining a blood vessel into the muscle around it, raises <strong>cGMP</strong>, and relaxes it. Nitroglycerin for chest pain works by releasing NO. Workers in old dynamite factories noticed that their chest pain went away at work and came back on weekends."},
       {"recap":["Say where IP₃ and DAG go and what they do.","Explain why Ca²⁺ is a good signal."]},
     ]},
     {id: "s174", num: "17.4", title: "Receptor Tyrosine Kinases, Ras and MAP Kinase", blocks: [

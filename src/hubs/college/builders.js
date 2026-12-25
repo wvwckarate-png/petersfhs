@@ -4,7 +4,7 @@
 
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 // Section titles may use simple formatting (V<sub>max</sub>, <em>lac</em>); anything else in them is shown as typed.
-const escTitle = (t) => esc(t).replace(/&lt;(\/?)(sub|sup|em|i|b|strong)&gt;/g, "<$1$2>");
+const escTitle = (t) => esc(t).replace(/&lt;(\/?)(sub|sup|em|i|b|strong)&gt;/g, "<$1$2>").replace(/\*([^*]+)\*/g, "<em>$1</em>");
 
 // Deterministic PRNG so shuffled choice order is stable between loads.
 function hashSeed(str) {
