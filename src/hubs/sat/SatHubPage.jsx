@@ -12,7 +12,7 @@ const GROUPS = [
   ["Learn it", [
     { id: "math", name: "Math Course", about: "All 41 question types. There is no 42nd" },
     { id: "reading", name: "Reading and Writing", about: "All 11 question types, traps included" },
-    { id: "math/desmos", icon: "desmos", name: "The Desmos Course", about: "30 calculator moves that turn hard questions into typing" }]],
+    { id: "math/desmos", icon: "desmos", name: "The Desmos Course", about: "34 calculator moves that turn hard questions into typing" }]],
   ["Practice it", [
     { id: "tests", name: "Practice Tests", about: "Six full tests, timed and scored out of 1600" },
     { id: "vocab", name: "Flash Cards", about: "The 250 words worth knowing" },

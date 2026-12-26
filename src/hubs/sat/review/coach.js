@@ -91,6 +91,10 @@ export const COACH = {
   "d:identity": { hook: "“True for all values of ~x~” is the question that scares everyone at number 21. It's now the one you look forward to. Weird feeling. Enjoy it.", cue: "“Is equivalent to,” “for all values of ~x~,” with letters missing on both sides" },
   "d:slider": { hook: "Desmos lets you grab an unknown number and drag it around until the picture does what the question describes. It's cheating, except it's allowed.", cue: "An unknown constant, and a picture you can describe: touches, misses, crosses once" },
   "d:nosol": { hook: "Parallel lines have so much in common. It's a shame they'll never meet. It's also the answer to “no solution.”", cue: "“No solution” or “infinitely many solutions”" },
+  "d:whole": { hook: "The calculator says 10.33 people should ride in the van. Before you call the police about the .33 of a person, there's a two-second way to know whether to round up or down.", cue: "“Greatest number of,” “least number of,” “at most,” “at least,” and things you can't cut in half" },
+  "d:shift": { hook: "Left is plus, right is minus, and nobody has ever felt good about it. So don't remember it. Type it and watch the graph move.", cue: "~g(x) = f(x + 4) - 2~, or the words “translated” or “shifted”" },
+  "d:circleline": { hook: "By hand, this is substitution, then expanding, then a quadratic, then a small cry. In Desmos it's two lines of typing and a click.", cue: "An equation with ~x^2~ and ~y^2~ in it, and a line" },
+  "d:unknowns": { hook: "Desmos has never met ~a~ or ~b~. But it has known ~x~ and ~y~ its whole life. Give your mystery letters a fake mustache and send them in.", cue: "Two unknown letters, and two facts about them" },
 };
 /** Something short to say after an answer. n keeps it from repeating itself. */
 const YES = ["Right.", "Yes. Clean.", "Correct. Next victim.", "That's the one.", "Right. You made that look easy.", "Yep. The trap is still sitting there, unsprung.", "Correct. Somewhere a test writer sighs.", "Exactly right."];
