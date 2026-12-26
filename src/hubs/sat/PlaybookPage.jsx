@@ -20,16 +20,13 @@ const PARTS = [["works", "How the test really works"], ["goal", "What your score
 const In = ({ to, children }) => <Link className="in" to={to}>{children}</Link>;
 const Part = ({ id, children }) => <section className="sm-card" id={id} style={{ scrollMarginTop: 14 }}><h3>{PARTS.find((p) => p[0] === id)[1]}</h3>{children}</section>;
 const PLAN = [
-  ["w1", "Week 1", "Take Practice Test 1 for your starting score. Take the four math placement tests. Then open Today's workout, put in your test date, and do it every day from here on."],
-  ["w2", "Week 2", "Desmos course units 1 and 2. Master the Algebra types that are not green."],
-  ["w3", "Week 3", "Finish Algebra. Do both grammar types: Punctuation, and Verbs and pronouns."],
-  ["w4", "Week 4", "Desmos course unit 3. Start Advanced Math. Take Practice Test 2."],
-  ["w5", "Week 5", "Desmos course units 4 and 5. Finish Advanced Math. Transitions and Student notes."],
-  ["w6", "Week 6", "Data and Geometry. Evidence, and Tables and graphs. Pass the Desmos final. Take Practice Test 3."],
-  ["w7", "Week 7", "Words, Purpose, Main ideas and Reasoning. Redo every miss. Take Practice Test 4."],
-  ["w8", "Week 8", "Today's workout and mixed review every day. Take an official test in the Bluebook app."],
-  ["w9", "Week 9", "Fix whatever is not green. Take Practice Test 5, and another official test."],
-  ["w10", "Week 10", "Practice Test 6 early in the week. Then short mixed reviews only. Rest the day before."],
+  ["w1", "Week 1", "Take Practice Test 1 for your starting score. Take the four math placement tests. Then open Today's workout, put in your test date, and do it every day from here on. It picks every lesson, in an order where each one builds on the last."],
+  ["w4", "Week 4", "Practice Test 2. Read why you missed each one, and redo them in “Redo my misses.”"],
+  ["w6", "Week 6", "Practice Test 3. Start the timed sets in the 800 Club, Bank Time first."],
+  ["w7", "Week 7", "Practice Test 4. Go for patches on the types that are already green."],
+  ["w8", "Week 8", "Take an official test in the Bluebook app. Add a mixed review most days."],
+  ["w9", "Week 9", "The new lessons are done or nearly done. Fix whatever isn't green. Take Practice Test 5, and another official test."],
+  ["w10", "Week 10", "Practice Test 6 early in the week. Then reviews and short mixed sets only. Rest the day before."],
 ];
 const DAY = [
   ["d1", "Bluebook is installed and updated, and exam setup is done. It opens about 5 days before the test and gives you an admission ticket."],
@@ -44,7 +41,7 @@ export default function PlaybookPage() {
   const Check = ({ id, children }) => <li><label className={done[id] ? "did" : ""}><input type="checkbox" checked={!!done[id]} onChange={() => toggle(id)} /><span>{children}</span></label></li>;
   return (
     <Shell narrow title="SAT Playbook" css={css} backTo="/sat" backLabel="← SAT Hub"><div className="pb">
-      <section className="sm-card"><h2>The SAT is a game with rules. Learn the rules.</h2><p className="sm-lead">The test asks the same kinds of questions, in the same order, every single time. Knowing how it is built is worth points before you learn anything new.</p>
+      <section className="sm-card"><h2>The SAT is a game, and it can be beaten</h2><p className="sm-lead">The test asks the same kinds of questions, in the same order, every single time. So don't show up as someone taking a test. Show up as a player who knows the rules, the clock, and the other team's favorite tricks. Those are worth points before you learn anything new.</p>
         <ol className="pb-toc">{PARTS.map(([id, n]) => <li key={id}><a href={`#${id}`}>{n}</a></li>)}</ol></section>
 
       <Part id="works"><div className="pb-wrap"><table><thead><tr><th>Section</th><th>Module 1</th><th>Module 2</th><th>Per question</th></tr></thead><tbody><tr><td><b>Reading and Writing</b></td><td>27 questions, 32 min</td><td>27 questions, 32 min</td><td>71 seconds</td></tr><tr><td>Break</td><td colSpan="3">10 minutes</td></tr><tr><td><b>Math</b></td><td>22 questions, 35 min</td><td>22 questions, 35 min</td><td>95 seconds</td></tr></tbody></table></div>

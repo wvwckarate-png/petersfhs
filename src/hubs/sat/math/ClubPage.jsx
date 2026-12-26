@@ -23,7 +23,7 @@ export default function ClubPage() {
   const ready = TYPES.filter((t) => statusOf(s, t.id) === "master" && !s.t[t.id].p);
   return (
     <Shell css={css}>
-      <section className="sm-card cl-hero"><div><h2>The 800 Club</h2><p>You can't buy your way in. You earn it one patch at a time, by beating the questions most people skip. Nobody gets here by being born good at math. It works like jiu-jitsu: a black belt is a white belt who never quit.</p></div><Patch size={132} on label="The 800 Club patch" />
+      <section className="sm-card cl-hero"><div><h2>The 800 Club</h2><p>You can't buy your way in. You earn it one patch at a time, by beating the questions most players skip. Nobody gets here by being born good at math. It works like jiu-jitsu: a black belt is a white belt who never quit.</p></div><Patch size={132} on label="The 800 Club patch" />
         <div className="cl-rank"><div className="cl-now"><Belt name={r.name} stripes={r.stripes} width={168} /><div><b className="cl-label">{r.label}</b><span>{n} of {TYPES.length} patches. {r.next ? `${r.next.need} more for ${r.next.what}.` : "Every patch there is. Bow to yourself in the mirror."}</span></div></div><div className="cl-bar" aria-hidden="true"><i style={{ width: `${(n / TYPES.length) * 100}%` }} /></div>
           <ol className="cl-belts" aria-label="Belts">{BELTS.map(([name, k], i) => <li key={name}><Belt name={name} stripes={i < r.i ? 4 : i === r.i ? r.stripes : 0} width={92} dim={i > r.i} /><span>{name}{k > 0 && `, ${i === BELTS.length - 1 ? TYPES.length : k}`}</span></li>)}</ol></div></section>
       <div className="cl-two">

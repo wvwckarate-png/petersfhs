@@ -7,8 +7,12 @@ import { MOVES } from "./desmosMoves";
 import { rank } from "./club";
 import Patch from "./Patch";
 import { STATUS, statusOf, useProgress } from "./store";
+import { inOrder } from "../review/NextUp";
+import { useReview } from "../review/store";
 
 const css = `
+.mm-note{margin:26px 0 0; color:#5F5B73; font-size:16px;}
+.mm-how summary{cursor:pointer; font:800 21px 'Manrope',sans-serif; color:#2A2350;} .mm-how>p{margin:12px 0 0;} .mm-how dl{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:12px; margin:18px 0 0;} .mm-how dl div{background:#F7F6FC; border-radius:14px; padding:14px 17px;} .mm-how dt{font:800 17px 'Manrope',sans-serif; color:#2A2350;} .mm-how dd{margin:4px 0 0; line-height:1.5;} .mm-how a{color:#3D3470; font-weight:800;} .mm-how .mm-end{font-weight:700; margin-top:18px;}
 .mm-top{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:28px; align-items:center;}
 .mm-bar{display:flex; height:18px; border-radius:9px; overflow:hidden; background:#EDEBF3; margin:4px 0 10px;}
 .mm-bar span{display:block;}
@@ -24,9 +28,18 @@ const css = `
 .mm-tile{display:flex; flex-direction:column; justify-content:space-between; gap:10px; min-height:96px; border:1.5px solid; border-radius:14px; padding:13px 15px; text-decoration:none; color:#2A2350; transition:transform .12s;} .mm-tile:hover{transform:translateY(-2px);} .mm-tile b{font-size:16px; line-height:1.3;} .mm-tile span{font-size:13.5px; font-weight:800;}
 @media (max-width:760px){ .mm-top{grid-template-columns:1fr; gap:18px;} } @media (max-width:520px){ .mm-grid{grid-template-columns:1fr;} .mm-tile{min-height:0; flex-direction:row; align-items:center;} .mm-tile span{text-align:right; flex-shrink:0; max-width:44%;} }`;
 
+const GAME = (types, moves) => [
+  ["The field", "44 questions in two rounds of 35 minutes. Each round starts easy and gets harder. Play the first one well and the second one opens the door to the top scores."],
+  ["The other team", `The people who write the test. They run the same ${types} plays every time and change the numbers. Once you've seen a play enough, you know what's coming.`],
+  ["Their tricks", "Most wrong answers are built from a mistake somebody makes every year. Each lesson shows you the traps, so you can spot them and smile."],
+  ["Your equipment", `A graphing calculator, allowed on every question. ${moves} moves turn hard questions into typing.`, "/sat/math/desmos", "Learn the moves"],
+  ["The clock", "About 95 seconds a question. Win the easy ones fast and you bank time for the hard ones.", "/sat/playbook", "Clock strategy"],
+  ["Your rank", `White belt to black belt, one patch at a time, by beating the hardest version of each play.`, "/sat/math/club", "See the belts"],
+];
+
 export default function MathHome() {
-  const s = useProgress();
-  const by = (k) => TYPES.filter((t) => statusOf(s, t.id) === k);
+  const s = useProgress(), plan = useReview().plan, order = inOrder("m", TYPES);
+  const by = (k) => order.filter((t) => statusOf(s, t.id) === k);
   const mastered = by("master").length, placed = AREAS.filter((a) => s.diag[a.id]).length;
   const next = by("refresh")[0] || by("learn")[0] || by("ready")[0] || by("new")[0];
   const started = by("new").length < TYPES.length;
@@ -36,11 +49,12 @@ export default function MathHome() {
     <Shell backTo="/sat" backLabel="← SAT Hub" css={css}>
       <section className="sm-card mm-top">
         <div>
-          <h2>{started ? mastered === TYPES.length ? "Every question type mastered." : "Turn the whole map green" : `SAT math, sorted into ${TYPES.length} question types`}</h2>
-          <p className="sm-lead">{started ? "Learn a type, practice it, then get 5 out of 5 on its mastery check. After green comes gold: beat its 800-level questions and earn the patch." : "Learn each one, practice it, and prove it with 5 out of 5. The placement test finds the ones you already know, so you can go straight to the ones you don't."}</p>
+          <h2>{started ? mastered === TYPES.length ? "You know every play in the book." : "You're in training. Turn the whole map green" : "This is a game, and it can be beaten"}</h2>
+          <p className="sm-lead">{started ? "Learn a play, practice it, then go 5 for 5 on its mastery check. After green comes gold: beat its 800-level questions and earn the patch." : `The SAT calls it a math test. Look closer. It has rules, a clock, a scoreboard, and only ${TYPES.length} kinds of questions, which it uses over and over. That's a game, and games can be learned. Here you're a player in training. Start with the placement test, and we'll see which plays you already own.`}</p>
           <div className="sm-row" style={{ marginTop: 18 }}>
             {!started && <Link className="sm-btn" to="/sat/math/placement/algebra">Start the placement test</Link>}
-            {started && next && <Link className="sm-btn" to={`/sat/math/${next.id}`}>{statusOf(s, next.id) === "refresh" ? "Refresh" : statusOf(s, next.id) === "ready" ? "Check" : "Work on"}: {next.name}</Link>}
+            {started && plan && <Link className="sm-btn" to="/sat/today">Today's workout</Link>}
+            {started && !plan && next && <Link className="sm-btn" to={`/sat/math/${next.id}`}>{statusOf(s, next.id) === "refresh" ? "Refresh" : statusOf(s, next.id) === "ready" ? "Check" : "Work on"}: {next.name}</Link>}
             {started && nextArea && <Link className="sm-btn lite" to={`/sat/math/placement/${nextArea.id}`}>{placed ? "Next placement part" : "Placement test"}: {nextArea.name}</Link>}
           </div>
         </div>
@@ -50,12 +64,17 @@ export default function MathHome() {
           <div className="mm-legend">{["new", "learn", "ready", "master", "refresh"].map((k) => <span key={k}><i style={{ background: STATUS[k].bg, borderColor: STATUS[k].edge }} />{STATUS[k].label} ({by(k).length})</span>)}</div>
         </div>
       </section>
+      <details className="sm-card mm-how" open={!started}><summary>How the game works</summary>
+        <p>The math is real, and you'll learn it for real. Think of it as how the pieces move. Knowing how the pieces move doesn't make you a chess player, though. Reading the board does, and so does knowing your openings and keeping an eye on the clock. We train all of it.</p>
+        <dl>{GAME(TYPES.length, MOVES.length).map(([a, b, to, link]) => <div key={a}><dt>{a}</dt><dd>{b}{to && <> <Link to={to}>{link}</Link></>}</dd></div>)}</dl>
+        <p className="mm-end">Nobody is born good at this. Players get good because they show up, learn the plays, and look hard at the ones they lost. That's the whole secret. Now go train.</p></details>
       <nav className="mm-tools" aria-label="More ways to study">
         <Link className="mm-tool club" to="/sat/math/club"><Patch size={62} /><span><b>The 800 Club</b>{patches ? `${rank(patches, TYPES.length).label}. ${patches} of ${TYPES.length} patches` : "The hardest questions on the test, a patch for every type, and belts to earn, white to black"}</span></Link>
-        <Link className="mm-tool gold" to="/sat/math/desmos"><b>The Desmos Course</b>{`${MOVES.filter((m) => s.dz?.[m.id]?.ok).length} of ${MOVES.length} calculator moves down. Each one solves whole question types in seconds`}</Link>
-        <Link className="mm-tool" to="/sat/math/mixed"><b>Mixed review</b>10 questions of different types, like the real test, where nobody tells you the type</Link>
-        <Link className="mm-tool" to="/sat/math/misses"><b>Redo my misses{s.miss.length ? ` (${s.miss.length})` : ""}</b>{s.miss.length ? "Every question you got wrong, until you get it right" : "Questions you get wrong are saved here to try again"}</Link>
+        <Link className="mm-tool gold" to="/sat/math/desmos"><b>The Desmos Course</b>{`${MOVES.filter((m) => s.dz?.[m.id]?.ok).length} of ${MOVES.length} calculator moves down. The best equipment in the game, and it's legal`}</Link>
+        <Link className="mm-tool" to="/sat/math/mixed"><b>Mixed review</b>A scrimmage: 10 questions of different types. Like the real game, nobody tells you which play is coming</Link>
+        <Link className="mm-tool" to="/sat/math/misses"><b>Redo my misses{s.miss.length ? ` (${s.miss.length})` : ""}</b>{s.miss.length ? "Your game film. Every question that beat you, until you beat it" : "Your game film. Questions that beat you are saved here for a rematch"}</Link>
       </nav>
+      <p className="mm-note">{plan ? "The map sorts the plays by kind. Your plan picks the order, so each one builds on the last." : "The map sorts the plays by kind. The button at the top picks the best one to learn next."}</p>
       {AREAS.map((a) => {
         const done = a.types.filter((t) => statusOf(s, t.id) === "master").length, best = s.area[a.id];
         return (

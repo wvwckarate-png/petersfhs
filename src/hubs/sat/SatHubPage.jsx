@@ -11,14 +11,14 @@ const PlanCard = lazy(() => import("./review/PlanCard"));
 
 const GROUPS = [
   ["Learn it", [
-    { id: "math", name: "Math Course", about: "All 41 question types. There is no 42nd" },
+    { id: "math", name: "Math Course", about: "Learn to play it like a game: 41 kinds of questions, and there is no 42nd" },
     { id: "reading", name: "Reading and Writing", about: "All 11 question types, traps included" },
-    { id: "math/desmos", icon: "desmos", name: "The Desmos Course", about: "34 calculator moves that turn hard questions into typing" }]],
+    { id: "math/desmos", icon: "desmos", name: "The Desmos Course", about: "The best equipment in the game: 34 moves that turn hard questions into typing" }]],
   ["Practice it", [
-    { id: "tests", name: "Practice Tests", about: "Six full tests, timed and scored out of 1600" },
+    { id: "tests", name: "Practice Tests", about: "Six full practice games, timed and scored out of 1600" },
     { id: "vocab", name: "Flash Cards", about: "The 250 words worth knowing" },
     { id: "vocab-questions", name: "Vocabulary Questions", about: "One question for each word" }]],
-  ["Beat it", [{ id: "math/club", icon: "club", name: "The 800 Club", about: "The hardest math questions, a patch for every type, and belts to earn, white to black" }, { id: "playbook", name: "The Playbook", about: "How the test really works, and how to beat it" }]],
+  ["Beat it", [{ id: "math/club", icon: "club", name: "The 800 Club", about: "The hardest math questions, a patch for every type, and belts to earn, white to black" }, { id: "playbook", name: "The Playbook", about: "The rules, the clock, the strategy, and how to win" }]],
 ];
 
 function SubjectIcon({ id, color }) {
@@ -58,7 +58,7 @@ function TodayCard() {
   const s = useReview(), day = today(), list = Object.entries(s.c), due = list.filter(([id, c]) => c.due <= day && !id.startsWith("w:")).length, words = s.plan?.words === false ? 0 : list.filter(([id, c]) => c.due <= day && id.startsWith("w:")).length, run = streak(s.log, day), log = s.log[day];
   const n = list.filter(([id]) => !id.startsWith("w:")).length;
   return <Link to="/sat/today" style={styles.today}><div style={{ flex: "1 1 320px" }}><div style={styles.todayName}>Today's workout</div>
-    <div style={styles.todayAbout}>{!list.length ? "This is the heart of the course. Learn a little each day, and it comes back after 1, 3 and 7 days so you never lose it."
+    <div style={styles.todayAbout}>{!list.length ? "This is your training, and it's the heart of the course. A little every day beats a lot on Sunday. Learn something new, and it comes back after 1, 3 and 7 days so you never lose it."
       : due || words ? `${[due && `${due} ${due === 1 ? "skill" : "skills"} to review`, words && `${words} ${words === 1 ? "word" : "words"} to remember`].filter(Boolean).join(" and ")}. Catch ${due + words === 1 ? "it" : "them"} before ${due + words === 1 ? "it leaks" : "they leak"} out.`
       : log ? "Nothing else is due today. Your brain is on filing duty." : "Nothing is due, so it's a good day to learn something new."}{n > 0 && !s.plan && ` ${n} ${n === 1 ? "skill" : "skills"} on your ladder so far.`}{run > 1 ? ` ${run} days in a row.` : ""}</div></div><span style={styles.todayBtn}>Go</span></Link>;
 }
@@ -68,7 +68,7 @@ export default function SatHubPage() {
   return (
     <div style={styles.page}>
       <HubTopBar title="SAT Hub" titleColor="#2A2350" tagColor="#8A84A8" border="#E5E2F0" pillBg="#EFEDFA" pillColor="#3D3470" />
-      <HubHero tone="sat" title="SAT">A little every day beats a lot on Sunday.</HubHero>
+      <HubHero tone="sat" title="SAT">It's a game. Let's train a player.</HubHero>
       <div style={styles.lift}><Suspense fallback={<div style={{ minHeight: 150, marginBottom: 14, borderRadius: 22, background: "#FFF6E0" }} />}><PlanCard /></Suspense><TodayCard />
         {cur && <Link to={`/sat/tests/${cur.test}`} style={styles.test}><span><b>Practice test in progress.</b> Your place is saved.</span><b>Continue →</b></Link>}
         {GROUPS.map(([title, list]) => <section key={title}><h3 style={styles.group}>{title}</h3><div style={styles.grid}>

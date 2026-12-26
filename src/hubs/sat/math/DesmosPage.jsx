@@ -8,12 +8,13 @@ import { TYPE } from "./types";
 import { gridOk } from "./lib";
 import { recordMove, useProgress } from "./store";
 import { CHOOSE, TOOLS } from "./desmosChoose";
-import { learn } from "../review/store";
+import { learn, useReview } from "../review/store";
 import { quip } from "../review/coach";
 import Hook from "../review/Hook";
 import Watch from "../Watch";
 import { DESMOS_VIDEOS, HOME_VIDEOS } from "../videos";
 import Memory from "../review/Memory";
+import { inOrder } from "../review/NextUp";
 import { LEVELS, MOVES, MOVE, NOT_DESMOS, deal, nice } from "./desmosMoves";
 
 const HOME = "/sat/math/desmos", L = "ABCD";
@@ -42,13 +43,13 @@ function CalcMap() {
     {n(203, 91, 1)}{n(52, 51, 2)}{n(586, 56, 3)}{n(586, 104, 4)}{n(430, 272, 5)}{n(78, 307, 6)}</svg>;
 }
 function Home() {
-  const s = useProgress(), dz = s.dz || {}, ok = (m) => dz[m.id]?.ok, done = MOVES.filter(ok).length, next = MOVES.find((m) => !ok(m)), sp = dz.sprint, all = done === MOVES.length;
+  const s = useProgress(), dz = s.dz || {}, ok = (m) => dz[m.id]?.ok, done = MOVES.filter(ok).length, plan = useReview().plan, next = inOrder("d", MOVES).find((m) => !ok(m)), sp = dz.sprint, all = done === MOVES.length;
   return (
     <Shell title="The Desmos Course" css={css}>
-      <section className="sm-card"><h2>{all ? "You now own this calculator" : "The most powerful thing you're allowed to bring"}</h2><p className="sm-lead">There's a graphing calculator built into the SAT, and it's legal on every single math question. Most students use it to multiply. You're going to use it like a crowbar: {MOVES.length} moves, five units, one final exam. Learn a move, do it 3 times in a row, and it's yours.</p>
+      <section className="sm-card"><h2>{all ? "You now own this calculator" : "The most powerful thing you're allowed to bring"}</h2><p className="sm-lead">Every game has equipment. In this one it's a graphing calculator, built right into the SAT and legal on every single math question. Most students use it to multiply. You're going to use it like a crowbar: {MOVES.length} moves, five units, one final exam. Learn a move, do it 3 times in a row, and it's yours.</p>
         <div style={{ height: 16, borderRadius: 9, background: "#EDEBF3", overflow: "hidden", margin: "18px 0 8px" }} aria-hidden="true"><div style={{ width: `${(done / MOVES.length) * 100}%`, height: "100%", background: "#3E9A5C" }} /></div><p><b>{done} of {MOVES.length} moves down</b>{sp?.ok ? <>, best final <b>{mmss(sp.best)}</b></> : ""}</p>
-        <div className="sm-row">{next && <Link className="sm-btn" to={`${HOME}/${next.id}`}>{done ? "Next move" : "Start"}: {next.name}</Link>}<button className="sm-btn lite" onClick={openDesmos}>Open the calculator</button></div>
-        <p style={{ margin: "14px 0 0", fontSize: 15.5, color: "#5F5B73" }}>It's the College Board's own version of Desmos, so what you practice here is what you'll see on test day. Use a computer if you can. The calculator sits right beside the lesson.</p></section>
+        <div className="sm-row">{plan && !all && <Link className="sm-btn" to="/sat/today">Today's workout</Link>}{!plan && next && <Link className="sm-btn" to={`${HOME}/${next.id}`}>{done ? "Next move" : "Start"}: {next.name}</Link>}<button className="sm-btn lite" onClick={openDesmos}>Open the calculator</button></div>
+        <p style={{ margin: "14px 0 0", fontSize: 15.5, color: "#5F5B73" }}>It's the College Board's own version of Desmos, so what you practice here is what you'll see on test day. Use a computer if you can. The calculator sits right beside the lesson. The units below sort the moves by kind. You'll learn them in a different order, so each one shows up right beside the math it helps with.</p></section>
       <details className="sm-card" open={!done}><summary style={{ cursor: "pointer", font: "800 20px 'Manrope',sans-serif", color: "#2A2350" }}>Meet the calculator (one minute)</summary><div style={{ margin: "14px 0" }}><CalcMap /></div><ol className="dz-steps">{PARTS.map(([a, b]) => <li key={a}><b>{a}.</b> <Rich>{b}</Rich></li>)}</ol><p style={{ margin: 0 }}>Now open the real one and poke all six. You can't break it. People have tried.</p></details>
       {LEVELS.map((l) => { const ms = MOVES.filter((m) => m.lv === l.id), n = ms.filter(ok).length; return <section key={l.id}><h3 style={{ fontSize: 21 }}>{l.name}{n === ms.length ? " ✓" : ""}</h3><p style={{ margin: "2px 0 0", color: "#5F5B73" }}>{l.about}. {n} of {ms.length} done.</p><div className="dz-grid">{ms.map((m) => <Link key={m.id} className={ok(m) ? "dz-t ok" : "dz-t"} to={`${HOME}/${m.id}`}><b>{m.name}</b><span>{ok(m) ? `Done, best time ${mmss(dz[m.id].best)}` : m.saves}</span></Link>)}</div></section>; })}
       <section><h3 style={{ fontSize: 21 }}>Unit 6: Put it all together</h3><p style={{ margin: "2px 0 0", color: "#5F5B73" }}>Knowing the moves is half of it. Knowing which one, in three seconds, is the other half</p><div className="dz-grid"><Link className={dz.choose?.ok ? "dz-t ok" : "dz-t"} to={`${HOME}/choose`}><b>Which tool?</b><span>{dz.choose?.ok ? "Done, all 8" : "8 questions. Don't solve them. Just pick the weapon"}</span></Link><Link className={sp?.ok ? "dz-t ok" : "dz-t"} to={`${HOME}/sprint`}><b>The final exam</b><span>{sp?.ok ? `Passed, best time ${mmss(sp.best)}` : sp?.top ? `Best so far: ${sp.top} of 10` : "10 questions, any move, on the clock"}</span></Link></div></section>
@@ -66,7 +67,7 @@ function Choose() {
     {a && <><div className={`dz-fb ${a === tool ? "y" : "n"}`} role="status"><b>{quip(a === tool, i)}</b><p><Rich>{why}</Rich></p></div><div className="sm-row" style={{ marginTop: 16 }}><button className="sm-btn" onClick={() => { setA(""); setI(i + 1); }}>{i < 7 ? "Next" : "See how you did"}</button></div></>}</section>;
 }
 function Lesson({ m }) {
-  const i = MOVES.indexOf(m), prev = MOVES[i - 1], next = MOVES[i + 1];
+  const list = inOrder("d", MOVES), i = list.indexOf(m), prev = list[i - 1], next = list[i + 1];
   return (
     <Shell title="The Desmos Course" css={css} narrow calc backTo={HOME} backLabel="← Desmos Course">
       <p className="sm-kick">{LEVELS[m.lv - 1].name}</p><h2 style={{ marginBottom: 4 }}>{m.name}</h2><p style={{ color: "#5F5B73", margin: "0 0 16px" }}>{m.saves}</p>

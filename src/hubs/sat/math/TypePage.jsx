@@ -10,6 +10,7 @@ import { STATUS, statusOf, useProgress } from "./store";
 import { MOVES } from "./desmosMoves";
 import { MATH_VIDEOS } from "../videos";
 import Watch from "../Watch";
+import { inOrder } from "../review/NextUp";
 import Memory from "../review/Memory";
 import Hook from "../review/Hook";
 
@@ -47,7 +48,7 @@ function Worked({ type, club }) {
 export default function TypePage({ id }) {
   const t = TYPE[id], s = useProgress(), st = statusOf(s, id), mine = s.t[id];
   const samples = useMemo(() => [pick(t, 1)[0], pick(t, 3).at(-1)].map((k) => make(id, k, 90210)), [id, t]);
-  const i = TYPES.findIndex((x) => x.id === id), prev = TYPES[i - 1], next = TYPES[i + 1], moves = MOVES.filter((m) => m.for.includes(id));
+  const list = inOrder("m", TYPES), i = list.findIndex((x) => x.id === id), prev = list[i - 1], next = list[i + 1], moves = MOVES.filter((m) => m.for.includes(id));
   return (
     <Shell narrow css={css}>
       <div className="tp-head">
@@ -58,18 +59,18 @@ export default function TypePage({ id }) {
       </div>
       <Hook id={"m:" + id} /><Memory id={"m:" + id} />
       {t.basics && <section className="sm-card tp-sec tp-basics"><h3>New to this? Start here</h3>{t.basics.map((b, j) => <p key={j}><Rich>{b}</Rich></p>)}</section>}
-      <section className="sm-card tp-sec"><h3>What it looks like</h3><ul>{t.spot.map((x, j) => <li key={j}><Rich>{x}</Rich></li>)}</ul>
+      <section className="sm-card tp-sec"><h3>How to spot this play</h3><ul>{t.spot.map((x, j) => <li key={j}><Rich>{x}</Rich></li>)}</ul>
         {samples.map((q, j) => <div key={j} className="tp-ex"><p className="sm-kick">{j ? "A harder one" : "An easier one"}</p><Fig fig={q.fig} /><p><Rich>{q.q}</Rich></p>
           {q.ch ? <ul className="choices">{q.ch.map((c, k) => <li key={k}><b>{L[k]}</b><Rich>{c}</Rich></li>)}</ul> : <p style={{ color: "#5F5B73", fontSize: 15.5, margin: 0 }}>No choices on this one. You type in the answer.</p>}</div>)}</section>
-      <section className="sm-card tp-sec"><h3>The method</h3><ol>{t.method.map((x, j) => <li key={j}><Rich>{x}</Rich></li>)}</ol></section>
-      <section className="sm-card tp-sec"><h3>Worked example, step by step</h3><Worked key={id} type={t} /></section>
+      <section className="sm-card tp-sec"><h3>How to beat it</h3><ol>{t.method.map((x, j) => <li key={j}><Rich>{x}</Rich></li>)}</ol></section>
+      <section className="sm-card tp-sec"><h3>Watch it played, step by step</h3><Worked key={id} type={t} /></section>
       <Watch key={"w" + id} ids={MATH_VIDEOS[id]} />
       <section className="sm-card tp-sec tp-desmos"><h3>{{ yes: "The Desmos way", check: "Desmos can help a little", no: "Skip Desmos on this one" }[t.desmos.use]}</h3>
         {t.desmos.type && <><p className="sm-kick">Type this to try it</p><div className="codes">{t.desmos.type.map((c) => <code key={c}>{c.replace(/_1|x_\{1\}|\{x_1\}/g, (m) => (m === "_1" ? "₁" : "x₁")).replace(/_/g, "")}</code>)}</div>{t.desmos.type.some((c) => c.includes("→")) && <p style={{ fontSize: 15 }}>→ means press the right arrow key.</p>}</>}
         <ol>{t.desmos.steps.map((x, j) => <li key={j}><Rich>{x}</Rich></li>)}</ol>
         {t.desmos.use !== "no" && <div className="sm-row" style={{ marginTop: 14 }}><button className="sm-btn lite" onClick={openDesmos}>Open the calculator</button></div>}{moves.length > 0 && <p style={{ margin: "14px 0 0" }}><b>Learn the move in the Desmos course:</b> {moves.map((m, j) => <span key={m.id}>{j ? ", " : ""}<Link to={`/sat/math/desmos/${m.id}`} style={{ color: "#3D3470", fontWeight: 800 }}>{m.name}</Link></span>)}</p>}</section>
-      <section className="sm-card tp-sec tp-traps"><h3>Traps to watch for</h3><ul>{t.traps.map((x, j) => <li key={j}><Rich>{x}</Rich></li>)}</ul></section>
-      <section className="sm-card tp-go"><h3>Your turn</h3><p>Practice is 10 questions, easy to hard, with help after each one. The mastery check is 5 new questions in 7 minutes 55 seconds, the real test's pace. Get all 5 to turn this green.</p>
+      <section className="sm-card tp-sec tp-traps"><h3>How they'll try to trick you</h3><ul>{t.traps.map((x, j) => <li key={j}><Rich>{x}</Rich></li>)}</ul></section>
+      <section className="sm-card tp-go"><h3>Your turn</h3><p>Practice is 10 questions, easy to hard, with coaching after each one. The mastery check is 5 new questions at game speed: 7 minutes 55 seconds, the real test's pace. Get all 5 to turn this green.</p>
         <div className="sm-row"><Link className="sm-btn gold" to={`/sat/math/${id}/practice`}>Practice 10 questions</Link><Link className="sm-btn lite" to={`/sat/math/${id}/check`}>Mastery check</Link></div></section>
       <section className="sm-card tp-sec tp-club" id="club"><div className="tp-clubtop"><Patch on={!!mine?.p} size={74} /><div><p className="sm-kick">The 800 Club</p><h3>{mine?.p ? "You own this patch" : st === "master" ? "You're ready for the hard ones" : "The last five questions on the test look like this"}</h3></div></div>
         <p>{st === "master" || mine?.p ? "Same skill, more steps. This is what the end of the harder math module feels like." : "Learn the type and pass its mastery check first. Then come back here, because this is where the top scores are won."}</p>

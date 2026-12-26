@@ -9,6 +9,7 @@ import Passage, { PCSS, Text } from "./Passage";
 import NotFoundPage from "../../../NotFoundPage";
 import { AREAS, TYPES, TYPE, Q } from "./types";
 import Memory from "../review/Memory";
+import NextUp, { inOrder } from "../review/NextUp";
 import Hook from "../review/Hook";
 import Watch from "../Watch";
 import LessonLink from "../LessonLink";
@@ -42,7 +43,7 @@ export default function RwPage() {
 
 function Home() {
   const s = useProgress(), done = TYPES.filter((t) => statusOf(s, t.id) === "master").length, miss = missedIds(s).filter((id) => Q[id]).length;
-  const by = (k) => TYPES.find((t) => statusOf(s, t.id) === k), go = by("refresh") || by("ready") || by("learn") || by("new");
+  const by = (k) => inOrder("r", TYPES).find((t) => statusOf(s, t.id) === k), go = by("refresh") || by("ready") || by("learn") || by("new");
   const word = { refresh: "Refresh", ready: "Take the check", learn: "Keep going", new: "Start" };
   return (
     <Page backTo="/sat" backLabel="← SAT Hub">
@@ -94,9 +95,9 @@ function Run({ mode, id, qs, again }) {
   useEffect(() => { if (!check || done) return undefined; const h = setInterval(() => { const s = Math.max(0, Math.round((end - Date.now()) / 1000)); setLeft(s); if (!s) { setLate(true); fin.current(); } }, 500); return () => clearInterval(h); }, [check, done, end]);
   const go = (j) => { setI(j); setLocked(false); if (top.current?.getBoundingClientRect().top < 0) top.current.scrollIntoView(); };
   if (done) {
-    const score = qs.filter((x, j) => ans[j] === x.ans).length, all = score === qs.length, n = TYPES[TYPES.findIndex((t) => t.id === id) + 1];
+    const score = qs.filter((x, j) => ans[j] === x.ans).length, all = score === qs.length;
     return <><section className="sm-card" role="status"><div className="rd-score">{score} of {qs.length}</div><p className="sm-lead">{check ? all ? "Mastered. This type is green on your map." : late ? "Time ran out. You need all 5 inside the time." : "You need all 5. Read why, then try again." : all ? "All right. Nice work." : "Read the ones you missed. They are saved in “Redo my misses.”"}</p>
-      <div className="sm-row" style={{ marginTop: 16 }}>{mode === "practice" && <Link className="sm-btn" to={`${HOME}/${id}/check`}>Mastery check</Link>}{check && all && n && <Link className="sm-btn" to={`${HOME}/${n.id}`}>Next type: {n.name}</Link>}{!(check && all) && mode !== "misses" && <button className={check || !id ? "sm-btn" : "sm-btn lite"} onClick={again}>{check ? "Try again" : "Do another set"}</button>}<Link className="sm-btn lite" to={HOME}>Reading map</Link></div></section>{id && (!check || all) && <Memory id={"r:" + id} done />}
+      <div className="sm-row" style={{ marginTop: 16 }}>{mode === "practice" && <Link className="sm-btn" to={`${HOME}/${id}/check`}>Mastery check</Link>}{check && all && <NextUp id={"r:" + id} word="Next type" />}{!(check && all) && mode !== "misses" && <button className={check || !id ? "sm-btn" : "sm-btn lite"} onClick={again}>{check ? "Try again" : "Do another set"}</button>}<Link className="sm-btn lite" to={HOME}>Reading map</Link></div></section>{id && (!check || all) && <Memory id={"r:" + id} done />}
       {qs.map((x, j) => ans[j] !== x.ans && <section key={j} className="sm-card"><p className="sm-kick">Question {j + 1}, {TYPE[x.type].name}</p><Passage q={x} /><p className="rd-ask">{x.q}</p><Choices q={x} a={ans[j]} locked /><div className="rd-fb n"><Why q={x} /></div><LessonLink to={`${HOME}/${x.type}`} name={TYPE[x.type].name} /></section>)}</>;
   }
   const lock = () => { record(q, a === q.ans, mode); setLocked(true); };

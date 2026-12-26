@@ -18,7 +18,7 @@ function Start({ s, day, who }) {
   const every = on.length === 7, week = on.length === 5 && ![0, 6].some((x) => on.includes(x)), pace = every ? "every day" : week ? "each weekday" : `on each of your ${on.length === 1 ? "learning days" : `${on.length} days`}`;
   const date = (d) => dayDate(d).toLocaleDateString(undefined, { month: "long", day: "numeric" });
   return <section className="pc"><style>{css}</style><div><h2>{who ? `${who}, let's build your SAT Prep Plan` : "Build your SAT Prep Plan"}</h2>
-    <p style={{ marginBottom: 16 }}>{s.plan ? "Your last plan has run its course. Ready for the next one?" : "Answer a few quick questions and get your own calendar: what to learn each day, what to review, and a finish that lands before the test."}</p>
+    <p style={{ marginBottom: 16 }}>{s.plan ? "Your last plan has run its course. Ready for the next one?" : "Every player needs a training plan. Answer a few quick questions and get your own calendar: what to learn each day, what to review, and a finish that lands before the test."}</p>
     <When value={v} onChange={setV} day={day} />
     {v.test && !P && <p className="pc-look" role="status">Pick a day after today.</p>}
     {P && <What value={{ ...w, days: on }} auto={P.per} onChange={(x) => setW({ ...x, days: x.days === on ? w.days : x.days })} />}
