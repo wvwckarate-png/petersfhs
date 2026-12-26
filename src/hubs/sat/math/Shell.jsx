@@ -1,7 +1,8 @@
-import { Suspense, lazy } from "react";
-import { Link } from "react-router-dom";
+import { Suspense, lazy, useMemo } from "react";
+import { Link, Navigate, useLocation } from "react-router-dom";
 import CalcDock, { openDesmos } from "./CalcDock";
 import HubTopBar from "../../../components/HubTopBar";
+import { START, mustStart } from "../review/started";
 
 const Rank = lazy(() => import("./Rank"));
 
@@ -29,7 +30,10 @@ export const CSS = `
 .sm-kick{font-size:14px; font-weight:800; color:#6A6590; margin:0 0 4px !important;}
 @media (max-width:620px){ .sm{padding-left:14px; padding-right:14px;} .sm-card{padding:18px 16px;} .sm main h2{font-size:23px;} .sm .hub-bar-icon{display:none !important;} .sm .hub-bar-inner h1{font-size:15px !important;} }
 `;
-export default function Shell({ title = "SAT Math", backTo = "/sat/math", backLabel = "← Math map", css = "", narrow, calc, belt = true, children }) {
+/** free: open even before the one-time walkthrough is done (the walkthrough, the calendar and the practice tests). */
+export default function Shell({ title = "SAT Math", backTo = "/sat/math", backLabel = "← Math map", css = "", narrow, calc, belt = true, free, children }) {
+  const { pathname } = useLocation(), wait = useMemo(() => !free && !!pathname && mustStart(), [free, pathname]); // checked when a page opens, never in the middle of a set
+  if (wait) return <Navigate to={START} replace state={{ from: pathname }} />;
   return (
     <div className="sm">
       <style>{CSS + css}</style>

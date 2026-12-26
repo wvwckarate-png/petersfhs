@@ -37,7 +37,7 @@ export default function Report({ r, first }) {
   const parts = secs.map((s) => ({ s, k: KIT[s], res: r[s], mods: [t[s].m1, t[s][r[s].path]] }));
   const missed = new Set(parts.flatMap((p) => p.mods.flat()).filter((q) => !isRight(q, r.ans[q.id])).map((q) => q.id)), n = parts.reduce((x, p) => x + p.mods.flat().length, 0);
   return (
-    <Shell narrow belt={false} title="Score report" css={css} backTo="/sat/tests" backLabel="← Practice tests">
+    <Shell narrow free belt={false} title="Score report" css={css} backTo="/sat/tests" backLabel="← Practice tests">
       <section className="sm-card"><p className="sm-kick">{t.name}, {new Date(r.at).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })}</p>
         <div className="rp-top"><div><h2 style={{ fontSize: 19 }}>Estimated {sum ? "SAT" : SEC[one].name} score</h2><div className="rp-score">{main} <small>out of {sum ? "1600" : "800"}</small></div></div><b>Likely range: {lo} to {hi}</b></div>
         <div className="rp-two">{parts.map(({ s, res }) => <div key={s}>{SEC[s].name}<b className="n">{res.score}</b>Module 1: {res.m1} of {SEC[s].n} in {min(res.used[0])}<br />Module 2 ({res.path === "hard" ? "harder" : "easier"}): {res.m2} of {SEC[s].n} in {min(res.used[1])}</div>)}</div>

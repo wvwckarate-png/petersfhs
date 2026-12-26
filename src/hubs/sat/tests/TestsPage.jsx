@@ -26,7 +26,7 @@ export default function TestsPage() {
   const cur = s.cur && TEST[s.cur.test] ? s.cur : null, mine = cur && cur.test === id;
   const begin = (k) => { const c = fresh(id, k); update((x) => { x.cur = c; }); setRun(c); };
   return (
-    <Shell narrow belt={false} title="Practice test" css={css} backTo="/sat/tests" backLabel="← Practice tests"><section className="sm-card tl"><h2>{TEST[id].name}</h2>
+    <Shell narrow free belt={false} title="Practice test" css={css} backTo="/sat/tests" backLabel="← Practice tests"><section className="sm-card tl"><h2>{TEST[id].name}</h2>
       {mine ? <><p className="sm-lead">You are partway through: {left(cur)}.</p><div className="sm-row" style={{ marginTop: 18 }}><button className="sm-btn" onClick={() => setRun(read().cur)}>Keep going</button><button className="sm-btn lite" onClick={() => { if (window.confirm("Erase the answers from the test you started, and start over?")) begin(cur.kind); }}>Start over</button></div></>
         : <><p className="sm-lead" style={{ marginBottom: "14px !important" }}>What do you want to take?</p><div className="tl-kind" style={{ marginTop: 14 }}>{KIND.map(([k, n, x]) => <button key={k} aria-pressed={kind === k} onClick={() => setKind(k)}><b>{n}</b>{x}</button>)}</div>
           <ul><li>Each section has two timed modules. When the clock hits zero, the module is turned in.</li><li>Inside a module you can skip around, mark questions and change answers. You can't go back to a finished module.</li><li>How you do on module 1 decides whether module 2 is the harder or the easier version, like the real test.</li><li>Wrong answers cost nothing, so never leave one blank.</li><li>Answers and your score come at the end.</li></ul>
@@ -43,7 +43,7 @@ function Attempts({ done, id }) {
 }
 function List({ s }) {
   return (
-    <Shell narrow belt={false} title="Practice tests" css={css} backTo="/sat" backLabel="← SAT Hub"><section className="sm-card"><h2>Play a full game</h2><p className="sm-lead">Real timing, a break in the middle, a module 2 that adjusts to you, and an estimated score out of 1600. Play one, watch the film (that's every question you missed), then play the next. By the real thing, you'll have been here before.</p></section>
+    <Shell narrow free belt={false} title="Practice tests" css={css} backTo="/sat" backLabel="← SAT Hub"><section className="sm-card"><h2>Play a full game</h2><p className="sm-lead">Real timing, a break in the middle, a module 2 that adjusts to you, and an estimated score out of 1600. Play one, watch the film (that's every question you missed), then play the next. By the real thing, you'll have been here before.</p></section>
       {TESTS.map((t) => { const cur = s.cur && s.cur.test === t.id ? s.cur : null, b = bestTotal(s.done, t.id), r = best(s.done, t.id, "rw"), m = best(s.done, t.id, "math"), any = r || m; return (
         <section key={t.id} className="sm-card"><div className="sm-row" style={{ justifyContent: "space-between", flexWrap: "nowrap" }}><div><h3>{t.name}</h3><p style={{ margin: "4px 0 0" }}>{cur ? `In progress: ${left(cur)}` : b ? `Best score: ${b}` : any ? [r && `Reading ${r}`, m && `Math ${m}`].filter(Boolean).join(", ") : "98 questions, 1600 points"}</p></div><Link className={any && !cur ? "sm-btn lite" : "sm-btn"} style={{ flexShrink: 0 }} to={`/sat/tests/${t.id}`}>{cur ? "Continue" : any ? "Scores and retake" : "Take the test"}</Link></div></section>); })}
     </Shell>
