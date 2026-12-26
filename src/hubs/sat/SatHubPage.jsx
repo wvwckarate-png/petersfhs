@@ -4,6 +4,7 @@ import HubTopBar from "../../components/HubTopBar";
 import { streak, today } from "./review/schedule";
 import { useReview } from "./review/store";
 import { useTests } from "./tests/store";
+import Patch from "./math/Patch";
 import { HubHero } from "../../components/Ridges";
 
 const PlanCard = lazy(() => import("./review/PlanCard"));
@@ -17,13 +18,14 @@ const GROUPS = [
     { id: "tests", name: "Practice Tests", about: "Six full tests, timed and scored out of 1600" },
     { id: "vocab", name: "Flash Cards", about: "The 250 words worth knowing" },
     { id: "vocab-questions", name: "Vocabulary Questions", about: "One question for each word" }]],
-  ["Beat it", [{ id: "playbook", name: "The Playbook", about: "How the test really works, and how to beat it" }]],
+  ["Beat it", [{ id: "math/club", icon: "club", name: "The 800 Club", about: "The hardest math questions, a patch for every type, and ranks to climb" }, { id: "playbook", name: "The Playbook", about: "How the test really works, and how to beat it" }]],
 ];
 
 function SubjectIcon({ id, color }) {
   const common = { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none" };
   if (id === "math") return <svg {...common}><path d="M4 4v16h16" stroke={color} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /><path d="M7 7c1.6 10.5 8.4 10.5 11-2" stroke="#E8A33D" strokeWidth="1.8" strokeLinecap="round" /><path d="M6.5 17.5 18.5 9.5" stroke={color} strokeWidth="1.5" strokeLinecap="round" /></svg>;
   if (id === "desmos") return <svg {...common}><rect x="4" y="3" width="16" height="18" rx="2.500" stroke={color} strokeWidth="1.600" /><path d="M7 10.500c2.500-6 4.500 1.500 10-4.500" stroke="#E8A33D" strokeWidth="1.800" strokeLinecap="round" /><path d="M7.500 14.500h1.500m2.300 0h1.500m2.300 0h1.500M7.500 17.800h1.500m2.300 0h1.500m2.300 0h1.500" stroke={color} strokeWidth="1.700" strokeLinecap="round" /></svg>;
+  if (id === "club") return <Patch size={46} label="" />;
   if (id === "playbook") return <svg {...common}><circle cx="7" cy="7" r="2.8" stroke={color} strokeWidth="1.6" /><path d="m14.500 14.500 5 5m0-5-5 5" stroke="#E8A33D" strokeWidth="1.900" strokeLinecap="round" /><path d="M7 12.500c0 5 2.500 7 5 4s2-8 7-10.500m0 0-3.200-.3M19 6l-.8 3.100" stroke={color} strokeWidth="1.500" strokeLinecap="round" strokeLinejoin="round" /></svg>;
   if (id === "reading") return <svg {...common}><path d="M12 6.5C10 5 7 4.6 3.5 5v13.5c3.500-.4 6.500 0 8.500 1.500 2-1.500 5-1.900 8.500-1.500V5C17 4.600 14 5 12 6.500Z" stroke={color} strokeWidth="1.6" strokeLinejoin="round" /><path d="M12 6.500V20" stroke={color} strokeWidth="1.400" /><path d="M14.500 9.500h3.300M14.500 12.800h3.300" stroke="#E8A33D" strokeWidth="1.600" strokeLinecap="round" /></svg>;
   if (id === "tests") return <svg {...common}><path d="M6 3.5h9l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" stroke={color} strokeWidth="1.6" strokeLinejoin="round" /><circle cx="12" cy="13.5" r="4" stroke="#E8A33D" strokeWidth="1.6" /><path d="M12 11.3v2.3l1.5 1" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;

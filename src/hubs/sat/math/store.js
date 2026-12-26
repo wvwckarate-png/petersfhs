@@ -1,5 +1,6 @@
 // Saved progress for the SAT math course: one key, "sat-math-v1" (never rename it).
 // { t: { [typeId]: { s, at, tries, best, n, ok } }, miss: [[typeId, pattern, seed]], area: {}, diag: {}, dz: { [Desmos move]: { ok: 1, best: seconds } }, n, ok, ts }
+//   club: { drill | bank: { tries, best, secs: time of the best one } }, the 800 Club's two timed sets
 //   p: day the 800 patch was earned (milliseconds)
 //   s: "learn" (working on it) | "ready" (got it right on the placement test) | "master" (5 out of 5) | "refresh" (mastered, then missed later)
 import { useCallback, useEffect, useState } from "react";
@@ -55,6 +56,8 @@ export function recordCheck(id, score, total) {
 }
 /** The 800 patch: all 4 of a type's hardest questions right. Once earned it stays. */
 export const recordPatch = (id, score, total) => update((s) => { const t = T(s, id); if (t.s === "new") t.s = "learn"; if (score === total && !t.p) t.p = Date.now(); });
+/** A finished 800 Club timed set (kind = "drill" or "bank"). More right is better; the same score in less time is better too. */
+export const recordClub = (kind, score, secs) => update((s) => { const c = ((s.club ||= {})[kind] ||= { tries: 0, best: -1, secs: 0 }); c.tries++; if (score > c.best || (score === c.best && secs < c.secs)) { c.best = score; c.secs = secs; } });
 export const recordArea = (id, score, total) => update((s) => { const a = s.area[id]; if (!a || score / total > a.score / a.total) s.area[id] = { score, total, at: Date.now() }; });
 export const recordDiag = (id, score, total) => update((s) => { s.diag[id] = { score, total, at: Date.now() }; });
 /** A finished practice test: what was missed goes back on the map as something to learn or refresh. */

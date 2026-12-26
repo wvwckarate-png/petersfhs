@@ -75,7 +75,7 @@ export default function TypePage({ id }) {
         <p>{st === "master" || mine?.p ? "Same skill, more steps. This is what the end of the harder math module feels like." : "Learn the type and pass its mastery check first. Then come back here, because this is where the top scores are won."}</p>
         <ul>{CRACK[id].map((x, j) => <li key={j}><Rich>{x}</Rich></li>)}</ul>
         <details className="tp-more"><summary>Work through a hard one, step by step</summary><Worked key={"c" + id} type={t} club /></details>
-        <div className="sm-row"><Link className={st === "master" ? "sm-btn gold" : "sm-btn lite"} to={`/sat/math/${id}/club`}>{mine?.p ? "Play it again" : "Earn the 800 patch: 4 questions"}</Link></div></section>
+        <div className="sm-row"><Link className={st === "master" ? "sm-btn gold" : "sm-btn lite"} to={`/sat/math/${id}/club`}>{mine?.p ? "Play it again" : "Earn the 800 patch: 4 questions"}</Link><Link className="sm-btn lite" to="/sat/math/club">Your patch wall</Link></div></section>
       <nav className="tp-nav" aria-label="Other question types">{prev ? <Link to={`/sat/math/${prev.id}`}>← {prev.name}</Link> : <span />}{next ? <Link to={`/sat/math/${next.id}`}>{next.name} →</Link> : <span />}</nav>
     </Shell>
   );

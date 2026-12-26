@@ -1,10 +1,12 @@
 // Routes of the SAT math course:
 //   /sat/math                         the mastery map          /sat/math/desmos/:move    the Desmos course
 //   /sat/math/:type                   a lesson                 /sat/math/mixed, /sat/math/misses
+//   /sat/math/club                    the 800 Club             /sat/math/club/drill | bank
 //   /sat/math/:type/practice | check | club (its 800 patch)                         /sat/math/placement/:area, /sat/math/test/:area
 import { useEffect } from "react";
 import { useParams, useLocation } from "react-router-dom";
 import MathHome from "./MathHome";
+import ClubPage from "./ClubPage";
 import TypePage from "./TypePage";
 import DesmosPage from "./DesmosPage";
 import { MOVE } from "./desmosMoves";
@@ -18,6 +20,8 @@ export default function MathPage() {
   const area = AREAS.some((x) => x.id === b);
   if (!a) return <MathHome />;
   if (a === "desmos" && (!b || b === "sprint" || b === "choose" || Object.hasOwn(MOVE, b))) return <DesmosPage key={pathname} move={b} />;
+  if (a === "club" && !b) return <ClubPage />;
+  if (a === "club" && (b === "drill" || b === "bank")) return <QuizPage key={pathname} mode={b} />;
   if ((a === "mixed" || a === "misses") && !b) return <QuizPage key={a} mode={a} />;
   if (a === "placement" && area) return <QuizPage key={pathname} mode="diagnostic" id={b} />;
   if (a === "test" && area) return <QuizPage key={pathname} mode="area" id={b} />;
