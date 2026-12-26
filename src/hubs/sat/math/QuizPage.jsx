@@ -9,7 +9,8 @@ import Reference from "./Reference";
 import { AREAS, TYPES, TYPE, at, make, newSeed } from "./types";
 import { QZ as css, answered, isRight } from "./quiz";
 import Answer from "./Answer";
-import { MIX, SLOW, clock } from "./club";
+import { MIX, SLOW, clock, rank } from "./club";
+import Belt from "./Belt";
 import LessonLink from "../LessonLink";
 import { learn } from "../review/store";
 import Memory from "../review/Memory";
@@ -143,10 +144,10 @@ function Results({ mode, id, qs, ans, late, again, secs }) {
     bank: `${late ? "Time ran out. " : ""}${all ? "All 10. These are the points you never want to give away." : score >= 8 ? "Close. A missed easy question costs as much as a missed hard one, so check what slipped." : "Slow down a notch. Right first, then fast."}`, patch: all ? "Patch earned. Those were 800-level questions, and you just swept them." : `${score} of 4. These are supposed to fight back. Read the ones that got you, then go again.`, practice: all ? "All 10. Take the mastery check." : score >= 8 ? "Close. Read the ones you missed, then try the mastery check." : "Read through the ones you missed, then practice again.",
     check: all ? "Mastered. This type is green on your map." : late ? "Time ran out. You need all 5 inside the time." : `${score} of 5. You need all 5, so look at what went wrong and try again.`,
     diagnostic: `${score} ${score === 1 ? "type is" : "types are"} ready for the mastery check. ${qs.length - score ? `${qs.length - score} to learn.` : ""}`, area: all ? "Perfect." : "The types you missed are listed below.", mixed: all ? "All 10 right." : "Look at the ones you missed. They are also saved in “Redo my misses”.", misses: all ? "All cleared." : "The ones you missed again stay on the list." }[mode];
-  const info = INFO[mode], nextArea = AREAS[AREAS.findIndex((a) => a.id === id) + 1], i = TYPES.findIndex((t) => t.id === id), next = TYPES[i + 1];
+  const info = INFO[mode], saved = read(), belt = rank(TYPES.filter((t) => saved.t[t.id]?.p).length, TYPES.length), nextArea = AREAS[AREAS.findIndex((a) => a.id === id) + 1], i = TYPES.findIndex((t) => t.id === id), next = TYPES[i + 1];
   return (
     <div>
-      <section className="sm-card" role="status"><div className="qz-score">{score} of {qs.length}</div>{mode === "patch" && all && <Patch size={110} />}<p className="sm-lead" style={{ marginBottom: "18px !important" }}>{head}</p>
+      <section className="sm-card" role="status"><div className="qz-score">{score} of {qs.length}</div>{mode === "patch" && all && <div className="sm-row" style={{ gap: 20, margin: "6px 0 10px" }}><Patch size={104} /><div><Belt name={belt.name} stripes={belt.stripes} /><p style={{ margin: "4px 0 0" }}><b>{belt.label}.</b>{belt.next && ` ${belt.next.need} more ${belt.next.need === 1 ? "patch" : "patches"} for ${belt.next.what}.`}</p></div></div>}<p className="sm-lead" style={{ marginBottom: "18px !important" }}>{head}</p>
         <div className="sm-row" style={{ marginTop: 16 }}>
           {mode === "practice" && <Link className={score >= 8 ? "sm-btn" : "sm-btn lite"} to={`/sat/math/${id}/check`}>Mastery check</Link>}
           {mode === "check" && all && <Link className="sm-btn gold" to={`/sat/math/${id}/club`}>Go for the 800 patch</Link>}

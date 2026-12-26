@@ -51,7 +51,7 @@ export default function MathHome() {
         </div>
       </section>
       <nav className="mm-tools" aria-label="More ways to study">
-        <Link className="mm-tool club" to="/sat/math/club"><Patch size={62} /><span><b>The 800 Club</b>{patches ? `${rank(patches, TYPES.length).name}: ${patches} of ${TYPES.length} patches. Go earn another` : "The hardest questions on the test, a patch for every type, and ranks to climb"}</span></Link>
+        <Link className="mm-tool club" to="/sat/math/club"><Patch size={62} /><span><b>The 800 Club</b>{patches ? `${rank(patches, TYPES.length).label}. ${patches} of ${TYPES.length} patches` : "The hardest questions on the test, a patch for every type, and belts to earn, white to black"}</span></Link>
         <Link className="mm-tool gold" to="/sat/math/desmos"><b>The Desmos Course</b>{`${MOVES.filter((m) => s.dz?.[m.id]?.ok).length} of ${MOVES.length} calculator moves down. Each one solves whole question types in seconds`}</Link>
         <Link className="mm-tool" to="/sat/math/mixed"><b>Mixed review</b>10 questions of different types, like the real test, where nobody tells you the type</Link>
         <Link className="mm-tool" to="/sat/math/misses"><b>Redo my misses{s.miss.length ? ` (${s.miss.length})` : ""}</b>{s.miss.length ? "Every question you got wrong, until you get it right" : "Questions you get wrong are saved here to try again"}</Link>

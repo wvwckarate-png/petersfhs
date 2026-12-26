@@ -1,9 +1,14 @@
-// The 800 Club: ranks earned with patches (one patch for each math question type), and the two timed sets.
-export const RANKS = [[0, "Walk-on"], [1, "Rookie"], [6, "Starter"], [14, "Closer"], [26, "All-Star"], [41, "Hall of Famer"]];
-/** { name, next: [patches, name] or null } for a number of patches. The last rank always means every patch there is. */
+// The 800 Club: jiu-jitsu belts earned with patches (one patch for each math question type), and the two timed sets.
+// from = patches needed. Each belt before black has four stripes, spread evenly on the way to the next one. Black always means every patch there is.
+export const BELTS = [["White", 0], ["Blue", 8], ["Purple", 18], ["Brown", 29], ["Black", 41]];
+const stripeAt = (from, to, k) => from + Math.max(k, Math.floor(((to - from) * k) / 5));
+/** The belt for a number of patches: { i, name: "White", stripes: 0 to 4, label, next: { need: patches to go, what } or null at black }. */
 export function rank(n, of) {
-  const list = RANKS.map(([k, name], i) => [i === RANKS.length - 1 ? of : k, name]), i = list.findLastIndex(([k]) => n >= k);
-  return { name: list[i][1], i, next: list[i + 1] || null };
+  const start = BELTS.map(([, k], i) => (i === BELTS.length - 1 ? of : k)), i = start.findLastIndex((k) => n >= k), name = BELTS[i][0];
+  if (i === BELTS.length - 1) return { i, name, stripes: 0, label: "Black belt", next: null };
+  const stripes = [1, 2, 3, 4].filter((k) => n >= stripeAt(start[i], start[i + 1], k)).length;
+  const next = stripes < 4 ? { need: stripeAt(start[i], start[i + 1], stripes + 1) - n, what: "your next stripe" } : { need: start[i + 1] - n, what: `your ${BELTS[i + 1][0].toLowerCase()} belt` };
+  return { i, name, stripes, label: `${name} belt${stripes ? `, ${stripes} ${stripes === 1 ? "stripe" : "stripes"}` : ""}`, next };
 }
 /** How many questions each area gets in a set of 10, about like the real test. */
 export const MIX = { algebra: 3, advanced: 4, data: 1, geometry: 2 };

@@ -18,7 +18,7 @@ const GROUPS = [
     { id: "tests", name: "Practice Tests", about: "Six full tests, timed and scored out of 1600" },
     { id: "vocab", name: "Flash Cards", about: "The 250 words worth knowing" },
     { id: "vocab-questions", name: "Vocabulary Questions", about: "One question for each word" }]],
-  ["Beat it", [{ id: "math/club", icon: "club", name: "The 800 Club", about: "The hardest math questions, a patch for every type, and ranks to climb" }, { id: "playbook", name: "The Playbook", about: "How the test really works, and how to beat it" }]],
+  ["Beat it", [{ id: "math/club", icon: "club", name: "The 800 Club", about: "The hardest math questions, a patch for every type, and belts to earn, white to black" }, { id: "playbook", name: "The Playbook", about: "How the test really works, and how to beat it" }]],
 ];
 
 function SubjectIcon({ id, color }) {
