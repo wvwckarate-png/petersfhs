@@ -11,6 +11,11 @@ import What from "./What";
 import When, { iso } from "./When";
 
 const fmt = (d, o = { weekday: "short", month: "short", day: "numeric" }) => dayDate(d).toLocaleDateString(undefined, o);
+/** Which days are open for catching up: the ones without new skills. */
+function catchUp(days) {
+  const off = [[6, "Saturday"], [0, "Sunday"], [1, "Monday"], [2, "Tuesday"], [3, "Wednesday"], [4, "Thursday"], [5, "Friday"]].filter(([w]) => !days.includes(w)).map(([, n]) => n);
+  return !off.length ? "Any day can be a catch-up day." : off.length === 1 ? `${off[0]} is your catch-up day.` : off.length === 2 ? `${off[0]} and ${off[1]} are your catch-up days.` : "Your days without new skills are for catching up.";
+}
 const css = `
 .pl-stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:18px 0 0;} .pl-stats div{background:#F6F5FC; border-radius:14px; padding:13px 16px; line-height:1.4; font-size:15px; color:#4E4B5E;} .pl-stats b{display:block; font:800 21px/1.3 'Manrope',sans-serif; color:#2A2350;}
 .pl-ahead{background:#FFF1D6; color:#4A3000;} .pl-ok,.pl-bad,.pl-ahead{border-radius:14px; padding:13px 17px; margin:16px 0 0 !important; line-height:1.5;} .pl-ok{background:#EAF6ED; color:#1D4A2B;} .pl-bad{background:#FCE6DA; color:#6E2C0B;} .pl-bad ul{margin:6px 0 0; padding-left:20px;}
@@ -18,7 +23,7 @@ const css = `
 .pl-key{display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:14px 0 0; padding:0;} .pl-key li{flex:1 1 125px; border:1.5px solid; border-radius:11px; padding:8px 11px; font-weight:800; font-size:14.5px; line-height:1.3;} .pl-key b{display:block; font:800 20px/1.2 'Manrope',sans-serif;}
 .pl-l0{background:#fff; border-color:#CBC7DA !important; color:#2A2350;} .pl-l1{background:#F8C9B8; border-color:#D9704A !important; color:#5E2008;} .pl-l2{background:#FFEDB0; border-color:#DDB64A !important; color:#4A3600;} .pl-l3{background:#DCEFB9; border-color:#9CC05A !important; color:#2C4208;} .pl-l4{background:#93D3A2; border-color:#4E9E63 !important; color:#0F3A1C;} .pl-l5{background:#1F6B3A; border-color:#1F6B3A !important; color:#fff;}
 .pl-bars{display:inline-flex; gap:2px; margin-left:6px; vertical-align:1px;} .pl-bars i{width:6px; height:9px; border-radius:2px; border:1px solid currentColor;} .pl-bars i.on{background:currentColor;}
-.pl-weak{margin:16px 0 0;} .pl-weak>div{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 0;} .pl-weak .pl-new{margin:0;}
+.pl-tip{background:#FFF8E8; border:1.5px solid #E8A33D; border-radius:14px; padding:14px 18px; margin:0 0 18px !important; line-height:1.5; color:#4A3B12;} .pl-weak{margin:16px 0 0;} .pl-weak>div{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 0;} .pl-weak .pl-new{margin:0;}
 .pl-old{margin:0 0 18px;} .pl-old>summary{cursor:pointer; font-weight:800; color:#3D3470; padding:8px 0;} .pl-week{margin:0 0 20px;} .pl-week h3{font-size:17px; margin:0 0 7px;} .pl-grid{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:7px;}
 .pl-day{background:#fff; border:1px solid #E5E2F0; border-radius:12px; padding:9px 9px 11px; min-width:0; font-size:14px; line-height:1.35;} .pl-day.past{background:#F5F4F0;} .pl-day.now{border:2.5px solid #E8A33D;} .pl-day.test{background:#3D3470; color:#fff;} .pl-day h4{margin:0 0 7px; font:800 14px 'Manrope',sans-serif; color:#2A2350;} .pl-day.test h4{color:#fff;} .pl-day p{margin:0; color:#5F5B73;} .pl-day.test p{color:#fff; font-weight:800; font-size:15px;}
 .pl-new{display:block; border:1.5px solid; border-radius:9px; padding:6px 8px; margin:0 0 6px; font-weight:700; text-decoration:none; overflow-wrap:anywhere;} .pl-new small{display:block; font-size:12px; font-weight:700; line-height:1.4; opacity:.9;} .pl-new:hover{text-decoration:underline;}
@@ -72,6 +77,7 @@ export default function PlanPage() {
     {P && <><section className="sm-card"><h3>Strong spots and weak spots</h3><p style={{ margin: "4px 0 0", color: "#5F5B73" }}>A skill changes color as you pass its reviews. Miss one and it drops back. More bars means stronger.</p>
         <ul className="pl-key">{[1, 2, 3, 4, 5, 0].map((l) => <li key={l} className={`pl-l${l}`}><b>{mine.filter((id) => level(s.c[id]) === l).length}</b>{LEVELS[l]}</li>)}</ul>
         {weak.length > 0 && <div className="pl-weak"><b>Work on these first</b><div>{weak.map((id) => <Chip key={id} {...{ id, s }} />)}</div></div>}</section>
+      {P.left.length > 0 && <p className="pl-tip"><b>Tip: fell behind? {catchUp(p.days)}</b> Finish your reviews, then learn a bonus skill. Each one you do pulls the plan back toward its schedule. Just click the next skill on the calendar.</p>}
       {weeks.some(old) && <details className="pl-old"><summary>Earlier weeks</summary>{weeks.filter(old).map(week)}</details>}{weeks.filter((m) => !old(m)).map(week)}</>}
   </Shell>;
 }
