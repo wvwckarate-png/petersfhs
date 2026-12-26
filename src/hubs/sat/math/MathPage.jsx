@@ -1,7 +1,7 @@
 // Routes of the SAT math course:
 //   /sat/math                         the mastery map          /sat/math/desmos/:move    the Desmos course
 //   /sat/math/:type                   a lesson                 /sat/math/mixed, /sat/math/misses
-//   /sat/math/:type/practice | check                           /sat/math/placement/:area, /sat/math/test/:area
+//   /sat/math/:type/practice | check | club (its 800 patch)                         /sat/math/placement/:area, /sat/math/test/:area
 import { useEffect } from "react";
 import { useParams, useLocation } from "react-router-dom";
 import MathHome from "./MathHome";
@@ -23,5 +23,6 @@ export default function MathPage() {
   if (a === "test" && area) return <QuizPage key={pathname} mode="area" id={b} />;
   if (Object.hasOwn(TYPE, a) && !b) return <TypePage key={a} id={a} />;
   if (Object.hasOwn(TYPE, a) && (b === "practice" || b === "check")) return <QuizPage key={pathname} mode={b} id={a} />;
+  if (Object.hasOwn(TYPE, a) && b === "club") return <QuizPage key={pathname} mode="patch" id={a} />;
   return <NotFoundPage />;
 }

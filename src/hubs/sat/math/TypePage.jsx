@@ -3,7 +3,9 @@ import { Link } from "react-router-dom";
 import Shell, { openDesmos } from "./Shell";
 import Rich from "./Rich";
 import Fig from "./Fig";
-import { AREAS, TYPES, TYPE, make, newSeed } from "./types";
+import { AREAS, TYPES, TYPE, at as pick, make, newSeed } from "./types";
+import { CRACK } from "./types/eight";
+import Patch from "./Patch";
 import { STATUS, statusOf, useProgress } from "./store";
 import { MOVES } from "./desmosMoves";
 import { MATH_VIDEOS } from "../videos";
@@ -22,11 +24,12 @@ const css = `
 .tp-desmos{background:#F1F7F2; border-color:#CBE0CF;} .tp-desmos .codes{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px;} .tp-desmos code{background:#fff; border-color:#BFD8C4;}
 .tp-traps li::marker{color:#B3431B;}
 .tp-go{background:#2A2350; color:#fff; border:0;} .tp-go h3{color:#fff; margin:0 0 6px;} .tp-go p{color:#DCD8F2;} .tp-go .sm-btn.lite{background:#fff;}
+.tp-club{background:linear-gradient(160deg,#FFF7E2,#FFEFC8); border:2px solid #D9A32B;} .tp-clubtop{display:flex; gap:16px; align-items:center; margin:0 0 10px;} .tp-clubtop h3{margin:0;} .tp-clubtop p{margin:0 0 2px;} .tp-club ul{margin:12px 0 14px;} .tp-more{background:#fff; border-radius:12px; padding:13px 16px; margin:0 0 16px;} .tp-more summary{cursor:pointer; font-weight:800; color:#3D3470;} .tp-more[open] summary{margin:0 0 12px;}
 .tp-nav{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-weight:800; font-size:15.5px;} .tp-nav a{color:#3D3470; padding:8px 0;}`;
 const L = "ABCD";
 
-function Worked({ type }) {
-  const order = useMemo(() => type.T.map((_, i) => i).sort((a, b) => type.T[a][0] - type.T[b][0]), [type]);
+function Worked({ type, club }) {
+  const order = useMemo(() => (club ? pick(type, 4) : [...pick(type, 1), ...pick(type, 2), ...pick(type, 3)]), [type, club]);
   const [at, setAt] = useState({ i: 0, seed: 4242 }), [shown, setShown] = useState(0);
   const q = useMemo(() => make(type.id, order[at.i % order.length], at.seed), [type, order, at]);
   const done = shown >= q.ex.length;
@@ -43,7 +46,7 @@ function Worked({ type }) {
 
 export default function TypePage({ id }) {
   const t = TYPE[id], s = useProgress(), st = statusOf(s, id), mine = s.t[id];
-  const samples = useMemo(() => [0, t.T.length - 1].map((k) => make(id, k, 90210)), [id, t]);
+  const samples = useMemo(() => [pick(t, 1)[0], pick(t, 3).at(-1)].map((k) => make(id, k, 90210)), [id, t]);
   const i = TYPES.findIndex((x) => x.id === id), prev = TYPES[i - 1], next = TYPES[i + 1], moves = MOVES.filter((m) => m.for.includes(id));
   return (
     <Shell narrow css={css}>
@@ -68,6 +71,11 @@ export default function TypePage({ id }) {
       <section className="sm-card tp-sec tp-traps"><h3>Traps to watch for</h3><ul>{t.traps.map((x, j) => <li key={j}><Rich>{x}</Rich></li>)}</ul></section>
       <section className="sm-card tp-go"><h3>Your turn</h3><p>Practice is 10 questions, easy to hard, with help after each one. The mastery check is 5 new questions in 7 minutes 55 seconds, the real test's pace. Get all 5 to turn this green.</p>
         <div className="sm-row"><Link className="sm-btn gold" to={`/sat/math/${id}/practice`}>Practice 10 questions</Link><Link className="sm-btn lite" to={`/sat/math/${id}/check`}>Mastery check</Link></div></section>
+      <section className="sm-card tp-sec tp-club" id="club"><div className="tp-clubtop"><Patch on={!!mine?.p} size={74} /><div><p className="sm-kick">The 800 Club</p><h3>{mine?.p ? "You own this patch" : st === "master" ? "You're ready for the hard ones" : "The last five questions on the test look like this"}</h3></div></div>
+        <p>{st === "master" || mine?.p ? "Same skill, more steps. This is what the end of the harder math module feels like." : "Learn the type and pass its mastery check first. Then come back here, because this is where the top scores are won."}</p>
+        <ul>{CRACK[id].map((x, j) => <li key={j}><Rich>{x}</Rich></li>)}</ul>
+        <details className="tp-more"><summary>Work through a hard one, step by step</summary><Worked key={"c" + id} type={t} club /></details>
+        <div className="sm-row"><Link className={st === "master" ? "sm-btn gold" : "sm-btn lite"} to={`/sat/math/${id}/club`}>{mine?.p ? "Play it again" : "Earn the 800 patch: 4 questions"}</Link></div></section>
       <nav className="tp-nav" aria-label="Other question types">{prev ? <Link to={`/sat/math/${prev.id}`}>← {prev.name}</Link> : <span />}{next ? <Link to={`/sat/math/${next.id}`}>{next.name} →</Link> : <span />}</nav>
     </Shell>
   );

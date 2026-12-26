@@ -5,28 +5,32 @@ import Shell, { openDesmos } from "./Shell";
 import Rich from "./Rich";
 import Fig from "./Fig";
 import Reference from "./Reference";
-import { AREAS, TYPES, TYPE, make, newSeed } from "./types";
+import { AREAS, TYPES, TYPE, at, make, newSeed } from "./types";
 import { QZ as css, answered, isRight } from "./quiz";
 import Answer from "./Answer";
 import LessonLink from "../LessonLink";
 import { learn } from "../review/store";
 import Memory from "../review/Memory";
 import { quip } from "../review/coach";
-import { read, record, recordArea, recordCheck, recordDiag, statusOf } from "./store";
+import { read, record, recordArea, recordCheck, recordDiag, recordPatch, statusOf } from "./store";
 
 const L = "ABCD", PACE = 95; // the real test: 70 minutes for 44 questions, about 95 seconds each
 const mix = (a) => { const o = [...a]; for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; };
-const byLevel = (t, lv) => TYPE[t].T.map((x, k) => [x[0], k]).filter(([l]) => lv.includes(l)).map(([, k]) => k);
-const one = (t, lv) => { const ks = byLevel(t, lv); const all = ks.length ? ks : TYPE[t].T.map((_, k) => k); return make(t, all[Math.floor(Math.random() * all.length)], newSeed()); };
+const byLevel = (t, lv) => at(TYPE[t], ...lv);
+const one = (t, lv) => { const ks = byLevel(t, lv); const all = ks.length ? ks : byLevel(t, [1, 2, 3]); return make(t, all[Math.floor(Math.random() * all.length)], newSeed()); };
 
 function build(mode, id) {
   if (mode === "practice") { // easy to hard; every pattern comes up before any repeats
-    const ks = TYPE[id].T.map((_, k) => k), extra = mix(ks).slice(0, 10 - ks.length), all = [...ks, ...extra];
+    const ks = byLevel(id, [1, 2, 3]), extra = mix(ks).slice(0, 10 - ks.length), all = [...ks, ...extra];
     return all.sort((a, b) => TYPE[id].T[a][0] - TYPE[id].T[b][0]).map((k) => make(id, k, newSeed()));
   }
   if (mode === "check") { // 5 different patterns; when there are 6, an easy one is left out
-    const ks = TYPE[id].T.map((_, k) => k), drop = ks.length > 5 ? mix(byLevel(id, [1]))[0] : -1;
+    const ks = byLevel(id, [1, 2, 3]), drop = ks.length > 5 ? mix(byLevel(id, [1]))[0] : -1;
     return mix(ks.filter((k) => k !== drop)).slice(0, 5).map((k) => make(id, k, newSeed()));
+  }
+  if (mode === "patch") { // 4 questions: every 800 Club pattern first, then one more round of them, then the hardest regular ones
+    const top = mix(byLevel(id, [4])), ks = [...top, ...mix(top), ...mix(byLevel(id, [3]))].slice(0, 4);
+    return ks.map((k) => make(id, k, newSeed()));
   }
   if (mode === "diagnostic") return AREAS.find((a) => a.id === id).types.map((t) => one(t.id, [2]));
   if (mode === "area") { const ts = AREAS.find((a) => a.id === id).types.map((t) => t.id); return mix([...ts, ...mix(ts), ...mix(ts)].slice(0, 15)).map((t) => one(t, [2, 3])); }
@@ -43,6 +47,7 @@ function Explain({ q }) { return <ol>{q.ex.map((e, i) => <li key={i}><Rich>{e}</
 const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 const INFO = {
   practice: { live: true, title: (id) => `Practice: ${TYPE[id].name}` }, mixed: { live: true, title: () => "Mixed review" }, misses: { live: true, title: () => "Redo my misses" },
+  patch: { live: true, title: (id) => `800 Club: ${TYPE[id].name}`, intro: ["4 questions, the kind that show up at the end of the harder math module.", "Take your time. These have two or three steps, and no clock is running.", "Get all 4 on the first try and you earn this type's **800 patch**. The questions change every time, so come back as often as you like."] },
   check: { timed: true, title: (id) => `Mastery check: ${TYPE[id].name}`, intro: ["5 new questions.", "7 minutes 55 seconds, the same pace as the real test.", "You need all 5. If you miss one, you can try again as often as you like, and the questions change every time."] },
   area: { timed: true, title: (id) => `Area test: ${AREAS.find((a) => a.id === id).name}`, intro: ["15 questions from all over this area.", "23 minutes 45 seconds, the same pace as the real test.", "Nobody tells you which type each question is. Missing a type you mastered sends it back for a refresh."] },
   diagnostic: { unsure: true, title: (id) => `Placement test: ${AREAS.find((a) => a.id === id).name}`, intro: ["One question for each type in this area, with no time limit.", "Get one right and that type is marked “Ready for the check”, so you can skip its lesson.", "**Don't guess.** If you don't know how to do one, press “I don't know this yet”. A lucky guess would hide something you need to learn."] },
@@ -52,7 +57,7 @@ export default function QuizPage({ mode, id }) {
   const info = INFO[mode], [round, setRound] = useState(0);
   const [begun, setBegun] = useState(!info.intro);
   const qs = useMemo(() => build(mode, id), [mode, id, round]); // eslint-disable-line react-hooks/exhaustive-deps
-  const back = mode === "practice" || mode === "check" ? { backTo: `/sat/math/${id}`, backLabel: "← Lesson" } : {};
+  const back = ["practice", "check", "patch"].includes(mode) ? { backTo: `/sat/math/${id}`, backLabel: "← Lesson" } : {};
   if (!qs.length) return <Shell narrow css={css}><section className="sm-card"><h2>Nothing to redo</h2><p className="sm-lead">Questions you get wrong are saved here, and they leave when you get them right.</p><p style={{ marginTop: 16 }}><Link className="sm-btn" to="/sat/math">Back to the math map</Link></p></section></Shell>;
   return (
     <Shell narrow css={css} {...back}>
@@ -74,6 +79,7 @@ function Run({ mode, id, qs, info, again }) {
     if (!info.live) qs.forEach((x, j) => record(x, isRight(x, ans[j]), mode));
     if (mode === "check") recordCheck(id, score, qs.length);
     if (mode === "practice" || (mode === "check" && score === qs.length)) learn("m:" + id);
+    if (mode === "patch") recordPatch(id, score, qs.length);
     if (mode === "area") recordArea(id, score, qs.length);
     if (mode === "diagnostic") recordDiag(id, score, qs.length);
     setDone(true); window.scrollTo(0, 0);
@@ -113,7 +119,7 @@ function Run({ mode, id, qs, info, again }) {
 
 function Results({ mode, id, qs, ans, late, again }) {
   const score = qs.filter((x, j) => isRight(x, ans[j])).length, all = score === qs.length;
-  const head = { practice: all ? "All 10. Take the mastery check." : score >= 8 ? "Close. Read the ones you missed, then try the mastery check." : "Read through the ones you missed, then practice again.",
+  const head = { patch: all ? "Patch earned. Those were 800-level questions, and you just swept them." : `${score} of 4. These are supposed to fight back. Read the ones that got you, then go again.`, practice: all ? "All 10. Take the mastery check." : score >= 8 ? "Close. Read the ones you missed, then try the mastery check." : "Read through the ones you missed, then practice again.",
     check: all ? "Mastered. This type is green on your map." : late ? "Time ran out. You need all 5 inside the time." : `${score} of 5. You need all 5, so look at what went wrong and try again.`,
     diagnostic: `${score} ${score === 1 ? "type is" : "types are"} ready for the mastery check. ${qs.length - score ? `${qs.length - score} to learn.` : ""}`, area: all ? "Perfect." : "The types you missed are listed below.", mixed: all ? "All 10 right." : "Look at the ones you missed. They are also saved in “Redo my misses”.", misses: all ? "All cleared." : "The ones you missed again stay on the list." }[mode];
   const nextArea = AREAS[AREAS.findIndex((a) => a.id === id) + 1], i = TYPES.findIndex((t) => t.id === id), next = TYPES[i + 1];
@@ -122,9 +128,11 @@ function Results({ mode, id, qs, ans, late, again }) {
       <section className="sm-card" role="status"><div className="qz-score">{score} of {qs.length}</div><p className="sm-lead" style={{ marginBottom: "18px !important" }}>{head}</p>
         <div className="sm-row" style={{ marginTop: 16 }}>
           {mode === "practice" && <Link className={score >= 8 ? "sm-btn" : "sm-btn lite"} to={`/sat/math/${id}/check`}>Mastery check</Link>}
-          {mode === "check" && all && next && <Link className="sm-btn" to={`/sat/math/${next.id}`}>Next type: {next.name}</Link>}
+          {mode === "check" && all && <Link className="sm-btn gold" to={`/sat/math/${id}/club`}>Go for the 800 patch</Link>}
+          {mode === "patch" && <Link className="sm-btn lite" to={`/sat/math/${id}`}>Back to the lesson</Link>}
+          {(mode === "check" || mode === "patch") && all && next && <Link className={mode === "check" ? "sm-btn lite" : "sm-btn"} to={`/sat/math/${next.id}`}>Next type: {next.name}</Link>}
           {mode === "diagnostic" && nextArea && <Link className="sm-btn" to={`/sat/math/placement/${nextArea.id}`}>Next part: {nextArea.name}</Link>}
-          {(mode !== "diagnostic" && !(mode === "misses" && !read().miss.length) && !(mode === "check" && all)) && <button className={mode === "practice" && score >= 8 ? "sm-btn lite" : "sm-btn"} onClick={again}>{mode === "check" ? "Try again with new questions" : mode === "misses" ? "Keep going" : "Do another set"}</button>}
+          {(mode !== "diagnostic" && !(mode === "misses" && !read().miss.length) && !((mode === "check" || mode === "patch") && all)) && <button className={mode === "practice" && score >= 8 ? "sm-btn lite" : "sm-btn"} onClick={again}>{mode === "check" || mode === "patch" ? "Try again with new questions" : mode === "misses" ? "Keep going" : "Do another set"}</button>}
           <Link className="sm-btn lite" to="/sat/math">Math map</Link></div></section>
       {(mode === "practice" || (mode === "check" && all)) && <Memory id={"m:" + id} done />}
       <h3 style={{ margin: "26px 0 12px" }}>Your answers</h3>

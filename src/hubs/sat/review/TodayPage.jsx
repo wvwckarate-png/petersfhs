@@ -111,7 +111,7 @@ function ask(id, step) { // Day 1, 3 and 7 get two questions; later reviews get 
   if (id[0] === "d") return Array.from({ length: n }, () => deal(x));
   if (id[0] === "r") return pickRw(x, n);
   const lv = step === 0 ? [1, 2] : [2, 3], ks = M[x].T.map((t, k) => [t[0], k]).filter(([l]) => lv.includes(l)).map(([, k]) => k);
-  return mix(ks.length >= n ? ks : M[x].T.map((_, k) => k)).slice(0, n).map((k) => make(x, k, newSeed()));
+  return mix(ks.length >= n ? ks : M[x].T.map((t, k) => [t[0], k]).filter(([l]) => l < 4).map(([, k]) => k)).slice(0, n).map((k) => make(x, k, newSeed()));
 }
 function plan() {
   const s = read(), ids = dueSkills(s, today()).slice(0, ROUND);

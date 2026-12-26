@@ -1,5 +1,6 @@
 // Saved progress for the SAT math course: one key, "sat-math-v1" (never rename it).
 // { t: { [typeId]: { s, at, tries, best, n, ok } }, miss: [[typeId, pattern, seed]], area: {}, diag: {}, dz: { [Desmos move]: { ok: 1, best: seconds } }, n, ok, ts }
+//   p: day the 800 patch was earned (milliseconds)
 //   s: "learn" (working on it) | "ready" (got it right on the placement test) | "master" (5 out of 5) | "refresh" (mastered, then missed later)
 import { useCallback, useEffect, useState } from "react";
 import { storage } from "../../../lib/storage";
@@ -45,13 +46,15 @@ export function record(q, right, mode) {
     if (right && i >= 0) s.miss.splice(i, 1);
     if (mode === "diagnostic") { if (t.s !== "master") t.s = right ? "ready" : "learn"; }
     else if (t.s === "new") t.s = "learn";
-    else if (t.s === "master" && !right && (mode === "mixed" || mode === "area")) t.s = "refresh";
+    else if (t.s === "master" && !right && !(q.level > 3) && (mode === "mixed" || mode === "area")) t.s = "refresh";
     t.at = Date.now();
   });
 }
 export function recordCheck(id, score, total) {
   update((s) => { const t = T(s, id); t.tries++; t.best = Math.max(t.best, score); if (score === total) { t.s = "master"; t.mastered = Date.now(); } else if (t.s === "new" || t.s === "ready") t.s = "learn"; });
 }
+/** The 800 patch: all 4 of a type's hardest questions right. Once earned it stays. */
+export const recordPatch = (id, score, total) => update((s) => { const t = T(s, id); if (t.s === "new") t.s = "learn"; if (score === total && !t.p) t.p = Date.now(); });
 export const recordArea = (id, score, total) => update((s) => { const a = s.area[id]; if (!a || score / total > a.score / a.total) s.area[id] = { score, total, at: Date.now() }; });
 export const recordDiag = (id, score, total) => update((s) => { s.diag[id] = { score, total, at: Date.now() }; });
 /** A finished practice test: what was missed goes back on the map as something to learn or refresh. */
