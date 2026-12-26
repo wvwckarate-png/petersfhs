@@ -22,4 +22,8 @@ export const CHOOSE = [
   ["In a right triangle, ~\\sin A = \\frac{3}{5}~. What is ~\\cos B~, where ~B~ is the other acute angle?", "skip", "Partners add to 90, so ~\\cos B = \\sin A = \\frac{3}{5}~. Two seconds."],
   ["~(3x + a)(x - 2) = 3x^2 + bx - 8~ for all ~x~. What is ~b~?", "squig", "**x1=[1...10]**, then the equation with ~x1~ and {t}. Both letters come out at once."],
   ["What is ~\\frac{3^5 - 27}{12}~?", "line", "Straight arithmetic. Mind the right arrow after the exponent."],
+  ["Hardcovers cost $9 and paperbacks cost $4. You need exactly 30 books and can spend at most $190. What is the greatest number of hardcovers you can buy?", "graph", "Graph the cost and the limit, click the crossing, then test the whole number on each side of it."],
+  ["~f(x) = x^2 - 8x + 3~ and ~g(x) = f(x + 5) - 2~. What is the minimum value of ~g(x)~?", "graph", "Type ~f~, then type ~g~ exactly as written. Desmos moves the graph, and you click the bottom."],
+  ["~x^2 + y^2 = 169~ and ~y = x + 7~. What is the positive value of ~x~ in a solution to the system?", "graph", "A circle and a line. Type both, click the crossing on the right, and skip a page of substitution."],
+  ["~3p + 2q = 26~ and ~5p - q = 13~. What is the value of ~q~?", "graph", "Two facts, two letters. Call them ~x~ and ~y~, and it's just two lines crossing."],
 ];

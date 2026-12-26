@@ -11,6 +11,7 @@ import { QZ, answered, isRight } from "../math/quiz";
 import { TYPE as M, at, make, newSeed } from "../math/types";
 import { read as readMath, record as recordMath, statusOf } from "../math/store";
 import { MOVE, deal, nice } from "../math/desmosMoves";
+import { dealHard } from "../math/desmosHard";
 import Passage, { PCSS, Text } from "../rw/Passage";
 import { pick as pickRw, read as readRw, record as recordRw, statusOf as rwStatus } from "../rw/store";
 import NotFoundPage from "../../../NotFoundPage";
@@ -81,7 +82,7 @@ function Home() {
       </section>
       <details className="sm-card td-why" open={known < 3}><summary>Why the course keeps asking you again</summary><Curve />
         <p>Your brain throws out most of what it hears within days. It isn't broken; it's tidying. The one thing that tells it “keep this” is having to <b>pull the memory back out</b>, just as it's starting to fade. So every skill you learn comes back on this schedule:</p>
-        <p><b>Day 0</b> you learn it. <b>Day 1</b> you prove it wasn't a fluke. <b>Day 3</b> it feels harder, which means it's working. <b>Day 7</b> it's becoming yours, so math skills get an 800-level question that day. After that it comes back at two weeks, a month and two months, so it's still there on test day.</p>
+        <p><b>Day 0</b> you learn it. <b>Day 1</b> you prove it wasn't a fluke. <b>Day 3</b> it feels harder, which means it's working. <b>Day 7</b> it's becoming yours, so math skills and Desmos moves get an 800-level question that day. After that it comes back at two weeks, a month and two months, so it's still there on test day.</p>
         <p style={{ margin: 0 }}><b>The rule:</b> answer from memory before you look. Rereading feels great and does almost nothing. Struggling for ten seconds feels terrible and does almost everything. Miss one and it drops back to Day 1. That's not a punishment. That's the system finding your leak.</p></details>
       {cards.length > 0 && <section className="sm-card"><h3>The next two weeks</h3><p style={{ margin: "3px 0 0", color: "#5F5B73" }}>Skills coming back each day, if you keep getting them right.</p>
         <ul className="td-bars">{bars.map((b, i) => <li key={i} aria-label={`${when(day + i)}: ${b}`}><b>{b || ""}</b><i style={{ height: b ? Math.max(5, (b / top) * 82) : 2 }} />{i ? dayDate(day + i).toLocaleDateString(undefined, { weekday: "narrow" }) : "Now"}<span>{dayDate(day + i).getDate()}</span></li>)}</ul></section>}
@@ -108,7 +109,7 @@ function Curve() { // an illustration, not measured data
 const mix = (a) => { const o = [...a]; for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; };
 function ask(id, step) { // Day 1, 3 and 7 get two questions; later reviews get one. They get harder as the skill climbs, and Day 7 always has the hardest regular kind plus an 800-level one.
   const x = id.slice(2), n = step < 3 ? 2 : 1;
-  if (id[0] === "d") return Array.from({ length: n }, () => deal(x));
+  if (id[0] === "d") return step < 2 ? [deal(x), deal(x)] : step === 2 ? [deal(x), dealHard(x)] : [Math.random() < 0.5 ? deal(x) : dealHard(x)];
   if (id[0] === "r") return pickRw(x, n);
   const some = (k, ...lv) => { const ks = mix(at(M[x], ...lv)); return (ks.length >= k ? ks : mix(at(M[x], 1, 2, 3))).slice(0, k); };
   return (step === 0 ? some(2, 1, 2) : step === 1 ? some(2, 2, 3) : step === 2 ? [...some(1, 3), ...some(1, 4)] : some(1, 3, 4)).map((k) => make(x, k, newSeed()));

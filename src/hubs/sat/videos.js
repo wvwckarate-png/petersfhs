@@ -147,6 +147,13 @@ export const VIDEOS = {
   "yAYGDGOO5bA": ["Desmos Lesson #9 Regression", "Tutorllini Test Prep", "https://www.youtube.com/@Tutorllini", 673],
   "yCXnnRKNeQU": ["Polynomial factors and graphs: Basic example", "Khan Academy SAT", "https://www.youtube.com/@KhanAcademySATPrep", 74],
   "z4M_qgWo4T4": ["Linear and quadratic systems: Harder example", "Khan Academy SAT", "https://www.youtube.com/@KhanAcademySATPrep", 353],
+  "1m9p9iubMLU": ["Introduction to the unit circle", "Khan Academy", "https://www.youtube.com/@khanacademy", 544],
+  "IcgycGSq9Us": ["Tangent Lines and Circles Explained", "Mashup Math", "https://www.youtube.com/@MashupMath", 329],
+  "XWqP9T7-HXM": ["Tangent Lines and Secant Lines of Circles", "The Organic Chemistry Tutor", "https://www.youtube.com/@TheOrganicChemistryTutor", 1156],
+  "LHuHxQWfBfM": ["What is the greatest possible value for b? Solved in Desmos", "Erika | Math + Engineering", "https://www.youtube.com/@mrserikajane", 145],
+  "2jKEnMW0ED0": ["Graphs of Functions: Transformations using Desmos", "Data Dude Library", "https://www.youtube.com/@datadudelibrary9380", 534],
+  "cOf0kzCKo5M": ["Using Desmos to find where a circle and a line cross", "Mathematics MadeEasy", "https://www.youtube.com/@MsRuchika", 144],
+  "P02zVa7uA0s": ["Destroy SAT Constants Questions with Desmos Regression", "MVP Learners", "https://www.youtube.com/@mvplearners", 377],
 };
 export const MATH_VIDEOS = {
   "lin-expr": ["vrPbC9fao6Y"],
@@ -188,6 +195,8 @@ export const MATH_VIDEOS = {
   "trig": ["6KWI5BDKevc", "OydxL8pvCRQ", "f315tX5MYYE"],
   "arcs": ["TKLUWTb4gdA", "FhU61MqnwRY", "-010noyu2l0"],
   "circle-eq": ["T14vJ_ZeSok", "xWVmCXry7PE"],
+  "unit-circle": ["1m9p9iubMLU", "f315tX5MYYE"],
+  "tangents": ["IcgycGSq9Us", "XWqP9T7-HXM"],
 };
 export const RW_VIDEOS = {
   "words": ["aGGBjx9lP1Q", "TmxDZcT-riE", "-9z5qNcm3ck"],
@@ -219,6 +228,10 @@ export const DESMOS_VIDEOS = {
   "mystery": ["8Ik_TbQ7ouE"],
   "slider": ["szu6vufYqmA"],
   "nosol": ["wgIuacO3Xdw"],
+  "whole": ["LHuHxQWfBfM"],
+  "shift": ["2jKEnMW0ED0"],
+  "circleline": ["cOf0kzCKo5M"],
+  "unknowns": ["P02zVa7uA0s"],
 };
 export const HOME_VIDEOS = {
   "math": ["1bTkbmHx944", "_6xeMV_JIik", "dEoFBES-LW0", "rytygT3oFO4", "u6LL3Pbo3HI"],
