@@ -72,6 +72,19 @@ export async function examCall(fn, args = {}) {
   }
 }
 
+// Parent page (supabase/008_parent_page.sql): read-only, opened with the parent code. The code itself is never kept, only a pass that runs out.
+const PARENT_KEY = "pfhs-parent"; // outside BASE, so it is never uploaded or put in a backup file
+const session_ = () => { try { return window.sessionStorage; } catch { return null; } };
+export const parentPass = () => { try { return session_()?.getItem(PARENT_KEY) || lsGet(PARENT_KEY); } catch { return null; } };
+const dropPass = () => { try { session_()?.removeItem(PARENT_KEY); } catch { /* ignore */ } lsDel(PARENT_KEY); };
+export async function parentOpen(code, remember) {
+  const r = await rpc("pfhs_parent_open", { p_code: code, p_remember: !!remember });
+  if (r?.ok) { dropPass(); if (remember) lsSet(PARENT_KEY, r.token); else try { session_()?.setItem(PARENT_KEY, r.token); } catch { /* ignore */ } }
+  return r;
+}
+export async function parentData() { const r = await rpc("pfhs_parent_data", { p_token: parentPass() }); if (!r?.ok) dropPass(); return r; }
+export async function parentClose() { const t = parentPass(); dropPass(); if (t) await rpc("pfhs_parent_close", { p_token: t }).catch(() => {}); }
+
 export const listProfiles = () => rpc("pfhs_list_profiles");
 
 export async function createProfile(name, pin, familyCode) {

@@ -15,7 +15,7 @@ export const SAT_TOTALS = manifest.sat;
 
 const RECENT_KEY = "site-recent-v1";
 
-const read = async (key) => {
+const readMine = async (key) => {
   try {
     const r = await storage.get(key, false);
     const v = JSON.parse(r.value);
@@ -52,8 +52,9 @@ function summarizeMcq(answered, units) {
   return { per, done, correct, lastTs };
 }
 
+// Both take a reader (key => saved value or null), so the parent page can sum up a student's records the same way.
 /** Progress for every AP subject: { [id]: { ...manifest entry, done, correct, sectionsDone, examsDone, nav, lastActive, started } } */
-export async function loadApProgress() {
+export async function loadApProgress(read = readMine) {
   const recent = (await read(RECENT_KEY)) || {};
   const out = {};
   await Promise.all(Object.entries(AP).map(async ([id, s]) => {
@@ -97,7 +98,7 @@ async function highSchoolProgress(courseProgress, recent) {
 }
 
 /** Progress outside the AP subjects (SAT vocabulary, college courses, jiu-jitsu). */
-export async function loadOtherProgress() {
+export async function loadOtherProgress(read = readMine) {
   const recent = (await read(RECENT_KEY)) || {};
   const [prep, math, rw, tests, words, vq, jj] = await Promise.all([read("college-prep-v1"), read("sat-math-v1"), read("sat-rw-v1"), read("sat-tests-v1"), read("vocab-word-progress-v1"), read("vocab-question-progress-v1"), read("jj:v2")]);
   // Only the words on the current list count; progress on words that were taken off it stays saved.
@@ -149,7 +150,7 @@ const TRACKED = /^\/(ap\/[\w-]+|college\/(?!review$)[\w-]+|high-school\/[\w-]+(?
 export async function noteVisit(pathname) {
   const path = pathname.replace(/\/+$/, "").replace(/^\/sat\/(today|math|reading|tests)\/.*/, "/sat/$1").replace(/^\/college\/(prep-\w+)\/.*/, "/college/$1"); // every math lesson counts as the math course, every test as practice tests
   if (!TRACKED.test(path)) return;
-  const cur = (await read(RECENT_KEY)) || {};
+  const cur = (await readMine(RECENT_KEY)) || {};
   // At most one write every five minutes while staying on the same page.
   const last = cur[path] || 0;
   if (Date.now() - last < 5 * 60 * 1000 && Object.values(cur).every((t) => t <= last)) return;

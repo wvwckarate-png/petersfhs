@@ -81,7 +81,7 @@ The College Board publishes a free Course and Exam Description for each AP subje
 
 ## D. Ideas
 
-- [ ] D1. A parent view of each child's progress
+- [x] D1. A parent view of each child's progress (/parent, v9.38.0)
 - [ ] D2. One shared template for the nine near-identical AP subject pages, so layout fixes happen once
 - [ ] D3. Open each subject on its Dashboard instead of the last tab used
 

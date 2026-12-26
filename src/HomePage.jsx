@@ -224,6 +224,7 @@ export default function HomePage() {
         <footer className="site-foot">
           <span>{signedIn ? `Signed in as ${session.name}. Progress saves to your profile automatically.` : "Progress saves on this device automatically."}</span>
           {hiddenCount > 0 && !edit && <button className="link-btn" onClick={() => { setEdit(true); window.scrollTo(0, 0); }}>{hiddenCount} hidden · show or rearrange</button>}
+          <Link className="link-btn" to="/parent">For parents</Link>
           <button className="link-btn" onClick={downloadBackup}>Download a backup file</button>
           <span className="foot-version">v{VERSION} · Founded {FOUNDED}</span>
         </footer>
