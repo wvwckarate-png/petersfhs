@@ -10,7 +10,7 @@ export default [
 {
   id: "ratios", name: "Ratios, rates and unit conversions", 
   spot: ["“The ratio of ~a~ to ~b~ is 3 to 5”.", "“At this rate”, “per”, or a change of units such as yards to feet or minutes to hours."],
-  method: ["For a ratio, set up two equal fractions with the **same thing on top** in both.", "For units, multiply by fractions that equal 1, placed so the old unit cancels.", "Write the units down every time. If they cancel to the unit you want, the setup is right.", "For **square** units, convert twice: 1 square yard is ~3 \\times 3 = 9~ square feet."],
+  method: ["For a ratio, set up two equal fractions with the **same thing on top** in both.", "For units, multiply by fractions that equal 1, placed so the old unit cancels.", "Write the units down every time. If they cancel to the unit you want, the setup is right.", "For **square** units, convert twice: 1 square yard is ~3 \\times 3 = 9~ square feet.", "**Density** is just a rate: people **per** square mile, grams **per** cubic centimeter. “Per” means divide, and the units tell you what goes on top."],
   desmos: { use: "check", type: ["3/5 → =x/40"], steps: ["Type the proportion with ~x~. Press the **right arrow** after the 5 to get out of the fraction. Then click the crossing.", "Desmos is also a fine calculator for long unit conversions."] },
   traps: ["Flipping one of the two fractions.", "Using 3 instead of 9 for square feet in a square yard."],
   video: "ratios, rates, proportions and unit conversion",
@@ -92,8 +92,8 @@ export default [
 {
   id: "center-spread", name: "Mean, median, range and spread", 
   basics: ["**Mean:** add them up and divide by how many.", "**Median:** the middle number when they are in order. With an even count, average the middle two.", "**Range:** biggest minus smallest.", "**Standard deviation:** how spread out the numbers are from the mean. The SAT never makes you calculate it. You only compare: bunched together is small, spread out is large."],
-  spot: ["A list, dot plot or frequency table.", "“Mean”, “median”, “range”, “standard deviation”, or two data sets to compare."],
-  method: ["Put the numbers in order before you look for the median.", "In a **frequency table**, the frequency tells you how many times to count each value.", "For standard deviation, just look: which set is more spread out from its middle?", "A far-away value (an **outlier**) pulls the **mean** toward it, but barely moves the median."],
+  spot: ["A list, dot plot, histogram, box plot or frequency table.", "“Mean”, “median”, “range”, “standard deviation”, or two data sets to compare."],
+  method: ["Put the numbers in order before you look for the median.", "In a **frequency table**, the frequency tells you how many times to count each value.", "In a **histogram**, each bar's height is how many values are in that interval. Count through the bars to find the middle one.", "A **box plot** shows five numbers: least, first quartile, median, third quartile, greatest. The line inside the box is the median. The range goes from the end of one whisker to the end of the other.", "For standard deviation, just look: which set is more spread out from its middle?", "A far-away value (an **outlier**) pulls the **mean** toward it, but barely moves the median."],
   desmos: { use: "yes", type: ["mean([4,7,9,12])", "median([4,7,9,12])", "stdev([4,7,9,12])"], steps: ["Type **mean([ ... ])**, **median([ ... ])** or **stdev([ ... ])** with the numbers inside square brackets.", "Desmos puts them in order for you.", "To compare two standard deviations, type both."] },
   traps: ["Finding the middle of a list that isn't in order.", "In a frequency table, finding the median of the frequencies instead of the values."],
   video: "mean, median, range, standard deviation and outliers",

@@ -51,7 +51,7 @@ export default function PlanPage() {
   const s = useReview(), day = today(), [who, setWho] = useState(() => getSession()?.name), [draft, setDraft] = useState(null), [pick, setPick] = useState(null);
   useEffect(() => { window.scrollTo(0, 0); return onSession((x) => setWho(x?.name)); }, []);
   const p = s.plan || draft?.plan || { days: [1, 2, 3, 4, 5], per: 0, parts: "mdr", start: day, made: day }, test = s.plan ? s.test : draft?.test ?? s.test;
-  const aimed = (np, t) => ({ ...np, goal: build({ ...s, plan: { ...np, goal: 0 }, test: t }, day)?.last || 0 }); // a changed plan gets a new finish date to be ahead of
+  const aimed = (np, t) => ({ ...np, n: inPlan(np).length, goal: build({ ...s, plan: { ...np, goal: 0 }, test: t }, day)?.last || 0 }); // a changed plan gets a new finish date to be ahead of
   const set = (np, t = test) => (s.plan ? update((x) => { x.plan = aimed(np, t); x.test = t; }) : setDraft({ plan: np, test: t }));
   const P = build({ ...s, plan: p, test }, day), title = who ? `${who}'s SAT Prep Plan` : "My SAT Prep Plan";
   const weeks = []; if (P) for (let m = Math.min(day, p.made) - ((weekday(Math.min(day, p.made)) + 6) % 7); m <= P.test; m += 7) weeks.push(m);

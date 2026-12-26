@@ -7,6 +7,7 @@ import { bonus, build, canEase, level, rough, starter } from "../src/hubs/sat/re
 import { TYPES } from "../src/hubs/sat/math/types/index.js";
 import { MOVES } from "../src/hubs/sat/math/desmosMoves.js";
 import { TYPES as RW } from "../src/hubs/sat/rw/types.js";
+const MA = TYPES.length, DE = MOVES.length, RD = RW.length, ALL = MA + DE + RD, MD = MA + DE; // how many skills there are
 let bad = 0; const no = (ok, m) => { if (!ok) { bad++; console.log("PROBLEM", m); } };
 // the schedule: on time, every review lands 1, 3, 7, 14, 30, 60 days after learning
 let c = fresh(100); const at = []; for (let i = 0; i < 6; i++) { at.push([stage(c), c.due - 100]); c = next(c, "pass", c.due); }
@@ -24,29 +25,31 @@ no(STAGES.length === 6, "stages");
 { let k = fresh(0); const seen = [level(undefined), level(k)]; for (let i = 0; i < 4; i++) { k = next(k, "pass", k.due); seen.push(level(k)); } no(seen.join() === "0,2,3,3,4,5", "levels " + seen);
   k = next(k, "miss", 40); no(level(k) === 1, "a miss needs work"); k = next(k, "pass", 41); no(level(k) === 3, "one miss, then a pass"); k = next(next(k, "miss", 44), "pass", 45); no(level(k) === 1, "two misses stay flagged"); k = next(next(k, "pass", 47), "pass", 51); no(level(k) === 4, "until Day 7 is passed"); }
 // a first plan for any student: a date or a time frame
-{ const D = today(new Date(2027, 5, 9, 12)), e = { c: {}, log: {}, test: "" }, out = []; for (const w of [4, 6, 8, 10, 12, 16]) { const x = dayDate(D + w * 7), t = `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, 0)}-${String(x.getDate()).padStart(2, 0)}`, r = starter(e, { test: t, frame: w }, D); out.push(`${w} weeks: ${r.P.per} a day, ${r.plan.days.length} days, ${r.P.late.length} late`); no(r.P.test === D + w * 7 && r.plan.frame === w && r.P.total === 80 && (w < 5 || !r.P.late.length), "time frame " + w); }
+{ const D = today(new Date(2027, 5, 9, 12)), e = { c: {}, log: {}, test: "" }, out = []; for (const w of [4, 6, 8, 10, 12, 16]) { const x = dayDate(D + w * 7), t = `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, 0)}-${String(x.getDate()).padStart(2, 0)}`, r = starter(e, { test: t, frame: w }, D); out.push(`${w} weeks: ${r.P.per} a day, ${r.plan.days.length} days, ${r.P.late.length} late`); no(r.P.test === D + w * 7 && r.plan.frame === w && r.P.total === ALL && (w < 5 || !r.P.late.length), "time frame " + w); }
   console.log(out.join("; ")); const n = (x) => { const r = starter(e, { test: "2027-10-02", ...x }, D); return [r.P.total, r.P.late.length, r.plan.days.length].join(); };
-  no(n({}) === "80,0,5" && n({ parts: "m" }) === "39,0,5" && n({ parts: "md" }) === "69,0,5" && n({ parts: "r" }) === "11,0,5" && n({ parts: "mr" }) === "50,0,5" && n({ parts: "r", days: [6, 0] }) === "11,0,2", "choosing what to study"); no(starter(e, { test: "2027-07-01", days: [6] }, D).plan.days.join() === "6", "chosen days are never changed");
+  no(n({}) === `${ALL},0,5` && n({ parts: "m" }) === `${MA},0,5` && n({ parts: "md" }) === `${MD},0,5` && n({ parts: "r" }) === `${RD},0,5` && n({ parts: "mr" }) === `${MA + RD},0,5` && n({ parts: "r", days: [6, 0] }) === `${RD},0,2`, "choosing what to study"); no(starter(e, { test: "2027-07-01", days: [6] }, D).plan.days.join() === "6", "chosen days are never changed");
   no(!("frame" in starter(e, { test: "2027-10-02", frame: 0 }, D).plan) && starter(e, { test: "2027-06-09", frame: 0 }, D) === null, "a date, and a date that is too soon"); }
 // the day-by-day plan
 { const D = today(new Date(2026, 11, 25, 12)), mk = (plan, c = {}, test = "2027-03-06") => ({ c, log: {}, test, plan: { days: [1, 2, 3, 4, 5], per: 2, rw: false, start: D + 3, made: D, ...plan } }), ds = (d) => dayDate(d).toDateString().slice(4, 10);
-  let P = build(mk({}), D); no(P.total === 69 && !P.late.length && ds(P.last) === "Feb 12" && ds(P.sure) === "Feb 19" && P.now === 0 && P.nextNew === D + 3, "plan 69 " + ds(P.last) + ds(P.sure));
-  no(Object.keys(P.learn).every((d) => ![0, 6].includes(dayDate(+d).getDay()) && P.learn[d].length <= 2) && new Set(Object.values(P.learn).flat()).size === 69, "plan: weekdays only, each skill once");
+  const lastDay = (n, from, by) => { let d = from; for (; ; d++) { n -= by[(d + 4) % 7]; if (n <= 0) return d; } }, WK = [0, 2, 2, 2, 2, 2, 0]; // the day the last of n skills falls on, worked out separately
+  let P = build(mk({}), D); no(P.total === MD && !P.late.length && P.last === lastDay(MD, D + 3, WK) && P.sure === P.last + 7 && P.now === 0 && P.nextNew === D + 3, "plan, math and Desmos " + ds(P.last) + ds(P.sure));
+  no(Object.keys(P.learn).every((d) => ![0, 6].includes(dayDate(+d).getDay()) && P.learn[d].length <= 2) && new Set(Object.values(P.learn).flat()).size === MD, "plan: weekdays only, each skill once");
   const f = Object.values(P.learn)[0][0]; no(Object.entries(P.review).filter(([, l]) => l.some((r) => r.id === f)).map(([d]) => d - D - 3).join() === "1,3,7,14,30,60", "plan: reviews of the first skill");
-  P = build(mk({ rw: true }), D); no(P.total === 80 && ds(P.last) === "Feb 19" && ds(P.sure) === "Feb 26" && !P.late.length, "plan 80");
-  P = build(mk({}, { "m:lin-eq": fresh(D) }), D); no(P.left.length === 68 && ds(P.last) === "Feb 11", "plan counts what is learned " + ds(P.last));
-  P = build(mk({ per: 1 }), D); no(P.late.length === 69 - 44, "one a day is too slow: " + P.late.length);
-  const wk = build(mk({ days: [0, 1, 2, 3, 4, 5, 6], per: 1, start: D }, {}, "2027-03-06"), D); no(wk.late.length === 69 - 63, "Feb 25 is the last safe day: " + wk.late.length);
+  P = build(mk({ rw: true }), D); no(P.total === ALL && P.last === lastDay(ALL, D + 3, WK) && P.sure === P.last + 7 && !P.late.length, "plan, everything");
+  P = build(mk({}, { "m:lin-eq": fresh(D) }), D); no(P.left.length === MD - 1 && P.last === lastDay(MD - 1, D + 3, WK), "plan counts what is learned " + ds(P.last));
+  P = build(mk({ per: 1 }), D); no(P.late.length === MD - 44, "one a day is too slow: " + P.late.length);
+  const wk = build(mk({ days: [0, 1, 2, 3, 4, 5, 6], per: 1, start: D }, {}, "2027-03-06"), D); no(wk.late.length === MD - 63, "Feb 25 is the last safe day: " + wk.late.length);
   P = build(mk({ per: 0 }), D); no(P.per === 2, "plan sets its own pace"); 
   const M = D + 3, two = (n, d = M) => Object.fromEntries(["m:lin-eq", ...build(mk({}), D).left.filter((x) => x !== "m:lin-eq").slice(0, n - 1)].map((id, i) => [id, { ...fresh(i ? d : D), due: d + 1 }]));
   const at = (c, log = {}, x = {}) => ({ ...mk({}, c), log, ...x }), pb = (s) => build(s, M);
-  no(pb(at(two(1))).ahead === 0 && pb(at(two(3))).ahead === 0, "on schedule: " + pb(at(two(3))).ahead); no(pb(at(two(5))).ahead === 1 && ds(pb(at(two(5))).last) === "Feb 10", "two extra = a day ahead");
+  no(pb(at(two(1))).ahead === 0 && pb(at(two(3))).ahead === 0, "on schedule: " + pb(at(two(3))).ahead); no(pb(at(two(5))).ahead === 1 && pb(at(two(5))).last === lastDay(MD - 5, M + 1, WK), "two extra = a day ahead");
   no(build(at(two(1)), M + 1).ahead === -1, "a missed day is a day behind");
   const good = { [M]: { r: 5, n: 2, w: 0, x: 1 } }, bad = { [M]: { r: 5, n: 0, w: 0, x: 2 } }, B = (s, due = 0) => bonus(s, pb(s), M, due);
   no(B(at(two(3), good)) && !B(at(two(3), good), 1) && !B(at(two(2), good)) && !B(at(two(3), bad)), "bonus only when caught up, done and doing well"); no(B(at(two(4), good)) && !B(at(two(5), good)), "bonus stops at four a day");
   { const by = [0, 2, 1, 2, 1, 2, 1], days = [1, 2, 3, 4, 5, 6], x = mk({ by, days, start: D + 1 }, { "m:lin-eq": fresh(D) }), q = build(x, D), most = Math.max(...Object.values(q.review).map((l) => l.length));
-    no(ds(q.last) === "Feb 17" && ds(q.sure) === "Feb 24" && !q.late.length && q.week === 9 && most === 8 && q.ahead === 0, "2-1-2-1-2-1: " + ds(q.last) + " " + ds(q.sure) + " " + most + " " + q.ahead);
-    no(Object.entries(q.learn).every(([d, l]) => +d === q.last || l.length === by[(+d + 4) % 7]), "each day gets its own number"); console.log("2-1-2-1-2-1 goal", q.last);
+    no(q.last === lastDay(MD - 1, D + 1, by) && q.sure === q.last + 7 && !q.late.length && q.week === 9 && most <= 9 && q.ahead === 0, "2-1-2-1-2-1: " + ds(q.last) + " " + ds(q.sure) + " " + most + " " + q.ahead);
+    no(Object.entries(q.learn).every(([d, l]) => +d === q.last || l.length === by[(+d + 4) % 7]), "each day gets its own number"); console.log(`2-1-2-1-2-1: last new skill ${ds(q.last)}, last Day 7 ${ds(q.sure)}, most reviews in a day ${most}`);
+    const old = { ...x, plan: { ...x.plan, goal: 20866 } }; no(build(old, D).ahead === 0, "a plan made before skills were added is not behind: " + build(old, D).ahead); no(build(old, D + 2).ahead < 0, "but a missed day still counts");
     const y = { ...x, log: { [M]: { r: 5, n: 0, w: 0, x: 4 } } }; no(canEase(y, build(y, M), M) && build({ ...y, ease: M }, M).now === 1 && !canEase(y, build(y, M + 1), M + 1), "easing in a mixed week"); }
   no(rough(at({}, bad), M) && !rough(at({}, good), M), "rough week"); let e = at(two(1), bad); no(canEase(e, pb(e), M), "offers to ease off"); e = { ...e, ease: M }; no(pb(e).now === 1 && !canEase(e, pb(e), M) && build(e, M + 1).now === 2, "one today, two tomorrow");
   e = { ...at(two(1), { [D + 54]: { r: 5, n: 0, w: 0, x: 4 } }) }; no(rough(e, D + 54) && !canEase(e, build(e, D + 54), D + 54), "no easing when there is no time left");

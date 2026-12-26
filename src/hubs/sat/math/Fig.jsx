@@ -10,6 +10,9 @@ export default function Fig({ fig }) {
   if (fig.kind === "graph") return <Graph {...fig} />;
   if (fig.kind === "bars") return <Bars {...fig} />;
   if (fig.kind === "dots") return <Dots {...fig} />;
+  if (fig.kind === "hist") return <Hist {...fig} />;
+  if (fig.kind === "box") return <Box {...fig} />;
+  if (fig.kind === "trend") return <Trend {...fig} />;
   return <Draw {...fig} />;
 }
 
@@ -48,6 +51,39 @@ function Bars({ title, labels, series, max, step }) {
       {Array.from({ length: max / step + 1 }, (_, i) => i * step).map((v) => <g key={v}><line x1={L} x2={W - 10} y1={y(v)} y2={y(v)} stroke={v ? "#DEDCE8" : INK} /><text x={L - 7} y={y(v) + 4} textAnchor="end" fontSize="12.5">{v}</text></g>)}
       {labels.map((l, i) => { const x = L + w * i + (w - bw * series.length) / 2; return <g key={l}>{series.map((s, k) => <g key={k}><rect x={x + k * bw} y={y(s.v[i])} width={bw - 3} height={B - y(s.v[i])} fill={fill[k]} /><text x={x + k * bw + (bw - 3) / 2} y={y(s.v[i]) - 4} textAnchor="middle" fontSize="12.5" fontWeight="700">{s.v[i]}</text></g>)}<text x={L + w * (i + 0.5)} y={B + 18} textAnchor="middle" fontSize="13.5">{l}</text></g>; })}
       {series.length > 1 && series.map((s, k) => <g key={k}><rect x={W / 2 - series.length * 55 + k * 110} y={H - 22} width="14" height="14" fill={fill[k]} /><text x={W / 2 - series.length * 55 + k * 110 + 20} y={H - 10} fontSize="13.5">{s.name}</text></g>)}
+    </svg>
+  );
+}
+function Hist({ from, width, counts, label, side }) {
+  const W = 400, H = 262, L = 46, B = 205, T = 14, n = counts.length, w = (W - L - 20) / n, max = Math.max(...counts) + 1, y = (v) => B - (v / max) * (B - T);
+  return (
+    <svg className="sm-fig" viewBox={`0 0 ${W} ${H}`} width={W} role="img" fontFamily="Nunito, sans-serif" fontSize="13" fill={INK} aria-label={`Histogram. ${counts.map((c, i) => `${from + i * width} to ${from + (i + 1) * width}: ${c}`).join(", ")}`}>
+      {Array.from({ length: max + 1 }, (_, v) => <g key={v}><line x1={L} x2={W - 20} y1={y(v)} y2={y(v)} stroke={v ? "#DEDCE8" : INK} /><text x={L - 7} y={y(v) + 4} textAnchor="end">{v}</text></g>)}
+      {counts.map((c, i) => <rect key={i} x={L + i * w} y={y(c)} width={w} height={B - y(c)} fill={LINE} stroke="#fff" strokeWidth="1.5" />)}
+      {Array.from({ length: n + 1 }, (_, i) => <text key={i} x={L + i * w} y={B + 18} textAnchor="middle">{from + i * width}</text>)}
+      <text x={(L + W - 20) / 2} y={H - 14} textAnchor="middle" fontWeight="700">{label}</text><text x="14" y={(T + B) / 2} textAnchor="middle" fontWeight="700" transform={`rotate(-90 14 ${(T + B) / 2})`}>{side}</text>
+    </svg>
+  );
+}
+function Box({ v, v2, names = [], from, to, step, label }) {
+  const W = 460, L = names.length ? 34 : 16, rows = v2 ? [v, v2] : [v], A = 24 + rows.length * 62, x = (n) => L + ((n - from) / (to - from)) * (W - L - 18), s = { stroke: INK, strokeWidth: 1.8 };
+  return (
+    <svg className="sm-fig" viewBox={`0 0 ${W} ${A + 46}`} width={W} role="img" fontFamily="Nunito, sans-serif" fontSize="12.5" fill={INK} aria-label={`Box plot. ${rows.map((q, i) => `${names[i] ? names[i] + ": " : ""}least ${q[0]}, first quartile ${q[1]}, median ${q[2]}, third quartile ${q[3]}, greatest ${q[4]}`).join(". ")}`}>
+      {Array.from({ length: (to - from) / step + 1 }, (_, i) => from + i * step).map((n) => <g key={n}><line x1={x(n)} x2={x(n)} y1="8" y2={A} stroke={n % 5 ? "#EFEDF5" : "#CFCBDD"} /><line {...s} x1={x(n)} x2={x(n)} y1={A - 4} y2={A + 4} />{n % 5 === 0 && <text x={x(n)} y={A + 19} textAnchor="middle">{n}</text>}</g>)}
+      <line {...s} x1={L} x2={W - 18} y1={A} y2={A} />
+      {rows.map((q, i) => { const y = 42 + i * 62; return <g key={i}><line {...s} x1={x(q[0])} x2={x(q[4])} y1={y} y2={y} />{[0, 4].map((k) => <line key={k} {...s} x1={x(q[k])} x2={x(q[k])} y1={y - 9} y2={y + 9} />)}<rect {...s} x={x(q[1])} y={y - 18} width={x(q[3]) - x(q[1])} height="36" fill="#DCD8F0" /><line {...s} strokeWidth="3" x1={x(q[2])} x2={x(q[2])} y1={y - 18} y2={y + 18} />{names[i] && <text x="13" y={y + 5} textAnchor="middle" fontSize="15" fontWeight="800">{names[i]}</text>}</g>; })}
+      <text x={(L + W - 18) / 2} y={A + 39} textAnchor="middle" fontSize="13" fontWeight="700">{label}</text>
+    </svg>
+  );
+}
+function Trend({ title, labels, v, max, step }) {
+  const W = 440, H = 262, L = 44, B = 216, T = 34, x = (i) => L + 24 + (i * (W - L - 60)) / (labels.length - 1), y = (n) => B - (n / max) * (B - T);
+  return (
+    <svg className="sm-fig" viewBox={`0 0 ${W} ${H}`} width={W} role="img" fontFamily="Nunito, sans-serif" fontSize="13" fill={INK} aria-label={`Line graph. ${title}. ${labels.map((l, i) => `${l}: ${v[i]}`).join(", ")}`}>
+      <text x={W / 2} y="17" textAnchor="middle" fontSize="15" fontWeight="800">{title}</text>
+      {Array.from({ length: max / step + 1 }, (_, i) => i * step).map((n) => <g key={n}><line x1={L} x2={W - 12} y1={y(n)} y2={y(n)} stroke={n ? "#DEDCE8" : INK} /><text x={L - 7} y={y(n) + 4} textAnchor="end">{n}</text></g>)}
+      <path d={v.map((n, i) => `${i ? "L" : "M"}${x(i)} ${y(n)}`).join("")} fill="none" stroke={LINE} strokeWidth="2.6" />
+      {v.map((n, i) => <g key={i}><circle cx={x(i)} cy={y(n)} r="4.5" fill={LINE} /><text x={x(i)} y={B + 19} textAnchor="middle">{labels[i]}</text></g>)}
     </svg>
   );
 }

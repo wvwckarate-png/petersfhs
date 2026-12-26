@@ -1,10 +1,11 @@
 // The day-by-day SAT Prep Plan: which skills to learn on which day, and which reviews come back, from now to the test.
 // Pure functions only (no saving), so scripts/check-sat-review.mjs can test them. Saved in "sat-review-v1" as
 //   plan: { days: [1,2,3,4,5] (0 = Sunday), per: new skills a day (0 = work it out),
+//   n: how many skills it covered when it was made (plans from before December 26, 2026 don't have it),
 //   by: [Sunday to Saturday] a different number for each day of the week, instead of per (days then lists the ones above zero), parts: what it covers ("mdr"), words: false to leave out the daily vocabulary, start: first day of new skills, made: day it was set up, goal: when the last new skill was due at that point }
 // frame: weeks, if the student picked a time frame instead of a test date (s.test is then the finish line);
 // and ease: a day the student chose to learn one new skill instead of the usual number.
-import { PATH } from "./path.js";
+import { ADDED, PATH } from "./path.js";
 import { fresh, next, stage, today } from "./schedule.js";
 
 export const SPARE = 2; // every Day 7 review should be done at least this many days before the test
@@ -38,14 +39,23 @@ export function build(s, day) {
   ids.concat(PATH.filter((id) => !ids.includes(id))).forEach((id) => { if (s.c[id]) follow(id, s.c[id]); });
   for (const [d, list] of Object.entries(learn)) list.forEach((id) => follow(id, fresh(+d)));
   // ahead (or behind, below zero) in learning days, against the date the plan first aimed for
-  const goal = p.goal || aim(s, per, test), end = plan.last || Math.max(0, ...ids.map((id) => s.c[id]?.d0 || 0)); let ahead = 0;
+  const goal = later(s, per, test) || aim(s, per, test), end = plan.last || Math.max(0, ...ids.map((id) => s.c[id]?.d0 || 0)); let ahead = 0;
   if (goal && end && !plan.rest.length) for (let d = Math.min(goal, end) + 1; d <= Math.max(goal, end); d++) if (p.days.includes(weekday(d))) ahead += end < goal ? 1 : -1;
   return { rest: plan.rest.length, ahead, end, test, per, left, did, learn, review, late, last: plan.last, sure, now: quota(day, per), usual: amount(p, per, day), week: [0, 1, 2, 3, 4, 5, 6].reduce((n, w) => n + amount(p, per, w + 3), 0), total: ids.length, nextNew: Object.keys(learn).map(Number).sort((a, b) => a - b)[0] };
 }
 
-/** Where the last new skill fell when the plan was made, for plans saved without a goal. */
-function aim(s, per, test) {
-  const p = s.plan; let n = inPlan(p).filter((id) => !(s.c[id]?.d0 <= p.made)).length;
+/** The goal date, moved out by the learning days it takes to fit skills that joined the course after the plan was made. */
+function later(s, per, test) {
+  const p = s.plan, extra = inPlan(p).length - (p.n || inPlan(p).filter((id) => !ADDED.includes(id)).length); let g = p.goal;
+  if (!g || extra <= 0) return g;
+  const to = aim(s, per, test); let more = 0;
+  for (let d = aim(s, per, test, extra) + 1; d <= to; d++) if (amount(p, per, d)) more++;
+  for (let d = g + 1; d < test && more; d++) if (amount(p, per, d)) { more--; g = d; }
+  return g;
+}
+/** Where the last new skill fell when the plan was made, for plans saved without a goal. without = leave out this many skills. */
+function aim(s, per, test, without = 0) {
+  const p = s.plan; let n = inPlan(p).filter((id) => !(s.c[id]?.d0 <= p.made)).length - without;
   for (let d = Math.max(p.made + 1, p.start); d < test; d++) if (amount(p, per, d)) { n -= amount(p, per, d); if (n <= 0) return d; }
   return 0;
 }
@@ -75,5 +85,5 @@ export function starter(s, { test, frame, parts = "mdr", words = true, days: own
   const make = (days) => ({ days, per, parts, words, start: day, made: day, ...(by ? { by } : {}), ...(frame ? { frame } : {}) }), look = (p) => build({ ...s, plan: p, test }, day);
   let plan = make(own || [1, 2, 3, 4, 5]), P = look(plan); if (!P) return null;
   if (P.late.length && !own) { plan = make([1, 2, 3, 4, 5, 6, 0]); P = look(plan); }
-  return { plan: { ...plan, goal: P.last }, P };
+  return { plan: { ...plan, goal: P.last, n: P.total }, P };
 }

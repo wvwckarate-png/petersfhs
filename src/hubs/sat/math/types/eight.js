@@ -363,5 +363,7 @@ export const CRACK = {
 "right-tri": ["Equilateral or isosceles? Drop a height. Now you have two right triangles you already know."],
 "trig": ["A trig ratio gives the shape, not the size. Put an ~x~ on each side: ~3x~, ~4x~, ~5x~.", "An altitude to the hypotenuse makes small triangles with the **same angles** as the big one."],
 "circle-eq": ["Numbers in front of ~x^2~ and ~y^2~? Divide them out before you complete the square.", "“Touches the axis at one point” means the radius is the distance from the center to that axis."],
+"unit-circle": ["Point given as something like ~(-\\sqrt{3}, 1)~? Drop a line to the ~x~-axis. It is always a 30-60-90 or 45-45-90 triangle.", "Letters instead of numbers? Sine is a height. Ask what the new angle does to the height: same, or flipped."],
+"tangents": ["Every tangent question is a right triangle in disguise. Draw the radius to the touching point first.", "Need the tangent's equation? Slope of the radius, flip it, change the sign, use the point."],
 "arcs": ["Sector and arc are the same **fraction** of the circle. Find the fraction and you can skip the angle.", "Corner on the circle: the arc is twice the angle. Corner at the center: the arc is the angle."],
 };

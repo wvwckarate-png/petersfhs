@@ -7,7 +7,10 @@ export const PATH = `d:settings d:arrow m:lin-eq d:solve r:bound m:lin-expr d:on
 m:sys-solve d:window m:sys-word r:form m:lin-graph d:points m:lin-func d:function m:functions r:synth d:quadratic m:quad-solve d:yline m:equiv r:ideas d:equivalent
 m:vertex d:split m:rad-abs r:purpose d:anyletter m:pct-change m:lin-ineq d:inequality r:evidence m:discriminant d:count m:num-sol d:nosol m:exponents d:choices r:data
 m:quad-word d:stats m:center-spread m:nonlin-sys d:slider r:infer m:exp-model d:regression m:ratios d:zeros m:poly-zeros r:cross d:plugin m:rational m:avg-missing
-d:regression2 m:two-way m:isolate d:identity m:scatter m:samples d:fourup m:area m:angles d:formula m:volume m:right-tri d:distance m:similar m:trig d:circle m:circle-eq m:arcs d:mystery`.split(/\s+/);
+d:regression2 m:two-way m:isolate d:identity m:scatter m:samples d:fourup m:area m:angles d:formula m:volume m:right-tri d:distance m:similar m:trig d:circle m:circle-eq m:arcs m:unit-circle m:tangents d:mystery`.split(/\s+/);
+
+/** Skills added after students had already made plans. A plan made before then gets a later finish line, instead of looking like it fell behind. */
+export const ADDED = ["m:unit-circle", "m:tangents"];
 
 /** { kind, name, to, what } for a skill id, or null if the skill no longer exists. */
 export function skill(id) {
