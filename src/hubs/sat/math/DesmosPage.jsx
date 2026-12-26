@@ -14,6 +14,7 @@ import Hook from "../review/Hook";
 import Watch from "../Watch";
 import { DESMOS_VIDEOS, HOME_VIDEOS } from "../videos";
 import Memory from "../review/Memory";
+import { MatDesmos } from "./Mat";
 import { inOrder } from "../review/NextUp";
 import { LEVELS, MOVES, MOVE, NOT_DESMOS, deal, nice } from "./desmosMoves";
 
@@ -51,6 +52,7 @@ function Home() {
         <div className="sm-row">{plan && !all && <Link className="sm-btn" to="/sat/today">Today's workout</Link>}{!plan && next && <Link className="sm-btn" to={`${HOME}/${next.id}`}>{done ? "Next move" : "Start"}: {next.name}</Link>}<button className="sm-btn lite" onClick={openDesmos}>Open the calculator</button></div>
         <p style={{ margin: "14px 0 0", fontSize: 15.5, color: "#5F5B73" }}>It's the College Board's own version of Desmos, so what you practice here is what you'll see on test day. Use a computer if you can. The calculator sits right beside the lesson. The units below sort the moves by kind. You'll learn them in a different order, so each one shows up right beside the math it helps with.</p></section>
       <details className="sm-card" open={!done}><summary style={{ cursor: "pointer", font: "800 20px 'Manrope',sans-serif", color: "#2A2350" }}>Meet the calculator (one minute)</summary><div style={{ margin: "14px 0" }}><CalcMap /></div><ol className="dz-steps">{PARTS.map(([a, b]) => <li key={a}><b>{a}.</b> <Rich>{b}</Rich></li>)}</ol><p style={{ margin: 0 }}>Now open the real one and poke all six. You can't break it. People have tried.</p></details>
+      <MatDesmos home={HOME} />
       {LEVELS.map((l) => { const ms = MOVES.filter((m) => m.lv === l.id), n = ms.filter(ok).length; return <section key={l.id}><h3 style={{ fontSize: 21 }}>{l.name}{n === ms.length ? " ✓" : ""}</h3><p style={{ margin: "2px 0 0", color: "#5F5B73" }}>{l.about}. {n} of {ms.length} done.</p><div className="dz-grid">{ms.map((m) => <Link key={m.id} className={ok(m) ? "dz-t ok" : "dz-t"} to={`${HOME}/${m.id}`}><b>{m.name}</b><span>{ok(m) ? `Done, best time ${mmss(dz[m.id].best)}` : m.saves}</span></Link>)}</div></section>; })}
       <section><h3 style={{ fontSize: 21 }}>Unit 6: Put it all together</h3><p style={{ margin: "2px 0 0", color: "#5F5B73" }}>Knowing the moves is half of it. Knowing which one, in three seconds, is the other half</p><div className="dz-grid"><Link className={dz.choose?.ok ? "dz-t ok" : "dz-t"} to={`${HOME}/choose`}><b>Which tool?</b><span>{dz.choose?.ok ? "Done, all 8" : "8 questions. Don't solve them. Just pick the weapon"}</span></Link><Link className={sp?.ok ? "dz-t ok" : "dz-t"} to={`${HOME}/sprint`}><b>The final exam</b><span>{sp?.ok ? `Passed, best time ${mmss(sp.best)}` : sp?.top ? `Best so far: ${sp.top} of 10` : "10 questions, any move, on the clock"}</span></Link></div></section>
       <Watch ids={HOME_VIDEOS.desmos} title="Watch the pros">Long guides worth your time. Start with the first one, and keep the calculator open so you can copy along.</Watch>

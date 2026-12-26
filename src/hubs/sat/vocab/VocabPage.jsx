@@ -1,3 +1,4 @@
+import Rank from "../math/Rank";
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { storage } from "../../../lib/storage";
 import { Link } from "react-router-dom";
@@ -267,10 +268,12 @@ export default function VocabPage() {
           >
             Dashboard
           </button>
+          <span className="rk-bar"><Rank /></span>
         </div>
       </div>
 
       <div style={S.body}>
+        <div className="rk-under"><Rank /></div>
         {/* ---------- DIFFICULTY PICKER ---------- */}
         {view === "difficulties" && (
           <div style={S.diffGrid}>

@@ -7,6 +7,7 @@ import { useTests } from "./tests/store";
 import Patch from "./math/Patch";
 import { HubHero } from "../../components/Ridges";
 
+const Rank = lazy(() => import("./math/Rank"));
 const PlanCard = lazy(() => import("./review/PlanCard"));
 
 const GROUPS = [
@@ -71,7 +72,7 @@ export default function SatHubPage() {
       <HubHero tone="sat" title="SAT">It's a game. Let's train a player.</HubHero>
       <div style={styles.lift}><Suspense fallback={<div style={{ minHeight: 150, marginBottom: 14, borderRadius: 22, background: "#FFF6E0" }} />}><PlanCard /></Suspense><TodayCard />
         {cur && <Link to={`/sat/tests/${cur.test}`} style={styles.test}><span><b>Practice test in progress.</b> Your place is saved.</span><b>Continue →</b></Link>}
-        {GROUPS.map(([title, list]) => <section key={title}><h3 style={styles.group}>{title}</h3><div style={styles.grid}>
+        {GROUPS.map(([title, list], i) => <section key={title}><div style={styles.row}><h3 style={styles.group}>{title}</h3>{i === 0 && <Suspense fallback={null}><Rank /></Suspense>}</div><div style={styles.grid}>
           {list.map((s) => <Link key={s.id} to={`/sat/${s.id}`} style={styles.card}><span style={styles.cardIconBadge}><SubjectIcon id={s.icon || s.id} color="#3D3470" /></span>
             <span><span style={styles.cardName}>{s.name}</span><span style={styles.cardAbout}>{s.about}</span></span></Link>)}
         </div></section>)}
@@ -88,7 +89,8 @@ const styles = {
   todayAbout: { fontSize: 16.5, lineHeight: 1.5, color: "#5F5B73", marginTop: 3 },
   todayBtn: { background: "#EFEDFA", color: "#3D3470", fontWeight: 800, fontSize: 16.5, borderRadius: 100, padding: "12px 26px" },
   test: { display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "6px 20px", marginTop: 14, background: "#FFF1D6", border: "1.5px solid #E8A33D", color: "#4A3000", borderRadius: 16, padding: "14px 20px", fontSize: 16, textDecoration: "none" },
-  group: { fontFamily: "'Manrope', sans-serif", fontSize: 19, fontWeight: 800, color: "#fff", margin: "20px 0 9px" },
+  row: { display: "flex", justifyContent: "space-between", alignItems: "center", margin: "20px 0 9px", minHeight: 27 },
+  group: { fontFamily: "'Manrope', sans-serif", fontSize: 19, fontWeight: 800, color: "#fff", margin: 0 },
   grid: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: 14 },
   card: { background: "white", borderRadius: 18, padding: "13px 17px", boxShadow: "0 4px 14px rgba(61,52,112,0.1)", display: "flex", alignItems: "center", gap: 14, textDecoration: "none" },
   cardIconBadge: { width: 46, height: 46, borderRadius: 14, background: "#E6E2F6", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 },

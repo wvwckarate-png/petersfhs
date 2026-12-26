@@ -1,8 +1,9 @@
 // The 800 Club's home page: belt, the two timed sets, and the wall of patches.
 import { Link } from "react-router-dom";
 import Shell from "./Shell";
-import Belt from "./Belt";
+import Belt, { BeltCredit } from "./Belt";
 import Patch from "./Patch";
+import { MatClub } from "./Mat";
 import { AREAS, TYPES } from "./types";
 import { BELTS, clock, rank } from "./club";
 import { statusOf, useProgress } from "./store";
@@ -22,18 +23,20 @@ export default function ClubPage() {
   const s = useProgress(), n = TYPES.filter((t) => s.t[t.id]?.p).length, r = rank(n, TYPES.length), club = s.club || {}, drill = club.drill, bank = club.bank;
   const ready = TYPES.filter((t) => statusOf(s, t.id) === "master" && !s.t[t.id].p);
   return (
-    <Shell css={css}>
+    <Shell css={css} belt={false}>
       <section className="sm-card cl-hero"><div><h2>The 800 Club</h2><p>You can't buy your way in. You earn it one patch at a time, by beating the questions most players skip. Nobody gets here by being born good at math. It works like jiu-jitsu: a black belt is a white belt who never quit.</p></div><Patch size={132} on label="The 800 Club patch" />
-        <div className="cl-rank"><div className="cl-now"><Belt name={r.name} stripes={r.stripes} width={168} /><div><b className="cl-label">{r.label}</b><span>{n} of {TYPES.length} patches. {r.next ? `${r.next.need} more for ${r.next.what}.` : "Every patch there is. Bow to yourself in the mirror."}</span></div></div><div className="cl-bar" aria-hidden="true"><i style={{ width: `${(n / TYPES.length) * 100}%` }} /></div>
-          <ol className="cl-belts" aria-label="Belts">{BELTS.map(([name, k], i) => <li key={name}><Belt name={name} stripes={i < r.i ? 4 : i === r.i ? r.stripes : 0} width={92} dim={i > r.i} /><span>{name}{k > 0 && `, ${i === BELTS.length - 1 ? TYPES.length : k}`}</span></li>)}</ol></div></section>
+        <div className="cl-rank"><div className="cl-now"><Belt name={r.name} stripes={r.stripes} width={200} /><div><b className="cl-label">{r.label}</b><span>{n} of {TYPES.length} patches. {r.next ? `${r.next.need} more for ${r.next.what}.` : "Every patch there is. Bow to yourself in the mirror."}</span></div></div><div className="cl-bar" aria-hidden="true"><i style={{ width: `${(n / TYPES.length) * 100}%` }} /></div>
+          <ol className="cl-belts" aria-label="Belts">{BELTS.map(([name, k], i) => <li key={name}><Belt name={name} stripes={i < r.i ? 4 : i === r.i ? r.stripes : 0} width={112} dim={i > r.i} /><span>{name}{k > 0 && `, ${i === BELTS.length - 1 ? TYPES.length : k}`}</span></li>)}</ol></div></section>
       <div className="cl-two">
         <section className="sm-card main"><h3>The Hard Ten</h3><p>10 hard questions in 20 minutes, mixed like the real test. Afterward you see how long you spent on each one, because at this level the clock is half the test.</p>{drill && <p className="cl-best">Best: {drill.best} of 10 in {clock(drill.secs)}. Tries: {drill.tries}.</p>}<div className="sm-row"><Link className="sm-btn gold" to="/sat/math/club/drill">Start the Hard Ten</Link></div></section>
         <section className="sm-card"><h3>Bank Time</h3><p>10 easier questions in 9 minutes. Every one you finish in under a minute puts spare seconds in the bank, and the hard questions at the end are where you spend them.</p>{bank && <p className="cl-best">Best: {bank.best} of 10 in {clock(bank.secs)}. Tries: {bank.tries}.</p>}<div className="sm-row"><Link className="sm-btn" to="/sat/math/club/bank">Start Bank Time</Link></div></section>
       </div>
-      <section className="sm-card"><h3>How to earn a patch</h3><ol className="cl-how" style={{ marginTop: 10 }}><li><b>Learn the type.</b> Do its lesson and practice.</li><li><b>Master it.</b> 5 out of 5 on the mastery check turns it green.</li><li><b>Earn the patch.</b> Get all 4 of its 800-level questions right in one try. Once a patch is yours, it stays yours.</li><li><b>Move up.</b> Patches earn stripes, and four stripes later comes the next belt. Black belt takes all {TYPES.length}.</li></ol>
+      <section className="sm-card"><h3>Patches, stripes and belts</h3><p style={{ margin: "4px 0 0" }}>A <b>patch</b> means you beat one question type at the 800 level. <b>Stripes and belts</b> are your rank, and patches are how you earn them.</p><ol className="cl-how" style={{ marginTop: 10 }}><li><b>Learn the type.</b> Do its lesson and practice.</li><li><b>Master it.</b> 5 out of 5 on the mastery check turns it green.</li><li><b>Earn the patch.</b> Get all 4 of its 800-level questions right in one try. Once a patch is yours, it stays yours.</li><li><b>Move up.</b> Patches earn stripes, and four stripes later comes the next belt. Black belt takes all {TYPES.length}.</li></ol>
         <p className="cl-ready" style={{ margin: "12px 0 0" }}>{ready.length ? <><b>Ready for you now:</b> {ready.slice(0, 3).map((t, i) => <span key={t.id}>{i > 0 && ", "}<Link to={`/sat/math/${t.id}/club`}>{t.name}</Link></span>)}{ready.length > 3 && `, and ${ready.length - 3} more below`}.</> : "Just starting out? Good. Do the regular lessons first. The Club will still be here, and it will make a lot more sense."}</p></section>
+      <MatClub />
       <h3 style={{ fontSize: 23, margin: "28px 0 14px" }}>The patch wall</h3>
       {AREAS.map((a) => <section key={a.id} className="cl-area"><h4>{a.name}: {a.types.filter((t) => s.t[t.id]?.p).length} of {a.types.length}</h4><div className="cl-wall">{a.types.map((t) => { const on = !!s.t[t.id]?.p, go = !on && statusOf(s, t.id) === "master"; return <Link key={t.id} to={on || go ? `/sat/math/${t.id}/club` : `/sat/math/${t.id}`} className={`cl-p${on ? " on" : go ? " go" : ""}`}><Patch on={on} size={58} /><span>{t.name}</span><small>{on ? "Earned" : go ? "Ready to earn" : "Learn it first"}</small></Link>; })}</div></section>)}
+      <BeltCredit />
     </Shell>
   );
 }

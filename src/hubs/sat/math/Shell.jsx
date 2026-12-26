@@ -1,6 +1,9 @@
+import { Suspense, lazy } from "react";
 import { Link } from "react-router-dom";
 import CalcDock, { openDesmos } from "./CalcDock";
 import HubTopBar from "../../../components/HubTopBar";
+
+const Rank = lazy(() => import("./Rank"));
 
 export const CSS = `
 .sm{overflow-x:clip; min-height:100vh; box-sizing:border-box; width:100%; background:#FAFAF7; padding:40px 24px 96px; font-family:'Nunito',sans-serif; color:#2B2A33; text-align:left; font-size:17px; line-height:1.6;}
@@ -22,16 +25,19 @@ export const CSS = `
 .sm-tablewrap{overflow-x:auto; margin:4px 0 14px;} .sm-table{border-collapse:collapse; background:#fff;} .sm-table th,.sm-table td{border:1px solid #BFBAD6; padding:7px 16px; text-align:center;} .sm-table th{background:#F3F1FB; font-weight:800;}
 .sm-table td:first-child{font-weight:700;}
 .sm-hub{display:inline-block; font-weight:800; font-size:15px; color:#3D3470; text-decoration:none; margin:-12px 0 12px; padding:4px 0;} .sm-hub:hover{text-decoration:underline;}
+.sm-top{display:flex; justify-content:space-between; align-items:center; gap:10px; min-height:36px; margin:-16px 0 12px;} .sm-top .sm-hub{margin:0;} .sm-top>:last-child{margin-left:auto;}
 .sm-kick{font-size:14px; font-weight:800; color:#6A6590; margin:0 0 4px !important;}
 @media (max-width:620px){ .sm{padding-left:14px; padding-right:14px;} .sm-card{padding:18px 16px;} .sm main h2{font-size:23px;} .sm .hub-bar-icon{display:none !important;} .sm .hub-bar-inner h1{font-size:15px !important;} }
 `;
-export default function Shell({ title = "SAT Math", backTo = "/sat/math", backLabel = "← Math map", css = "", narrow, calc, children }) {
+export default function Shell({ title = "SAT Math", backTo = "/sat/math", backLabel = "← Math map", css = "", narrow, calc, belt = true, children }) {
   return (
     <div className="sm">
       <style>{CSS + css}</style>
       <HubTopBar title={title} titleColor="#2A2350" tagColor="#6A6590" border="#E5E2F0" pillBg="#EFEDFA" pillColor="#3D3470" backTo={backTo} backLabel={backLabel} />
       <CalcDock start={calc} />
-      <main className={narrow ? "narrow" : ""}>{backTo !== "/sat" && <Link to="/sat" className="sm-hub">← SAT Hub and today's workout</Link>}{children}</main>
+      {belt && <div className={narrow ? "rk-rail narrow" : "rk-rail"}><Suspense fallback={null}><Rank side /></Suspense></div>}
+      <main className={narrow ? "narrow" : ""}>{belt ? <div className={backTo === "/sat" ? "sm-top solo" : "sm-top"}>{backTo !== "/sat" && <Link to="/sat" className="sm-hub">← SAT Hub and today's workout</Link>}<Suspense fallback={null}><Rank /></Suspense></div>
+        : backTo !== "/sat" && <Link to="/sat" className="sm-hub">← SAT Hub and today's workout</Link>}{children}</main>
     </div>
   );
 }
