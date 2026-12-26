@@ -8,7 +8,7 @@ import Rich from "../math/Rich";
 import Fig from "../math/Fig";
 import Answer from "../math/Answer";
 import { QZ, answered, isRight } from "../math/quiz";
-import { TYPE as M, make, newSeed } from "../math/types";
+import { TYPE as M, at, make, newSeed } from "../math/types";
 import { read as readMath, record as recordMath, statusOf } from "../math/store";
 import { MOVE, deal, nice } from "../math/desmosMoves";
 import Passage, { PCSS, Text } from "../rw/Passage";
@@ -16,7 +16,7 @@ import { pick as pickRw, read as readRw, record as recordRw, statusOf as rwStatu
 import NotFoundPage from "../../../NotFoundPage";
 import { COACH, quip } from "./coach";
 import { PATH, skill } from "./path";
-import { LAST, STAGES, dayDate, forecast, stage, streak, today } from "./schedule";
+import { LAST, STAGES, dayDate, forecast, result, stage, streak, today } from "./schedule";
 import { bonus, build, canEase } from "./plan";
 import { adopt, grade, read, update, useReview } from "./store";
 import { when } from "./Memory";
@@ -81,7 +81,7 @@ function Home() {
       </section>
       <details className="sm-card td-why" open={known < 3}><summary>Why the course keeps asking you again</summary><Curve />
         <p>Your brain throws out most of what it hears within days. It isn't broken; it's tidying. The one thing that tells it “keep this” is having to <b>pull the memory back out</b>, just as it's starting to fade. So every skill you learn comes back on this schedule:</p>
-        <p><b>Day 0</b> you learn it. <b>Day 1</b> you prove it wasn't a fluke. <b>Day 3</b> it feels harder, which means it's working. <b>Day 7</b> it's becoming yours. After that it comes back at two weeks, a month and two months, so it's still there on test day.</p>
+        <p><b>Day 0</b> you learn it. <b>Day 1</b> you prove it wasn't a fluke. <b>Day 3</b> it feels harder, which means it's working. <b>Day 7</b> it's becoming yours, so math skills get an 800-level question that day. After that it comes back at two weeks, a month and two months, so it's still there on test day.</p>
         <p style={{ margin: 0 }}><b>The rule:</b> answer from memory before you look. Rereading feels great and does almost nothing. Struggling for ten seconds feels terrible and does almost everything. Miss one and it drops back to Day 1. That's not a punishment. That's the system finding your leak.</p></details>
       {cards.length > 0 && <section className="sm-card"><h3>The next two weeks</h3><p style={{ margin: "3px 0 0", color: "#5F5B73" }}>Skills coming back each day, if you keep getting them right.</p>
         <ul className="td-bars">{bars.map((b, i) => <li key={i} aria-label={`${when(day + i)}: ${b}`}><b>{b || ""}</b><i style={{ height: b ? Math.max(5, (b / top) * 82) : 2 }} />{i ? dayDate(day + i).toLocaleDateString(undefined, { weekday: "narrow" }) : "Now"}<span>{dayDate(day + i).getDate()}</span></li>)}</ul></section>}
@@ -106,12 +106,12 @@ function Curve() { // an illustration, not measured data
 
 // ---------- one review round
 const mix = (a) => { const o = [...a]; for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; };
-function ask(id, step) { // Day 1, 3 and 7 get two questions; later reviews get one. They get harder as the skill climbs.
+function ask(id, step) { // Day 1, 3 and 7 get two questions; later reviews get one. They get harder as the skill climbs, and Day 7 always has the hardest regular kind plus an 800-level one.
   const x = id.slice(2), n = step < 3 ? 2 : 1;
   if (id[0] === "d") return Array.from({ length: n }, () => deal(x));
   if (id[0] === "r") return pickRw(x, n);
-  const lv = step === 0 ? [1, 2] : [2, 3], ks = M[x].T.map((t, k) => [t[0], k]).filter(([l]) => lv.includes(l)).map(([, k]) => k);
-  return mix(ks.length >= n ? ks : M[x].T.map((t, k) => [t[0], k]).filter(([l]) => l < 4).map(([, k]) => k)).slice(0, n).map((k) => make(x, k, newSeed()));
+  const some = (k, ...lv) => { const ks = mix(at(M[x], ...lv)); return (ks.length >= k ? ks : mix(at(M[x], 1, 2, 3))).slice(0, k); };
+  return (step === 0 ? some(2, 1, 2) : step === 1 ? some(2, 2, 3) : step === 2 ? [...some(1, 3), ...some(1, 4)] : some(1, 3, 4)).map((k) => make(x, k, newSeed()));
 }
 function plan() {
   const s = read(), ids = dueSkills(s, today()).slice(0, ROUND);
@@ -137,23 +137,23 @@ function Round({ again }) {
   if (j < 0) return <section className="sm-card"><h2>Now prove it</h2><p className="sm-lead">{p.qs.length} questions, all mixed up. Nobody tells you which skill each one is, because the test won't either.</p><p style={{ marginTop: 14 }}>Get a pencil. {p.ids.some((id) => id[0] !== "r") && "Use the calculator whenever it's faster."}</p><button className="sm-btn gold" onClick={() => setJ(0)}>Start</button></section>;
   if (j >= p.qs.length) {
     const good = p.ids.filter((id) => out[id] === "pass").length, rest = dueSkills(read(), today()).length, s = read();
-    return <section className="sm-card" role="status"><div className="qz-score">{good} of {p.ids.length}</div><p className="sm-lead">{good === p.ids.length ? "Every one of them moved up a step. This is what learning looks like, by the way. It's quieter than people expect." : "The ones you missed go back to Day 1. That's the system working, not you failing. Now we know where the leak is."}</p>
-      <ul className="td-res">{p.ids.map((id) => <li key={id}><Link to={skill(id).to}>{skill(id).name}</Link><span>{out[id] === "pass" ? "Moved up" : out[id] === "hold" ? "Right, but you drew a blank first. One more look" : "Back to Day 1. Reread the lesson"}, {when(s.c[id].due)}</span></li>)}</ul>
+    return <section className="sm-card" role="status"><div className="qz-score">{good} of {p.ids.length}</div><p className="sm-lead">{good === p.ids.length ? "Every one of them moved up a step. This is what learning looks like, by the way. It's quieter than people expect." : p.ids.some((id) => out[id] === "miss") ? "The ones you missed go back to Day 1. That's the system working, not you failing. Now we know where the leak is." : "Nothing went back to Day 1. A couple just want one more look tomorrow."}</p>
+      <ul className="td-res">{p.ids.map((id) => <li key={id}><Link to={skill(id).to}>{skill(id).name}</Link><span>{out[id] === "pass" ? "Moved up" : out[id] === "hold" ? "Right, but you drew a blank first. One more look" : out[id] === "top" ? "The regular question was right, and the 800-level one got away. One rematch" : "Back to Day 1. Reread the lesson"}, {when(s.c[id].due)}</span></li>)}</ul>
       <div className="sm-row" style={{ marginTop: 18 }}>{rest > 0 && <button className="sm-btn" onClick={again}>Next round ({rest} left)</button>}<Link className={rest ? "sm-btn lite" : "sm-btn"} to={HOME}>Back to today</Link></div></section>;
   }
   const { id, q } = p.qs[j], rw = id[0] === "r", right = locked && isRight(q, a), T = rw ? Text : Rich;
   const check = () => {
     if (locked || !answered(a)) return;
-    const ok = isRight(q, a), all = [...res, { id, ok }]; setLocked(true); setRes(all);
+    const ok = isRight(q, a), all = [...res, { id, ok, top: q.level === 4 }]; setLocked(true); setRes(all);
     if (id[0] === "m") recordMath(q, ok, "mixed"); else if (rw) recordRw(q, ok, "mixed");
     const mine = all.filter((x) => x.id === id);
     if (mine.length === p.qs.filter((x) => x.id === id).length) { // saved as soon as a skill is finished, so leaving early loses nothing
-      const r = mine.some((x) => !x.ok) ? "miss" : peek[id] ? "hold" : "pass"; grade(id, r); setOut({ ...out, [id]: r });
+      const r = result(mine, peek[id], read().c[id] || {}); grade(id, r); setOut({ ...out, [id]: r });
     }
   };
   return <section className="sm-card"><div className="qz-bar"><p className="sm-kick">Part 2: Prove it. Question {j + 1} of {p.qs.length}</p>{!rw && <button className="qz-tool" onClick={openDesmos}>Calculator</button>}</div>
     {rw ? <><Passage q={q} /><p style={{ fontWeight: 700 }}>{q.q}</p></> : <><Fig fig={q.fig} /><p className="qz-stem"><Rich>{q.q}</Rich></p></>}
     <Answer key={j} q={q} value={a} locked={locked} onChange={setA} onEnter={check} T={T} />
-    {locked && <div className={`qz-fb ${right ? "y" : "n"}`} role="status"><h3>{quip(right, j)}{!right && <> The answer is {q.ch ? "ABCD"[q.ans] : <Rich>{q.show}</Rich>}.</>}</h3><ol>{q.ex.map((e, n) => <li key={n}><T>{e}</T></li>)}</ol><LessonLink to={skill(id).to} name={skill(id).name} /></div>}
+    {locked && <div className={`qz-fb ${right ? "y" : "n"}`} role="status"><h3>{quip(right, j)}{!right && <> The answer is {q.ch ? "ABCD"[q.ans] : <Rich>{q.show}</Rich>}.</>}</h3><ol>{q.ex.map((e, n) => <li key={n}><T>{e}</T></li>)}</ol>{q.level === 4 && !right && <p><b>That was an 800-level question.</b> Missing it doesn't send the skill back to Day 1.</p>}<LessonLink to={skill(id).to} name={skill(id).name} /></div>}
     <div className="qz-nav"><span />{locked ? <button className="sm-btn" onClick={() => { setJ(j + 1); setA(undefined); setLocked(false); }}>{j < p.qs.length - 1 ? "Next question" : "See how you did"}</button> : <button className="sm-btn" disabled={!answered(a)} onClick={check}>Check answer</button>}</div></section>;
 }

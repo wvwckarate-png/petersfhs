@@ -9,13 +9,20 @@ export const dayDate = (n) => new Date(n * 864e5 + new Date(n * 864e5).getTimezo
 export const gap = (step) => GAP[Math.min(step, GAP.length - 1)];
 export const stage = (c) => STAGES[c.step] || "Monthly";
 export const fresh = (day) => ({ d0: day, step: 0, due: day + gap(0), n: 0, miss: 0 });
-/** result: "pass" moves up a step, "hold" (right, but had to peek) repeats the step tomorrow, "miss" goes back to Day 1. */
-export function next(c, result, day) {
-  const o = { ...c, n: c.n + 1, last: day };
-  if (result === "pass") { o.step = Math.min(c.step + 1, LAST); o.due = day + gap(o.step); }
-  else if (result === "hold") o.due = day + 1;
+/** how: "pass" moves up a step, "hold" (right, but had to peek) and "top" (only the 800-level question was missed) repeat the step tomorrow, "miss" goes back to Day 1. */
+export function next(c, how, day) {
+  const o = { ...c, n: c.n + 1, last: day }; delete o.top;
+  if (how === "pass") { o.step = Math.min(c.step + 1, LAST); o.due = day + gap(o.step); }
+  else if (how === "hold" || how === "top") { o.due = day + 1; if (how === "top") o.top = 1; }
   else { o.step = 0; o.due = day + 1; o.miss = c.miss + 1; }
   return o;
+}
+/** One review's result from its questions, each { ok, top } (top = an 800-level question). Missing only the 800-level one is not a real miss:
+    the review repeats once, tomorrow ("top"), and if it gets away again the skill moves up anyway, so nobody gets stuck. */
+export function result(answers, blank, c) {
+  if (answers.some((x) => !x.ok && !x.top)) return "miss";
+  if (blank) return "hold";
+  return answers.some((x) => !x.ok) && !c.top ? "top" : "pass";
 }
 /** How many reviews land on each of the next n days if every one is passed. Overdue ones count for today. */
 export function forecast(cards, day, n) {

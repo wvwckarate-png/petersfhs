@@ -2,7 +2,7 @@
 import katex from "katex";
 import { PATH, skill } from "../src/hubs/sat/review/path.js";
 import { COACH } from "../src/hubs/sat/review/coach.js";
-import { fresh, next, forecast, streak, stage, today, dayDate, STAGES } from "../src/hubs/sat/review/schedule.js";
+import { fresh, next, forecast, streak, stage, today, dayDate, result, STAGES } from "../src/hubs/sat/review/schedule.js";
 import { bonus, build, canEase, level, rough, starter } from "../src/hubs/sat/review/plan.js";
 import { TYPES } from "../src/hubs/sat/math/types/index.js";
 import { MOVES } from "../src/hubs/sat/math/desmosMoves.js";
@@ -15,6 +15,9 @@ no(JSON.stringify(at) === JSON.stringify([["Day 1", 1], ["Day 3", 3], ["Day 7", 
 no(stage(c) === "Monthly" && c.due === 190, "monthly " + c.due);
 c = next(next(fresh(0), "pass", 1), "miss", 3); no(c.step === 0 && c.due === 4 && c.miss === 1, "a miss goes back to Day 1");
 c = next(next(fresh(0), "pass", 1), "hold", 3); no(c.step === 1 && c.due === 4, "a peek repeats the step tomorrow");
+{ const ok = { ok: true }, top = { ok: true, top: true }, x = { ok: false }, xt = { ok: false, top: true };
+  no([result([ok, top], false, {}), result([ok, xt], false, {}), result([x, top], false, {}), result([x, xt], false, {}), result([ok, xt], true, {}), result([ok, xt], false, { top: 1 }), result([x, xt], false, { top: 1 })].join() === "pass,top,miss,miss,hold,pass,miss", "results with an 800-level question");
+  const h = next({ ...fresh(0), step: 2, due: 7 }, "top", 7); no(h.step === 2 && h.due === 8 && h.top === 1 && h.miss === 0 && !("top" in next(h, "pass", 8)) && next(h, "pass", 8).step === 3, "an 800-level miss repeats once"); }
 c = next(fresh(0), "pass", 9); no(c.due === 11, "a late review keeps the next gap");
 no(forecast([fresh(10)], 10, 9).join() === "0,1,0,1,0,0,0,1,0", "forecast " + forecast([fresh(10)], 10, 9));
 no(forecast([{ ...fresh(1) }], 10, 3)[0] === 1, "overdue counts for today");
