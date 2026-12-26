@@ -179,17 +179,17 @@ const EXAM = {
    "explanation": "Correct: (A) It is parallel to the original ray but shifted sideways. At the first surface the ray slows and bends toward the normal, n_air sin θ₁ = n_glass sin θ₂. The two faces are parallel, so the ray meets the second surface at the same angle θ₂, and Snell's law in reverse gives n_glass sin θ₂ = n_air sin θ₃, so θ₃ = θ₁. The ray leaves in its original direction but is displaced sideways by its slanted path through the glass.\n\n(B) is wrong because the bending toward the normal at entry is undone at exit, because the second refraction exactly reverses the first.\n(C) is wrong because the ray bends away from the normal only by the amount it bent toward it on entry, so the net direction change is zero.\n(D) is wrong because the emerging ray has the original direction but not the original line; its slanted path inside the glass shifts it sideways."
   },
   {
-   "id": "p2e3-14",
+   "id": "p2e3-14r",
    "unit": 14,
-   "stem": "A single machine in a factory produces a sound level of 70 dB. When a second identical machine is turned on next to the first, what is the approximate total sound level?",
+   "stem": "A glass lens (n = 1.50) is coated with a thin film of magnesium fluoride (n = 1.38). What is the smallest film thickness that will minimize the reflection of light that has a wavelength of 552 nm in air?",
    "choices": [
-    "70 dB",
-    "73 dB",
-    "77 dB",
-    "140 dB"
+    "100 nm",
+    "138 nm",
+    "200 nm",
+    "276 nm"
    ],
-   "correct": 1,
-   "explanation": "Correct: (B) 73 dB. Sound level is logarithmic, β = 10 log(I/I₀), so levels in decibels do not add. Two identical machines double the intensity, and the level rises by 10 log(2I/I) = 10 log 2 ≈ 3.0 dB. The total is about 70 dB + 3 dB = 73 dB. A rise of 10 dB would require ten times the intensity, that is, ten machines.\n\n(A) is wrong because a second machine adds sound energy, doubling the intensity, so the level must rise above 70 dB.\n(C) is wrong because 77 dB would correspond to an intensity ratio of 10^0.7 ≈ 5, not the factor of 2 from two identical machines.\n(D) is wrong because 140 dB adds the decibel values directly, but decibels are logarithmic; doubling intensity adds only about 3 dB."
+   "correct": 0,
+   "explanation": "Correct: (A) 100 nm. Light reflects from the top of the film and from the glass beneath it. Both reflections are inverted, because each is from a medium of higher index, so the inversions make no difference between them. The waves cancel if the extra path 2t is half a wavelength in the film: 2t = λ/(2n), so t = λ/(4n) = (552 nm)/(4 × 1.38) = 100 nm.\n\n(B) is wrong because this is λ/4 using the wavelength in air; inside the film the wavelength is shorter, λ/n.\n(C) is wrong because this is half a wavelength in the film, which makes the two reflected waves add up.\n(D) is wrong because this is half of the wavelength in air; the wavelength in the film should be used, and the path difference must be half a wavelength."
   },
   {
    "id": "p2e3-15",
@@ -422,17 +422,23 @@ const EXAM = {
    "explanation": "Correct: (B) 8.4 × 10⁶ m/s. The electron starts at rest at the negative plate and is pushed toward the positive plate. It moves through a potential difference of 200 V, so energy conservation gives eΔV = ½mv². Then v = √(2eΔV/m) = √(2(1.6 × 10⁻¹⁹ C)(200 V)/(9.1 × 10⁻³¹ kg)) = √(7.0 × 10¹³ m²/s²) ≈ 8.4 × 10⁶ m/s. The plate separation does not matter.\n\n(A) is wrong because 8.4 × 10⁷ m/s is ten times too large, which would need 100 times the energy (20,000 V); it is a slip in handling the powers of ten.\n(C) is wrong because 8.4 × 10⁵ m/s is ten times too small, which would correspond to only 2.0 V of potential difference; it comes from a power-of-ten slip.\n(D) is wrong because 8.4 × 10⁴ m/s is one hundred times too small, an error of four orders of magnitude in v², usually from mishandling the exponents."
   },
   {
-   "id": "p2e3-32",
+   "id": "p2e3-32r",
    "unit": 9,
-   "stem": "How much thermal energy is needed to melt 0.50 kg of ice that is already at 0 °C? (The latent heat of fusion of water is 3.3 × 10⁵ J/kg.)",
-   "choices": [
-    "8.3 × 10⁴ J",
-    "1.65 × 10⁵ J",
-    "3.3 × 10⁵ J",
-    "6.6 × 10⁵ J"
+   "stem": "The graph shows three states, X, Y, and Z, of the same fixed sample of ideal gas. Which of the following correctly ranks the temperatures of the states?",
+   "figures": [
+    {
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 320\" font-family=\"Nunito, Arial, sans-serif\" font-size=\"13\" fill=\"#2E332E\"><line x1=\"64\" y1=\"262\" x2=\"456\" y2=\"262\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"56\" y=\"266\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">0</text><line x1=\"64\" y1=\"201.5\" x2=\"456\" y2=\"201.5\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"56\" y=\"205.5\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">100</text><line x1=\"64\" y1=\"141\" x2=\"456\" y2=\"141\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"56\" y=\"145\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">200</text><line x1=\"64\" y1=\"80.5\" x2=\"456\" y2=\"80.5\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"56\" y=\"84.5\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">300</text><line x1=\"64\" y1=\"20\" x2=\"456\" y2=\"20\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"56\" y=\"24\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">400</text><line x1=\"64\" y1=\"20\" x2=\"64\" y2=\"262\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"64\" y1=\"262\" x2=\"64\" y2=\"267\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"64\" y=\"281\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">0</text><line x1=\"162\" y1=\"20\" x2=\"162\" y2=\"262\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"162\" y1=\"262\" x2=\"162\" y2=\"267\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"162\" y=\"281\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">1</text><line x1=\"260\" y1=\"20\" x2=\"260\" y2=\"262\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"260\" y1=\"262\" x2=\"260\" y2=\"267\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"260\" y=\"281\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">2</text><line x1=\"358\" y1=\"20\" x2=\"358\" y2=\"262\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"358\" y1=\"262\" x2=\"358\" y2=\"267\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"358\" y=\"281\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">3</text><line x1=\"456\" y1=\"20\" x2=\"456\" y2=\"262\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"456\" y1=\"262\" x2=\"456\" y2=\"267\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"456\" y=\"281\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">4</text><line x1=\"64\" y1=\"262\" x2=\"456\" y2=\"262\" stroke=\"#2E332E\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"64\" y1=\"20\" x2=\"64\" y2=\"262\" stroke=\"#2E332E\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"260\" y=\"310\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"#2E332E\">Volume (L)</text><text x=\"16\" y=\"141\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"#2E332E\" transform=\"rotate(-90 16 141)\">Pressure (kPa)</text><circle cx=\"162\" cy=\"80.5\" r=\"3.8\" fill=\"#D2705A\" stroke=\"#D2705A\" stroke-width=\"1.8\"/><circle cx=\"260\" cy=\"141\" r=\"3.8\" fill=\"#D2705A\" stroke=\"#D2705A\" stroke-width=\"1.8\"/><circle cx=\"358\" cy=\"201.5\" r=\"3.8\" fill=\"#D2705A\" stroke=\"#D2705A\" stroke-width=\"1.8\"/><text x=\"173.76\" y=\"73.24\" text-anchor=\"start\" font-size=\"16\" font-weight=\"400\" fill=\"#2E332E\">X</text><text x=\"271.76\" y=\"133.74\" text-anchor=\"start\" font-size=\"16\" font-weight=\"400\" fill=\"#2E332E\">Y</text><text x=\"369.76\" y=\"194.24\" text-anchor=\"start\" font-size=\"16\" font-weight=\"400\" fill=\"#2E332E\">Z</text></svg>",
+     "alt": "A graph of pressure in kilopascals against volume in liters with three points: X at 1 liter and 300 kilopascals, Y at 2 liters and 200 kilopascals, and Z at 3 liters and 100 kilopascals."
+    }
    ],
-   "correct": 1,
-   "explanation": "Correct: (B) 1.65 × 10⁵ J. During melting at 0 °C the temperature stays constant, and all the added energy breaks the bonds holding the ice in its solid structure. The heat required is Q = mL_f = (0.50 kg)(3.3 × 10⁵ J/kg) = 1.65 × 10⁵ J. No mcΔT term is needed, because the ice starts at the melting point and ends as water at 0 °C.\n\n(A) is wrong because 8.3 × 10⁴ J is half the correct value, as if the mass were 0.25 kg instead of 0.50 kg.\n(C) is wrong because 3.3 × 10⁵ J is the latent heat for 1 kg; it was not multiplied by the 0.50 kg mass.\n(D) is wrong because 6.6 × 10⁵ J multiplies the latent heat by 2 instead of by 0.50, as if the mass were 2.0 kg."
+   "choices": [
+    "T<sub>X</sub> > T<sub>Y</sub> > T<sub>Z</sub>",
+    "T<sub>Z</sub> > T<sub>Y</sub> > T<sub>X</sub>",
+    "T<sub>X</sub> = T<sub>Y</sub> = T<sub>Z</sub>",
+    "T<sub>Y</sub> > T<sub>X</sub> = T<sub>Z</sub>"
+   ],
+   "correct": 3,
+   "explanation": "Correct: (D) T<sub>Y</sub> > T<sub>X</sub> = T<sub>Z</sub>. For a fixed amount of ideal gas, PV = nRT, so the temperature is proportional to the product PV. The products are 300 kPa·L for X, (200)(2) = 400 kPa·L for Y, and 300 kPa·L for Z. State Y is the hottest, and X and Z are at the same temperature.\n\n(A) is wrong because this ranks the pressures; the temperature depends on the product of pressure and volume.\n(B) is wrong because this ranks the volumes; the temperature depends on the product of pressure and volume.\n(C) is wrong because the three points lie on a straight line, but states of equal temperature lie on a curve along which PV is constant."
   },
   {
    "id": "p2e3-33",

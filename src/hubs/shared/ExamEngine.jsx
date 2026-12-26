@@ -71,6 +71,13 @@ function estimateAp(pct, bands) {
   return 1;
 }
 
+/** Smallest number of additional correct answers that reaches `min` percent, using the same rounding as the estimate. */
+function answersToReach(correct, total, min) {
+  let n = correct;
+  while (n < total && Math.round((n / total) * 100) < min) n++;
+  return n - correct;
+}
+
 function fmtClock(totalSeconds) {
   const s = Math.max(0, Math.round(totalSeconds));
   const h = Math.floor(s / 3600);
@@ -374,7 +381,7 @@ export default function ExamEngine({ hubKey, format, exams, units, colors, refer
                     </div>
                     <div style={S.apBadge}>
                       <div style={S.apNum}>{result.ap}</div>
-                      <div style={S.apLabel}>est. AP</div>
+                      <div style={S.apLabel}>est. AP (MC only)</div>
                     </div>
                   </div>
                 )}
@@ -574,6 +581,7 @@ export default function ExamEngine({ hubKey, format, exams, units, colors, refer
   const weakest = [...unitRows].sort((a, b) => solid(a) - solid(b))[0];
   const bandIdx = [...format.bands].sort((a, b) => b.min - a.min);
   const nextBand = bandIdx.slice().reverse().find((b) => b.min > pct);
+  const more = nextBand ? answersToReach(sc.correct, sc.total, nextBand.min) : 0;
 
   return (
     <div style={S.wrap}>
@@ -594,12 +602,13 @@ export default function ExamEngine({ hubKey, format, exams, units, colors, refer
           <div style={S.apBigNum}>{ap}</div>
           <div style={S.apBigLabel}>Estimated AP score</div>
           <div style={S.apBigSub}>{AP_LABELS[ap]}</div>
+          <div style={S.apBigSub}>multiple choice only</div>
         </div>
       </div>
       <p style={S.estimateNote}>
         This estimate uses the multiple-choice section only. The real AP score also includes the free-response section, and College Board
         adjusts its score cutoffs every year, so treat this as a guide, not a prediction.
-        {nextBand ? ` About ${Math.max(1, Math.ceil(((nextBand.min - pct) / 100) * sc.total))} more correct answer${Math.ceil(((nextBand.min - pct) / 100) * sc.total) === 1 ? "" : "s"} would reach an estimated ${nextBand.ap}.` : ""}
+        {nextBand ? ` ${more} more correct answer${more === 1 ? "" : "s"} would reach an estimated ${nextBand.ap}.` : ""}
       </p>
 
       <h3 style={S.sectionH}>Results by unit</h3>
@@ -959,4 +968,4 @@ function makeStyles(C) {
 
 // Shared with the FRQ exam engine.
 /* eslint-disable react/only-export-components */
-export { Figure, makeStyles, layoutCss, fmtClock, scoreExam, estimateAp };
+export { Figure, makeStyles, layoutCss, fmtClock, scoreExam, estimateAp, isAnswered };

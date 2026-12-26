@@ -132,18 +132,18 @@ const EXAM = {
    "explanation": "Correct: (A) The kinetic energy stays constant, because the magnetic force is always perpendicular to the velocity. The magnetic force on a moving charge, F = qv × B, is always perpendicular to the velocity. A force perpendicular to the motion does no work (W = Fd cos 90° = 0), so by the work-energy theorem the kinetic energy cannot change. The force changes only the direction of the velocity, making the particle move in a circle at constant speed.\n\n(B) is wrong because the magnetic force does accelerate the particle, but only centripetally; it changes the direction, not the speed.\n(C) is wrong because the magnetic force is perpendicular to the velocity, never opposite to it, so it cannot slow the particle.\n(D) is wrong because in uniform circular motion the speed is constant, so the kinetic energy does not vary around the circle."
   },
   {
-   "id": "p2e4-11",
+   "id": "p2e4-11r",
    "unit": 9,
    "setId": "p2e4-set1",
-   "stem": "How much thermal energy is needed to melt the entire sample after it has reached its melting temperature?",
+   "stem": "What is the specific heat of the substance when it is a solid?",
    "choices": [
-    "4.2 kJ",
-    "33 kJ",
-    "37 kJ",
-    "79 kJ"
+    "210 J/(kg·°C)",
+    "2100 J/(kg·°C)",
+    "4200 J/(kg·°C)",
+    "42 000 J/(kg·°C)"
    ],
    "correct": 1,
-   "explanation": "Correct: (B) 33 kJ. Melting happens during the flat segment B, where energy is added with no temperature change. On the graph segment B begins at 4.2 kJ and ends at 37.2 kJ, so the energy needed to melt the whole sample is Q = 37.2 − 4.2 = 33 kJ. (This corresponds to a latent heat of fusion L = Q/m = 33 kJ/0.10 kg = 330 kJ/kg.)\n\n(A) is wrong because 4.2 kJ is the energy for segment A, warming the solid from −20 °C to 0 °C, not melting it.\n(C) is wrong because 37 kJ is the total energy added from the start through the end of melting, including the 4.2 kJ of warming.\n(D) is wrong because 79 kJ is the total energy added through the end of segment C, including warming the liquid to 100 °C."
+   "explanation": "Correct: (B) 2100 J/(kg·°C). Segment A shows the solid warming from −20 °C to 0 °C while 4.2 kJ is added. From Q = mcΔT, c = (4200 J)/[(0.10 kg)(20 °C)] = 2100 J/(kg·°C).\n\n(A) is wrong because this comes from a power-of-ten slip; the 4.2 kJ must be converted to 4200 J and divided by both the mass and the temperature change.\n(C) is wrong because this is the specific heat of the liquid, found from segment C.\n(D) is wrong because this divides 4200 J by the mass but not by the 20 °C temperature change."
   },
   {
    "id": "p2e4-12",
@@ -309,17 +309,17 @@ const EXAM = {
    "explanation": "Correct: (C) 2.5 m/s. The wave speed is v = fλ. From the graph the frequency is f = 1/T = 1/(0.40 s) = 2.5 Hz, and the stem gives λ = 1.0 m. So v = (2.5 Hz)(1.0 m) = 2.5 m/s. Equivalently, v = λ/T = (1.0 m)/(0.40 s) = 2.5 m/s: the wave advances one wavelength per period.\n\n(A) is wrong because 0.40 m/s multiplies the wavelength by the period (λT) instead of dividing by it.\n(B) is wrong because 1.0 m/s is the wavelength's numerical value; a speed requires combining it with the frequency.\n(D) is wrong because 5.0 m/s uses a frequency of 5.0 Hz, counting half a cycle on the graph as the full period."
   },
   {
-   "id": "p2e4-23",
+   "id": "p2e4-23r",
    "unit": 9,
-   "stem": "A heat engine does 300 J of work during each cycle while it exhausts 700 J of heat to the cold reservoir. How much heat does the engine absorb from the hot reservoir during each cycle?",
+   "stem": "Samples of helium gas and neon gas are in contact and have reached thermal equilibrium. A neon atom has 5 times the mass of a helium atom. Which statement correctly compares the atoms?",
    "choices": [
-    "400 J",
-    "700 J",
-    "1000 J",
-    "2300 J"
+    "The average kinetic energies are equal, and the root-mean-square speed is greater for helium.",
+    "The average kinetic energies are equal, and the root-mean-square speeds are equal.",
+    "The average kinetic energy is greater for neon, and the root-mean-square speeds are equal.",
+    "The average kinetic energy is greater for helium, and the root-mean-square speed is greater for helium."
    ],
-   "correct": 2,
-   "explanation": "Correct: (C) 1000 J. Over one complete cycle the working substance returns to its initial state, so ΔU = 0 and energy conservation gives Q_H = W + Q_C. Thus Q_H = 300 J + 700 J = 1000 J absorbed from the hot reservoir each cycle. The efficiency is e = W/Q_H = 300/1000 = 30%.\n\n(A) is wrong because 400 J is Q_C − W, subtracting the work instead of adding it to the exhaust heat.\n(B) is wrong because 700 J is the heat exhausted to the cold reservoir, not the heat absorbed from the hot reservoir.\n(D) is wrong because 2300 J violates energy conservation: only 300 + 700 = 1000 J leaves the engine as work and exhaust each cycle."
+   "correct": 0,
+   "explanation": "Correct: (A) The average kinetic energies are equal, and the root-mean-square speed is greater for helium. In thermal equilibrium the gases have the same temperature, and the average kinetic energy per atom is (3/2)k<sub>B</sub>T for both. Since v<sub>rms</sub> = √(3k<sub>B</sub>T/m), the lighter helium atoms have the greater rms speed, by a factor of √5.\n\n(B) is wrong because with equal average kinetic energies, atoms with less mass must move faster.\n(C) is wrong because in equilibrium the temperatures are equal, and that makes the average kinetic energies equal.\n(D) is wrong because helium atoms are faster, but their smaller mass makes the average kinetic energies equal."
   },
   {
    "id": "p2e4-24",
@@ -391,17 +391,17 @@ const EXAM = {
    "explanation": "Correct: (C) 6.4 × 10⁻³⁴ J·s. From eV_stop = hf − φ, a graph of V_stop against f is a straight line with slope h/e. The data give slope = (1.80 − 0.60 V)/(3.0 × 10¹⁴ Hz) = 4.0 × 10⁻¹⁵ V·s. Then h = e × slope = (1.6 × 10⁻¹⁹ C)(4.0 × 10⁻¹⁵ V·s) = 6.4 × 10⁻³⁴ J·s, close to the accepted 6.63 × 10⁻³⁴ J·s.\n\n(A) is wrong because 2.5 × 10⁻²⁰ J·s is nowhere near the order of magnitude of Planck's constant and does not equal e times the slope.\n(B) is wrong because 6.4 × 10⁻³² J·s is 100 times too large, a power-of-ten slip such as reading the frequencies as 10¹² Hz.\n(D) is wrong because 6.4 × 10⁻³⁶ J·s is 100 times too small, a power-of-ten slip such as reading the frequencies as 10¹⁶ Hz."
   },
   {
-   "id": "p2e4-29",
+   "id": "p2e4-29r",
    "unit": 12,
-   "stem": "A generator coil has 100 turns, each with an area of 0.020 m². The coil rotates at an angular speed of 50 rad/s in a uniform magnetic field of 0.50 T. What is the maximum emf the generator produces?",
+   "stem": "A long, straight wire carries a current of 10 A. What is the magnitude of the magnetic field at a point 5.0 cm from the wire? (μ₀ = 4π × 10⁻⁷ T·m/A)",
    "choices": [
-    "500 V",
-    "50 V",
-    "25 V",
-    "5.0 V"
+    "8.0 × 10⁻⁴ T",
+    "1.3 × 10⁻⁴ T",
+    "4.0 × 10⁻⁵ T",
+    "4.0 × 10⁻⁷ T"
    ],
-   "correct": 1,
-   "explanation": "Correct: (B) 50 V. For a coil of N turns rotating at angular speed ω in a uniform field, the flux is Φ = NBA cos ωt, so the emf is 𝓔 = NBAω sin ωt, with maximum 𝓔_max = NBAω. Here 𝓔_max = (100)(0.50 T)(0.020 m²)(50 rad/s) = 50 V. Each turn contributes 0.50 V, and the 100 turns add in series.\n\n(A) is wrong because 500 V is ten times too large, a power-of-ten slip in multiplying NBAω.\n(C) is wrong because 25 V is half the maximum, as if a factor of 1/2 were included; the peak of sin ωt is 1.\n(D) is wrong because 5.0 V is ten times too small, a power-of-ten slip such as using 10 turns instead of 100."
+   "correct": 2,
+   "explanation": "Correct: (C) 4.0 × 10⁻⁵ T. The field of a long, straight wire is B = μ₀I/(2πr) = (4π × 10⁻⁷ T·m/A)(10 A)/[2π(0.050 m)] = 4.0 × 10⁻⁵ T. The field lines are circles around the wire.\n\n(A) is wrong because this divides by r² instead of r; the field of a long, straight wire is proportional to 1/r.\n(B) is wrong because this leaves the factor of π out of the denominator 2πr.\n(D) is wrong because this uses 5.0 m in place of 5.0 cm."
   },
   {
    "id": "p2e4-30",

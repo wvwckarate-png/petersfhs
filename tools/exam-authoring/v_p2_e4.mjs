@@ -1,7 +1,5 @@
 export default [
   ["compressed slowly at constant temperature", 2e5*3/1],
-  ["does 300 J of work during each cycle", 300+700],
-  ["How much thermal energy is needed to melt", 33],
   ["constant pressure of 1.0 × 10⁵ Pa from a volume of 2.0 L", 600-1e5*3e-3],
   ["net electric force on the test charge", 9e9*2e-6*1e-6/0.01 - 9e9*2e-6*1e-6/0.09],
   ["moved through a potential difference of 50 V", 2e-6*50],
@@ -11,7 +9,6 @@ export default [
   ["How many volts are across the 12 Ω resistor", 24-3*4],
   ["stretched uniformly to twice", 4, 0.001],
     ["proton (m = 1.67", 2*Math.PI*1.67e-27/(1.6e-19*0.5)],
-  ["generator coil has 100 turns", 100*0.5*0.02*50],
   ["circular loop of radius 0.10 m", Math.PI*0.01*0.2/0.05, 0.04],
   ["angle of incidence of 40°", Math.asin(1.5*Math.sin(40*Math.PI/180)/1.33)*180/Math.PI, 0.03],
   ["What is the image distance?", 1/(1/12-1/24)],
@@ -23,4 +20,6 @@ export default [
   ["threshold frequency of the metal", 4.5e14],
   ["estimate the value of Planck", 1.6e-19*4e-15],
   ["momentum of a photon", 6.63e-34/500e-9],
+  ["specific heat of the substance when it is a solid", 4200/0.1/20],
+  ["5.0 cm from the wire", 2e-7*10/0.05],
 ];

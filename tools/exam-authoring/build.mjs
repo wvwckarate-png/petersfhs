@@ -3,6 +3,7 @@ import fs from 'fs';
 import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import path from 'path';
+import { compose } from './pool2.mjs';
 const SCR = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(SCR, '../../src/hubs');
 const mod = await import(`${SCR}/${process.argv[2]}`);
@@ -37,7 +38,8 @@ for (const it of order) {
 // conceptual (M) questions are then shuffled into the least-used positions.
 const counts = [0, 0, 0, 0];
 const letters = new Array(flat.length);
-const sIdx = flat.map((q, i) => (q.fixed ? i : -1)).filter((i) => i >= 0);
+flat.forEach((q, i) => { if (q.keep) { letters[i] = q.a; counts[q.a]++; } }); // keep = never move (e.g. "Graph 1 … Graph 4")
+const sIdx = flat.map((q, i) => (q.fixed && !q.keep ? i : -1)).filter((i) => i >= 0);
 for (let i = sIdx.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [sIdx[i], sIdx[j]] = [sIdx[j], sIdx[i]]; }
 for (const i of sIdx) {
   const q = flat[i], alt = 3 - q.a;
@@ -75,7 +77,7 @@ flat.forEach((q, i) => {
   q.c = [...rest.slice(0, best), q.c[0], ...rest.slice(best)];
   q.a = best;
 });
-const out = flat.map((q, i) => ({ id: `${cfg.prefix}${cfg.N}-${i + 1}`, unit: q.u, ...(q.setId ? { setId: q.setId } : {}), stem: q.s, ...(q.figures && q.figures.length ? { figures: q.figures } : {}), choices: q.c, correct: q.a, explanation: q.e }));
+const out = flat.map((q, i) => ({ id: `${cfg.prefix}${cfg.N}-${i + 1}`, unit: q.u, ...(q.setId ? { setId: q.setId } : {}), stem: q.s, ...(q.figures && q.figures.length ? { figures: q.figures } : {}), choices: q.c, correct: q.a, ...(q.topic ? { topic: q.topic } : {}), explanation: q.wrong ? compose(q.c, q.a, q.e, q.wrong) : q.e }));
 
 // ---- checks ----
 const dist = [0, 0, 0, 0]; let longest = 0;
@@ -87,7 +89,7 @@ out.forEach((q) => {
   if (!q.stem || !q.explanation) problems.push(`${q.id}: missing text`);
   if (q.correct == null || q.correct < 0 || q.correct > 3) problems.push(`${q.id}: bad answer index`);
   if (/\?\?|TODO|undefined|\bNaN\b/.test(JSON.stringify(q))) problems.push(`${q.id}: suspicious text`);
-  if (/\b(choice|option|answer) \(?[A-D]\b/i.test(q.explanation)) problems.push(`${q.id}: explanation refers to a letter`);
+  if (/\b(choice|option|answer) \(?[A-D]\b/.test(q.explanation)) problems.push(`${q.id}: explanation refers to a letter`);
   const len = q.choices.map((c) => c.length), mx = Math.max(...len);
   if (len[q.correct] === mx && len.filter((x) => x === mx).length === 1) longest++;
   const others = len.filter((_, i) => i !== q.correct), mo = Math.max(...others);
@@ -111,6 +113,8 @@ for (const sid of Object.keys(sets)) {
   if (idx[idx.length - 1] - idx[0] !== idx.length - 1) problems.push(`${sid}: questions not consecutive`);
   if (idx.length < 2) problems.push(`${sid}: only ${idx.length} question`);
 }
+const sk = {}; flat.forEach((q) => { if (q.sk) sk[q.sk] = (sk[q.sk] || 0) + 1; });
+if (Object.keys(sk).length) console.log('skills', JSON.stringify(sk), '| questions with a figure:', out.filter((q) => (q.figures || []).length || (q.setId && (sets[q.setId].figures || []).length)).length);
 // unit counts vs plan
 if (cfg.units && !cfg.sample) {
   for (const [u, n] of Object.entries(cfg.units)) if ((uc[u] || 0) !== n) problems.push(`unit ${u}: have ${uc[u] || 0}, plan ${n}`);

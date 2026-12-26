@@ -23,8 +23,8 @@ export default [
   ["What is the frequency of the wave?", 12/6],
   ["standing wave pattern shown", 120/(2*1.2/3)],
   ["double-slit experiment", 600e-9*2/0.2e-3*1000],
-  ["intensity of a sound increases", 10*Math.log10(100)],
   ["wavelength of 500 nm", 1240/500],
   ["transition from n = 3 to n = 1", 1240/6.5],
   ["radioactive sample initially contains 80 g", 80/8],
+  ["spectrum of light from a blackbody", 2.9e-3/1e-6],
 ];

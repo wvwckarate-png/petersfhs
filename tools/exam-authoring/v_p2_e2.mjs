@@ -1,8 +1,6 @@
 export default [
   ["How many moles of an ideal gas", 4e5*5e-3/(8.31*300)],
   ["net work done by the gas during one complete cycle", (3-1)*1e-3*(150-50)*1e3],
-  ["absorbs 800 J of heat", 200/800*100],
-  ["maximum possible efficiency", (1-300/900)*100],
   ["0.20 kg piece of metal", 0.5*4200*4/(0.2*76)],
   ["+3.0 μC and −6.0 μC", 9e9*3e-6*6e-6/0.09],
   ["accelerated from rest through a potential difference of 200 V", 1.6e-19*200],
@@ -26,4 +24,5 @@ export default [
   ["de Broglie wavelength", 6.63e-34/2e-24],
   ["work function of the metal", 4.14e-15*5e14],
   ["0.030 u less", 0.030*931.5],
+  ["window pane", 0.8*1.5*4/4e-3],
 ];

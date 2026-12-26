@@ -17,6 +17,8 @@ for (const hub of hubs) {
   const ovFile = `${ROOT}/tools/exam-authoring/overrides/${hub}.json`;
   if (!fs.existsSync(ovFile)) continue;
   const ov = JSON.parse(fs.readFileSync(ovFile, "utf8"));
+  const swapFile = { physics2: "p2_replacements.mjs" }[hub];
+  const swaps = swapFile ? (await import(`./${swapFile}`)).default : {};
   for (const [file, byId] of Object.entries(ov)) {
     const p = `${ROOT}/src/hubs/${hub}/exams/${file}`;
     const src = fs.readFileSync(p, "utf8");
@@ -25,6 +27,14 @@ for (const hub of hubs) {
     if (!m) throw new Error(`${p}: unexpected layout`);
     const data = JSON.parse(m[2]);
     const list = Array.isArray(data) ? data : data.questions;
+    // Whole-question swaps: the old question (or an earlier copy of the swap) is replaced in place under the id "<old>r".
+    let swapped = 0;
+    for (const [id, r] of Object.entries(swaps[file] || {})) {
+      const i = list.findIndex((x) => x.id === id || x.id === `${id}r`);
+      if (i < 0) throw new Error(`${p}: no question ${id} to replace`);
+      list[i] = JSON.parse(JSON.stringify({ id: `${id}r`, unit: r.unit, setId: r.setId, stem: r.stem, figures: r.figures, choices: r.choices, correct: r.correct, explanation: r.explanation }));
+      swapped++;
+    }
     let n = 0;
     const missing = [];
     for (const [id, o] of Object.entries(byId)) {
@@ -35,6 +45,6 @@ for (const hub of hubs) {
     }
     const indent = Array.isArray(data) ? 2 : 1;
     fs.writeFileSync(p, m[1] + JSON.stringify(data, null, indent) + m[3]);
-    console.log(`${hub}/${file}: ${n} overrides applied${missing.length ? `; NOT FOUND: ${missing.join(", ")}` : ""}`);
+    console.log(`${hub}/${file}: ${n} overrides applied${swapped ? `, ${swapped} replaced` : ""}${missing.length ? `; NOT FOUND: ${missing.join(", ")}` : ""}`);
   }
 }

@@ -83,17 +83,23 @@ const EXAM = {
    "explanation": "Correct: (D) The wires attract each other.\nEach current creates a magnetic field that circles its wire, and the other wire's current feels a force F = IL × B in that field. With the right-hand rules, for parallel currents the force on each wire points toward the other wire, so they attract; for antiparallel currents they repel. The forces are equal and opposite by Newton's third law, with magnitude F/L = μ₀I₁I₂/(2πd).\n\n(A) is wrong because repulsion happens only when the two currents flow in opposite directions, not the same direction.\n(B) is wrong because the force is magnetic, acting on moving charges, so it exists even though each wire has zero net charge.\n(C) is wrong because the force on each wire lies in the plane of the wires, pointing directly toward the other wire."
   },
   {
-   "id": "p2e2-7",
+   "id": "p2e2-7r",
    "unit": 9,
-   "stem": "What is the maximum possible efficiency of a heat engine that operates between a hot reservoir at 900 K and a cold reservoir at 300 K?",
-   "choices": [
-    "33%",
-    "50%",
-    "60%",
-    "67%"
+   "stem": "The graph shows the distributions of atomic speeds for equal numbers of atoms of helium and neon at the same temperature. Which curve represents neon, and why?",
+   "figures": [
+    {
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 310\" font-family=\"Nunito, Arial, sans-serif\" font-size=\"13\" fill=\"#2E332E\"><line x1=\"64\" y1=\"252\" x2=\"476\" y2=\"252\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"56\" y=\"256\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\"></text><line x1=\"64\" y1=\"252\" x2=\"64\" y2=\"257\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"64\" y=\"271\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">0</text><line x1=\"167\" y1=\"252\" x2=\"167\" y2=\"257\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"167\" y=\"271\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">400</text><line x1=\"270\" y1=\"252\" x2=\"270\" y2=\"257\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"270\" y=\"271\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">800</text><line x1=\"373\" y1=\"252\" x2=\"373\" y2=\"257\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"373\" y=\"271\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">1200</text><line x1=\"476\" y1=\"252\" x2=\"476\" y2=\"257\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"476\" y=\"271\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">1600</text><line x1=\"64\" y1=\"252\" x2=\"476\" y2=\"252\" stroke=\"#2E332E\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"64\" y1=\"20\" x2=\"64\" y2=\"252\" stroke=\"#2E332E\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"270\" y=\"300\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"#2E332E\">Atomic speed (m/s)</text><text x=\"16\" y=\"136\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"#2E332E\" transform=\"rotate(-90 16 136)\">Relative number of atoms</text><path d=\"M64 252L68.58 250.16L73.16 244.72L77.73 235.91L82.31 224.09L86.89 209.74L91.47 193.45L96.04 175.87L100.62 157.66L105.2 139.52L109.78 122.1L114.36 106L118.93 91.73L123.51 79.71L128.09 70.26L132.67 63.57L137.24 59.72L141.82 58.69L146.4 60.34L150.98 64.47L155.56 70.81L160.13 79.02L164.71 88.76L169.29 99.67L173.87 111.37L178.44 123.53L183.02 135.83L187.6 148L192.18 159.79L196.76 171.03L201.33 181.57L205.91 191.3L210.49 200.15L215.07 208.12L219.64 215.18L224.22 221.38L228.8 226.75L233.38 231.36L237.96 235.27L242.53 238.55L247.11 241.28L251.69 243.53L256.27 245.36L260.84 246.83L265.42 248.01L270 248.95L274.58 249.69L279.16 250.26L283.73 250.7L288.31 251.03L292.89 251.29L297.47 251.48L302.04 251.62L306.62 251.73L311.2 251.81L315.78 251.86L320.36 251.9L324.93 251.93L329.51 251.95L334.09 251.97L338.67 251.98L343.24 251.99L347.82 251.99L352.4 251.99L356.98 252L361.56 252L366.13 252L370.71 252L375.29 252L379.87 252L384.44 252L389.02 252L393.6 252L398.18 252L402.76 252L407.33 252L411.91 252L416.49 252L421.07 252L425.64 252L430.22 252L434.8 252L439.38 252L443.96 252L448.53 252L453.11 252L457.69 252L462.27 252L466.84 252L471.42 252L476 252\" fill=\"none\" stroke=\"#3F7A94\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M64 252L68.58 251.83L73.16 251.34L77.73 250.52L82.31 249.38L86.89 247.93L91.47 246.19L96.04 244.16L100.62 241.86L105.2 239.32L109.78 236.56L114.36 233.59L118.93 230.44L123.51 227.14L128.09 223.71L132.67 220.18L137.24 216.58L141.82 212.94L146.4 209.27L150.98 205.61L155.56 202L160.13 198.44L164.71 194.97L169.29 191.61L173.87 188.39L178.44 185.31L183.02 182.42L187.6 179.71L192.18 177.21L196.76 174.93L201.33 172.88L205.91 171.07L210.49 169.5L215.07 168.19L219.64 167.13L224.22 166.33L228.8 165.78L233.38 165.49L237.96 165.44L242.53 165.64L247.11 166.07L251.69 166.72L256.27 167.59L260.84 168.66L265.42 169.93L270 171.37L274.58 172.97L279.16 174.73L283.73 176.62L288.31 178.63L292.89 180.75L297.47 182.96L302.04 185.25L306.62 187.6L311.2 190L315.78 192.43L320.36 194.89L324.93 197.35L329.51 199.82L334.09 202.27L338.67 204.71L343.24 207.11L347.82 209.47L352.4 211.79L356.98 214.05L361.56 216.25L366.13 218.39L370.71 220.46L375.29 222.46L379.87 224.38L384.44 226.23L389.02 227.99L393.6 229.67L398.18 231.28L402.76 232.8L407.33 234.24L411.91 235.6L416.49 236.89L421.07 238.1L425.64 239.23L430.22 240.29L434.8 241.28L439.38 242.21L443.96 243.07L448.53 243.87L453.11 244.61L457.69 245.29L462.27 245.92L466.84 246.5L471.42 247.03L476 247.52\" fill=\"none\" stroke=\"#D2705A\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"156.7\" y=\"62.53\" text-anchor=\"start\" font-size=\"15\" font-weight=\"400\" fill=\"#3F7A94\">1</text><text x=\"280.3\" y=\"172.36\" text-anchor=\"start\" font-size=\"15\" font-weight=\"400\" fill=\"#D2705A\">2</text></svg>",
+     "alt": "Two distributions of atomic speed. Curve 1 is tall and narrow with a peak at 300 meters per second. Curve 2 is low and wide with a peak at about 670 meters per second."
+    }
    ],
-   "correct": 3,
-   "explanation": "Correct: (D) 67%.\nNo engine operating between two reservoirs can beat the Carnot efficiency, which depends only on the absolute temperatures: e_max = 1 − T_C/T_H = 1 − (300 K)/(900 K) = 1 − 0.333 = 0.667, or about 67%. Equivalently, e = (T_H − T_C)/T_H = 600/900. Real engines have lower efficiencies because of friction and irreversible heat flow.\n\n(A) is wrong because 33% is T_C/T_H, the minimum fraction of the input heat that must be exhausted, not the efficiency.\n(B) is wrong because 50% comes from dividing the temperature difference by the sum, 600/(900 + 300), instead of by T_H.\n(C) is wrong because 60% would require T_C/T_H = 0.40, which would need a cold reservoir at 360 K rather than 300 K."
+   "choices": [
+    "Curve 1, because its atoms have a smaller average kinetic energy.",
+    "Curve 2, because its atoms have a greater average kinetic energy.",
+    "Curve 1, because its atoms have more mass and so move more slowly on average.",
+    "Curve 2, because its atoms have more mass and so move faster on average."
+   ],
+   "correct": 2,
+   "explanation": "Correct: (C) Curve 1, because its atoms have more mass and so move more slowly on average. Equal temperatures mean equal average kinetic energies, (1/2)mv². Neon atoms have about 5 times the mass of helium atoms, so their typical speeds are lower by a factor of about √5 = 2.2. Curve 1 is centered on the lower speeds.\n\n(A) is wrong because at the same temperature the average kinetic energies are equal, whatever the mass.\n(B) is wrong because at the same temperature the average kinetic energies are equal, whatever the mass.\n(D) is wrong because with equal average kinetic energies, atoms with more mass must have the lower speeds."
   },
   {
    "id": "p2e2-8",
@@ -555,17 +561,17 @@ const EXAM = {
    "explanation": "Correct: (A) Zero, because the potential difference between the two points is zero.\nThe work done by the electric field equals the decrease in potential energy: W = −qΔV. Every point on an equipotential surface has the same potential, so ΔV = 0 and W = 0, no matter what path is taken along the surface. Equivalently, the field is everywhere perpendicular to an equipotential, so it has no component along the displacement.\n\n(B) is wrong because a force does no work when it is perpendicular to the motion, as the field is to the equipotential.\n(C) is wrong because moving along an equipotential is perpendicular to the field, not against it, so the work is not negative.\n(D) is wrong because the electric force is conservative; work depends only on ΔV between the endpoints, which is zero."
   },
   {
-   "id": "p2e2-42",
+   "id": "p2e2-42r",
    "unit": 9,
-   "stem": "A heat engine absorbs 800 J of heat from a hot reservoir during each cycle and exhausts 600 J of heat to a cold reservoir. What is the efficiency of the engine?",
+   "stem": "A window pane has an area of 1.5 m² and a thickness of 4.0 mm. The thermal conductivity of the glass is 0.80 W/(m·K). One surface of the glass is at 12 °C and the other is at 8 °C. At what rate is energy conducted through the glass?",
    "choices": [
-    "25%",
-    "33%",
-    "75%",
-    "133%"
+    "1.2 W",
+    "1200 W",
+    "2400 W",
+    "3600 W"
    ],
-   "correct": 0,
-   "explanation": "Correct: (A) 25%.\nBy conservation of energy, the work output per cycle is the heat absorbed minus the heat exhausted: W = Q_H − Q_C = 800 J − 600 J = 200 J. Efficiency is the useful work divided by the heat input: e = W/Q_H = 200 J/800 J = 0.25, or 25%.\n\n(B) is wrong because 33% divides the work by the exhausted heat (200/600) instead of by the heat absorbed.\n(C) is wrong because 75% is Q_C/Q_H = 600/800, the fraction of the input heat that is wasted.\n(D) is wrong because 133% is Q_H/Q_C = 800/600; no engine can have an efficiency above 100%."
+   "correct": 1,
+   "explanation": "Correct: (B) 1200 W. The rate of conduction is Q/Δt = kAΔT/L = (0.80)(1.5 m²)(4.0 K)/(4.0 × 10⁻³ m) = 1200 W. A difference of 4 °C is the same as a difference of 4 K.\n\n(A) is wrong because this leaves the thickness in millimeters instead of converting it to meters.\n(C) is wrong because this uses 8 K as the temperature difference; the difference between 12 °C and 8 °C is 4 K.\n(D) is wrong because this uses only the 12 °C temperature instead of the difference between the two surfaces."
   }
  ],
  "sets": {

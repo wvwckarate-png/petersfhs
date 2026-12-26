@@ -1,7 +1,6 @@
 export default [
   ["How much net work does the gas do in one trip", 0.5*2e-3*100e3],
   ["How much work does the gas do during process B", 150e3*2e-3],
-  ["melt 0.50 kg of ice", 0.5*3.3e5],
   ["200 J of work is done on the gas", 200],
   ["9.0 N when they are 0.10 m apart", 9/9],
   ["equal to 450 N/C", Math.sqrt(9e9*2e-9/450)],
@@ -20,7 +19,6 @@ export default [
   ["water (n = 1.33)", Math.asin(1.33*0.5)*180/Math.PI],
   ["At what distance from the lens does the bulb", 1/(1/10-1/15)],
   ["60 cm in front of a concave mirror", 1/(1/20-1/60)],
-  ["produces a sound level of 70 dB", 70+10*Math.log10(2)],
   ["440 Hz and 444 Hz", 4],
   ["What is the wavelength of the wave?", 8],
   ["What is the period of the wave?", 8/16],
@@ -28,4 +26,5 @@ export default [
   ["Which wavelength of light does the atom emit", 1240/1.89],
   ["ionize a hydrogen atom", 13.6],
   ["800 counts per second", 5.0],
+  ["magnesium fluoride", 552/4/1.38],
 ];

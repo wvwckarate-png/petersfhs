@@ -1,0 +1,16 @@
+export default [
+  ["change in the internal energy of the gas in process 1", 1.5*300e3*2e-3],
+  ["moved from point A to point B", -1.6e-19*20],
+  ["What is the resistance of Y?", 8/(4/8)],
+  ["ratio of the diameter of wire 1", Math.sqrt((2/4)/(0.5/4))],
+  ["internal resistance of the battery?", 3/6],
+  ["emf induced in the loop at t = 0.10 s", 0.02*0.6/0.2],
+  ["index of refraction of the liquid", 0.8/0.6],
+  ["What is the focal length of the lens?", 1/(2/24)],
+  ["closed at one end. The speed of sound", 340/(0.6*4/3)],
+  ["placed in water, which has an index", 4*0.75],
+  ["What is the width of the slit?", 600e-9*2/6e-3*1e3],
+  ["scattered photon has energy 50 keV", 60/50],
+  ["longest wavelength of light they emit", 1240/3],
+  ["decay constant of the isotope", Math.LN2/8],
+];

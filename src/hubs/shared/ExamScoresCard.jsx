@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { storage } from "../../lib/storage";
-import { scoreExam, estimateAp } from "./ExamEngine";
+import { scoreExam, estimateAp, isAnswered } from "./ExamEngine";
 
 /*
   Dashboard section listing the MCQ exams and FRQ exams for a hub, with each exam's status and score and a way to clear
@@ -57,9 +57,9 @@ export default function ExamScoresCard({ hubKey, mcq, frq, colors, onOpen }) {
         if (r.status === "completed") {
           const sc = scoreExam(exam, r.answers || {});
           const pct = Math.round((sc.correct / sc.total) * 100);
-          return { id: exam.id, title: exam.title, sample: !!exam.sample, status: "done", main: `${sc.correct}/${sc.total}`, sub: `${pct}% correct · est. AP ${estimateAp(pct, mcq.format.bands)}`, pct };
+          return { id: exam.id, title: exam.title, sample: !!exam.sample, status: "done", main: `${sc.correct}/${sc.total}`, sub: `${pct}% correct · est. AP ${estimateAp(pct, mcq.format.bands)} (multiple choice only)`, pct };
         }
-        const answered = Object.keys(r.answers || {}).length;
+        const answered = exam.questions.filter((q) => isAnswered(q, (r.answers || {})[q.id])).length;
         return { id: exam.id, title: exam.title, sample: !!exam.sample, status: "progress", sub: `${answered}/${exam.questions.length} answered` };
       })
     : [];
@@ -152,7 +152,7 @@ function styles(C) {
     sub: { fontSize: 13, color: "#767F73", marginTop: 2 },
     openBtn: { ...btn, background: C.pale, color: C.accentDeep },
     rows: { display: "flex", flexDirection: "column" },
-    row: { display: "grid", gridTemplateColumns: "minmax(110px, 1.1fr) minmax(130px, 1.6fr) auto", gap: 10, alignItems: "center", padding: "10px 0", borderTop: "1px solid #F0EEE7" },
+    row: { display: "grid", gridTemplateColumns: "minmax(110px, 1.1fr) minmax(130px, 1.6fr) minmax(122px, auto)", gap: 10, alignItems: "center", padding: "10px 0", borderTop: "1px solid #F0EEE7" },
     rowName: { fontWeight: 800, fontSize: 14.5, display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" },
     samplePill: { background: "#FBF0DD", color: "#9A6A1F", fontWeight: 700, fontSize: 10.5, padding: "2px 8px", borderRadius: 100 },
     rowScore: { display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap", minWidth: 0 },

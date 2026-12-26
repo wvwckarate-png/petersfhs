@@ -36,6 +36,9 @@ The College Board publishes a free Course and Exam Description for each AP subje
 - [x] Review the gap report and choose what to add (all missing items and the substantive thin ones)
 - [x] Build and check the additions — 57 study-guide additions, 155 MCQs, 41 figures (v8.6.0)
 - [x] FRQ decision: 5 new unit FRQs (P–T extrapolation, equipotentials and plates, RC graphs and meters, single/double slit and grating, blackbody and Compton); practice exams unchanged (v8.6.1)
+- [x] Deep dive for the May 2027 exam (Matthew's target: a 5): all 615 practice MCQs and 177 exam MCQs re-solved, no wrong keys; 8 off-syllabus questions in Exams 1-4 replaced; Exams 5 and 6 added (84 questions, 52 with a figure); equation sheet matched to the current course; AP estimate cutoffs raised and labeled multiple choice only (v9.41.0)
+- [x] Every dashboard (9 AP, 16 College, 5 Language Arts books, 2 SAT vocabulary) compared with known saved progress on computer and phone: all counts, accuracy, exam scores, clear and reset correct (v9.41.0)
+- [ ] Offered, not approved: figure-based practice MCQs for every unit (none of the 615 has a figure)
 
 ### A4. Remaining AP subjects (optional; decide after A1–A3)
 - [x] AP Physics 1 — audit against the Fall 2024 course description (183 of 293 statements fully covered; reports in ~/Desktop/petersfhs-gap-reports/physics1/), then all gaps filled (v8.8.0):
