@@ -55,7 +55,7 @@ export default function PlanPage() {
   const [mode, setMode] = [pick ?? (p.frame ? "frame" : test ? "date" : ""), setPick];
   const settings = <><div style={{ margin: "16px 0 0" }}><When day={day} value={{ mode, test: mode === "date" && p.frame ? "" : test, frame: p.frame || 0 }} onChange={(v) => { setMode(v.mode); if (v.test) { const { frame: _, ...rest } = p; set(v.frame ? { ...rest, frame: v.frame } : rest, v.test); } }} /></div><div className="pl-set">
     <label>Start new skills on<input type="date" value={iso(p.start)} onChange={(e) => e.target.value && set({ ...p, start: dayOf(e.target.value) })} /></label></div>
-    <What value={{ parts: partsOf(p), words: p.words !== false, days: p.days, per: p.per }} auto={P?.per} onChange={(x) => { const { rw: _, ...rest } = p; set({ ...rest, ...x }); }} />
+    <What value={{ parts: partsOf(p), words: p.words !== false, days: p.days, per: p.per, by: p.by || null }} auto={P?.per} onChange={(x) => { const { rw: _, by: __, ...rest } = p, { by, ...other } = x; set({ ...rest, ...other, ...(by ? { by } : {}) }); }} />
     <p style={{ margin: "14px 0 0", color: "#5F5B73" }}>Changing these never touches what you've already learned. It only moves what's left.</p></>;
   return <Shell title={title} css={css} backTo="/sat" backLabel="← SAT Hub">
     <section className="sm-card"><h2>{title}</h2>

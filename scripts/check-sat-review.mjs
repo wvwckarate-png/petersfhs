@@ -44,6 +44,10 @@ no(STAGES.length === 6, "stages");
   no(build(at(two(1)), M + 1).ahead === -1, "a missed day is a day behind");
   const good = { [M]: { r: 5, n: 2, w: 0, x: 1 } }, bad = { [M]: { r: 5, n: 0, w: 0, x: 2 } }, B = (s, due = 0) => bonus(s, pb(s), M, due);
   no(B(at(two(3), good)) && !B(at(two(3), good), 1) && !B(at(two(2), good)) && !B(at(two(3), bad)), "bonus only when caught up, done and doing well"); no(B(at(two(4), good)) && !B(at(two(5), good)), "bonus stops at four a day");
+  { const by = [0, 2, 1, 2, 1, 2, 1], days = [1, 2, 3, 4, 5, 6], x = mk({ by, days, start: D + 1 }, { "m:lin-eq": fresh(D) }), q = build(x, D), most = Math.max(...Object.values(q.review).map((l) => l.length));
+    no(ds(q.last) === "Feb 17" && ds(q.sure) === "Feb 24" && !q.late.length && q.week === 9 && most === 8 && q.ahead === 0, "2-1-2-1-2-1: " + ds(q.last) + " " + ds(q.sure) + " " + most + " " + q.ahead);
+    no(Object.entries(q.learn).every(([d, l]) => +d === q.last || l.length === by[(+d + 4) % 7]), "each day gets its own number"); console.log("2-1-2-1-2-1 goal", q.last);
+    const y = { ...x, log: { [M]: { r: 5, n: 0, w: 0, x: 4 } } }; no(canEase(y, build(y, M), M) && build({ ...y, ease: M }, M).now === 1 && !canEase(y, build(y, M + 1), M + 1), "easing in a mixed week"); }
   no(rough(at({}, bad), M) && !rough(at({}, good), M), "rough week"); let e = at(two(1), bad); no(canEase(e, pb(e), M), "offers to ease off"); e = { ...e, ease: M }; no(pb(e).now === 1 && !canEase(e, pb(e), M) && build(e, M + 1).now === 2, "one today, two tomorrow");
   e = { ...at(two(1), { [D + 54]: { r: 5, n: 0, w: 0, x: 4 } }) }; no(rough(e, D + 54) && !canEase(e, build(e, D + 54), D + 54), "no easing when there is no time left");
   no(build(mk({}), D + 71) === null && build({ c: {}, log: {}, test: "" }, D) === null, "no plan on test day or without one"); }
