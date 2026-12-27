@@ -1,16 +1,17 @@
-// Builds src/hubs/physics2/pictureQuestions.js from p2pic_a.mjs and p2pic_b.mjs.   usage: node tools/exam-authoring/build_pictures.mjs
+// Builds src/hubs/physics2/pictureQuestions.js from p2pic_a.mjs, p2pic_b.mjs and p2pic_c.mjs.   usage: node tools/exam-authoring/build_pictures.mjs
 // Append only: a question's id (9-p1, 9-p2, …) and the order of its choices are saved with students' answers. Each question's
 // choice order comes from its own id, so adding questions at the end of a unit never changes the ones before it.
 import fs from "fs";
 import { compose } from "./pool2.mjs";
 import * as A from "./p2pic_a.mjs";
 import * as B from "./p2pic_b.mjs";
+import * as C from "./p2pic_c.mjs"; // follows B's questions in the same unit
 const ADDED = "2026-12-26";
-const sub = (t) => t.replace(/([A-Za-zλ])_([A-Z])\b/g, "$1<sub>$2</sub>");
+const sub = (t) => t.replace(/ₒ/g, "<sub>o</sub>").replace(/ᵢ/g, "<sub>i</sub>").replace(/([A-Za-zλ])_([A-Z])\b/g, "$1<sub>$2</sub>");
 const out = {}, problems = [], dist = [0, 0, 0, 0]; let figs = 0, longest = 0;
 for (const u of [9, 10, 11, 12, 13, 14, 15]) {
   const used = [0, 0, 0, 0]; // answer letters used so far in this unit
-  out[u] = (A["U" + u] || B["U" + u]).map((q, i) => {
+  out[u] = [...(A["U" + u] || B["U" + u]), ...(C["U" + u] || [])].map((q, i) => {
     const id = `${u}-p${i + 1}`; let c = [...q.c], a = q.a;
     if (!q.fixed) { const k = [0, 1, 2, 3].map((j) => (j + u + i) % 4).reduce((m, j) => (used[j] < used[m] ? j : m)), ok = c[a], rest = c.filter((_, j) => j !== a); c = [...rest.slice(0, k), ok, ...rest.slice(k)]; a = k; }
     else if (!q.keep && used[3 - a] < used[a]) { c.reverse(); a = c.length - 1 - a; }

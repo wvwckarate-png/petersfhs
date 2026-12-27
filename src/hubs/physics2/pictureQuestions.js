@@ -866,7 +866,7 @@ const PICTURE_QUESTIONS = {
     "6.7 cm in front of the mirror, real and inverted"
    ],
    "correct": 2,
-   "explanation": "Correct: (C) 20 cm behind the mirror, virtual and upright. 1/sᵢ = 1/f − 1/sₒ = 1/20 − 1/10 = −1/20, so sᵢ = −20 cm. The negative sign means the image is behind the mirror and virtual. The magnification is −sᵢ/sₒ = +2, so the image is upright and twice as tall. This is how a makeup mirror works.\n\n(A) is wrong because an object inside the focal length of a concave mirror gives a negative image distance, which means behind the mirror.\n(B) is wrong because it comes from using f = −20 cm, which describes a convex mirror.\n(D) is wrong because it adds 1/20 and 1/10; the 1/10 for the object must be subtracted from 1/f.",
+   "explanation": "Correct: (C) 20 cm behind the mirror, virtual and upright. 1/s<sub>i</sub> = 1/f − 1/s<sub>o</sub> = 1/20 − 1/10 = −1/20, so s<sub>i</sub> = −20 cm. The negative sign means the image is behind the mirror and virtual. The magnification is −s<sub>i</sub>/s<sub>o</sub> = +2, so the image is upright and twice as tall. This is how a makeup mirror works.\n\n(A) is wrong because an object inside the focal length of a concave mirror gives a negative image distance, which means behind the mirror.\n(B) is wrong because it comes from using f = −20 cm, which describes a convex mirror.\n(D) is wrong because it adds 1/20 and 1/10; the 1/10 for the object must be subtracted from 1/f.",
    "added": "2026-12-26"
   },
   {
@@ -986,7 +986,7 @@ const PICTURE_QUESTIONS = {
     "6.0 cm"
    ],
    "correct": 0,
-   "explanation": "Correct: (A) 30 cm. Since 1/sᵢ = 1/f − 1/sₒ, the intercept is 1/f = 0.10 1/cm, so f = 10 cm. For sₒ = 15 cm, 1/sᵢ = 1/10 − 1/15 = 1/30, so sᵢ = 30 cm. The graph agrees: at 0.067 on the horizontal axis, the line is at 0.033.\n\n(B) is wrong because the image distance equals the object distance only at 2f, which is 20 cm for this lens.\n(C) is wrong because that is the focal length, where the image forms only for a very distant object.\n(D) is wrong because it adds 1/10 and 1/15 instead of subtracting.",
+   "explanation": "Correct: (A) 30 cm. Since 1/s<sub>i</sub> = 1/f − 1/s<sub>o</sub>, the intercept is 1/f = 0.10 1/cm, so f = 10 cm. For s<sub>o</sub> = 15 cm, 1/s<sub>i</sub> = 1/10 − 1/15 = 1/30, so s<sub>i</sub> = 30 cm. The graph agrees: at 0.067 on the horizontal axis, the line is at 0.033.\n\n(B) is wrong because the image distance equals the object distance only at 2f, which is 20 cm for this lens.\n(C) is wrong because that is the focal length, where the image forms only for a very distant object.\n(D) is wrong because it adds 1/10 and 1/15 instead of subtracting.",
    "added": "2026-12-26"
   },
   {
@@ -1006,7 +1006,7 @@ const PICTURE_QUESTIONS = {
     "15 cm from the lens, on the same side as the object"
    ],
    "correct": 2,
-   "explanation": "Correct: (C) 10 cm from the lens, on the same side as the object. The focal length of a diverging lens is negative: 1/sᵢ = 1/(−15) − 1/30 = −3/30, so sᵢ = −10 cm. The negative sign puts the image on the same side as the object. It is virtual, upright and one-third as tall.\n\n(A) is wrong because a diverging lens spreads the light, so the light from a real object never meets on the far side.\n(B) is wrong because it uses f = +15 cm, which describes a converging lens.\n(D) is wrong because the image would be at the focal point only for an object very far away.",
+   "explanation": "Correct: (C) 10 cm from the lens, on the same side as the object. The focal length of a diverging lens is negative: 1/s<sub>i</sub> = 1/(−15) − 1/30 = −3/30, so s<sub>i</sub> = −10 cm. The negative sign puts the image on the same side as the object. It is virtual, upright and one-third as tall.\n\n(A) is wrong because a diverging lens spreads the light, so the light from a real object never meets on the far side.\n(B) is wrong because it uses f = +15 cm, which describes a converging lens.\n(D) is wrong because the image would be at the focal point only for an object very far away.",
    "added": "2026-12-26"
   },
   {
@@ -1027,6 +1027,452 @@ const PICTURE_QUESTIONS = {
    ],
    "correct": 0,
    "explanation": "Correct: (A) Point 1. Light bends away from the normal as it goes from water into air. The eye traces the light back in a straight line, and that line passes above the fish. The fish appears to be at point 1, closer to the surface than it is.\n\n(B) is wrong because the light bends as it leaves the water, so it does not seem to come from where the fish really is.\n(C) is wrong because point 3 is deeper than the fish; bending away from the normal makes things under water look shallower.\n(D) is wrong because point 4 is not on the line that the eye follows back along the light it receives.",
+   "added": "2026-12-26"
+  },
+  {
+   "id": "13-p11",
+   "topic": "13.4 Images Formed by Lenses",
+   "stem": "An object is a distance 3f from a converging lens of focal length f, as shown. Where is the image?",
+   "figures": [
+    {
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 260\" font-family=\"Nunito, Arial, sans-serif\" font-size=\"13\" fill=\"#2E332E\"><line x1=\"8\" y1=\"130\" x2=\"552\" y2=\"130\" stroke=\"#9AA096\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"280\" y1=\"22\" x2=\"280\" y2=\"238\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M272 30L280 22L288 30\" fill=\"none\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M272 230L280 238L288 230\" fill=\"none\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"199.6\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"199.6\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">f</text><circle cx=\"119.2\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"119.2\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">2f</text><circle cx=\"38.8\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"38.8\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">3f</text><circle cx=\"360.4\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"360.4\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">f</text><circle cx=\"440.8\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"440.8\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">2f</text><circle cx=\"521.2\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"521.2\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">3f</text><line x1=\"38.8\" y1=\"130\" x2=\"38.8\" y2=\"86\" stroke=\"#3F7A94\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><polygon points=\"38.8,86 43.89,97.4 33.71,97.4\" fill=\"#3F7A94\"/></svg>",
+     "alt": "Converging lens with marks at f, 2f and 3f on both sides. The object is at 3f on the left."
+    }
+   ],
+   "choices": [
+    "3f/4 beyond the lens",
+    "2f/3 beyond the lens",
+    "3f beyond the lens",
+    "3f/2 beyond the lens"
+   ],
+   "correct": 3,
+   "explanation": "Correct: (D) 3f/2 beyond the lens. 1/s<sub>i</sub> = 1/f − 1/(3f) = 3/(3f) − 1/(3f) = 2/(3f), so s<sub>i</sub> = 3f/2. An object beyond 2f always has its image between f and 2f, and 1.5f fits.\n\n(A) is wrong because it adds 1/f and 1/(3f); the object term must be subtracted from 1/f.\n(B) is wrong because it forgets to flip the final fraction: 2/(3f) is 1/s<sub>i</sub>, not s<sub>i</sub>.\n(C) is wrong because the image distance equals the object distance only when the object is at 2f.",
+   "added": "2026-12-26"
+  },
+  {
+   "id": "13-p12",
+   "topic": "13.4 Images Formed by Lenses",
+   "stem": "A student draws three rays from the top of an object to a converging lens. Which ray, if any, is drawn incorrectly?",
+   "figures": [
+    {
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 260\" font-family=\"Nunito, Arial, sans-serif\" font-size=\"13\" fill=\"#2E332E\"><line x1=\"8\" y1=\"130\" x2=\"552\" y2=\"130\" stroke=\"#9AA096\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"280\" y1=\"22\" x2=\"280\" y2=\"238\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M272 30L280 22L288 30\" fill=\"none\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M272 230L280 238L288 230\" fill=\"none\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"140.17\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"140.17\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">2F</text><circle cx=\"210.09\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"210.09\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">F</text><circle cx=\"349.91\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"349.91\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">F</text><circle cx=\"419.83\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"419.83\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">2F</text><line x1=\"105.22\" y1=\"130\" x2=\"105.22\" y2=\"86\" stroke=\"#3F7A94\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><polygon points=\"105.22,86 110.31,97.4 100.13,97.4\" fill=\"#3F7A94\"/><line x1=\"105.22\" y1=\"86\" x2=\"280\" y2=\"86\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"192.61\" y1=\"86\" x2=\"203.1\" y2=\"86\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"203.1,86 194.51,89.83 194.51,82.17\" fill=\"#D2705A\"/><line x1=\"280\" y1=\"86\" x2=\"548\" y2=\"254.67\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"414\" y1=\"170.33\" x2=\"430.08\" y2=\"180.45\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"430.08,180.45 420.77,179.13 424.86,172.64\" fill=\"#D2705A\"/><text x=\"192.61\" y=\"78\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#D2705A\">1</text><line x1=\"105.22\" y1=\"86\" x2=\"280\" y2=\"130\" stroke=\"#D99A2B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"192.61\" y1=\"108\" x2=\"203.1\" y2=\"110.64\" stroke=\"#D99A2B\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"203.1,110.64 193.84,112.26 195.71,104.83\" fill=\"#D99A2B\"/><line x1=\"280\" y1=\"130\" x2=\"548\" y2=\"96\" stroke=\"#D99A2B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"414\" y1=\"113\" x2=\"430.08\" y2=\"110.96\" stroke=\"#D99A2B\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"430.08,110.96 422.05,115.84 421.08,108.24\" fill=\"#D99A2B\"/><text x=\"501.39\" y=\"92\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#D99A2B\">2</text><line x1=\"105.22\" y1=\"86\" x2=\"280\" y2=\"159.33\" stroke=\"#6E9A5E\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"192.61\" y1=\"122.67\" x2=\"203.1\" y2=\"127.07\" stroke=\"#6E9A5E\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"203.1,127.07 193.7,127.28 196.66,120.21\" fill=\"#6E9A5E\"/><line x1=\"280\" y1=\"159.33\" x2=\"548\" y2=\"159.33\" stroke=\"#6E9A5E\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"414\" y1=\"159.33\" x2=\"430.08\" y2=\"159.33\" stroke=\"#6E9A5E\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"430.08,159.33 421.5,163.17 421.5,155.5\" fill=\"#6E9A5E\"/><text x=\"501.39\" y=\"151.33\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#6E9A5E\">3</text></svg>",
+     "alt": "Three rays from the tip of an object. Ray 1 goes in parallel and out through the far F. Ray 2 goes down to the center of the lens and then turns upward. Ray 3 goes through the near F and leaves parallel."
+    }
+   ],
+   "choices": [
+    "Ray 1",
+    "Ray 2",
+    "Ray 3",
+    "None of them"
+   ],
+   "correct": 1,
+   "explanation": "Correct: (B) Ray 2. A ray through the center of a thin lens goes straight on, without bending. Ray 2 heads down to the center and then turns upward. Drawn correctly, it would keep going down and cross the other two rays at the tip of the image.\n\n(A) is wrong because ray 1 arrives parallel to the axis and leaves through the far focal point, which is correct.\n(C) is wrong because ray 3 passes through the near focal point and leaves parallel to the axis, which is correct.\n(D) is wrong because ray 2 changes direction at the center of the lens, and it should not.",
+   "added": "2026-12-26"
+  },
+  {
+   "id": "13-p13",
+   "topic": "13.4 Images Formed by Lenses",
+   "stem": "An object in front of a converging lens is moved from position A to position B. How does the image change?",
+   "figures": [
+    {
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 260\" font-family=\"Nunito, Arial, sans-serif\" font-size=\"13\" fill=\"#2E332E\"><line x1=\"8\" y1=\"130\" x2=\"552\" y2=\"130\" stroke=\"#9AA096\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"280\" y1=\"22\" x2=\"280\" y2=\"238\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M272 30L280 22L288 30\" fill=\"none\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M272 230L280 238L288 230\" fill=\"none\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"119.2\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"119.2\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">2F</text><circle cx=\"199.6\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"199.6\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">F</text><circle cx=\"360.4\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"360.4\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">F</text><circle cx=\"440.8\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"440.8\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">2F</text><line x1=\"65.6\" y1=\"130\" x2=\"65.6\" y2=\"86\" stroke=\"#3F7A94\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><polygon points=\"65.6,86 70.69,97.4 60.51,97.4\" fill=\"#3F7A94\"/><line x1=\"172.8\" y1=\"130\" x2=\"172.8\" y2=\"86\" stroke=\"#3F7A94\" stroke-width=\"3\" stroke-dasharray=\"5 4\" stroke-linecap=\"round\"/><polygon points=\"172.8,86 177.53,96.59 168.07,96.59\" fill=\"#3F7A94\"/><text x=\"65.6\" y=\"76\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#2E332E\">A</text><text x=\"172.8\" y=\"76\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#2E332E\">B</text><line x1=\"87.04\" y1=\"68.4\" x2=\"151.36\" y2=\"68.4\" stroke=\"#2E332E\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><polygon points=\"151.36,68.4 143.58,71.87 143.58,64.93\" fill=\"#2E332E\"/></svg>",
+     "alt": "Converging lens with F and 2F marked. Position A is beyond 2F and position B is between F and 2F, on the left."
+    }
+   ],
+   "choices": [
+    "It moves closer to the lens and goes from smaller than the object to larger",
+    "It moves farther from the lens and changes from real to virtual",
+    "It moves farther from the lens and goes from smaller than the object to larger",
+    "It moves closer to the lens and goes from larger than the object to smaller"
+   ],
+   "correct": 2,
+   "explanation": "Correct: (C) It moves farther from the lens and goes from smaller than the object to larger. A is beyond 2F, so the image is between F and 2F and smaller than the object. B is between F and 2F, so the image is beyond 2F and larger than the object. Both images are real and inverted.\n\n(A) is wrong because the size change is right, but the image of an object outside F moves away from the lens as the object comes closer.\n(B) is wrong because the image becomes virtual only when the object passes inside F, and B is still outside F.\n(D) is wrong because both parts are reversed; an object beyond 2F has a small image that lies close to F.",
+   "added": "2026-12-26"
+  },
+  {
+   "id": "13-p14",
+   "topic": "13.4 Images Formed by Lenses",
+   "stem": "An object stands in front of a diverging lens, as shown. Which labeled point is at the top of the image?",
+   "figures": [
+    {
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 260\" font-family=\"Nunito, Arial, sans-serif\" font-size=\"13\" fill=\"#2E332E\"><line x1=\"8\" y1=\"130\" x2=\"552\" y2=\"130\" stroke=\"#9AA096\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"280\" y1=\"22\" x2=\"280\" y2=\"238\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M272 22L280 30L288 22\" fill=\"none\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M272 238L280 230L288 238\" fill=\"none\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"70.26\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"70.26\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">2F</text><circle cx=\"175.13\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"175.13\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">F</text><circle cx=\"384.87\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"384.87\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">F</text><circle cx=\"489.74\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"489.74\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">2F</text><line x1=\"70.26\" y1=\"130\" x2=\"70.26\" y2=\"64\" stroke=\"#3F7A94\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><polygon points=\"70.26,64 75.35,75.4 65.17,75.4\" fill=\"#3F7A94\"/><circle cx=\"210.09\" cy=\"108\" r=\"5\" fill=\"#2E332E\"/><text x=\"223.09\" y=\"101\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"#2E332E\">I</text><circle cx=\"70.26\" cy=\"108\" r=\"5\" fill=\"#2E332E\"/><text x=\"83.26\" y=\"101\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"#2E332E\">II</text><circle cx=\"349.91\" cy=\"152\" r=\"5\" fill=\"#2E332E\"/><text x=\"362.91\" y=\"145\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"#2E332E\">III</text><circle cx=\"175.13\" cy=\"64\" r=\"5\" fill=\"#2E332E\"/><text x=\"188.13\" y=\"57\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"#2E332E\">IV</text></svg>",
+     "alt": "Diverging lens with the object at 2F on the left. Point I is between F and the lens, low above the axis. Point II is at the object, low above the axis. Point III is below the axis on the far side. Point IV is at F, as high as the object."
+    }
+   ],
+   "choices": [
+    "Point II",
+    "Point III",
+    "Point I",
+    "Point IV"
+   ],
+   "correct": 2,
+   "explanation": "Correct: (C) Point I. The focal length is negative. With the object at 2F, 1/s<sub>i</sub> = −1/f − 1/(2f) = −3/(2f), so the image is two-thirds of a focal length from the lens, on the object's side. It is upright and one-third as tall. Only point I is between F and the lens, above the axis and lower than the object.\n\n(A) is wrong because point II is at the object itself; the image of a diverging lens is between the near focal point and the lens.\n(B) is wrong because point III is below the axis on the far side, where a real, inverted image would be; a diverging lens cannot form one.\n(D) is wrong because point IV is as tall as the object, but the image formed by a diverging lens is always smaller.",
+   "added": "2026-12-26"
+  },
+  {
+   "id": "13-p15",
+   "topic": "13.4 Images Formed by Lenses",
+   "stem": "A coin is placed inside the focal point of a converging lens, and an eye looks at it from the other side. The rays shown leave the lens still spreading apart. What does the eye see?",
+   "figures": [
+    {
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 260\" font-family=\"Nunito, Arial, sans-serif\" font-size=\"13\" fill=\"#2E332E\"><line x1=\"8\" y1=\"130\" x2=\"552\" y2=\"130\" stroke=\"#9AA096\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"280\" y1=\"22\" x2=\"280\" y2=\"238\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M272 30L280 22L288 30\" fill=\"none\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M272 230L280 238L288 230\" fill=\"none\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"119.2\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"119.2\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">2F</text><circle cx=\"199.6\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"199.6\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">F</text><circle cx=\"360.4\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"360.4\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">F</text><circle cx=\"440.8\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"440.8\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">2F</text><line x1=\"226.4\" y1=\"92.6\" x2=\"280\" y2=\"92.6\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"253.2\" y1=\"92.6\" x2=\"256.42\" y2=\"92.6\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"256.42,92.6 247.83,96.43 247.83,88.77\" fill=\"#D2705A\"/><line x1=\"280\" y1=\"92.6\" x2=\"548\" y2=\"217.27\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"414\" y1=\"154.93\" x2=\"430.08\" y2=\"162.41\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"430.08,162.41 420.68,162.27 423.91,155.32\" fill=\"#D2705A\"/><line x1=\"226.4\" y1=\"92.6\" x2=\"280\" y2=\"130\" stroke=\"#D99A2B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"253.2\" y1=\"111.3\" x2=\"256.42\" y2=\"113.54\" stroke=\"#D99A2B\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"256.42,113.54 247.18,111.78 251.57,105.49\" fill=\"#D99A2B\"/><line x1=\"280\" y1=\"130\" x2=\"548\" y2=\"317\" stroke=\"#D99A2B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"414\" y1=\"223.5\" x2=\"430.08\" y2=\"234.72\" stroke=\"#D99A2B\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"430.08,234.72 420.85,232.95 425.23,226.67\" fill=\"#D99A2B\"/><line x1=\"226.4\" y1=\"130\" x2=\"226.4\" y2=\"92.6\" stroke=\"#3F7A94\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><polygon points=\"226.4,92.6 231.49,104 221.31,104\" fill=\"#3F7A94\"/><ellipse cx=\"501.1\" cy=\"218\" rx=\"12\" ry=\"7\" fill=\"#fff\" stroke=\"#2E332E\" stroke-width=\"1.8\"/><circle cx=\"501.1\" cy=\"218\" r=\"3.4\" fill=\"#2E332E\"/><text x=\"501.1\" y=\"240\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"#2E332E\">eye</text></svg>",
+     "alt": "Object between F and a converging lens. Two rays leave the lens on the right, spreading apart, toward an eye."
+    }
+   ],
+   "choices": [
+    "An upright, enlarged coin that appears closer to the lens than the real coin",
+    "An inverted, enlarged coin that floats in front of the eye",
+    "Nothing clear, because the rays never cross",
+    "An upright, enlarged coin that appears farther from the lens than the real coin"
+   ],
+   "correct": 3,
+   "explanation": "Correct: (D) An upright, enlarged coin that appears farther from the lens than the real coin. The rays do not meet on the eye's side, so there is no real image. The eye traces them straight back to the point they seem to come from, which is behind the coin. That virtual image is upright and larger. This is a magnifying glass.\n\n(A) is wrong because traced backward, the rays meet beyond the coin, not between the coin and the lens.\n(B) is wrong because an inverted image needs rays that cross on the eye's side, and these rays spread apart.\n(C) is wrong because the eye brings spreading rays to a focus on its own; they do not need to cross first.",
+   "added": "2026-12-26"
+  },
+  {
+   "id": "13-p16",
+   "topic": "13.4 Images Formed by Lenses",
+   "stem": "A converging lens forms a sharp image on a screen when it is placed as shown. What is the focal length of the lens?",
+   "figures": [
+    {
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 260\" font-family=\"Nunito, Arial, sans-serif\" font-size=\"13\" fill=\"#2E332E\"><line x1=\"8\" y1=\"130\" x2=\"552\" y2=\"130\" stroke=\"#9AA096\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"280\" y1=\"22\" x2=\"280\" y2=\"238\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M272 30L280 22L288 30\" fill=\"none\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M272 230L280 238L288 230\" fill=\"none\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"196.25\" y1=\"130\" x2=\"196.25\" y2=\"86\" stroke=\"#3F7A94\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><polygon points=\"196.25,86 201.34,97.4 191.16,97.4\" fill=\"#3F7A94\"/><rect x=\"531.25\" y=\"55\" width=\"6\" height=\"150\" fill=\"#9AA096\" stroke=\"#2E332E\" stroke-width=\"1.6\"/><text x=\"514.5\" y=\"46\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"#2E332E\">screen</text><text x=\"196.25\" y=\"150\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"#2E332E\">object</text><line x1=\"196.25\" y1=\"178\" x2=\"280\" y2=\"178\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><polygon points=\"280,178 273.02,181.12 273.02,174.88\" fill=\"#2E332E\"/><polygon points=\"196.25,178 203.23,174.88 203.23,181.12\" fill=\"#2E332E\"/><text x=\"238.13\" y=\"195\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"#2E332E\">20 cm</text><line x1=\"280\" y1=\"178\" x2=\"531.25\" y2=\"178\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><polygon points=\"531.25,178 524.27,181.12 524.27,174.88\" fill=\"#2E332E\"/><polygon points=\"280,178 286.98,174.88 286.98,181.12\" fill=\"#2E332E\"/><text x=\"405.63\" y=\"195\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"#2E332E\">60 cm</text></svg>",
+     "alt": "Object 20 cm to the left of a converging lens. The screen is 60 cm to the right of the lens."
+    }
+   ],
+   "choices": [
+    "12 cm",
+    "15 cm",
+    "30 cm",
+    "40 cm"
+   ],
+   "correct": 1,
+   "explanation": "Correct: (B) 15 cm. The image is on a screen, so it is real and s<sub>i</sub> = +60 cm. 1/f = 1/20 + 1/60 = 3/60 + 1/60 = 4/60, so f = 15 cm. As a check, 20 cm is between f and 2f, where a real, enlarged image should form beyond 2f.\n\n(A) is wrong because it is the result of a slip in the common denominator; 1/20 + 1/60 is 4/60, not 5/60.\n(C) is wrong because it subtracts 1/60 from 1/20; the two terms add to give 1/f.\n(D) is wrong because it subtracts the distances themselves; the equation uses 1 over each distance.",
+   "added": "2026-12-26"
+  },
+  {
+   "id": "13-p17",
+   "topic": "13.4 Images Formed by Lenses",
+   "stem": "The graph shows the image distance as a function of the object distance for a converging lens. What is the focal length of the lens?",
+   "figures": [
+    {
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 330\" font-family=\"Nunito, Arial, sans-serif\" font-size=\"13\" fill=\"#2E332E\"><line x1=\"64\" y1=\"272\" x2=\"476\" y2=\"272\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"56\" y=\"276\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">0</text><line x1=\"64\" y1=\"221.6\" x2=\"476\" y2=\"221.6\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"56\" y=\"225.6\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">20</text><line x1=\"64\" y1=\"171.2\" x2=\"476\" y2=\"171.2\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"56\" y=\"175.2\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">40</text><line x1=\"64\" y1=\"120.8\" x2=\"476\" y2=\"120.8\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"56\" y=\"124.8\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">60</text><line x1=\"64\" y1=\"70.4\" x2=\"476\" y2=\"70.4\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"56\" y=\"74.4\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">80</text><line x1=\"64\" y1=\"20\" x2=\"476\" y2=\"20\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"56\" y=\"24\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">100</text><line x1=\"64\" y1=\"20\" x2=\"64\" y2=\"272\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"64\" y1=\"272\" x2=\"64\" y2=\"277\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"64\" y=\"291\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">0</text><line x1=\"146.4\" y1=\"20\" x2=\"146.4\" y2=\"272\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"146.4\" y1=\"272\" x2=\"146.4\" y2=\"277\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"146.4\" y=\"291\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">20</text><line x1=\"228.8\" y1=\"20\" x2=\"228.8\" y2=\"272\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"228.8\" y1=\"272\" x2=\"228.8\" y2=\"277\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"228.8\" y=\"291\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">40</text><line x1=\"311.2\" y1=\"20\" x2=\"311.2\" y2=\"272\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"311.2\" y1=\"272\" x2=\"311.2\" y2=\"277\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"311.2\" y=\"291\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">60</text><line x1=\"393.6\" y1=\"20\" x2=\"393.6\" y2=\"272\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"393.6\" y1=\"272\" x2=\"393.6\" y2=\"277\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"393.6\" y=\"291\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">80</text><line x1=\"476\" y1=\"20\" x2=\"476\" y2=\"272\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"476\" y1=\"272\" x2=\"476\" y2=\"277\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"476\" y=\"291\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">100</text><line x1=\"64\" y1=\"272\" x2=\"476\" y2=\"272\" stroke=\"#2E332E\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"64\" y1=\"20\" x2=\"64\" y2=\"272\" stroke=\"#2E332E\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"270\" y=\"320\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"#2E332E\">Object distance (cm)</text><text x=\"16\" y=\"146\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"#2E332E\" transform=\"rotate(-90 16 146)\">Image distance (cm)</text><path d=\"M167 20L170.43 48.8L173.87 70.4L177.3 87.2L180.73 100.64L184.17 111.64L187.6 120.8L191.03 128.55L194.47 135.2L197.9 140.96L201.33 146L204.77 150.45L208.2 154.4L211.63 157.94L215.07 161.12L218.5 164L221.93 166.62L225.37 169.01L228.8 171.2L232.23 173.22L235.67 175.08L239.1 176.8L242.53 178.4L245.97 179.89L249.4 181.28L252.83 182.58L256.27 183.8L259.7 184.95L263.13 186.02L266.57 187.04L270 188L273.43 188.91L276.87 189.77L280.3 190.58L283.73 191.36L287.17 192.1L290.6 192.8L294.03 193.47L297.47 194.11L300.9 194.72L304.33 195.3L307.77 195.86L311.2 196.4L314.63 196.91L318.07 197.41L321.5 197.88L324.93 198.34L328.37 198.78L331.8 199.2L335.23 199.61L338.67 200L342.1 200.38L345.53 200.74L348.97 201.1L352.4 201.44L355.83 201.77L359.27 202.09L362.7 202.4L366.13 202.7L369.57 202.99L373 203.27L376.43 203.55L379.87 203.81L383.3 204.07L386.73 204.32L390.17 204.56L393.6 204.8L397.03 205.03L400.47 205.25L403.9 205.47L407.33 205.68L410.77 205.89L414.2 206.09L417.63 206.29L421.07 206.48L424.5 206.67L427.93 206.85L431.37 207.03L434.8 207.2L438.23 207.37L441.67 207.53L445.1 207.7L448.53 207.85L451.97 208.01L455.4 208.16L458.83 208.31L462.27 208.45L465.7 208.59L469.13 208.73L472.57 208.87L476 209\" fill=\"none\" stroke=\"#3F7A94\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+     "alt": "Image distance versus object distance: a falling curve through 25, 100 and 40, 40 and 100, 25, in centimeters."
+    }
+   ],
+   "choices": [
+    "100 cm",
+    "40 cm",
+    "20 cm",
+    "10 cm"
+   ],
+   "correct": 2,
+   "explanation": "Correct: (C) 20 cm. Look for the point where the object distance equals the image distance: (40 cm, 40 cm). There 1/f = 1/40 + 1/40 = 1/20, so f = 20 cm. That point is always at 2f. The curve also flattens toward 20 cm for large object distances.\n\n(A) is wrong because that is the largest image distance on the graph, not a property of the lens.\n(B) is wrong because 40 cm is where the two distances are equal, which is 2f.\n(D) is wrong because it divides 40 cm by 4; at the point where the distances are equal, they are each twice the focal length.",
+   "added": "2026-12-26"
+  },
+  {
+   "id": "13-p18",
+   "topic": "13.4 Images Formed by Lenses",
+   "stem": "The graph shows the size of the magnification of the real images formed by a converging lens as a function of the object distance. What is the focal length of the lens?",
+   "figures": [
+    {
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 320\" font-family=\"Nunito, Arial, sans-serif\" font-size=\"13\" fill=\"#2E332E\"><line x1=\"64\" y1=\"262\" x2=\"476\" y2=\"262\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"56\" y=\"266\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">0</text><line x1=\"64\" y1=\"213.6\" x2=\"476\" y2=\"213.6\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"56\" y=\"217.6\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">1</text><line x1=\"64\" y1=\"165.2\" x2=\"476\" y2=\"165.2\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"56\" y=\"169.2\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">2</text><line x1=\"64\" y1=\"116.8\" x2=\"476\" y2=\"116.8\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"56\" y=\"120.8\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">3</text><line x1=\"64\" y1=\"68.4\" x2=\"476\" y2=\"68.4\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"56\" y=\"72.4\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">4</text><line x1=\"64\" y1=\"20\" x2=\"476\" y2=\"20\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"56\" y=\"24\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">5</text><line x1=\"64\" y1=\"20\" x2=\"64\" y2=\"262\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"64\" y1=\"262\" x2=\"64\" y2=\"267\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"64\" y=\"281\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">0</text><line x1=\"132.67\" y1=\"20\" x2=\"132.67\" y2=\"262\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"132.67\" y1=\"262\" x2=\"132.67\" y2=\"267\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"132.67\" y=\"281\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">10</text><line x1=\"201.33\" y1=\"20\" x2=\"201.33\" y2=\"262\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"201.33\" y1=\"262\" x2=\"201.33\" y2=\"267\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"201.33\" y=\"281\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">20</text><line x1=\"270\" y1=\"20\" x2=\"270\" y2=\"262\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"270\" y1=\"262\" x2=\"270\" y2=\"267\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"270\" y=\"281\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">30</text><line x1=\"338.67\" y1=\"20\" x2=\"338.67\" y2=\"262\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"338.67\" y1=\"262\" x2=\"338.67\" y2=\"267\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"338.67\" y=\"281\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">40</text><line x1=\"407.33\" y1=\"20\" x2=\"407.33\" y2=\"262\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"407.33\" y1=\"262\" x2=\"407.33\" y2=\"267\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"407.33\" y=\"281\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">50</text><line x1=\"476\" y1=\"20\" x2=\"476\" y2=\"262\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"476\" y1=\"262\" x2=\"476\" y2=\"267\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"476\" y=\"281\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">60</text><line x1=\"64\" y1=\"262\" x2=\"476\" y2=\"262\" stroke=\"#2E332E\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"64\" y1=\"20\" x2=\"64\" y2=\"262\" stroke=\"#2E332E\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"270\" y=\"310\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"#2E332E\">Object distance (cm)</text><text x=\"16\" y=\"141\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"#2E332E\" transform=\"rotate(-90 16 141)\">Size of the magnification, |M|</text><path d=\"M187.6 20L190.8 52.58L194.01 77.42L197.21 97L200.42 112.82L203.62 125.87L206.83 136.83L210.03 146.15L213.24 154.18L216.44 161.17L219.64 167.3L222.85 172.74L226.05 177.58L229.26 181.93L232.46 185.85L235.67 189.4L238.87 192.64L242.08 195.6L245.28 198.32L248.48 200.82L251.69 203.14L254.89 205.28L258.1 207.28L261.3 209.14L264.51 210.87L267.71 212.5L270.92 214.03L274.12 215.46L277.32 216.81L280.53 218.09L283.73 219.29L286.94 220.44L290.14 221.52L293.35 222.54L296.55 223.52L299.76 224.45L302.96 225.33L306.16 226.18L309.37 226.98L312.57 227.75L315.78 228.49L318.98 229.2L322.19 229.88L325.39 230.53L328.6 231.15L331.8 231.75L335 232.33L338.21 232.88L341.41 233.42L344.62 233.93L347.82 234.43L351.03 234.91L354.23 235.37L357.44 235.82L360.64 236.26L363.84 236.67L367.05 237.08L370.25 237.47L373.46 237.85L376.66 238.22L379.87 238.58L383.07 238.93L386.28 239.27L389.48 239.59L392.68 239.91L395.89 240.22L399.09 240.52L402.3 240.81L405.5 241.1L408.71 241.38L411.91 241.64L415.12 241.91L418.32 242.16L421.52 242.41L424.73 242.66L427.93 242.89L431.14 243.13L434.34 243.35L437.55 243.57L440.75 243.79L443.96 244L447.16 244.21L450.36 244.41L453.57 244.6L456.77 244.8L459.98 244.98L463.18 245.17L466.39 245.35L469.59 245.52L472.8 245.7L476 245.87\" fill=\"none\" stroke=\"#3F7A94\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+     "alt": "Size of the magnification versus object distance: a falling curve through 20 cm, 3 and 30 cm, 1 and 45 cm, 0.5."
+    }
+   ],
+   "choices": [
+    "7.5 cm",
+    "15 cm",
+    "30 cm",
+    "60 cm"
+   ],
+   "correct": 1,
+   "explanation": "Correct: (B) 15 cm. The image is the same size as the object, |M| = 1, when the object is at 2f. The graph shows |M| = 1 at 30 cm, so f = 15 cm. The curve also shoots upward as the object comes close to 15 cm, because the image grows without limit near F.\n\n(A) is wrong because it halves twice; |M| = 1 at 2f, so the 30 cm is divided by 2 only once.\n(C) is wrong because that is where the image is the same size as the object, which happens at 2f, not at f.\n(D) is wrong because it doubles 30 cm; the object distance for |M| = 1 is 2f, so it must be halved.",
+   "added": "2026-12-26"
+  },
+  {
+   "id": "13-p19",
+   "topic": "13.4 Images Formed by Lenses",
+   "stem": "The grid shows an object, a converging lens and the image it forms. Each square is 2.0 cm wide. What is the focal length of the lens?",
+   "figures": [
+    {
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 260\" font-family=\"Nunito, Arial, sans-serif\" font-size=\"13\" fill=\"#2E332E\"><line x1=\"16\" y1=\"20\" x2=\"16\" y2=\"240\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"38\" y1=\"20\" x2=\"38\" y2=\"240\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"60\" y1=\"20\" x2=\"60\" y2=\"240\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"82\" y1=\"20\" x2=\"82\" y2=\"240\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"104\" y1=\"20\" x2=\"104\" y2=\"240\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"126\" y1=\"20\" x2=\"126\" y2=\"240\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"148\" y1=\"20\" x2=\"148\" y2=\"240\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"170\" y1=\"20\" x2=\"170\" y2=\"240\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"192\" y1=\"20\" x2=\"192\" y2=\"240\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"214\" y1=\"20\" x2=\"214\" y2=\"240\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"236\" y1=\"20\" x2=\"236\" y2=\"240\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"258\" y1=\"20\" x2=\"258\" y2=\"240\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"280\" y1=\"20\" x2=\"280\" y2=\"240\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"302\" y1=\"20\" x2=\"302\" y2=\"240\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"324\" y1=\"20\" x2=\"324\" y2=\"240\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"346\" y1=\"20\" x2=\"346\" y2=\"240\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"368\" y1=\"20\" x2=\"368\" y2=\"240\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"390\" y1=\"20\" x2=\"390\" y2=\"240\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"412\" y1=\"20\" x2=\"412\" y2=\"240\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"434\" y1=\"20\" x2=\"434\" y2=\"240\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"456\" y1=\"20\" x2=\"456\" y2=\"240\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"478\" y1=\"20\" x2=\"478\" y2=\"240\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"500\" y1=\"20\" x2=\"500\" y2=\"240\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"522\" y1=\"20\" x2=\"522\" y2=\"240\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"544\" y1=\"20\" x2=\"544\" y2=\"240\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"20\" x2=\"544\" y2=\"20\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"42\" x2=\"544\" y2=\"42\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"64\" x2=\"544\" y2=\"64\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"86\" x2=\"544\" y2=\"86\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"108\" x2=\"544\" y2=\"108\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"130\" x2=\"544\" y2=\"130\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"152\" x2=\"544\" y2=\"152\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"174\" x2=\"544\" y2=\"174\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"196\" x2=\"544\" y2=\"196\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"218\" x2=\"544\" y2=\"218\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"240\" x2=\"544\" y2=\"240\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"130\" x2=\"544\" y2=\"130\" stroke=\"#9AA096\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"324\" y1=\"26\" x2=\"324\" y2=\"234\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M316 34L324 26L332 34\" fill=\"none\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M316 226L324 234L332 226\" fill=\"none\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"60\" y1=\"130\" x2=\"60\" y2=\"42\" stroke=\"#3F7A94\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><polygon points=\"60,42 65.27,53.8 54.73,53.8\" fill=\"#3F7A94\"/><line x1=\"456\" y1=\"130\" x2=\"456\" y2=\"174\" stroke=\"#8B76AE\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><polygon points=\"456,174 450.73,162.2 461.27,162.2\" fill=\"#8B76AE\"/><text x=\"60\" y=\"148\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"#2E332E\">object</text><text x=\"456\" y=\"122\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"#2E332E\">image</text></svg>",
+     "alt": "Grid. The object is 12 squares to the left of the lens and 4 squares tall. The image is 6 squares to the right and 2 squares tall, pointing down."
+    }
+   ],
+   "choices": [
+    "8.0 cm",
+    "12 cm",
+    "24 cm",
+    "36 cm"
+   ],
+   "correct": 0,
+   "explanation": "Correct: (A) 8.0 cm. Counting squares, the object is 12 squares, or 24 cm, from the lens and the image is 6 squares, or 12 cm, on the other side. 1/f = 1/24 + 1/12 = 1/24 + 2/24 = 3/24, so f = 8.0 cm. The heights agree: M = −12/24 = −1/2, and the image is half as tall and inverted.\n\n(B) is wrong because that is the image distance; it equals f only if the object is very far away.\n(C) is wrong because that is the object distance.\n(D) is wrong because it adds the object and image distances instead of adding 1 over each one.",
+   "added": "2026-12-26"
+  },
+  {
+   "id": "13-p20",
+   "topic": "13.4 Images Formed by Lenses",
+   "stem": "Parallel light passes through a lens hidden behind a cover and leaves as shown. The dashed lines trace the outgoing rays backward. What is behind the cover?",
+   "figures": [
+    {
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 250\" font-family=\"Nunito, Arial, sans-serif\" font-size=\"13\" fill=\"#2E332E\"><line x1=\"20\" y1=\"65\" x2=\"250\" y2=\"65\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"135\" y1=\"65\" x2=\"148.8\" y2=\"65\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"148.8,65 140.22,68.83 140.22,61.17\" fill=\"#D2705A\"/><line x1=\"310\" y1=\"37.73\" x2=\"420\" y2=\"-62.27\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"365\" y1=\"-12.27\" x2=\"371.6\" y2=\"-18.27\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"371.6,-18.27 367.83,-9.66 362.67,-15.34\" fill=\"#D2705A\"/><line x1=\"310\" y1=\"37.73\" x2=\"214\" y2=\"125\" stroke=\"#D2705A\" stroke-width=\"1.2\" stroke-dasharray=\"5 5\" stroke-linecap=\"round\"/><line x1=\"20\" y1=\"95\" x2=\"250\" y2=\"95\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"135\" y1=\"95\" x2=\"148.8\" y2=\"95\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"148.8,95 140.22,98.83 140.22,91.17\" fill=\"#D2705A\"/><line x1=\"310\" y1=\"81.36\" x2=\"420\" y2=\"31.36\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"365\" y1=\"56.36\" x2=\"371.6\" y2=\"53.36\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"371.6,53.36 365.37,60.4 362.2,53.43\" fill=\"#D2705A\"/><line x1=\"310\" y1=\"81.36\" x2=\"214\" y2=\"125\" stroke=\"#D2705A\" stroke-width=\"1.2\" stroke-dasharray=\"5 5\" stroke-linecap=\"round\"/><line x1=\"20\" y1=\"155\" x2=\"250\" y2=\"155\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"135\" y1=\"155\" x2=\"148.8\" y2=\"155\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"148.8,155 140.22,158.83 140.22,151.17\" fill=\"#D2705A\"/><line x1=\"310\" y1=\"168.64\" x2=\"420\" y2=\"218.64\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"365\" y1=\"193.64\" x2=\"371.6\" y2=\"196.64\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"371.6,196.64 362.2,196.57 365.37,189.6\" fill=\"#D2705A\"/><line x1=\"310\" y1=\"168.64\" x2=\"214\" y2=\"125\" stroke=\"#D2705A\" stroke-width=\"1.2\" stroke-dasharray=\"5 5\" stroke-linecap=\"round\"/><line x1=\"20\" y1=\"185\" x2=\"250\" y2=\"185\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"135\" y1=\"185\" x2=\"148.8\" y2=\"185\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"148.8,185 140.22,188.83 140.22,181.17\" fill=\"#D2705A\"/><line x1=\"310\" y1=\"212.27\" x2=\"420\" y2=\"312.27\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"365\" y1=\"262.27\" x2=\"371.6\" y2=\"268.27\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"371.6,268.27 362.67,265.34 367.83,259.66\" fill=\"#D2705A\"/><line x1=\"310\" y1=\"212.27\" x2=\"214\" y2=\"125\" stroke=\"#D2705A\" stroke-width=\"1.2\" stroke-dasharray=\"5 5\" stroke-linecap=\"round\"/><line x1=\"20\" y1=\"125\" x2=\"540\" y2=\"125\" stroke=\"#9AA096\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><rect x=\"250\" y=\"20\" width=\"60\" height=\"210\" fill=\"#EDEBE2\" stroke=\"#2E332E\" stroke-width=\"1.6\" rx=\"6\"/><text x=\"280\" y=\"130\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"800\" fill=\"#2E332E\">?</text><line x1=\"280\" y1=\"12\" x2=\"280\" y2=\"20\" stroke=\"#2E332E\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><circle cx=\"214\" cy=\"125\" r=\"4\" fill=\"#2E332E\"/><line x1=\"214\" y1=\"238\" x2=\"280\" y2=\"238\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><polygon points=\"280,238 273.02,241.12 273.02,234.88\" fill=\"#2E332E\"/><polygon points=\"214,238 220.98,234.88 220.98,241.12\" fill=\"#2E332E\"/><text x=\"200\" y=\"243\" text-anchor=\"end\" font-size=\"13\" font-weight=\"400\" fill=\"#2E332E\">10 cm</text></svg>",
+     "alt": "Parallel rays enter a covered box from the left and leave on the right spreading apart. Traced backward, they meet 10 cm to the left of the lens."
+    }
+   ],
+   "choices": [
+    "A diverging lens with f = −10 cm",
+    "A converging lens with f = +10 cm",
+    "A diverging lens with f = −5.0 cm",
+    "A converging lens with f = +5.0 cm, because the rays cross before the cover"
+   ],
+   "correct": 0,
+   "explanation": "Correct: (A) A diverging lens with f = −10 cm. The rays arrive parallel and leave spreading apart, so the lens is diverging. The point the rays seem to come from is the focal point. It is 10 cm from the lens on the side the light came from, so f = −10 cm.\n\n(B) is wrong because a converging lens would bring the parallel rays together on the far side, not spread them.\n(C) is wrong because the rays trace back to a point 10 cm from the lens, which is the full focal length, not twice the focal length.\n(D) is wrong because the rays arrive parallel; only their backward extensions meet there.",
+   "added": "2026-12-26"
+  },
+  {
+   "id": "13-p21",
+   "topic": "13.4 Images Formed by Lenses",
+   "stem": "A hidden lens forms the image shown (dashed) of an object. What can be concluded about the lens?",
+   "figures": [
+    {
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 230\" font-family=\"Nunito, Arial, sans-serif\" font-size=\"13\" fill=\"#2E332E\"><line x1=\"10\" y1=\"130\" x2=\"550\" y2=\"130\" stroke=\"#9AA096\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><rect x=\"270\" y=\"25\" width=\"26\" height=\"185\" fill=\"#EDEBE2\" stroke=\"#2E332E\" stroke-width=\"1.6\" rx=\"6\"/><text x=\"283\" y=\"135\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"800\" fill=\"#2E332E\">?</text><line x1=\"90\" y1=\"130\" x2=\"90\" y2=\"50\" stroke=\"#3F7A94\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><polygon points=\"90,50 95.27,61.8 84.73,61.8\" fill=\"#3F7A94\"/><line x1=\"195\" y1=\"130\" x2=\"195\" y2=\"90\" stroke=\"#8B76AE\" stroke-width=\"3.6\" stroke-dasharray=\"6 4\" stroke-linecap=\"round\"/><polygon points=\"195,90 200.27,101.8 189.73,101.8\" fill=\"#8B76AE\"/><text x=\"90\" y=\"150\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"#2E332E\">object</text><text x=\"195\" y=\"150\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"#2E332E\">image</text></svg>",
+     "alt": "Object on the left of a hidden lens. A dashed image is on the same side, between the object and the lens, upright and half as tall."
+    }
+   ],
+   "choices": [
+    "It is converging, because the image is closer to the lens than the object is",
+    "It is converging, with the object inside the focal point",
+    "It could be either kind, because both can form virtual images",
+    "It is diverging, because the image is upright and smaller than the object"
+   ],
+   "correct": 3,
+   "explanation": "Correct: (D) It is diverging, because the image is upright and smaller than the object. The image is upright and on the object's side, so it is virtual. Both kinds of lens can form a virtual image, so look at the size. A converging lens makes it larger. A diverging lens makes it smaller. This one is smaller, so the lens is diverging.\n\n(A) is wrong because a converging lens never forms an upright image smaller than the object; its upright images are always enlarged.\n(B) is wrong because that would give an upright image larger than the object and farther from the lens.\n(C) is wrong because both kinds can, but a virtual image from a converging lens is enlarged and one from a diverging lens is reduced.",
+   "added": "2026-12-26"
+  },
+  {
+   "id": "13-p22",
+   "topic": "13.4 Images Formed by Lenses",
+   "stem": "A small, bright bulb is placed at the focal point of a converging lens. What does the light do after it passes through the lens?",
+   "figures": [
+    {
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 260\" font-family=\"Nunito, Arial, sans-serif\" font-size=\"13\" fill=\"#2E332E\"><line x1=\"8\" y1=\"130\" x2=\"552\" y2=\"130\" stroke=\"#9AA096\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"280\" y1=\"22\" x2=\"280\" y2=\"238\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M272 30L280 22L288 30\" fill=\"none\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M272 230L280 238L288 230\" fill=\"none\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"112.5\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"112.5\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">2F</text><circle cx=\"196.25\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"196.25\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">F</text><circle cx=\"363.75\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"363.75\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">F</text><circle cx=\"447.5\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"447.5\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">2F</text><line x1=\"196.25\" y1=\"86\" x2=\"280\" y2=\"86\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"238.13\" y1=\"86\" x2=\"243.15\" y2=\"86\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"243.15,86 234.57,89.83 234.57,82.17\" fill=\"#D2705A\"/><line x1=\"280\" y1=\"86\" x2=\"548\" y2=\"226.8\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"414\" y1=\"156.4\" x2=\"430.08\" y2=\"164.85\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"430.08,164.85 420.7,164.25 424.26,157.46\" fill=\"#D2705A\"/><line x1=\"196.25\" y1=\"130\" x2=\"196.25\" y2=\"86\" stroke=\"#3F7A94\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><polygon points=\"196.25,86 201.34,97.4 191.16,97.4\" fill=\"#3F7A94\"/></svg>",
+     "alt": "Object at the focal point of a converging lens, with one ray drawn from its tip through the lens."
+    }
+   ],
+   "choices": [
+    "It comes together at the focal point on the other side",
+    "It comes together at 2F on the other side",
+    "It travels in a parallel beam, and no image forms",
+    "It spreads out as if it came from a point behind the bulb"
+   ],
+   "correct": 2,
+   "explanation": "Correct: (C) It travels in a parallel beam, and no image forms. With s<sub>o</sub> = f, 1/s<sub>i</sub> = 1/f − 1/f = 0, so the image is infinitely far away: the rays leave parallel. It is the same path as parallel light coming to a focus at F, run in reverse. Spotlights use this idea.\n\n(A) is wrong because light arriving parallel comes together at F; light coming from F leaves parallel.\n(B) is wrong because that happens when the bulb is at 2F, not at F.\n(D) is wrong because that happens when the bulb is closer to the lens than F.",
+   "added": "2026-12-26"
+  },
+  {
+   "id": "13-p23",
+   "topic": "13.4 Images Formed by Lenses",
+   "stem": "The drawing shows the side views of four glass lenses in air. Which ones make parallel light come together?",
+   "figures": [
+    {
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 220\" font-family=\"Nunito, Arial, sans-serif\" font-size=\"13\" fill=\"#2E332E\"><path d=\"M70 30Q108 100 70 170Q32 100 70 30Z\" fill=\"#E3EEF3\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"70\" y=\"205\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#2E332E\">1</text><path d=\"M171 30H219Q189 100 219 170H171Q201 100 171 30Z\" fill=\"#E3EEF3\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"195\" y=\"205\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#2E332E\">2</text><path d=\"M312 30V170Q364 100 312 30Z\" fill=\"#E3EEF3\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"320\" y=\"205\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#2E332E\">3</text><path d=\"M425 30V170H463Q431 100 463 30Z\" fill=\"#E3EEF3\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"445\" y=\"205\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#2E332E\">4</text></svg>",
+     "alt": "Side views. Lens 1 bulges on both sides. Lens 2 curves inward on both sides. Lens 3 is flat on the left and bulges on the right. Lens 4 is flat on the left and curves inward on the right."
+    }
+   ],
+   "choices": [
+    "Lens 1 only",
+    "Lenses 2 and 4 only",
+    "Lenses 1, 3 and 4 only",
+    "Lenses 1 and 3 only"
+   ],
+   "correct": 3,
+   "explanation": "Correct: (D) Lenses 1 and 3 only. In air, glass bends light toward the thicker part of the lens. Lenses 1 and 3 are thickest in the middle, so they are converging. Lenses 2 and 4 are thickest at the edges, so they are diverging. One flat side does not change this.\n\n(A) is wrong because lens 3 is flat on one side, but it is still thicker in the middle than at the edges.\n(B) is wrong because they are thinner in the middle, so they spread the light apart.\n(C) is wrong because lens 4 is thinner in the middle than at its edges, so it spreads the light.",
+   "added": "2026-12-26"
+  },
+  {
+   "id": "13-p24",
+   "topic": "13.4 Images Formed by Lenses",
+   "stem": "Parallel light passes through two lenses made of the same glass, as shown. Which statement about the lenses is correct?",
+   "figures": [
+    {
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 550 215\" font-family=\"Nunito, Arial, sans-serif\" font-size=\"13\" fill=\"#2E332E\"><line x1=\"8\" y1=\"105\" x2=\"263\" y2=\"105\" stroke=\"#9AA096\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"83\" y1=\"33\" x2=\"83\" y2=\"177\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M75 41L83 33L91 41\" fill=\"none\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M75 169L83 177L91 169\" fill=\"none\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"8\" y1=\"65\" x2=\"83\" y2=\"65\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"83\" y1=\"65\" x2=\"258\" y2=\"181.67\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"8\" y1=\"105\" x2=\"83\" y2=\"105\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"83\" y1=\"105\" x2=\"258\" y2=\"105\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"8\" y1=\"145\" x2=\"83\" y2=\"145\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"83\" y1=\"145\" x2=\"258\" y2=\"28.33\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"143\" cy=\"105\" r=\"4.5\" fill=\"#2E332E\"/><text x=\"143\" y=\"129\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">F</text><text x=\"83\" y=\"206\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#2E332E\">Lens X</text><line x1=\"285\" y1=\"105\" x2=\"540\" y2=\"105\" stroke=\"#9AA096\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"360\" y1=\"33\" x2=\"360\" y2=\"177\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M352 41L360 33L368 41\" fill=\"none\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M352 169L360 177L368 169\" fill=\"none\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"285\" y1=\"65\" x2=\"360\" y2=\"65\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"360\" y1=\"65\" x2=\"535\" y2=\"123.33\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"285\" y1=\"105\" x2=\"360\" y2=\"105\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"360\" y1=\"105\" x2=\"535\" y2=\"105\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"285\" y1=\"145\" x2=\"360\" y2=\"145\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"360\" y1=\"145\" x2=\"535\" y2=\"86.67\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"480\" cy=\"105\" r=\"4.5\" fill=\"#2E332E\"/><text x=\"480\" y=\"129\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">F</text><text x=\"360\" y=\"206\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#2E332E\">Lens Y</text></svg>",
+     "alt": "Parallel rays meet at F close to lens X. They meet at F twice as far from lens Y."
+    }
+   ],
+   "choices": [
+    "X has the shorter focal length and the more strongly curved surfaces",
+    "X has the longer focal length and the more strongly curved surfaces",
+    "Y has the longer focal length and the more strongly curved surfaces",
+    "Y has the shorter focal length and the less strongly curved surfaces"
+   ],
+   "correct": 0,
+   "explanation": "Correct: (A) X has the shorter focal length and the more strongly curved surfaces. The focal length is the distance from the lens to the point where parallel light meets. It is shorter for X, so X bends the light more. For the same glass, more bending comes from more strongly curved surfaces.\n\n(B) is wrong because the curvature is right, but the light meets closer to lens X, so its focal length is shorter.\n(C) is wrong because the focal length is right, but a long focal length goes with flatter surfaces, which bend light less.\n(D) is wrong because the light meets farther from lens Y, so its focal length is longer.",
+   "added": "2026-12-26"
+  },
+  {
+   "id": "13-p25",
+   "topic": "13.4 Images Formed by Lenses",
+   "stem": "A ray from the top of an object passes through the near focal point of a converging lens and then strikes the lens. Which dashed path does it follow after the lens?",
+   "figures": [
+    {
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 260\" font-family=\"Nunito, Arial, sans-serif\" font-size=\"13\" fill=\"#2E332E\"><line x1=\"8\" y1=\"130\" x2=\"552\" y2=\"130\" stroke=\"#9AA096\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"280\" y1=\"22\" x2=\"280\" y2=\"238\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M272 30L280 22L288 30\" fill=\"none\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M272 230L280 238L288 230\" fill=\"none\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"116.87\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"116.87\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">2F</text><circle cx=\"198.43\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"198.43\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">F</text><circle cx=\"361.57\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"361.57\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">F</text><circle cx=\"443.13\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"443.13\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">2F</text><line x1=\"81.91\" y1=\"130\" x2=\"81.91\" y2=\"86\" stroke=\"#3F7A94\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><polygon points=\"81.91,86 87,97.4 76.82,97.4\" fill=\"#3F7A94\"/><line x1=\"81.91\" y1=\"86\" x2=\"280\" y2=\"160.8\" stroke=\"#D2705A\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"180.96\" y1=\"123.4\" x2=\"192.84\" y2=\"127.89\" stroke=\"#D2705A\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"192.84,127.89 183.02,128.47 185.85,120.96\" fill=\"#D2705A\"/><line x1=\"280\" y1=\"160.8\" x2=\"513.04\" y2=\"160.8\" stroke=\"#3F7A94\" stroke-width=\"2\" stroke-dasharray=\"7 5\" stroke-linecap=\"round\"/><polygon points=\"513.04,160.8 504.46,164.63 504.46,156.97\" fill=\"#3F7A94\"/><text x=\"526.04\" y=\"165.8\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#3F7A94\">1</text><line x1=\"280\" y1=\"160.8\" x2=\"431.48\" y2=\"222.8\" stroke=\"#3F7A94\" stroke-width=\"2\" stroke-dasharray=\"7 5\" stroke-linecap=\"round\"/><polygon points=\"431.48,222.8 422.08,223.1 424.99,216\" fill=\"#3F7A94\"/><text x=\"444.48\" y=\"227.8\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#3F7A94\">2</text><line x1=\"280\" y1=\"160.8\" x2=\"454.78\" y2=\"94.8\" stroke=\"#3F7A94\" stroke-width=\"2\" stroke-dasharray=\"7 5\" stroke-linecap=\"round\"/><polygon points=\"454.78,94.8 448.11,101.42 445.4,94.25\" fill=\"#3F7A94\"/><text x=\"467.78\" y=\"99.8\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#3F7A94\">3</text><line x1=\"280\" y1=\"160.8\" x2=\"379.04\" y2=\"77.2\" stroke=\"#3F7A94\" stroke-width=\"2\" stroke-dasharray=\"7 5\" stroke-linecap=\"round\"/><polygon points=\"379.04,77.2 374.96,85.67 370.01,79.81\" fill=\"#3F7A94\"/><text x=\"392.04\" y=\"82.2\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#3F7A94\">4</text></svg>",
+     "alt": "A ray goes from the tip of the object down through the near F to the lower half of the lens. Path 1 continues parallel to the axis. Path 2 continues steeply downward. Path 3 goes up through the far F. Path 4 goes up more steeply, crossing the axis between the lens and F."
+    }
+   ],
+   "choices": [
+    "Path 1",
+    "Path 2",
+    "Path 3",
+    "Path 4"
+   ],
+   "correct": 0,
+   "explanation": "Correct: (A) Path 1. A ray that passes through the near focal point leaves the lens parallel to the axis. It is the reverse of the ray that arrives parallel and leaves through a focal point.\n\n(B) is wrong because path 2 keeps going in a straight line, which happens only for a ray through the center of the lens.\n(C) is wrong because path 3 goes through the far focal point, which is what a ray that arrives parallel to the axis does.\n(D) is wrong because path 4 bends the ray too much; no principal ray leaves this way.",
+   "added": "2026-12-26"
+  },
+  {
+   "id": "13-p26",
+   "topic": "13.4 Images Formed by Lenses",
+   "stem": "Students graph 1/s<sub>i</sub> as a function of 1/s<sub>o</sub> for two converging lenses. How do the focal lengths compare?",
+   "figures": [
+    {
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 330\" font-family=\"Nunito, Arial, sans-serif\" font-size=\"13\" fill=\"#2E332E\"><line x1=\"64\" y1=\"272\" x2=\"400\" y2=\"272\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"56\" y=\"276\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">0</text><line x1=\"64\" y1=\"230\" x2=\"400\" y2=\"230\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"56\" y=\"234\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">0.02</text><line x1=\"64\" y1=\"188\" x2=\"400\" y2=\"188\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"56\" y=\"192\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">0.04</text><line x1=\"64\" y1=\"146\" x2=\"400\" y2=\"146\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"56\" y=\"150\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">0.06</text><line x1=\"64\" y1=\"104\" x2=\"400\" y2=\"104\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"56\" y=\"108\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">0.08</text><line x1=\"64\" y1=\"62\" x2=\"400\" y2=\"62\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"56\" y=\"66\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">0.1</text><line x1=\"64\" y1=\"20\" x2=\"400\" y2=\"20\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><text x=\"56\" y=\"24\" text-anchor=\"end\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">0.12</text><line x1=\"64\" y1=\"20\" x2=\"64\" y2=\"272\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"64\" y1=\"272\" x2=\"64\" y2=\"277\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"64\" y=\"291\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">0</text><line x1=\"120\" y1=\"20\" x2=\"120\" y2=\"272\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"120\" y1=\"272\" x2=\"120\" y2=\"277\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"120\" y=\"291\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">0.02</text><line x1=\"176\" y1=\"20\" x2=\"176\" y2=\"272\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"176\" y1=\"272\" x2=\"176\" y2=\"277\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"176\" y=\"291\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">0.04</text><line x1=\"232\" y1=\"20\" x2=\"232\" y2=\"272\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"232\" y1=\"272\" x2=\"232\" y2=\"277\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"232\" y=\"291\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">0.06</text><line x1=\"288\" y1=\"20\" x2=\"288\" y2=\"272\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"288\" y1=\"272\" x2=\"288\" y2=\"277\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"288\" y=\"291\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">0.08</text><line x1=\"344\" y1=\"20\" x2=\"344\" y2=\"272\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"344\" y1=\"272\" x2=\"344\" y2=\"277\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"344\" y=\"291\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">0.1</text><line x1=\"400\" y1=\"20\" x2=\"400\" y2=\"272\" stroke=\"#E6E4DC\" stroke-width=\"1\" stroke-linecap=\"round\"/><line x1=\"400\" y1=\"272\" x2=\"400\" y2=\"277\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><text x=\"400\" y=\"291\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">0.12</text><line x1=\"64\" y1=\"272\" x2=\"400\" y2=\"272\" stroke=\"#2E332E\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"64\" y1=\"20\" x2=\"64\" y2=\"272\" stroke=\"#2E332E\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"232\" y=\"320\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"#2E332E\">1/object distance (1/cm)</text><text x=\"16\" y=\"146\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"#2E332E\" transform=\"rotate(-90 16 146)\">1/image distance (1/cm)</text><path d=\"M64 62L344 272\" fill=\"none\" stroke=\"#D2705A\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M64 167L204 272\" fill=\"none\" stroke=\"#3F7A94\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"412\" y1=\"30\" x2=\"434\" y2=\"30\" stroke=\"#D2705A\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"440\" y=\"34\" text-anchor=\"start\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">Lens X</text><line x1=\"412\" y1=\"50\" x2=\"434\" y2=\"50\" stroke=\"#3F7A94\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"440\" y=\"54\" text-anchor=\"start\" font-size=\"12\" font-weight=\"400\" fill=\"#2E332E\">Lens Y</text></svg>",
+     "alt": "Two parallel falling lines. Lens X crosses both axes at 0.10. Lens Y crosses both axes at 0.05."
+    }
+   ],
+   "choices": [
+    "f<sub>X</sub> is twice f<sub>Y</sub>",
+    "They are equal, because the lines have the same slope",
+    "f<sub>Y</sub> is twice f<sub>X</sub>",
+    "f<sub>Y</sub> is four times f<sub>X</sub>"
+   ],
+   "correct": 2,
+   "explanation": "Correct: (C) f<sub>Y</sub> is twice f<sub>X</sub>. Since 1/s<sub>i</sub> = −1/s<sub>o</sub> + 1/f, both intercepts equal 1/f. For X, 1/f = 0.10 1/cm and f = 10 cm. For Y, 1/f = 0.05 1/cm and f = 20 cm.\n\n(A) is wrong because the intercept is 1/f, so the line with the larger intercept belongs to the shorter focal length.\n(B) is wrong because the slope is −1 for every lens; the focal length comes from the intercepts.\n(D) is wrong because the intercepts are 0.10 and 0.05, a ratio of 2, and there is no squaring in the lens equation.",
+   "added": "2026-12-26"
+  },
+  {
+   "id": "13-p27",
+   "topic": "13.4 Images Formed by Lenses",
+   "stem": "The object shown is at 2F. It is moved toward the lens but stays outside F. What happens to the image?",
+   "figures": [
+    {
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 260\" font-family=\"Nunito, Arial, sans-serif\" font-size=\"13\" fill=\"#2E332E\"><line x1=\"8\" y1=\"130\" x2=\"552\" y2=\"130\" stroke=\"#9AA096\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"280\" y1=\"22\" x2=\"280\" y2=\"238\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M272 30L280 22L288 30\" fill=\"none\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M272 230L280 238L288 230\" fill=\"none\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"154.93\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"154.93\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">2F</text><circle cx=\"217.47\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"217.47\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">F</text><circle cx=\"342.53\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"342.53\" y=\"119\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">F</text><circle cx=\"405.07\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"405.07\" y=\"119\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">2F</text><line x1=\"154.93\" y1=\"86\" x2=\"280\" y2=\"86\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"217.47\" y1=\"86\" x2=\"224.97\" y2=\"86\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"224.97,86 216.39,89.83 216.39,82.17\" fill=\"#D2705A\"/><line x1=\"280\" y1=\"86\" x2=\"548\" y2=\"274.57\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"414\" y1=\"180.29\" x2=\"430.08\" y2=\"191.6\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"430.08,191.6 420.85,189.8 425.27,183.53\" fill=\"#D2705A\"/><line x1=\"154.93\" y1=\"86\" x2=\"280\" y2=\"130\" stroke=\"#D99A2B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"217.47\" y1=\"108\" x2=\"224.97\" y2=\"110.64\" stroke=\"#D99A2B\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"224.97,110.64 215.6,111.41 218.15,104.18\" fill=\"#D99A2B\"/><line x1=\"280\" y1=\"130\" x2=\"548\" y2=\"224.29\" stroke=\"#D99A2B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"414\" y1=\"177.14\" x2=\"430.08\" y2=\"182.8\" stroke=\"#D99A2B\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"430.08,182.8 420.71,183.57 423.26,176.34\" fill=\"#D99A2B\"/><line x1=\"154.93\" y1=\"130\" x2=\"154.93\" y2=\"86\" stroke=\"#3F7A94\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><polygon points=\"154.93,86 160.02,97.4 149.84,97.4\" fill=\"#3F7A94\"/><line x1=\"405.07\" y1=\"130\" x2=\"405.07\" y2=\"174\" stroke=\"#8B76AE\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><polygon points=\"405.07,174 399.98,162.6 410.16,162.6\" fill=\"#8B76AE\"/><line x1=\"154.93\" y1=\"64\" x2=\"195.13\" y2=\"64\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"195.13,64 186.55,67.83 186.55,60.17\" fill=\"#2E332E\"/></svg>",
+     "alt": "Object at 2F on the left and an inverted image of the same size at 2F on the right. An arrow shows the object moving toward the lens."
+    }
+   ],
+   "choices": [
+    "It moves toward the lens, gets shorter, and stays inverted",
+    "It moves away from the lens, gets taller, and becomes upright",
+    "It stays at 2F but gets taller",
+    "It moves away from the lens, gets taller, and stays inverted"
+   ],
+   "correct": 3,
+   "explanation": "Correct: (D) It moves away from the lens, gets taller, and stays inverted. As s<sub>o</sub> gets smaller, 1/s<sub>o</sub> gets larger, so 1/s<sub>i</sub> = 1/f − 1/s<sub>o</sub> gets smaller and s<sub>i</sub> gets larger. The image moves out past 2F. Since |M| = s<sub>i</sub>/s<sub>o</sub>, it also grows. It stays real and inverted until the object reaches F.\n\n(A) is wrong because that happens when the object moves away from the lens, not toward it.\n(B) is wrong because the image flips only when the object passes F.\n(C) is wrong because the size and the place change together, since M = −s<sub>i</sub>/s<sub>o</sub>.",
+   "added": "2026-12-26"
+  },
+  {
+   "id": "13-p28",
+   "topic": "13.4 Images Formed by Lenses",
+   "stem": "The object in front of the diverging lens is moved closer to the lens. What happens to the image?",
+   "figures": [
+    {
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 260\" font-family=\"Nunito, Arial, sans-serif\" font-size=\"13\" fill=\"#2E332E\"><line x1=\"8\" y1=\"130\" x2=\"552\" y2=\"130\" stroke=\"#9AA096\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"280\" y1=\"22\" x2=\"280\" y2=\"238\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M272 22L280 30L288 22\" fill=\"none\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M272 238L280 230L288 238\" fill=\"none\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"56.67\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"56.67\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">2F</text><circle cx=\"168.33\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"168.33\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">F</text><circle cx=\"391.67\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"391.67\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">F</text><circle cx=\"503.33\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"503.33\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">2F</text><line x1=\"56.67\" y1=\"75\" x2=\"280\" y2=\"75\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"168.33\" y1=\"75\" x2=\"181.73\" y2=\"75\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"181.73,75 173.15,78.83 173.15,71.17\" fill=\"#D2705A\"/><line x1=\"280\" y1=\"75\" x2=\"548\" y2=\"-57\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"414\" y1=\"9\" x2=\"430.08\" y2=\"1.08\" stroke=\"#D2705A\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"430.08,1.08 424.07,8.31 420.69,1.43\" fill=\"#D2705A\"/><line x1=\"280\" y1=\"75\" x2=\"205.56\" y2=\"111.67\" stroke=\"#D2705A\" stroke-width=\"1.5\" stroke-dasharray=\"6 5\" stroke-linecap=\"round\"/><line x1=\"56.67\" y1=\"75\" x2=\"280\" y2=\"130\" stroke=\"#D99A2B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"168.33\" y1=\"102.5\" x2=\"181.73\" y2=\"105.8\" stroke=\"#D99A2B\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"181.73,105.8 172.48,107.47 174.32,100.03\" fill=\"#D99A2B\"/><line x1=\"280\" y1=\"130\" x2=\"548\" y2=\"196\" stroke=\"#D99A2B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"414\" y1=\"163\" x2=\"430.08\" y2=\"166.96\" stroke=\"#D99A2B\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"430.08,166.96 420.83,168.63 422.66,161.19\" fill=\"#D99A2B\"/><line x1=\"280\" y1=\"130\" x2=\"205.56\" y2=\"111.67\" stroke=\"#D99A2B\" stroke-width=\"1.5\" stroke-dasharray=\"6 5\" stroke-linecap=\"round\"/><line x1=\"56.67\" y1=\"130\" x2=\"56.67\" y2=\"75\" stroke=\"#3F7A94\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><polygon points=\"56.67,75 61.76,86.4 51.58,86.4\" fill=\"#3F7A94\"/><line x1=\"205.56\" y1=\"130\" x2=\"205.56\" y2=\"111.67\" stroke=\"#8B76AE\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><polygon points=\"205.56,111.67 210.64,123.06 200.47,123.06\" fill=\"#8B76AE\"/><line x1=\"56.67\" y1=\"53\" x2=\"123.67\" y2=\"53\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"123.67,53 115.08,56.83 115.08,49.17\" fill=\"#2E332E\"/></svg>",
+     "alt": "Diverging lens with an object at 2F and a small upright image between F and the lens. An arrow shows the object moving toward the lens."
+    }
+   ],
+   "choices": [
+    "It moves farther from the lens and gets taller, until it is larger than the object",
+    "It moves closer to the lens and gets taller, but stays smaller than the object",
+    "It becomes real when the object passes the focal point",
+    "It does not change, because the image is always at the focal point"
+   ],
+   "correct": 1,
+   "explanation": "Correct: (B) It moves closer to the lens and gets taller, but stays smaller than the object. 1/s<sub>i</sub> = 1/f − 1/s<sub>o</sub> with f negative. As s<sub>o</sub> gets smaller, 1/s<sub>i</sub> becomes more negative, so the image gets closer to the lens. The ratio |s<sub>i</sub>|/s<sub>o</sub> grows toward 1, so the image gets taller, but it never gets as tall as the object.\n\n(A) is wrong because that describes a converging lens with the object outside F; this image is always smaller than the object.\n(C) is wrong because a diverging lens forms a virtual image for every object distance.\n(D) is wrong because the image is at the focal point only when the object is very far away.",
+   "added": "2026-12-26"
+  },
+  {
+   "id": "13-p29",
+   "topic": "13.4 Images Formed by Lenses",
+   "stem": "The table shows measurements for a converging lens. The object is then placed 120 cm from the lens. About where does the image form?",
+   "figures": [
+    {
+     "table": {
+      "headers": [
+       "Object distance (cm)",
+       "Image distance (cm)"
+      ],
+      "rows": [
+       [
+        "25",
+        "100"
+       ],
+       [
+        "30",
+        "60"
+       ],
+       [
+        "40",
+        "40"
+       ],
+       [
+        "60",
+        "30"
+       ],
+       [
+        "100",
+        "25"
+       ]
+      ]
+     }
+    }
+   ],
+   "choices": [
+    "15 cm from the lens",
+    "20 cm from the lens",
+    "24 cm from the lens",
+    "40 cm from the lens"
+   ],
+   "correct": 2,
+   "explanation": "Correct: (C) 24 cm from the lens. Any row gives the focal length: 1/f = 1/40 + 1/40 = 1/20, so f = 20 cm. Then 1/s<sub>i</sub> = 1/20 − 1/120 = 6/120 − 1/120 = 5/120, so s<sub>i</sub> = 24 cm. This fits the pattern in the table: a little closer than 25 cm, but still beyond 20 cm.\n\n(A) is wrong because it halves the last image distance, but the image never gets closer than the focal length, 20 cm.\n(B) is wrong because the image reaches the focal point only when the object is extremely far away.\n(D) is wrong because 40 cm goes with an object distance of 40 cm, which is 2f.",
+   "added": "2026-12-26"
+  },
+  {
+   "id": "13-p30",
+   "topic": "13.4 Images Formed by Lenses",
+   "stem": "An object is halfway between a converging lens and its focal point. Which describes the image?",
+   "figures": [
+    {
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 260\" font-family=\"Nunito, Arial, sans-serif\" font-size=\"13\" fill=\"#2E332E\"><line x1=\"8\" y1=\"130\" x2=\"552\" y2=\"130\" stroke=\"#9AA096\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"280\" y1=\"22\" x2=\"280\" y2=\"238\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M272 30L280 22L288 30\" fill=\"none\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M272 230L280 238L288 230\" fill=\"none\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"163.48\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"163.48\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">F</text><circle cx=\"396.52\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"396.52\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">F</text><circle cx=\"221.74\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"221.74\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">f/2</text><line x1=\"221.74\" y1=\"130\" x2=\"221.74\" y2=\"86\" stroke=\"#3F7A94\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><polygon points=\"221.74,86 226.83,97.4 216.65,97.4\" fill=\"#3F7A94\"/></svg>",
+     "alt": "Object halfway between the near F and a converging lens."
+    }
+   ],
+   "choices": [
+    "At the far F, inverted, and twice as tall as the object",
+    "At the near F, upright, and half as tall as the object",
+    "Infinitely far away, so there is no image",
+    "At the near F, upright, and twice as tall as the object"
+   ],
+   "correct": 3,
+   "explanation": "Correct: (D) At the near F, upright, and twice as tall as the object. With s<sub>o</sub> = f/2, 1/s<sub>i</sub> = 1/f − 2/f = −1/f, so s<sub>i</sub> = −f: a virtual image at the near focal point. M = −s<sub>i</sub>/s<sub>o</sub> = f/(f/2) = +2, so the image is upright and twice as tall.\n\n(A) is wrong because the object is inside F, so the image is virtual and on the object's side.\n(B) is wrong because an upright image from a converging lens is always larger than the object.\n(C) is wrong because that happens when the object is exactly at F, not halfway to it.",
+   "added": "2026-12-26"
+  },
+  {
+   "id": "13-p31",
+   "topic": "13.4 Images Formed by Lenses",
+   "stem": "The focal length of the converging lens shown is 8.0 cm. How tall is the image?",
+   "figures": [
+    {
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 260\" font-family=\"Nunito, Arial, sans-serif\" font-size=\"13\" fill=\"#2E332E\"><line x1=\"8\" y1=\"130\" x2=\"552\" y2=\"130\" stroke=\"#9AA096\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"280\" y1=\"22\" x2=\"280\" y2=\"238\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M272 30L280 22L288 30\" fill=\"none\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M272 230L280 238L288 230\" fill=\"none\" stroke=\"#2E332E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"172.8\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"172.8\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">2F</text><circle cx=\"226.4\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"226.4\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">F</text><circle cx=\"333.6\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"333.6\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">F</text><circle cx=\"387.2\" cy=\"130\" r=\"4\" fill=\"#2E332E\"/><text x=\"387.2\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#2E332E\">2F</text><line x1=\"119.2\" y1=\"130\" x2=\"119.2\" y2=\"64\" stroke=\"#3F7A94\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><polygon points=\"119.2,64 124.29,75.4 114.11,75.4\" fill=\"#3F7A94\"/><line x1=\"119.2\" y1=\"180\" x2=\"280\" y2=\"180\" stroke=\"#2E332E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><polygon points=\"280,180 273.02,183.12 273.02,176.88\" fill=\"#2E332E\"/><polygon points=\"119.2,180 126.18,176.88 126.18,183.12\" fill=\"#2E332E\"/><text x=\"199.6\" y=\"197\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"#2E332E\">24 cm</text><text x=\"111.2\" y=\"95\" text-anchor=\"end\" font-size=\"13\" font-weight=\"400\" fill=\"#2E332E\">6.0 cm</text></svg>",
+     "alt": "Object 6.0 cm tall, 24 cm from a converging lens, with F and 2F marked."
+    }
+   ],
+   "choices": [
+    "2.0 cm",
+    "3.0 cm",
+    "6.0 cm",
+    "12 cm"
+   ],
+   "correct": 1,
+   "explanation": "Correct: (B) 3.0 cm. 1/s<sub>i</sub> = 1/8.0 − 1/24 = 3/24 − 1/24 = 2/24, so s<sub>i</sub> = 12 cm. M = −s<sub>i</sub>/s<sub>o</sub> = −12/24 = −1/2. The image is half as tall as the 6.0 cm object, 3.0 cm, and inverted.\n\n(A) is wrong because it divides by 3, the number of focal lengths to the object; the magnification is s<sub>i</sub>/s<sub>o</sub> = 12/24.\n(C) is wrong because the image is as tall as the object only when the object is at 2f, which is 16 cm.\n(D) is wrong because 12 cm is the image distance, or twice the object's height; the image here is smaller than the object.",
    "added": "2026-12-26"
   }
  ],

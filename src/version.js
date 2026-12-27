@@ -1,3 +1,3 @@
 // Bump this with every shipped change; it is shown on every page.
-export const VERSION = "9.42.0";
+export const VERSION = "9.43.0";
 export const FOUNDED = "July 2026";

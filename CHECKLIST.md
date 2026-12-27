@@ -39,6 +39,7 @@ The College Board publishes a free Course and Exam Description for each AP subje
 - [x] Deep dive for the May 2027 exam (Matthew's target: a 5): all 615 practice MCQs and 177 exam MCQs re-solved, no wrong keys; 8 off-syllabus questions in Exams 1-4 replaced; Exams 5 and 6 added (84 questions, 52 with a figure); equation sheet matched to the current course; AP estimate cutoffs raised and labeled multiple choice only (v9.41.0)
 - [x] Every dashboard (9 AP, 16 College, 5 Language Arts books, 2 SAT vocabulary) compared with known saved progress on computer and phone: all counts, accuracy, exam scores, clear and reset correct (v9.41.0)
 - [x] AP Physics 2: 71 picture-based practice questions, 10-11 per unit, 686 in all (v9.42.0)
+- [x] AP Physics 2 lenses: the Lens Lab (drag the object or the image, live math, 7 step-by-step lessons, endless practice), 21 more lens questions with pictures (707 in all), 2 lab/reasoning FRQs, and a five-places picture set in study guide 13.4 (v9.43.0)
 - [ ] Offered, not approved: figure-based practice MCQs for every unit (none of the 615 has a figure)
 
 ### A4. Remaining AP subjects (optional; decide after A1–A3)

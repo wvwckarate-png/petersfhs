@@ -21,6 +21,7 @@ import BrandLogo from "../../components/BrandLogo";
 import ProfileSlot from "../../components/ProfileSlot";
 
 const FrqExamsView = lazy(() => import("./FrqExamsView"));
+const LensLab = lazy(() => import("./lens/LensLab"));
 
 const PHYSICS2_COLORS = {
   sage: "#7C9B72", sageDeep: "#5E7A55", sagePale: "#EAF1E6", sagePill: "#DCEAD5",
@@ -35,6 +36,7 @@ const MODES = [
   { id: "study", label: "Study Guides" },
   { id: "mcq", label: "MCQ Practice" },
   { id: "frq", label: "FRQ Practice" },
+  { id: "lenslab", label: "Lens Lab" },
   { id: "exams", label: "MCQ Exams" },
   { id: "frqexams", label: "FRQ Exams" },
   { id: "dashboard", label: "Dashboard" },
@@ -63,6 +65,14 @@ function ModeIcon({ id, size = 16 }) {
       <svg {...common}>
         <path d="M4.5 19.5L5.2 16.1L15.8 5.5C16.4 4.9 17.3 4.9 17.9 5.5L18.5 6.1C19.1 6.7 19.1 7.6 18.5 8.2L7.9 18.8L4.5 19.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
         <path d="M14.3 6.9L17.1 9.7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+      </svg>
+    );
+  }
+  if (id === "lenslab") {
+    return (
+      <svg {...common}>
+        <path d="M12 3.5Q17.5 12 12 20.5Q6.5 12 12 3.5Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"/>
+        <path d="M2.5 8H12L21.5 15.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
       </svg>
     );
   }
@@ -145,6 +155,7 @@ export default function Physics2Page() {
   // container, so intercept clicks and scroll manually instead.
   useEffect(() => {
     function handleAnchorClick(e) {
+      if (e.target.closest('[data-open-lens-lab]')) { setMode("lenslab"); return; } // the button in the 13.4 study guide
       const link = e.target.closest('a[href^="#"]');
       if (!link) return;
       const id = link.getAttribute('href').slice(1);
@@ -315,8 +326,8 @@ export default function Physics2Page() {
         </div>
       </div>
 
-      <div style={S.body} className="app-body" data-no-sidebar={mode === "dashboard" || mode === "exams" || mode === "frqexams" || globalReview ? "true" : undefined}>
-        {mode !== "dashboard" && mode !== "exams" && mode !== "frqexams" && !globalReview && (
+      <div style={S.body} className="app-body" data-no-sidebar={mode === "dashboard" || mode === "exams" || mode === "frqexams" || mode === "lenslab" || globalReview ? "true" : undefined}>
+        {mode !== "dashboard" && mode !== "exams" && mode !== "frqexams" && mode !== "lenslab" && !globalReview && (
           <button style={S.unitSwitcher} className="mobile-only-switcher" onClick={() => setSidebarOpen(true)} aria-haspopup="dialog" aria-expanded={sidebarOpen}>
             <span style={S.unitSwitcherLeft}>
               <span style={S.unitSwitcherNum}>Unit {unit.id}</span>
@@ -328,7 +339,7 @@ export default function Physics2Page() {
           </button>
         )}
 
-        {mode !== "dashboard" && mode !== "exams" && mode !== "frqexams" && !globalReview && (
+        {mode !== "dashboard" && mode !== "exams" && mode !== "frqexams" && mode !== "lenslab" && !globalReview && (
           <div
             style={S.drawerBackdrop}
             className={sidebarOpen ? "app-sidebar-backdrop open" : "app-sidebar-backdrop"}
@@ -728,6 +739,12 @@ export default function Physics2Page() {
               <ExamEngine hubKey="physics2" format={EXAM_FORMAT} exams={EXAMS} units={UNITS} colors={EXAM_COLORS} reference={REFERENCE}
                 studyContent={STUDY_CONTENT} studyQuestions={QUESTIONS} onStudy={(u, sid) => openStudy(u, sid, "your exam report")} />
             </div>
+          )}
+
+          {mode === "lenslab" && (
+            <Suspense fallback={<div style={{ color: "#767F73", padding: 20 }}>Loading the Lens Lab…</div>}>
+              <LensLab onPractice={() => { switchUnit(13); setMode("mcq"); }} onStudy={() => openStudy(13, "s134", "the Lens Lab")} />
+            </Suspense>
           )}
 
           {mode === "frqexams" && (
