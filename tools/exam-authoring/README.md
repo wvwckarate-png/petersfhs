@@ -24,3 +24,8 @@ node tools/exam-authoring/verify.mjs physics2 exam1.js v_p2_e1.mjs
 node tools/exam-authoring/addfigs.mjs            # Physics 1 figures (all exams + sample)
 node tools/exam-authoring/p1sheet.mjs 1 /tmp/f1_ 8   # preview Physics 1 Exam 1 figures
 ```
+
+## Physics 2 practice questions with pictures
+
+`p2pic_a.mjs` (Units 9-12) and `p2pic_b.mjs` (Units 13-15) hold the questions and draw the figures. Run `node tools/exam-authoring/build_pictures.mjs` to write `src/hubs/physics2/pictureQuestions.js`. Ids are `9-p1`, `9-p2`, … Append only: add new questions at the end of a unit, and never reorder, remove or change the choices of existing ones.
+New additions need their own `added` date (ADDED in build_pictures.mjs applies to the first 71).

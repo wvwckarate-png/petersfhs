@@ -38,6 +38,7 @@ The College Board publishes a free Course and Exam Description for each AP subje
 - [x] FRQ decision: 5 new unit FRQs (P–T extrapolation, equipotentials and plates, RC graphs and meters, single/double slit and grating, blackbody and Compton); practice exams unchanged (v8.6.1)
 - [x] Deep dive for the May 2027 exam (Matthew's target: a 5): all 615 practice MCQs and 177 exam MCQs re-solved, no wrong keys; 8 off-syllabus questions in Exams 1-4 replaced; Exams 5 and 6 added (84 questions, 52 with a figure); equation sheet matched to the current course; AP estimate cutoffs raised and labeled multiple choice only (v9.41.0)
 - [x] Every dashboard (9 AP, 16 College, 5 Language Arts books, 2 SAT vocabulary) compared with known saved progress on computer and phone: all counts, accuracy, exam scores, clear and reset correct (v9.41.0)
+- [x] AP Physics 2: 71 picture-based practice questions, 10-11 per unit, 686 in all (v9.42.0)
 - [ ] Offered, not approved: figure-based practice MCQs for every unit (none of the 615 has a figure)
 
 ### A4. Remaining AP subjects (optional; decide after A1–A3)

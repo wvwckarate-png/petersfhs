@@ -4,6 +4,7 @@ import { logAttempt } from "../../lib/cloud";
 import { Link } from "react-router-dom";
 import { STUDY_CONTENT, UNITS, QUESTIONS, FRQ_CONTENT } from "./content";
 import RichText from "../shared/RichText";
+import PracticeFigures from "../shared/PracticeFigures";
 import ChoiceHotkeys from "../shared/ChoiceHotkeys";
 import { StudyLink, StudyBackBar, useStudyReturn } from "../shared/studyLinks";
 import ExamEngine from "../shared/ExamEngine";
@@ -434,6 +435,7 @@ export default function Physics2Page() {
                               You missed this one (Unit {qUnitId}: {unitName}). Read the discussion below, then pick the right answer to clear it.
                             </div>
                             <p style={S.qStem}><RichText text={q.stem} /></p>
+                            <PracticeFigures q={q} colors={EXAM_COLORS} />
                             <ChoiceHotkeys q={q} onPick={selectChoice} />
                             <div style={S.choices}>
                               {q.choices.map((c, idx) => {
@@ -592,6 +594,7 @@ export default function Physics2Page() {
                           </div>
                         )}
                         <p style={S.qStem}><RichText text={q.stem} /></p>
+                        <PracticeFigures q={q} colors={EXAM_COLORS} />
                         <ChoiceHotkeys q={q} onPick={selectChoice} />
                         <div style={S.choices}>
                           {q.choices.map((c, idx) => {

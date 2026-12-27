@@ -69,47 +69,47 @@
     {
      "id": 9,
      "name": "Thermodynamics",
-     "mcq": 87,
+     "mcq": 98,
      "sections": 6
     },
     {
      "id": 10,
      "name": "Electric Force, Field & Potential",
-     "mcq": 87,
+     "mcq": 97,
      "sections": 7
     },
     {
      "id": 11,
      "name": "Electric Circuits",
-     "mcq": 85,
+     "mcq": 95,
      "sections": 9
     },
     {
      "id": 12,
      "name": "Magnetism & Electromagnetism",
-     "mcq": 86,
+     "mcq": 96,
      "sections": 4
     },
     {
      "id": 13,
      "name": "Geometric Optics",
-     "mcq": 79,
+     "mcq": 89,
      "sections": 4
     },
     {
      "id": 14,
      "name": "Waves, Sound & Physical Optics",
-     "mcq": 102,
+     "mcq": 112,
      "sections": 9
     },
     {
      "id": 15,
      "name": "Modern Physics",
-     "mcq": 89,
+     "mcq": 99,
      "sections": 9
     }
    ],
-   "mcqTotal": 615,
+   "mcqTotal": 686,
    "sectionTotal": 48
   },
   "biology": {
