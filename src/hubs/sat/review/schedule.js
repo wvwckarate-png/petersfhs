@@ -32,3 +32,12 @@ export function forecast(cards, day, n) {
 }
 /** Days in a row with some work done. Today doesn't break the run until it is over. */
 export function streak(log, day) { let d = log[day] ? day : day - 1, n = 0; while (log[d]) { n++; d--; } return n; }
+/* How strong a skill is, 0 to 5. */
+export const LEVELS = ["Not started", "Needs work", "Just learned", "Getting there", "Strong", "Locked in"];
+export function level(c) {
+  if (!c) return 0;
+  if (c.step >= 3) return c.step > 3 ? 5 : 4;
+  if (c.miss && (c.step === 0 || c.miss > 1)) return 1; // just missed, or missed more than once and not through Day 7 yet
+  return c.step ? 3 : 2;
+}
+export const weekday = (d) => (d + 4) % 7; // day 0 was a Thursday

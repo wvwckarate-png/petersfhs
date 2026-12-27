@@ -10,7 +10,7 @@ import { statusOf, useProgress } from "./store";
 
 const css = `
 .cl-hero{background:radial-gradient(circle at 82% 20%,#4A3F86 0,#2A2350 46%,#1B1638 100%); color:#EDE9FF; border:0; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:26px; align-items:center; padding:32px 32px 28px;} .cl-hero h2{color:#FFD978 !important; font-size:36px !important;} .cl-hero p{margin:8px 0 0; max-width:58ch; font-size:17.5px;}
-.cl-rank{grid-column:1/-1;} .cl-rank b{color:#FFD978;} .cl-bar{height:14px; border-radius:7px; background:#120E29; overflow:hidden; margin:10px 0 12px;} .cl-bar i{display:block; height:100%; border-radius:7px; background:linear-gradient(90deg,#D9A32B,#FFD978);}
+.cl-hero>svg{filter:drop-shadow(0 6px 12px rgba(0,0,0,.45));} .cl-rank{grid-column:1/-1;} .cl-rank b{color:#FFD978;} .cl-bar{height:14px; border-radius:7px; background:#120E29; overflow:hidden; margin:10px 0 12px;} .cl-bar i{display:block; height:100%; border-radius:7px; background:linear-gradient(90deg,#D9A32B,#FFD978);}
 .cl-now{display:flex; flex-wrap:wrap; align-items:center; gap:12px 22px;} .cl-now span{display:block;} .cl-label{font-family:'Manrope',sans-serif; font-size:23px;}
 .cl-belts{list-style:none; display:flex; flex-wrap:wrap; gap:12px 24px; margin:16px 0 0; padding:0;} .cl-belts li{display:flex; flex-direction:column; align-items:center; gap:3px; font-weight:800; font-size:14px; color:#DDD8F5;}
 .cl-two{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:16px; margin:0 0 26px;} .cl-two .sm-card{margin:0; display:flex; flex-direction:column; align-items:flex-start;} .cl-two p{margin:7px 0 14px;} .cl-two .sm-row{margin-top:auto;} .cl-two .main{background:linear-gradient(160deg,#FFF7E2,#FFEFC8); border:2px solid #D9A32B;} .cl-best{font-weight:800; font-size:15px; color:#6B4E07;}
@@ -24,7 +24,7 @@ export default function ClubPage() {
   const ready = TYPES.filter((t) => statusOf(s, t.id) === "master" && !s.t[t.id].p);
   return (
     <Shell css={css} belt={false}>
-      <section className="sm-card cl-hero"><div><h2>The 800 Club</h2><p>You can't buy your way in. You earn it one patch at a time, by beating the questions most players skip. Nobody gets here by being born good at math. It works like jiu-jitsu: a black belt is a white belt who never quit.</p></div><Patch size={132} on label="The 800 Club patch" />
+      <section className="sm-card cl-hero"><div><h2>The 800 Club</h2><p>You can't buy your way in. You earn it one patch at a time, by beating the questions most players skip. Nobody gets here by being born good at math. It works like jiu-jitsu: a black belt is a white belt who never quit. So pick one type, learn it cold, and come take the patch.</p></div><Patch size={164} on label="The 800 Club patch" />
         <div className="cl-rank"><div className="cl-now"><Belt name={r.name} stripes={r.stripes} width={200} /><div><b className="cl-label">{r.label}</b><span>{n} of {TYPES.length} patches. {r.next ? `${r.next.need} more for ${r.next.what}.` : "Every patch there is. Bow to yourself in the mirror."}</span></div></div><div className="cl-bar" aria-hidden="true"><i style={{ width: `${(n / TYPES.length) * 100}%` }} /></div>
           <ol className="cl-belts" aria-label="Belts">{BELTS.map(([name, k], i) => <li key={name}><Belt name={name} stripes={i < r.i ? 4 : i === r.i ? r.stripes : 0} width={112} dim={i > r.i} /><span>{name}{k > 0 && `, ${i === BELTS.length - 1 ? TYPES.length : k}`}</span></li>)}</ol></div></section>
       <div className="cl-two">

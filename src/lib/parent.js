@@ -61,7 +61,7 @@ export function satReport(saved, day) {
   const latest = [...skills].sort((a, b) => b[1].d0 - a[1].d0).map(([id]) => id), pick = [...weak.map((w) => w.id), ...latest].find((id) => COACH[id]?.ask);
   const done = (tests?.done || []).map((d) => ({ at: d.at, name: `Practice Test ${d.test}`, rw: d.rw?.score || 0, math: d.kind ? d.math?.score || 0 : d.score })).sort((a, b) => b.at - a.at);
   return {
-    state, did: list(did), todo: list(todo), names: { due: due.map((id) => skill(id).name), fresh: fresh.map((id) => skill(id).name) }, started: start?.done || 0,
+    skill, exam: "SAT", state, did: list(did), todo: list(todo), names: { due: due.map((id) => skill(id).name), fresh: fresh.map((id) => skill(id).name) }, started: start?.done || 0,
     plan: P && { days: P.test - day, frame: !!plan.frame, learned: P.total - P.left.length, total: P.total, ahead: P.ahead, late: P.late.length, last: P.last, next: P.nextNew }, hasPlan: !!plan,
     cal: at, sure: P?.sure || 0, test: P?.test || 0, run: streak(s.log, day), weak, levels, week, count: ids.length, rank: rank(patches, TYPES.length), patches, types: TYPES.length,
     road: road(math), every: every(s, P, math, ids),

@@ -6,11 +6,10 @@
 // frame: weeks, if the student picked a time frame instead of a test date (s.test is then the finish line);
 // and ease: a day the student chose to learn one new skill instead of the usual number.
 import { ADDED, PATH } from "./path.js";
-import { fresh, next, stage, today } from "./schedule.js";
+import { fresh, next, stage, today, weekday } from "./schedule.js";
 
 export const SPARE = 2; // every Day 7 review should be done at least this many days before the test
 export const MOST = 4; // new skills in one day, bonus included, so next week's reviews don't pile up
-export const weekday = (d) => (d + 4) % 7; // day 0 was a Thursday
 export const dayOf = (iso) => (iso ? today(new Date(iso + "T12:00")) : 0);
 /** What the plan covers, as letters: m math, d Desmos, r reading and writing. The first plans saved only rw (yes or no). */
 export const partsOf = (p) => p.parts || (p.rw ? "mdr" : "md");
@@ -73,13 +72,7 @@ export function canEase(s, P, day) {
   return build({ ...s, ease: day }, day).late.length === 0;
 }
 /** How strong a skill is, from its reviews: 0 not started, 1 needs work, 2 just learned, 3 getting there (Day 1 passed), 4 strong (Day 7 passed), 5 locked in (two weeks and up). */
-export const LEVELS = ["Not started", "Needs work", "Just learned", "Getting there", "Strong", "Locked in"];
-export function level(c) {
-  if (!c) return 0;
-  if (c.step >= 3) return c.step > 3 ? 5 : 4;
-  if (c.miss && (c.step === 0 || c.miss > 1)) return 1; // just missed, or missed more than once and not through Day 7 yet
-  return c.step ? 3 : 2;
-}
+export { LEVELS, level, weekday } from "./schedule.js";
 /** A first plan for a test date or a time frame (weeks). Days the student didn't choose: weekdays if that leaves enough time, otherwise every day. */
 export function starter(s, { test, frame, parts = "mdr", words = true, days: own, per = 0, by = null }, day) {
   const make = (days) => ({ days, per, parts, words, start: day, made: day, ...(by ? { by } : {}), ...(frame ? { frame } : {}) }), look = (p) => build({ ...s, plan: p, test }, day);

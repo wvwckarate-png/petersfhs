@@ -11,6 +11,7 @@ import { QZ as css, answered, isRight } from "./quiz";
 import Answer from "./Answer";
 import { MIX, SLOW, clock, rank } from "./club";
 import Belt from "./Belt";
+import Moment from "../../../components/Moment";
 import LessonLink from "../LessonLink";
 import { learn } from "../review/store";
 import Memory from "../review/Memory";
@@ -91,11 +92,11 @@ function Run({ mode, id, qs, info, again }) {
     if (!info.live) qs.forEach((x, j) => record(x, isRight(x, ans[j]), mode));
     if (mode === "check") recordCheck(id, score, qs.length);
     if (mode === "practice" || (mode === "check" && score === qs.length)) learn("m:" + id);
-    if (mode === "patch") recordPatch(id, score, qs.length);
+    const had = read().t[id]?.p; if (mode === "patch") recordPatch(id, score, qs.length);
     if (info.pace) recordClub(mode, score, Math.round(Math.min(total, spent.s.reduce((x, y) => x + y, 0))));
     if (mode === "area") recordArea(id, score, qs.length);
     if (mode === "diagnostic") recordDiag(id, score, qs.length);
-    setDone(true); window.scrollTo(0, 0);
+    setDone(mode === "patch" && score === qs.length && !had ? "earned" : true); window.scrollTo(0, 0);
   }, [ans, qs, info, mode, id, note, spent, total]);
 
   useEffect(() => {
@@ -109,7 +110,7 @@ function Run({ mode, id, qs, info, again }) {
   const last = i === qs.length - 1, open = qs.filter((_, j) => !answered(ans[j])).length;
   const turnIn = () => { if (open && !ask) setAsk(true); else finish(); };
 
-  if (done) return <Results {...{ mode, id, qs, ans, late, again, secs: info.timed ? spent.s : null }} />;
+  if (done) return <Results earned={done === "earned"} {...{ mode, id, qs, ans, late, again, secs: info.timed ? spent.s : null }} />;
   const right = locked[i] && isRight(q, a);
   return (
     <div ref={top}>
@@ -139,7 +140,16 @@ function Times({ qs, ans, secs, bank }) { // where the minutes went
       : lost.length ? `${q(lost)} took more than 2:30 and still got away. On test day, that's the moment to guess, mark it and move on.` : slow.length ? `${q(slow)} took more than 2:30, but you got ${slow.length > 1 ? "them" : "it"}. Look for a faster way in the steps below.` : "Nothing ran past 2:30. That's how you finish a hard module."}</p></section>;
 }
 
-function Results({ mode, id, qs, ans, late, again, secs }) {
+/** The first time a patch is earned: the patch gets sewn on, then the stripe or belt it brought, if any. */
+function Earned({ id }) {
+  const s = read(), n = TYPES.filter((t) => s.t[t.id]?.p).length, now = rank(n, TYPES.length), was = rank(n - 1, TYPES.length), [open, setOpen] = useState(true); if (!open) return null;
+  const items = [{ kick: "800 patch earned", title: TYPE[id].name, text: `Four 800-level questions, four right. Patch ${n} of ${TYPES.length} is yours, and nobody can take it back.`, art: <Patch size={230} moment /> },
+    now.name !== was.name ? { kick: "New belt", title: `You're a ${now.name.toLowerCase()} belt`, text: now.next ? "You earned it the only way there is: one patch at a time. Take a breath, then get back on the mat." : "Every patch there is. A black belt is a white belt who never quit, and you just proved it.", tone: now.next ? "" : "black", art: <Belt name={now.name} width={310} moment="belt" /> }
+      : now.stripes > was.stripes && { kick: "New stripe", title: now.label, text: `Stand up straight. You earned it. ${now.next.need} more ${now.next.need === 1 ? "patch" : "patches"} for ${now.next.what}.`, art: <Belt name={now.name} stripes={now.stripes} width={310} moment="stripe" /> }].filter(Boolean);
+  return <Moment tone="navy" items={items} onDone={() => setOpen(false)} />;
+}
+
+function Results({ mode, id, qs, ans, late, again, secs, earned }) {
   const score = qs.filter((x, j) => isRight(x, ans[j])).length, all = score === qs.length;
   const head = { drill: `${late ? "Time ran out. " : ""}${score >= 9 ? "That's an 800-level set. Frame it." : score >= 7 ? "Strong. These are the questions most people skip." : score >= 4 ? "A real fight, and you landed some. Read the ones that got you, then go again." : "These are supposed to hurt at first. Read the steps, earn a few patches, and come back."}`,
     bank: `${late ? "Time ran out. " : ""}${all ? "All 10. These are the points you never want to give away." : score >= 8 ? "Close. A missed easy question costs as much as a missed hard one, so check what slipped." : "Slow down a notch. Right first, then fast."}`, patch: all ? "Patch earned. Those were 800-level questions, and you just swept them." : `${score} of 4. You got caught, so tap, reset and go again. First read the ones that got you and find what they changed.`, practice: all ? "All 10. Take the mastery check." : score >= 8 ? "Close. Read the ones you missed, then try the mastery check." : "Read through the ones you missed, then practice again.",
@@ -147,7 +157,7 @@ function Results({ mode, id, qs, ans, late, again, secs }) {
     diagnostic: `${score} ${score === 1 ? "type is" : "types are"} ready for the mastery check. ${qs.length - score ? `${qs.length - score} to learn.` : ""}`, area: all ? "Perfect." : "The types you missed are listed below.", mixed: all ? "All 10 right." : "Look at the ones you missed. They are also saved in “Redo my misses”.", misses: all ? "All cleared." : "The ones you missed again stay on the list." }[mode];
   const info = INFO[mode], saved = read(), belt = rank(TYPES.filter((t) => saved.t[t.id]?.p).length, TYPES.length), nextArea = AREAS[AREAS.findIndex((a) => a.id === id) + 1];
   return (
-    <div>
+    <div>{earned && <Earned id={id} />}
       <section className="sm-card" role="status"><div className="qz-score">{score} of {qs.length}</div>{mode === "patch" && all && <div className="sm-row" style={{ gap: 20, margin: "6px 0 10px" }}><Patch size={104} /><div><Belt name={belt.name} stripes={belt.stripes} /><p style={{ margin: "4px 0 0" }}><b>{belt.label}.</b>{belt.next && ` ${belt.next.need} more ${belt.next.need === 1 ? "patch" : "patches"} for ${belt.next.what}.`}</p></div></div>}<p className="sm-lead" style={{ marginBottom: "18px !important" }}>{head}</p>
         <div className="sm-row" style={{ marginTop: 16 }}>
           {mode === "practice" && <Link className={score >= 8 ? "sm-btn" : "sm-btn lite"} to={`/sat/math/${id}/check`}>Mastery check</Link>}

@@ -2,6 +2,9 @@
 // Drawing: "BJJ White Belt" by Buddy23Lee, vector version by Jdcollins13, CC BY-SA 3.0, via Wikimedia Commons
 // (https://commons.wikimedia.org/wiki/File:BJJ_White_Belt.svg). Changed here: belt colors and rank stripes. This drawing stays under CC BY-SA 3.0,
 // and BeltCredit has to stay on a page that shows it (ClubPage.jsx).
+import { useId } from "react";
+import { Shine } from "../../../components/Moment";
+
 const CLOTH = { White: ["#FFFFFF", "#1A1A1A"], Blue: ["#2F6BD8", "#101A33"], Purple: ["#8443BD", "#1F0F30"], Brown: ["#85502A", "#24140A"], Black: ["#25232D", "#9D99AE"] };
 const CLOTH_PARTS = [
   "M192.044 46.054s-1.475 4.952.21 7.375c1.686 2.423 24.86 1.791 24.86 1.791L205.845 45l-13.801 1.054z",
@@ -19,13 +22,15 @@ const at = (t) => [62 + 72.8 * t, 129.2 - 40.9 * t], to = (t) => [95.5 + 69 * t,
 const mid = (t) => { const [x, y] = at(t), [u, v] = to(t); return [x + (u - x) * 0.55 - 1.6, y + (v - y) * 0.55 + 1.6]; };
 const stripe = (a, b) => `M${n(at(a))}Q${n(mid(a))} ${n(to(a))}L${n(to(b))}Q${n(mid(b))} ${n(at(b))}Z`;
 
-export default function Belt({ name, stripes = 0, width = 150, dim, label }) {
-  const [cloth, line] = CLOTH[name];
+/** moment: "belt" (the whole belt lands) or "stripe" (its last stripe does), only inside components/Moment.jsx. */
+export default function Belt({ name, stripes = 0, width = 150, dim, label, moment }) {
+  const [cloth, line] = CLOTH[name], clip = "belt" + useId().replace(/[^\w-]/g, "");
   return (
-    <svg width={width} viewBox="-1 -2 482 189" role="img" aria-label={label ?? `${name} belt${stripes ? `, ${stripes} ${stripes === 1 ? "stripe" : "stripes"}` : ""}`} style={{ flexShrink: 0, display: "block", maxWidth: "100%", height: "auto", opacity: dim ? 0.55 : 1 }}>
+    <svg width={width} viewBox="-1 -2 482 189" className={moment === "belt" ? "mo-belt" : moment ? "mo-still" : undefined} role="img" aria-label={label ?? `${name} belt${stripes ? `, ${stripes} ${stripes === 1 ? "stripe" : "stripes"}` : ""}`} style={{ flexShrink: 0, display: "block", maxWidth: "100%", height: "auto", opacity: dim ? 0.55 : 1, ...(moment ? { overflow: "visible" } : {}) }}>
       <g stroke={line} strokeWidth={width < 100 ? 5.5 : 4} strokeLinejoin="round">{CLOTH_PARTS.map((d) => <path key={d} d={d} fill={cloth} />)}<path d={BAR} fill={name === "Black" ? "#C8262B" : "#0B0B0D"} /></g>
-      {Array.from({ length: stripes }, (_, k) => <path key={k} d={stripe(0.1 + k * 0.215, 0.235 + k * 0.215)} fill="#fff" />)}
+      {Array.from({ length: stripes }, (_, k) => <path key={k} className={moment === "stripe" && k === stripes - 1 ? "mo-stripe" : undefined} d={stripe(0.1 + k * 0.215, 0.235 + k * 0.215)} fill="#fff" />)}
       <path d={BAR} fill="none" stroke={line} strokeWidth="4" />
+      {moment && <><clipPath id={clip}>{[...CLOTH_PARTS, BAR].map((d) => <path key={d} d={d} />)}</clipPath><Shine clip={`url(#${clip})`} w={482} h={189} /></>}
     </svg>
   );
 }

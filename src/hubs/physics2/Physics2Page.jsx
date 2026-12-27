@@ -19,9 +19,14 @@ import ExamScoresCard from "../shared/ExamScoresCard";
 import FRQ_META from "./frqMeta";
 import BrandLogo from "../../components/BrandLogo";
 import ProfileSlot from "../../components/ProfileSlot";
+import { flag, outside, usePlan } from "./plan/store";
+import { syncExams } from "./plan/sync";
+import { skillOf } from "./plan/skills";
+import { RankTag } from "./plan/Rank";
 
 const FrqExamsView = lazy(() => import("./FrqExamsView"));
 const LensLab = lazy(() => import("./lens/LensLab"));
+const Plan = lazy(() => import("./plan/Plan"));
 
 const PHYSICS2_COLORS = {
   sage: "#7C9B72", sageDeep: "#5E7A55", sagePale: "#EAF1E6", sagePill: "#DCEAD5",
@@ -33,6 +38,7 @@ const MCQ_STORAGE_KEY = "physics2-hub-mcq-progress-v1";
 const NAV_STORAGE_KEY = "physics2-hub-last-nav-v1";
 
 const MODES = [
+  { id: "plan", label: "My Plan" },
   { id: "study", label: "Study Guides" },
   { id: "mcq", label: "MCQ Practice" },
   { id: "frq", label: "FRQ Practice" },
@@ -65,6 +71,14 @@ function ModeIcon({ id, size = 16 }) {
       <svg {...common}>
         <path d="M4.5 19.5L5.2 16.1L15.8 5.5C16.4 4.9 17.3 4.9 17.9 5.5L18.5 6.1C19.1 6.7 19.1 7.6 18.5 8.2L7.9 18.8L4.5 19.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
         <path d="M14.3 6.9L17.1 9.7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+      </svg>
+    );
+  }
+  if (id === "plan") {
+    return (
+      <svg {...common}>
+        <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" strokeWidth="1.7"/>
+        <path d="M3.5 10H20.5M8 3V6.5M16 3V6.5M8.5 15L11 17.3L15.5 12.8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/>
       </svg>
     );
   }
@@ -185,6 +199,15 @@ export default function Physics2Page() {
     document.querySelector(".app-body")?.scrollTo({ top: 0 });
   }, [unitId, mode, globalReview, qIndex, reviewFilter]);
 
+  // Practice exams finished since the last look feed My Plan
+  useEffect(() => { if (navLoaded) syncExams(); }, [mode, navLoaded]);
+  const plan = usePlan();
+  const flagButton = (q) => answered[q.id]?.correct && (
+    <button type="button" style={{ ...S.flagBtn, ...(plan.owe[q.id]?.f ? S.flagBtnOn : {}) }} aria-pressed={!!plan.owe[q.id]?.f} onClick={() => flag(q.id, skillOf(q))}>
+      {plan.owe[q.id]?.f ? "⚑ Flagged. It'll come back in My Plan." : "⚐ Got it, but I wasn't sure"}
+    </button>
+  );
+
   const persistAnswers = useCallback(async (next) => {
     try {
       await storage.set(MCQ_STORAGE_KEY, JSON.stringify(next), false);
@@ -195,10 +218,17 @@ export default function Physics2Page() {
 
   function selectChoice(q, idx) {
     if (answered[q.id] && answered[q.id].correct) return; // locked only once correct
-    const next = { ...answered, [q.id]: { selected: idx, correct: idx === q.correct, ts: Date.now() } };
-    setAnswered(next);
-    persistAnswers(next);
-    logAttempt({ hub: "physics2", kind: "mcq", item: q.id, unit: String(unitId), chosen: idx, correct: idx === q.correct });
+    record({ q, bank: true, unit: Number(q.id.split("-")[0]) }, idx);
+    outside(q.id, idx === q.correct, skillOf(q)); // misses come back in My Plan
+  }
+  // An answer from MCQ Practice or from My Plan. Practice exam questions that come back in the plan aren't part of the practice bank's totals.
+  function record({ q, bank, unit: u }, idx) {
+    if (bank) {
+      const next = { ...answered, [q.id]: { selected: idx, correct: idx === q.correct, ts: Date.now() } };
+      setAnswered(next);
+      persistAnswers(next);
+    }
+    logAttempt({ hub: "physics2", kind: "mcq", item: q.id, unit: String(u), chosen: idx, correct: idx === q.correct });
   }
 
   async function resetProgress(scopeUnitId) {
@@ -284,7 +314,7 @@ export default function Physics2Page() {
   }
 
   return (
-    <div style={S.page}>
+    <div style={S.page} className={mode === "plan" ? "on-plan" : undefined}>
       <style>{getEngineCSS(PHYSICS2_COLORS)}</style>
       {/* TOP BAR */}
       <div style={S.topbar}>
@@ -304,6 +334,7 @@ export default function Physics2Page() {
             </div>
           </div>
           <div className="topbar-actions">
+            <RankTag where="top" onOpen={() => setMode("plan")} />
             <Link to="/" style={S.backToHubPill} className="mode-pill-hover topbar-back">← Home</Link>
             <ProfileSlot />
           </div>
@@ -323,11 +354,12 @@ export default function Physics2Page() {
               <span style={S.modePillIcon}><ModeIcon id={m.id} /></span>{m.label}
             </button>
           ))}
+          <RankTag where="cell" onOpen={() => setMode("plan")} />
         </div>
       </div>
 
-      <div style={S.body} className="app-body" data-no-sidebar={mode === "dashboard" || mode === "exams" || mode === "frqexams" || mode === "lenslab" || globalReview ? "true" : undefined}>
-        {mode !== "dashboard" && mode !== "exams" && mode !== "frqexams" && mode !== "lenslab" && !globalReview && (
+      <div style={S.body} className="app-body" data-no-sidebar={mode === "dashboard" || mode === "exams" || mode === "frqexams" || mode === "lenslab" || mode === "plan" || globalReview ? "true" : undefined}>
+        {mode !== "dashboard" && mode !== "exams" && mode !== "frqexams" && mode !== "lenslab" && mode !== "plan" && !globalReview && (
           <button style={S.unitSwitcher} className="mobile-only-switcher" onClick={() => setSidebarOpen(true)} aria-haspopup="dialog" aria-expanded={sidebarOpen}>
             <span style={S.unitSwitcherLeft}>
               <span style={S.unitSwitcherNum}>Unit {unit.id}</span>
@@ -339,7 +371,7 @@ export default function Physics2Page() {
           </button>
         )}
 
-        {mode !== "dashboard" && mode !== "exams" && mode !== "frqexams" && mode !== "lenslab" && !globalReview && (
+        {mode !== "dashboard" && mode !== "exams" && mode !== "frqexams" && mode !== "lenslab" && mode !== "plan" && !globalReview && (
           <div
             style={S.drawerBackdrop}
             className={sidebarOpen ? "app-sidebar-backdrop open" : "app-sidebar-backdrop"}
@@ -470,6 +502,7 @@ export default function Physics2Page() {
                               <div style={S.explanation}>
                                 <div style={S.explanationLabel}>Discussion</div>
                                 <p style={S.explanationText}><RichText text={q.explanation} /></p>
+                                {flagButton(q)}
                                 <StudyLink content={STUDY_CONTENT} questions={QUESTIONS} q={q} unitId={qUnitId} onStudy={(u, sid) => openStudy(u, sid, "your missed questions")} />
                               </div>
                             )}
@@ -629,6 +662,7 @@ export default function Physics2Page() {
                           <div style={S.explanation}>
                             <div style={S.explanationLabel}>Discussion</div>
                             <p style={S.explanationText}><RichText text={q.explanation} /></p>
+                            {flagButton(q)}
                             <StudyLink content={STUDY_CONTENT} questions={QUESTIONS} q={q} unitId={unitId} onStudy={(u, sid) => openStudy(u, sid, "the question")} />
                           </div>
                         )}
@@ -739,6 +773,13 @@ export default function Physics2Page() {
               <ExamEngine hubKey="physics2" format={EXAM_FORMAT} exams={EXAMS} units={UNITS} colors={EXAM_COLORS} reference={REFERENCE}
                 studyContent={STUDY_CONTENT} studyQuestions={QUESTIONS} onStudy={(u, sid) => openStudy(u, sid, "your exam report")} />
             </div>
+          )}
+
+          {mode === "plan" && (
+            <Suspense fallback={<div style={{ color: "#767F73", padding: 20 }}>Loading your plan…</div>}>
+              <Plan onRecord={record} onStudy={(u, sid) => openStudy(u, sid, "your plan")} onLab={() => setMode("lenslab")}
+                onFrq={(u, id) => { switchUnit(u); setActiveFrq(id); setMode("frq"); }} onExams={(k) => setMode(k === "exam" ? "exams" : "frqexams")} />
+            </Suspense>
           )}
 
           {mode === "lenslab" && (
@@ -963,6 +1004,8 @@ const S = {
   choiceDisabled: { opacity: 0.7, color: "inherit", cursor: "default" },
 
   explanation: { marginTop: 14, padding: "13px 16px", background: "#EAF1E6", borderRadius: 12 },
+  flagBtn: { display: "block", margin: "12px 0 0", border: "2px solid #DAD8CE", background: "#fff", borderRadius: 999, padding: "8px 16px", minHeight: 44, fontFamily: "inherit", fontWeight: 800, fontSize: 14.5, color: "#50594E", cursor: "pointer" },
+  flagBtnOn: { borderColor: "#D8922B", background: "#FFF3DC", color: "#6B4300" },
   explanationLabel: { fontFamily: "'Nunito',sans-serif", fontWeight: 700, fontSize: 11, letterSpacing: "0.06em", textTransform: "uppercase", color: "#5E7A55", marginBottom: 6 },
   explanationText: { fontSize: 14.5, lineHeight: 1.55, margin: 0, color: "#3B4038", whiteSpace: "pre-line" },
 

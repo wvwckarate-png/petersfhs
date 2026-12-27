@@ -24,7 +24,7 @@ const readMine = async (key) => {
 };
 
 export const MODE_LABELS = {
-  study: "Study Guides", mcq: "MCQ Practice", frq: "FRQ Practice", exams: "MCQ Exams", frqexams: "FRQ Exams", lenslab: "Lens Lab",
+  study: "Study Guides", mcq: "MCQ Practice", frq: "FRQ Practice", exams: "MCQ Exams", frqexams: "FRQ Exams", lenslab: "Lens Lab", plan: "My Plan",
   dashboard: "Dashboard", cards: "Flash Cards",
 };
 

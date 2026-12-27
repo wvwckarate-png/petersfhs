@@ -70,9 +70,10 @@ export default function SatHubPage() {
     <div style={styles.page}>
       <HubTopBar title="SAT Hub" titleColor="#2A2350" tagColor="#8A84A8" border="#E5E2F0" pillBg="#EFEDFA" pillColor="#3D3470" />
       <HubHero tone="sat" title="SAT">It's a game. Let's train a player.</HubHero>
-      <div style={styles.lift}><Suspense fallback={<div style={{ minHeight: 150, marginBottom: 14, borderRadius: 22, background: "#FFF6E0" }} />}><PlanCard /></Suspense><TodayCard />
+      <div style={styles.lift}>
+        <div className="rk-rail hub"><Suspense fallback={null}><Rank side /></Suspense></div><Suspense fallback={<div style={{ minHeight: 150, marginBottom: 14, borderRadius: 22, background: "#FFF6E0" }} />}><PlanCard /></Suspense><TodayCard />
         {cur && <Link to={`/sat/tests/${cur.test}`} style={styles.test}><span><b>Practice test in progress.</b> Your place is saved.</span><b>Continue →</b></Link>}
-        {GROUPS.map(([title, list], i) => <section key={title}><div style={styles.row}><h3 style={styles.group}>{title}</h3>{i === 0 && <Suspense fallback={null}><Rank /></Suspense>}</div><div style={styles.grid}>
+        {GROUPS.map(([title, list], i) => <section key={title}><div style={styles.row}><h3 style={styles.group}>{title}</h3>{i === 0 && <span className="rk-home"><Suspense fallback={null}><Rank /></Suspense></span>}</div><div style={styles.grid}>
           {list.map((s) => <Link key={s.id} to={`/sat/${s.id}`} style={styles.card}><span style={styles.cardIconBadge}><SubjectIcon id={s.icon || s.id} color="#3D3470" /></span>
             <span><span style={styles.cardName}>{s.name}</span><span style={styles.cardAbout}>{s.about}</span></span></Link>)}
         </div></section>)}
