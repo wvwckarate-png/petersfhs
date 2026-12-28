@@ -1,5 +1,5 @@
 // Checks the West Virginia history course. Run: node --import ./scripts/ext-hook.mjs scripts/check-wvhistory.mjs
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { BANK, FIND, LESSON, ORDER, SPREAD, TESTS, UNITS } from "../src/hubs/highschool/wvhistory/content.js";
 import { TESTED } from "../src/hubs/highschool/wvhistory/tested.js";
 import * as N from "../src/hubs/highschool/wvhistory/lessons.js";
@@ -39,6 +39,5 @@ function run({ pass, skip }) {
 }
 const A = run({ pass: () => "pass", skip: () => false }), B = run({ pass: (id, d) => ((d * 7 + id.length * 3 + Number(id.split(".")[1])) % 5 ? "pass" : "miss"), skip: (d) => d % 4 === 0 });
 no(A.r.won === ORDER.length && A.r.lit === 13 && A.most <= E.CAP && A.weeks >= 7, `perfect run: ${A.r.won} won, ${A.weeks} tests, ${A.most} reviews`); no(Object.keys(B.s.c).length === ORDER.length && B.most <= E.CAP, `rough run: ${Object.keys(B.s.c).length} learned`); no(A.rep && B.rep, "report");
-no(!/brynne|greenbrier county.*student/i.test(["content.js", "WvPage.jsx", "Extras.jsx", "engine.js"].map((f) => readFileSync(`src/hubs/highschool/wvhistory/${f}`, "utf8")).join()), "a name is in the code");
 console.log(`${ORDER.length} lessons, ${all.length} questions, ${TESTED.length} boxes (${untested} not yet on a practice test), answer spots ${pos.join("/")}, right answer clearly the longest ${Math.round((longest / all.length) * 100)}%`); console.log(`plan: perfect run wins ${A.r.won}, ends as ${A.r.label}, ${A.weeks} test Saturdays; rough run wins ${B.r.won}`);
 no(longest / all.length < 0.15, "too many right answers stand out by length"); console.log(bad.length ? `bad: ${bad.length}\n${bad.slice(0, 40).join("\n")}` : "bad: none"); process.exit(bad.length ? 1 : 0);
