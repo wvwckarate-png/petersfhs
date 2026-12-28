@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback, useMemo } from "react"
 import { storage } from "../../lib/storage";
 import { logAttempt } from "../../lib/cloud";
 import RichText from "./RichText";
+import Explanation from "./Explanation";
 import { choiceIndexForKey } from "./ChoiceHotkeys";
 import { StudyLink } from "./studyLinks";
 
@@ -697,7 +698,7 @@ export default function ExamEngine({ hubKey, format, exams, units, colors, refer
           </div>
           <div style={S.explain}>
             <div style={S.explainLabel}>Explanation</div>
-            <p style={S.explainText}><RichText text={q.explanation} /></p>
+            <p style={S.explainText}><Explanation text={q.explanation} picked={given} correct={q.correct} /></p>
             <StudyLink content={studyContent} questions={studyQuestions} q={q} unitId={q.unit} onStudy={onStudy} accent={C.accentDeep} />
           </div>
         </div>

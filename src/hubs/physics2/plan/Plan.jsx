@@ -1,6 +1,7 @@
 // My Plan in the AP Physics 2 Hub: Club 5. Today's work, the calendar, and the belts.
 import { useEffect, useMemo, useRef, useState } from "react";
 import RichText from "../../shared/RichText";
+import Explanation from "../../shared/Explanation";
 import PracticeFigures from "../../shared/PracticeFigures";
 import ChoiceHotkeys from "../../shared/ChoiceHotkeys";
 import { StudyLink } from "../../shared/studyLinks";
@@ -55,7 +56,7 @@ function Round({ s, name, onRecord, onStudy, onDone, label }) {
     {f.set && <div className="c5-set"><p><RichText text={f.set.text} /></p><PracticeFigures q={{ id: q.setId, figures: f.set.figures }} colors={COLORS} /></div>}
     <p className="c5-stem"><RichText text={q.stem} /></p><PracticeFigures q={q} colors={COLORS} />{!done && <ChoiceHotkeys q={q} onPick={pick} />}
     <div className="c5-choices">{q.choices.map((c, i) => <button key={i} type="button" disabled={done} data-state={!done ? "" : i === q.correct ? "right" : i === a ? "wrong" : "off"} onClick={() => pick(q, i)}><b>{String.fromCharCode(65 + i)}</b><span><RichText text={c} /></span></button>)}</div>
-    {done && <div className="c5-fb" role="status"><p className={right ? "ok" : "no"}>{right ? praise(at, run) : `Not this time. The answer is ${String.fromCharCode(65 + q.correct)}. It'll be back for a second chance.`}</p><p className="c5-why"><RichText text={q.explanation} /></p>
+    {done && <div className="c5-fb" role="status"><p className={right ? "ok" : "no"}>{right ? praise(at, run) : `Not this time. The answer is ${String.fromCharCode(65 + q.correct)}. It'll be back for a second chance.`}</p><p className="c5-why"><Explanation text={q.explanation} picked={a} correct={q.correct} /></p>
       {f.bank && <StudyLink content={STUDY_CONTENT} questions={QUESTIONS} q={q} unitId={f.unit} onStudy={(u, sid) => onStudy(u, sid)} />}</div>}
     {done && <div className="c5-row">{right ? <button type="button" className="c5-flag" aria-pressed={!!s.owe[id]?.f} onClick={() => flag(id, f.skill)}>{s.owe[id]?.f ? "⚑ Flagged. It'll come back." : "⚐ Got it, but I wasn't sure"}</button> : <span />}<button type="button" className="c5-btn" onClick={on}>{at + 1 < o.ids.length ? "Next question" : "See how it went"}</button></div>}
   </section>;

@@ -4,6 +4,7 @@ import { logAttempt } from "../../lib/cloud";
 import { Link } from "react-router-dom";
 import { STUDY_CONTENT, UNITS, QUESTIONS, FRQ_CONTENT } from "./content";
 import RichText from "../shared/RichText";
+import Explanation from "../shared/Explanation";
 import ChoiceHotkeys from "../shared/ChoiceHotkeys";
 import { StudyLink, StudyBackBar, useStudyReturn } from "../shared/studyLinks";
 import { getEngineCSS } from "../shared/engineStyles";
@@ -426,7 +427,7 @@ export default function EnvSciencePage() {
                             {a && (
                               <div style={S.explanation}>
                                 <div style={S.explanationLabel}>Discussion</div>
-                                <p style={S.explanationText}><RichText text={q.explanation} /></p>
+                                <p style={S.explanationText}><Explanation text={q.explanation} picked={a.selected} correct={q.correct} /></p>
                                 <StudyLink content={STUDY_CONTENT} questions={QUESTIONS} q={q} unitId={qUnitId} onStudy={(u, sid) => openStudy(u, sid, "your missed questions")} />
                               </div>
                             )}
@@ -584,7 +585,7 @@ export default function EnvSciencePage() {
                         {a && (
                           <div style={S.explanation}>
                             <div style={S.explanationLabel}>Discussion</div>
-                            <p style={S.explanationText}><RichText text={q.explanation} /></p>
+                            <p style={S.explanationText}><Explanation text={q.explanation} picked={a.selected} correct={q.correct} /></p>
                             <StudyLink content={STUDY_CONTENT} questions={QUESTIONS} q={q} unitId={unitId} onStudy={(u, sid) => openStudy(u, sid, "the question")} />
                           </div>
                         )}
