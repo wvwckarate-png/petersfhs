@@ -42,6 +42,7 @@ The College Board publishes a free Course and Exam Description for each AP subje
 - [x] AP Physics 2 lenses: the Lens Lab (drag the object or the image, live math, 7 step-by-step lessons, endless practice), 21 more lens questions with pictures (707 in all), 2 lab/reasoning FRQs, and a five-places picture set in study guide 13.4 (v9.43.0)
 - [x] AP Physics 2 plan, "Club 5" (My Plan): 54 skills with Khan Academy videos, all 707 practice questions, 1/3/7-day reviews, second chances for missed and flagged questions, a calendar that reshuffles, belts, and the same report on the parent page; the belt stays in view while working, in Physics 2 and across the SAT pages; Club 5 crest that lights up a mark per unit, a matching finish on the 800 Club patch, and a coach's voice throughout; adult belts (white, blue, purple, brown, black) with four stripes each; animated moments for gold marks, patches, stripes and belts in Club 5 and the 800 Club (v9.44.0). Check it with scripts/check-physics-plan.mjs
 - [x] Floating study timer on every page: any time from 1 minute to 12 hours, counts down, pause, shrinks to a circle, draggable, bell at the end (v9.45.0)
+- [x] SAT vocabulary: answers can be changed until Check is pressed, in the daily words and the Question Bank (v9.45.1)
 - [ ] Offered, not approved: figure-based practice MCQs for every unit (none of the 615 has a figure)
 
 ### A4. Remaining AP subjects (optional; decide after A1–A3)

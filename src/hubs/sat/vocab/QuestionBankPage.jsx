@@ -306,6 +306,7 @@ export default function QuestionBankPage() {
 }
 
 function QuestionRunner({ title, questions, deckLabels, answered, qIndex, setQIndex, selectChoice, onExit }) {
+  const [pick, setPick] = useState(null); // { id, k }: the choice that is marked but not checked yet, so a misclick can be changed
   if (questions.length === 0) {
     return (
       <div style={S.emptyState}>
@@ -317,7 +318,9 @@ function QuestionRunner({ title, questions, deckLabels, answered, qIndex, setQIn
 
   const safeIndex = Math.min(qIndex, questions.length - 1);
   const q = questions[safeIndex];
-  const a = answered[q.id];
+  const saved = answered[q.id], marked = pick?.id === q.id ? pick.k : null, a = marked === null ? saved : undefined; // marking a new choice after a miss clears the old result
+  const choose = (x, k) => { if (!saved?.correct) setPick({ id: x.id, k }); };
+  const check = () => { selectChoice(q, marked); setPick(null); };
   const deckLabel = deckLabels ? deckLabels[safeIndex] : null;
 
   return (
@@ -335,7 +338,7 @@ function QuestionRunner({ title, questions, deckLabels, answered, qIndex, setQIn
           </span>
         </div>
         <p style={S.qPassage}>{q.passage}</p>
-        <ChoiceHotkeys q={q} onPick={selectChoice} />
+        <ChoiceHotkeys q={q} onPick={choose} />
         <div style={S.choices}>
           {q.choices.map((c, idx) => {
             const chosen = a && a.selected === idx;
@@ -345,15 +348,16 @@ function QuestionRunner({ title, questions, deckLabels, answered, qIndex, setQIn
               if (isCorrectChoice) variant = { ...S.choice, ...S.choiceCorrect };
               else if (chosen) variant = { ...S.choice, ...S.choiceWrong };
               else variant = { ...S.choice, ...S.choiceDisabled };
-            }
+            } else if (marked === idx) variant = { ...S.choice, ...S.choiceMarked };
             return (
-              <button key={idx} onClick={() => selectChoice(q, idx)} disabled={a && a.correct} style={variant} className="qchoice-hover">
+              <button key={idx} onClick={() => choose(q, idx)} aria-pressed={marked === idx} disabled={a && a.correct} style={variant} className="qchoice-hover">
                 <span style={S.choiceLetter}>{String.fromCharCode(65 + idx)}</span>
                 <span>{c}</span>
               </button>
             );
           })}
         </div>
+        {!a && <button style={{ ...S.primaryBtn, marginTop: 16, ...(marked === null ? S.navBtnDisabled : {}) }} className="vocab-btn-hover" disabled={marked === null} onClick={check}>Check answer</button>}
         {a && (
           <div style={S.explanation}>
             <div style={S.explanationLabel}>Explanation</div>
@@ -452,6 +456,7 @@ const S = {
 
   choices: { display: "flex", flexDirection: "column", gap: 9 },
   choice: { display: "flex", gap: 10, alignItems: "flex-start", textAlign: "left", color: "inherit", padding: "12px 15px", border: "1px solid #E5E2F0", borderRadius: 12, background: "#FCFBF8", fontFamily: "inherit", fontSize: 14.5, lineHeight: 1.45, cursor: "pointer" },
+  choiceMarked: { background: "#EFEDFA", border: "1px solid #3D3470", boxShadow: "inset 0 0 0 1px #3D3470" },
   choiceLetter: { fontFamily: "'IBM Plex Mono',monospace", fontWeight: 700, color: "#8A84A8", flexShrink: 0 },
   choiceCorrect: { background: "#E1EEDD", border: "1px solid #3D3470" },
   choiceWrong: { background: "#FBEAE5", border: "1px solid #D98B7B" },

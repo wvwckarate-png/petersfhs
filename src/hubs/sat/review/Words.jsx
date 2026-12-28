@@ -1,4 +1,4 @@
-// Five new words a day, plus the ones that are due. Day 1 and Day 7: say the meaning. Day 0, Day 3 and later: use it in a sentence.
+// Five new words a day, plus the ones that are due. Nothing counts until Check answer or Next is pressed, so a misclick can be changed. Day 1 and Day 7: say the meaning. Day 0, Day 3 and later: use it in a sentence.
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import Answer from "../math/Answer";
@@ -34,8 +34,8 @@ export default function Words() {
     if (!ok) setQueue([...queue, it.use ? { ...deal(w), old: it.old } : it]); // missed words come around again until they are right
   };
   const go = () => { setJ(j + 1); setA(undefined); setOpen(false); };
-  if (it.use) return <section className="sm-card"><p className="sm-kick">{again ? "One more time" : `Word ${j + 1} of ${p.items.length}`}{it.old ? "" : ", new today"}</p><p className="qz-stem"><Text>{it.q.q}</Text></p><Answer key={j} q={it.q} value={a} locked={open} T={Text} onChange={(k) => { setA(k); setOpen(true); save(k === it.q.ans); }} />
-    {open && <><div className={`qz-fb ${a === it.q.ans ? "y" : "n"}`} role="status"><h3>{quip(a === it.q.ans, j)}</h3><p>{it.ex}</p><p style={{ margin: 0 }}><b>{w.word}:</b> {w.definition}.</p></div><div className="qz-nav"><span /><button className="sm-btn" onClick={go}>Next</button></div></>}</section>;
+  if (it.use) return <section className="sm-card"><p className="sm-kick">{again ? "One more time" : `Word ${j + 1} of ${p.items.length}`}{it.old ? "" : ", new today"}</p><p className="qz-stem"><Text>{it.q.q}</Text></p><Answer key={j} q={it.q} value={a} locked={open} T={Text} onChange={setA} />
+    {!open ? <div className="qz-nav"><span /><button className="sm-btn" disabled={a === undefined} onClick={() => { setOpen(true); save(a === it.q.ans); }}>Check answer</button></div> : <><div className={`qz-fb ${a === it.q.ans ? "y" : "n"}`} role="status"><h3>{quip(a === it.q.ans, j)}</h3><p>{it.ex}</p><p style={{ margin: 0 }}><b>{w.word}:</b> {w.definition}.</p></div><div className="qz-nav"><span /><button className="sm-btn" onClick={go}>Next</button></div></>}</section>;
   return <section className="sm-card"><p className="sm-kick">{again ? "One more time" : `Word ${j + 1} of ${p.items.length}`}</p><h2 style={{ fontSize: 34, marginBottom: 12 }}>{w.word}</h2>
-    {!open ? <><p>Say what it means, out loud, before you look.</p><button className="sm-btn" onClick={() => setOpen(true)}>Show me</button></> : <><p className="td-say">{w.definition}.</p><p className="td-ans">{w.example}</p><div className="sm-row"><button className="sm-btn" onClick={() => { save(true); go(); }}>I knew it</button><button className="sm-btn lite" onClick={() => { save(false); go(); }}>I didn't</button></div></>}</section>;
+    {!open ? <><p>Say what it means, out loud, before you look.</p><button className="sm-btn" onClick={() => setOpen(true)}>Show me</button></> : <><p className="td-say">{w.definition}.</p><p className="td-ans">{w.example}</p><div className="sm-row" role="group" aria-label="Did you know it?">{[[true, "I knew it"], [false, "I didn't"]].map(([v, name]) => <button key={name} className={`sm-btn${a === v ? "" : " lite"}`} aria-pressed={a === v} onClick={() => setA(v)}>{a === v ? "✓ " : ""}{name}</button>)}</div><div className="qz-nav"><span /><button className="sm-btn" disabled={a === undefined} onClick={() => { save(a); go(); }}>Next</button></div></>}</section>;
 }
