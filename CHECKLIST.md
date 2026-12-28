@@ -45,6 +45,8 @@ The College Board publishes a free Course and Exam Description for each AP subje
 - [x] SAT vocabulary: answers can be changed until Check is pressed, in the daily words and the Question Bank (v9.45.1)
 - [x] AP explanations: after a miss, the line about the choice the student picked is bold, in practice, exam reports and Club 5 (v9.46.0)
 - [ ] APES, AP Lang and AP Lit: about half or more of the explanations still need a line for each wrong choice
+- [x] West Virginia history course with Golden Horseshoe test prep, inside High School: version 1 live in v9.47.0 (62 lessons, 277 practice questions, flashcards, adaptive plan, one 50-question practice test, Map Lab, belts and crest, parent page)
+- [ ] West Virginia history, later: practice tests 2 and 3 (drafts are saved outside the repo; test 3 needs one question cut)
 - [ ] Offered, not approved: figure-based practice MCQs for every unit (none of the 615 has a figure)
 
 ### A4. Remaining AP subjects (optional; decide after A1–A3)

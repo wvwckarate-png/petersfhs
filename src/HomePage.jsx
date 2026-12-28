@@ -6,6 +6,7 @@ import SubjectIcon, { SUBJECT_COLORS, SUBJECT_DEEP } from "./components/SubjectI
 import CourseIcon from "./hubs/college/CourseIcon";
 import { COURSES, PREP_COURSES } from "./hubs/college/courses";
 import LanguageArtsIcon from "./hubs/highschool/LanguageArtsIcon";
+import HorseshoeCrest from "./hubs/highschool/wvhistory/Crest";
 import { HS_COURSES, HS_COLOR, HS_DEEP, bookPath } from "./hubs/highschool/courses";
 import { getSession, onSession, legacyEntries, downloadBackup } from "./lib/cloud";
 import { openProfilePanel } from "./lib/profileSlot";
@@ -23,11 +24,10 @@ import { SAT_TOTALS, MODE_LABELS, loadApProgress, loadOtherProgress, pct, timeAg
 
 // The cards on the home page, in their default order. Each student can reorder and hide them ("Customize").
 const SECTIONS = ["ap", "sat", "hs", "college", "jj", "recipes"];
-const HS = HS_COURSES.find((c) => c.ready) || HS_COURSES[0];
 const DOORS = {
   ap: { title: "AP Courses", to: "/ap", color: "#4B7547", text: "Nine subjects with study guides, practice questions and full exams." },
   sat: { title: "SAT", to: "/sat", color: "#3D3470", text: "A daily workout, both courses, practice tests and vocabulary." },
-  hs: { title: "High School", to: `/high-school/${HS.id}`, color: HS_DEEP, text: `${HS.name}: study guides, flashcards and practice.` },
+  hs: { title: "High School", to: "/high-school", color: HS_DEEP, text: "9th Grade Language Arts, and West Virginia History with Golden Horseshoe training." },
   college: { title: "College", to: "/college", color: "#002855", text: "Preview a course before it starts, then study with it all semester." },
   jj: { title: "Jiu-Jitsu", to: "/jiujitsu", color: "#B93A24", text: "Positions, systems, drills and sparring plans for home." },
   recipes: { title: "Recipes", to: "/recipes", color: "#A03A22", text: "Family favorites with printable cards." },
@@ -115,7 +115,7 @@ export default function HomePage() {
       const n = cur || p;
       items.push({
         key: `hs-${c.id}`, sec: "hs", to: cur ? bookPath(c, cur.book) : `/high-school/${c.id}`, title: cur ? cur.book.name : c.name, accent: HS_COLOR, deep: HS_DEEP,
-        icon: <LanguageArtsIcon size={26} />, last: p.lastActive, weight: p.done,
+        icon: c.id === "wv-history" ? <HorseshoeCrest size={26} label="" /> : <LanguageArtsIcon size={26} />, last: p.lastActive, weight: p.done,
         where: <>{cur ? c.name : "High School"}</>, mode: null, bar: null,
         note: n.done ? <><b>{n.done}</b> questions answered · <b>{pct(n.correct, n.done)}%</b> correct</> : <>Study guide in progress</>,
       });

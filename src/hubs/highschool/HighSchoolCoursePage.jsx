@@ -6,7 +6,7 @@ import LanguageArtsIcon from "./LanguageArtsIcon";
 import { HS_COURSES, HS_COLOR, HS_DEEP, HS_PALE } from "./courses";
 
 // Courses with content; the rest show "Coming soon".
-const PAGES = { ela9: lazy(() => import("./ela9/Ela9Page")) };
+const PAGES = { ela9: lazy(() => import("./ela9/Ela9Page")), "wv-history": lazy(() => import("./wvhistory/WvPage")) };
 
 const PARTS = [
   ["Study guides", "The main ideas from each unit, explained clearly with examples."],

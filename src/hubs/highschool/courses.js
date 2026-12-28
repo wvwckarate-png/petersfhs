@@ -4,7 +4,7 @@ export const HS_COLOR = "#1F6470", HS_DEEP = "#154650", HS_PALE = "#E3F0F1";
 
 export const HS_COURSES = [
   {
-    id: "ela9", name: "9th Grade Language Arts", ready: true,
+    id: "ela9", name: "9th Grade Language Arts", ready: true, about: "Five books, with flashcards, practice and exams for each one.",
     // Shown in this order. `id` is the web address; `key` is the saved-progress prefix, so never change it
     // ("ela9" alone is British Tradition 1, which came first). Tests live in ela9/books.
     books: [
@@ -15,6 +15,7 @@ export const HS_COURSES = [
       { id: "hound-of-the-baskervilles", key: "ela9-hound", name: "The Hound of the Baskervilles", about: "Three tests, Chapters 1-15", color: "#4B5563" },
     ],
   },
+  { id: "wv-history", name: "West Virginia History", ready: true, about: "The whole 8th grade course, plus training for the Golden Horseshoe test: lessons, a daily plan, practice and maps." },
 ];
 
 export const bookPath = (course, book) => `/high-school/${course.id}/${book.id}`;

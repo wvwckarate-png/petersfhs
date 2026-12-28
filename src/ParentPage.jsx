@@ -11,6 +11,8 @@ import { parentClose, parentData, parentOpen, parentPass } from "./lib/cloud";
 import { activity, gradeList, lastSeen, monday, reader, satReport } from "./lib/parent";
 import { Belts, Calendar, Pick, Skills, VIEW_CSS } from "./ParentViews";
 import { physicsReport } from "./hubs/physics2/plan/report";
+import HorseshoeCrest from "./hubs/highschool/wvhistory/Crest";
+import { wvReport } from "./hubs/highschool/wvhistory/engine";
 import { AP, loadApProgress, loadOtherProgress, pct, timeAgo } from "./lib/progress";
 import { COURSES, PREP_COURSES } from "./hubs/college/courses";
 import { HS_COURSES } from "./hubs/highschool/courses";
@@ -80,6 +82,21 @@ function Physics({ r, name }) {
     <section className="sm-card"><div style={{ display: "flex", alignItems: "center", gap: 18 }}><Crest marks={r.rank.marks} member={!!r.inClub} size={74} /><div><h3>The road to Club 5</h3><p className="pp-note" style={{ margin: "3px 0 0" }}>White, blue, purple, brown, black, earned with skills passed at Day 7. Each unit finished lights a gold mark on the crest. The black belt is Club 5: every unit won, every miss cleared, and a practice score in the 5 range.</p></div></div><ul className="pp-list">{r.units.map((u) => <li key={u.u}><b>Unit {u.u}: {u.name}</b><span>{u.won === u.n ? "Won" : `${u.won} of ${u.n} skills`}</span></li>)}{r.club.slice(1).map(([n, ok, note]) => <li key={n}><b>{n}</b><span>{ok ? "Done" : note}</span></li>)}</ul></section></>;
 }
 
+/** The West Virginia history plan (Golden Horseshoe). Same report as the student's own page. */
+function WestVirginia({ r, name }) {
+  const { plan: p } = r, now = { done: ["Today's work is done", `${name} finished ${r.did}.`], part: ["Partway through today's work", `Done so far: ${r.did}. Still to go: ${r.todo}.`], waiting: ["Today's work hasn't been started", `On the list: ${r.todo}.`],
+    off: r.off === 1 ? ["Day off today", "The plan has already moved things over."] : ["Nothing due today", Number.isFinite(r.next) && r.next ? `The next new lesson comes ${fmt(r.next, { weekday: "long", month: "long", day: "numeric" })}.` : "Everything is caught up."],
+    soon: [`Starts ${fmt(r.begins, { weekday: "long", month: "long", day: "numeric" })}`, "The plan is set up and ready."], none: ["No plan yet", `${name} has looked around but hasn't started the plan. It's on the first page of the course.`], over: ["The test date has passed", "The date can be changed on the course's Calendar page."] }[r.state];
+  return <>
+    <section className={`sm-card pp-now ${r.state}`}><p className="sm-kick">West Virginia History, today</p><h2>{now[0]}</h2><p>{now[1]}</p>{r.names.due.length > 0 && <p className="pp-note"><b>Review:</b> {r.names.due.join(", ")}</p>}{r.names.fresh.length > 0 && <p className="pp-note"><b>New:</b> {r.names.fresh.join(", ")}</p>}</section>
+    <div className="pp-stats">{p && <div><b>{p.late ? "Time is tight" : p.ahead > 0 ? `${some(p.ahead, "day")} ahead` : p.ahead < 0 ? `${some(-p.ahead, "day")} behind` : "On schedule"}</b>{p.last ? `Last lesson ${fmt(p.last)}.` : "Every lesson has been learned."} {some(p.days, "day")} to the test.</div>}
+      <div><b>{r.every.filter((x) => x.level).length} of {r.every.length} lessons learned</b>{r.rank.won} won for good at Day 7. {some(r.owing, "missed question")} to clear.</div>
+      <div><Belt name={r.rank.name} stripes={r.rank.stripes} width={120} label="" /><b>{r.rank.label}</b>{r.inClub ? "In the Horseshoe Club." : r.rank.next ? `${some(r.rank.next.need, "more lesson")} to win for ${r.rank.next.what.replace(/^your /, "the ")}.` : "Every lesson won."}</div>
+      <div><HorseshoeCrest stars={r.rank.stars} member={!!r.inClub} size={52} /><b>{r.rank.lit} of 13 stars</b>{r.best ? `Best practice test: ${r.best} of 50.` : "No practice test yet."}</div></div>
+    {r.hasPlan && <Calendar r={r} title="West Virginia History calendar" />}
+    {r.s.tests.length > 0 && <section className="sm-card"><h3>West Virginia practice tests</h3><ul className="pp-list">{[...r.s.tests].reverse().map((t) => <li key={t.at}><b>{t.id === "t1" ? "Practice Test 1" : "Mixed Test"}, {date(t.at)}</b><span>{t.ok} of {t.n} right</span></li>)}</ul></section>}</>;
+}
+
 const hubName = (h) => (Object.values(AP).find((a) => a.hubKey === h || a.hubKey === `${h}-hub` || a.examKey === h) || [...COURSES, ...HS_COURSES].find((c) => h.endsWith(c.id)) || HS_COURSES.flatMap((c) => c.books || []).find((b) => h.endsWith(b.key)) || { name: "Another subject" }).name;
 function Others({ kid }) {
   const [rows, setRows] = useState(null), grades = gradeList(kid.grades), [wide, setWide] = useState(false), day = today(), from = wide ? monday(day) - 21 : day - 6, act = activity(kid.days, from, day);
@@ -110,13 +127,13 @@ export default function ParentPage() {
   }, []);
   useEffect(() => { document.title = "For parents | Peters Family Homeschool"; }, []);
   useEffect(() => { if (!open) return undefined; load(); const h = () => { if (document.visibilityState === "visible" && Date.now() - last.current > 60000) load(); }; document.addEventListener("visibilitychange", h); return () => document.removeEventListener("visibilitychange", h); }, [open, load]);
-  const kid = kids?.find((k) => k.id === who) || kids?.[0], r = kid && satReport(kid.saved, today()), ph = kid && physicsReport(reader(kid.saved)("physics2-plan-cards-v1"), today());
+  const kid = kids?.find((k) => k.id === who) || kids?.[0], r = kid && satReport(kid.saved, today()), ph = kid && physicsReport(reader(kid.saved)("physics2-plan-cards-v1"), today()), wv = kid && wvReport(reader(kid.saved)("highschool-wv-history-plan-cards-v1"), today());
   return <div className="sm pp"><style>{CSS + css + VIEW_CSS}</style><HubTopBar title="For parents" titleColor="#2A2350" tagColor="#6A6590" border="#E5E2F0" pillBg="#EFEDFA" pillColor="#3D3470" backTo="/" backLabel="← Home" />
     <main className="narrow">{!open ? <Lock note={note} onOpen={() => { setNote(""); setOpen(true); }} /> : <>
       {err && <p className="pp-err" role="alert" style={{ marginBottom: 16 }}>{err} {kids ? "This is the last copy that loaded." : ""}</p>}
       {!kids ? !err && <p role="status">Loading…</p> : !kid ? <section className="sm-card"><h2>No students yet</h2><p style={{ margin: "8px 0 0" }}>Students show up here once they've made a profile with the Sign in button.</p></section> : <>
         <div className="pp-who" role="group" aria-label="Student">{kids.map((k) => <button key={k.id} type="button" aria-pressed={k === kid} onClick={() => setWho(k.id)}>{k.name}<small>{k.seen ? `Last saved ${timeAgo(k.seen)}` : "Nothing saved yet"}</small></button>)}</div>
-        <div key={kid.id}>{r && <Sat r={r} name={kid.name} />}{ph && <Physics r={ph} name={kid.name} />}<Others kid={kid} />{(r || ph) && <div style={{ margin: "-10px 0 16px" }}><BeltCredit /></div>}</div>
+        <div key={kid.id}>{r && <Sat r={r} name={kid.name} />}{ph && <Physics r={ph} name={kid.name} />}{wv && <WestVirginia r={wv} name={kid.name} />}<Others kid={kid} />{(r || ph || wv) && <div style={{ margin: "-10px 0 16px" }}><BeltCredit /></div>}</div>
         <p className="pp-note" style={{ margin: 0 }}>Only work done while signed in shows up here. If something looks missing, check that {kid.name} was signed in on that device.</p></>}
       <div className="pp-foot"><button type="button" className="sm-btn" onClick={load}>Refresh</button><button type="button" className="sm-btn lite" onClick={() => { parentClose(); setKids(null); setNote(""); setOpen(false); }}>Lock this page</button>{at > 0 && <span className="pp-note">Updated {new Date(at).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}</span>}</div></>}</main></div>;
 }
