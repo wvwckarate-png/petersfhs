@@ -33,6 +33,7 @@ const TestsPage = lazy(() => import("./hubs/sat/tests/TestsPage"));
 const VocabPage = lazy(() => import("./hubs/sat/vocab/VocabPage"));
 const QuestionBankPage = lazy(() => import("./hubs/sat/vocab/QuestionBankPage"));
 
+import FloatingTimer from "./components/FloatingTimer";
 import VersionBadge from "./components/VersionBadge";
 import ProfileChip from "./components/ProfileChip";
 
@@ -96,6 +97,7 @@ export default function App() {
       </ErrorBoundary>
       <VersionBadge />
       <ProfileChip />
+      <FloatingTimer />
     </BrowserRouter>
   );
 }
