@@ -1,5 +1,5 @@
 // Every map in the West Virginia course, drawn from geo.js. Kinds: states, phys, rivers, density, counties, battle, roads, civil, travel.
-// plain = no names (test questions), hi = [counties to shade], pts = [[label, lon, lat]] extra marks. onPick(county) makes the counties buttons (Map Lab); paint = { county: color }.
+// plain = no names (test questions), hi = [counties to shade], marks = named places (see visuals.js), pts = [[label, lon, lat]] extra marks. onPick(county) makes the counties buttons (Map Lab); paint = { county: color }.
 import { useState } from "react";
 import { COUNTIES, RIVERS, STATES, at } from "./geo.js";
 
@@ -28,11 +28,11 @@ const P = (p) => p.map(([x, y], i) => `${i ? "L" : "M"}${at(x, y).map((v) => v.t
 const T = ({ x, y, s = 16, a = "middle", c = "#22343A", w = 800, children }) => <text x={x} y={y} fontSize={s} textAnchor={a} fontWeight={w} fill={c} stroke="#fff" strokeWidth={s / 4.5} strokeLinejoin="round" paintOrder="stroke" fontFamily="Nunito,sans-serif" pointerEvents="none">{children}</text>;
 const Dot = ({ p, n, c = "#B5482A", a = "start", dx = 10, dy = 5, s = 16 }) => { const [x, y] = at(...p); return <g><circle cx={x} cy={y} r="6.5" fill={c} stroke="#fff" strokeWidth="2" />{n && <T x={x + dx} y={y + dy} a={a} s={s}>{n}</T>}</g>; };
 
-export default function StateMap({ kind, plain, hi = [], pts = [], onPick, paint = {}, label }) {
-  const [on, setOn] = useState(null), names = kind === "counties" && !plain && !onPick, wide = kind === "states" || kind === "battle";
+export default function StateMap({ kind, plain, hi = [], pts = [], marks = [], onPick, paint = {}, label }) {
+  const [on, setOn] = useState(null), names = kind === "counties" && !plain && !onPick, wide = ["states", "battle", "wide"].includes(kind);
   const phys = (n) => (find(PHYS, n) || ["", PHYS["Allegheny Plateau"]])[1][0];
   const fill = (c) => paint[c[0]] || (hi.includes(c[0]) ? "#E8A33D" : kind === "phys" ? phys(c[0]) : kind === "travel" ? find(TRAVEL, c[0])[1][0] : kind === "density" ? DENS.find(([m]) => c[2] / c[3] >= m)[1] : names && on === c[0] ? "#F6D08A" : kind === "counties" || onPick ? "#F4F8F3" : "#DCE9DD");
-  const river = ["states", "rivers", "battle", "civil"].includes(kind), legend = kind === "phys" && !plain ? Object.entries(PHYS).map(([n, [c]]) => [c, n]) : kind === "travel" && !plain ? Object.entries(TRAVEL).map(([n, [c]]) => [c, n]) : kind === "density" ? DENS.map(([, c, n]) => [c, `${n} people`]) : kind === "roads" ? ROADS.map(([n, c], i) => [c, plain ? `Road ${n}` : `${n}. ${KEY[i]}`]) : null;
+  const river = ["states", "rivers", "battle", "civil", "wide"].includes(kind), legend = kind === "phys" && !plain ? Object.entries(PHYS).map(([n, [c]]) => [c, n]) : kind === "travel" && !plain ? Object.entries(TRAVEL).map(([n, [c]]) => [c, n]) : kind === "density" ? DENS.map(([, c, n]) => [c, `${n} people`]) : kind === "roads" ? ROADS.map(([n, c], i) => [c, plain ? `Road ${n}` : `${n}. ${KEY[i]}`]) : null;
   const cur = on && COUNTIES.find((c) => c[0] === on);
   return <div className="wm"><svg viewBox={wide ? "-170 -130 1050 900" : "-14 -12 744 672"} role={onPick ? "group" : "img"} aria-label={label || `Map of West Virginia: ${kind}`}>
     {wide && <rect x="-170" y="-130" width="1050" height="900" fill="#EDF3F5" />}
@@ -50,6 +50,7 @@ export default function StateMap({ kind, plain, hi = [], pts = [], onPick, paint
     {kind === "roads" && !plain && <><Dot p={[-80.72, 40.06]} n="Wheeling" c="#154650" /><Dot p={[-81.56, 39.27]} n="Parkersburg" c="#154650" dy={-12} dx={-20} /><Dot p={[-81.63, 38.35]} n="Charleston" c="#154650" dy={24} dx={-30} /></>}
     {kind === "battle" && <><path d={P([[-80.45, 37.8], [-80.9, 37.98], [-81.2, 38.15], [-81.63, 38.35], [-81.9, 38.6], [-82.14, 38.84]])} fill="none" stroke="#B5482A" strokeWidth="5" strokeDasharray="12 8" strokeLinecap="round" /><Dot p={[-80.45, 37.8]} n="Camp Union (Lewisburg)" dy={26} dx={-10} s={22} /><Dot p={[-82.14, 38.84]} n="Point Pleasant" a="end" dx={-12} s={22} /><T x={at(-82.5, 39.6)[0]} y={at(-82.5, 39.6)[1]} s={22} c="#5B5236">Shawnee towns</T></>}
     {kind === "civil" && WAR.map(([n, x, y, d]) => { const [a, b] = at(x, y); return <g key={n}><Dot p={[x, y]} n={n} s={18} /><T x={a + 10} y={b + 22} s={14} w={700}>{d}</T></g>; })}
+    {marks.map(([n, x, y, o = {}]) => { const { a = "start", dx = a === "middle" ? 0 : 11, dy = 5, s: size = 16, c, sub, dot } = o, [X, Y] = at(x, y); return <g key={n + x}>{dot !== false && <Dot p={[x, y]} c={c} />}<T x={X + (dot === false ? 0 : dx)} y={Y + dy} a={a} s={size} c={dot === false ? c : undefined}>{n}</T>{sub && <T x={X + (dot === false ? 0 : dx)} y={Y + dy + size} a={a} s={size * 0.8} w={700}>{sub}</T>}</g>; })}
     {hi.length === 0 && pts.map(([n, x, y]) => { const [a, b] = at(x, y); return n === "★" ? <text key={n} x={a} y={b + 12} textAnchor="middle" fontSize="36" fill="#B5482A" stroke="#fff" strokeWidth="1.5">★</text> : <g key={n}><circle cx={a} cy={b} r="16" fill="#154650" stroke="#fff" strokeWidth="2.5" /><text x={a} y={b + 7} textAnchor="middle" fontSize="19" fontWeight="800" fill="#fff" fontFamily="Nunito,sans-serif">{n}</text></g>; })}
   </svg>
     {names && <p className="wm-now" aria-live="polite">{cur ? <><b>{cur[0]} County.</b> Seat: {cur[1]}. {cur[2].toLocaleString()} people in 2020. Founded in {cur[4]}.</> : "Point at a county, or tap it."}</p>}

@@ -1,0 +1,51 @@
+// The Club 5 crest: a shield with a drawn 5, the subject's symbol behind it (electron orbits, a DNA helix or a carbon ring), and a row of marks at the point, one for each unit. A mark turns gold when its unit is won.
+// Same gold and stitching as the 800 Club patch (sat/math/Patch.jsx).
+// c = the course (plan/course.js). marks = true/false values, left to right in the order the units are learned. member: the finished crest, on black.
+// moment: which mark (0, 1, 2...) flies into place, or "member" (components/Moment.jsx).
+import { useId } from "react";
+import { Shine } from "../../../components/Moment";
+import { recolor } from "./tint";
+
+const SHIELD = "M100 5C126 20 156 27 189 27V118C189 172 152 208 100 230C48 208 11 172 11 118V27C44 27 74 20 100 5Z";
+const FIVE = "M71 71H131V90H89.5L87.5 103.5C93 100.7 98.5 99.5 104.5 99.5C125 99.5 138 112.5 138 131.5C138 152.5 122.5 166 100 166C85 166 73 160.5 64.5 150L78.5 136.5C84.5 143.8 91 147.3 99.5 147.3C111 147.3 118.3 141 118.3 131.8C118.3 122.5 111.5 116.8 101 116.8C93.5 116.8 87.8 119.3 83.5 124L66 119.5Z";
+const ROW = {
+  7: [[45, 158], [61, 174], [79, 187], [100, 197], [121, 187], [139, 174], [155, 158]],
+  8: [[38, 145], [52, 164], [69, 180], [89, 192], [111, 192], [131, 180], [148, 164], [162, 145]],
+  9: [[37, 139], [47, 159], [62, 175], [80, 187], [100, 196], [120, 187], [138, 175], [153, 159], [163, 139]],
+};
+// two strands crossing three times across the shield, with rungs between them
+const HX = Array.from({ length: 45 }, (_, i) => 27 + i * 3.32), wave = (s) => HX.map((x, i) => `${i ? "L" : "M"}${x.toFixed(1)} ${(118 + s * 24 * Math.sin((x - 27) / 23.2)).toFixed(1)}`).join("");
+const HELIX = [wave(1), wave(-1), ...Array.from({ length: 13 }, (_, i) => 33 + i * 11.2).filter((x) => Math.abs(Math.sin((x - 27) / 23.2)) > 0.35).map((x) => { const y = 24 * Math.sin((x - 27) / 23.2); return `M${x.toFixed(1)} ${(118 - y).toFixed(1)}V${(118 + y).toFixed(1)}`; })];
+const hexagon = (r) => Array.from({ length: 6 }, (_, i) => `${i ? "L" : "M"}${(100 + r * Math.sin((i * Math.PI) / 3)).toFixed(1)} ${(119 - r * Math.cos((i * Math.PI) / 3)).toFixed(1)}`).join("") + "Z";
+const RING = [hexagon(55), "M148 91.5L172 78M52 91.5L28 78M148 146.5L170 159M52 146.5L30 159"];
+function Motif({ kind }) {
+  if (kind === "helix") return HELIX.map((d) => <path key={d} d={d} />);
+  if (kind === "ring") return <>{RING.map((d) => <path key={d} d={d} />)}<circle cx="100" cy="119" r="60" strokeDasharray="3 5" /></>;
+  return [25, -25].map((a) => <ellipse key={a} cx="100" cy="118" rx="63" ry="19" transform={`rotate(${a} 100 118)`} />);
+}
+const Mark = ({ x, y, on, deep, off = "#14210F", rim = "#8C9A5A" }) => <path d={`M${x} ${y - 8}l6.6 8-6.6 8-6.6-8z`} fill={on ? (deep ? "#E3A92C" : "#FFD978") : deep ? "#fff" : off} stroke={on ? (deep ? "#9A6A0C" : "#FFF3CF") : rim} strokeWidth="1.5" />;
+/** One mark by itself, for the list that explains them. */
+export const MarkIcon = ({ on, c }) => <svg width="26" height="30" viewBox="0 0 17 20" aria-hidden="true" style={{ flexShrink: 0 }}><Mark x={8.5} y={10} on={on} deep rim={recolor("#8C9A5A", c?.tint)} /></svg>;
+export default function Crest({ c = {}, marks = [], member, size = 120, label, moment }) {
+  const MARKS = ROW[c.units] || ROW[7], total = MARKS.length, field = (x) => (member ? x : recolor(x, c.tint)), edge = member ? "#0E0E0C" : field("#1B2C17");
+  const id = useId().replace(/[^\w-]/g, ""), on = (i) => member || !!marks[i], n = member ? total : marks.filter(Boolean).length, u = (k) => `url(#${id}${k})`;
+  return (
+    <svg width={size} viewBox="0 0 200 236" className={moment === undefined ? undefined : moment === "member" ? "mo-belt" : "mo-crest"} role={label === "" ? "presentation" : "img"} aria-label={label === "" ? undefined : label || (member ? "Club 5 crest, member" : `Club 5 crest, ${n} of ${total} units won`)} aria-hidden={label === "" || undefined} style={{ flexShrink: 0, display: "block", height: "auto", ...(moment === undefined ? {} : { overflow: "visible" }) }}>
+      <defs>
+        <linearGradient id={id + "g"} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFE9A8" /><stop offset=".45" stopColor="#D9A32B" /><stop offset=".7" stopColor="#F6D372" /><stop offset="1" stopColor="#A8730F" /></linearGradient>
+        <linearGradient id={id + "f"} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={member ? "#2B2A25" : field("#3F6136")} /><stop offset="1" stopColor={edge} /></linearGradient>
+        <clipPath id={id + "c"}><path d={SHIELD} transform="translate(100 117) scale(.86) translate(-100 -117)" /></clipPath>
+      </defs>
+      <path d={SHIELD} fill={u("g")} stroke="#6E4A06" strokeWidth="2" />
+      <path d={SHIELD} transform="translate(100 117) scale(.915) translate(-100 -117)" fill={u("f")} />
+      <path d={SHIELD} transform="translate(100 117) scale(.86) translate(-100 -117)" fill="none" stroke="#F2C14E" strokeWidth="2.4" strokeDasharray="8 5" strokeLinecap="round" />
+      <g clipPath={u("c")} fill="none" stroke="#F6D372" strokeWidth="1.8" opacity=".4"><Motif kind={c.motif} /></g>
+      {(!c.motif || c.motif === "orbits") && <><circle cx="43" cy="91.5" r="4" fill="#FFE9A8" /><circle cx="157" cy="91.5" r="4" fill="#FFE9A8" /></>}
+      <text x="101.5" y="58" textAnchor="middle" fontFamily="Manrope, sans-serif" fontWeight="800" fontSize="22" letterSpacing="5" fill="#FFE9A8">CLUB</text>
+      <path d={FIVE} fill="none" stroke={edge} strokeWidth="11" strokeLinejoin="miter" /><path d={FIVE} fill={u("g")} stroke="#7A5106" strokeWidth="1" />
+      {MARKS.map(([x, y], i) => <Mark key={i} x={x} y={y} on={on(i) && moment !== i} off={field("#14210F")} rim={field("#8C9A5A")} />)}
+      {moment !== undefined && <><clipPath id={id + "s"}><path d={SHIELD} /></clipPath><Shine clip={u("s")} w={200} h={236} /></>}
+      {MARKS[moment] && <><circle className="mo-flare" cx={MARKS[moment][0]} cy={MARKS[moment][1]} r="22" fill="none" stroke="#FFF3CF" strokeWidth="5" /><g className="mo-mark" style={{ "--dx": `${100 - MARKS[moment][0]}px`, "--dy": `${118 - MARKS[moment][1]}px` }}><Mark x={MARKS[moment][0]} y={MARKS[moment][1]} on /></g></>}
+    </svg>
+  );
+}

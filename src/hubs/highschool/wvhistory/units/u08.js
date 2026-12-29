@@ -57,7 +57,7 @@ export default {
       trick: "The order is **P-M-B**: **P**aint Creek 1912, **M**atewan 1920, **B**lair Mountain 1921. **P**ack **M**ore **B**andannas.",
       trap: "Sid Hatfield was on the side of the **miners**. Don Chafin was on the side of the **companies**. Both were lawmen, so tests love to switch them." },
 
-    { id: "8.4", title: "Fixing Things: The Progressive Era", hook: "In 1900 there was no limit on how young a miner could be, not much of a road and no vote for your mother. People started making lists.",
+    { id: "8.4", title: "Fixing Things: The Progressive Era", hook: "In 1900 a 12-year-old could legally work in a coal mine, most roads were mud, and your mother couldn't vote. People started making lists.",
       steps: [
         { p: "From about 1900 to 1920, reformers called **Progressives** tried to solve the problems that came with factories and fast growth. In West Virginia they went after **child labor**, unsafe jobs, bad roads, alcohol and unfair taxes." },
         { list: [

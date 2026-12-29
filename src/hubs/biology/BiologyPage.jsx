@@ -19,8 +19,14 @@ import ExamScoresCard from "../shared/ExamScoresCard";
 import FRQ_META from "./frqMeta";
 import BrandLogo from "../../components/BrandLogo";
 import ProfileSlot from "../../components/ProfileSlot";
+import course from "./plan/course";
+import planStore from "./plan/store";
+import planSync from "./plan/sync";
+import { skillOf } from "./plan/skills";
+import { RankTag } from "../shared/club5/Rank";
 
 const FrqExamsView = lazy(() => import("./FrqExamsView"));
+const Plan = lazy(() => import("./plan/Plan"));
 
 const BIOLOGY_COLORS = {
   sage: "#9887B0", sageDeep: "#6B5A80", sagePale: "#EDE8F2", sagePill: "#DDD3EA",
@@ -32,6 +38,7 @@ const MCQ_STORAGE_KEY = "biology-hub-mcq-progress-v1";
 const NAV_STORAGE_KEY = "biology-hub-last-nav-v1";
 
 const MODES = [
+  { id: "plan", label: "My Plan" },
   { id: "study", label: "Study Guides" },
   { id: "mcq", label: "MCQ Practice" },
   { id: "frq", label: "FRQ Practice" },
@@ -63,6 +70,14 @@ function ModeIcon({ id, size = 16 }) {
       <svg {...common}>
         <path d="M4.5 19.5L5.2 16.1L15.8 5.5C16.4 4.9 17.3 4.9 17.9 5.5L18.5 6.1C19.1 6.7 19.1 7.6 18.5 8.2L7.9 18.8L4.5 19.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
         <path d="M14.3 6.9L17.1 9.7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+      </svg>
+    );
+  }
+  if (id === "plan") {
+    return (
+      <svg {...common}>
+        <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" strokeWidth="1.7"/>
+        <path d="M3.5 10H20.5M8 3V6.5M16 3V6.5M8.5 15L11 17.3L15.5 12.8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/>
       </svg>
     );
   }
@@ -174,6 +189,15 @@ export default function BiologyPage() {
     document.querySelector(".app-body")?.scrollTo({ top: 0 });
   }, [unitId, mode, globalReview, qIndex, reviewFilter]);
 
+  // Practice exams finished since the last look feed My Plan
+  useEffect(() => { if (navLoaded) planSync.syncExams(); }, [mode, navLoaded]);
+  const plan = planStore.usePlan();
+  const flagButton = (q) => answered[q.id]?.correct && (
+    <button type="button" style={{ ...S.flagBtn, ...(plan.owe[q.id]?.f ? S.flagBtnOn : {}) }} aria-pressed={!!plan.owe[q.id]?.f} onClick={() => planStore.flag(q.id, skillOf(q))}>
+      {plan.owe[q.id]?.f ? "⚑ Flagged. It'll come back in My Plan." : "⚐ Got it, but I wasn't sure"}
+    </button>
+  );
+
   const persistAnswers = useCallback(async (next) => {
     try {
       await storage.set(MCQ_STORAGE_KEY, JSON.stringify(next), false);
@@ -184,10 +208,17 @@ export default function BiologyPage() {
 
   function selectChoice(q, idx) {
     if (answered[q.id] && answered[q.id].correct) return; // locked only once correct
-    const next = { ...answered, [q.id]: { selected: idx, correct: idx === q.correct, ts: Date.now() } };
-    setAnswered(next);
-    persistAnswers(next);
-    logAttempt({ hub: "biology", kind: "mcq", item: q.id, unit: String(unitId), chosen: idx, correct: idx === q.correct });
+    record({ q, bank: true, unit: Number(q.id.split("-")[0]) }, idx);
+    planStore.outside(q.id, idx === q.correct, skillOf(q)); // misses come back in My Plan
+  }
+  // An answer from MCQ Practice or from My Plan. Practice exam questions that come back in the plan aren't part of the practice bank's totals.
+  function record({ q, bank, unit: u }, idx) {
+    if (bank) {
+      const next = { ...answered, [q.id]: { selected: idx, correct: idx === q.correct, ts: Date.now() } };
+      setAnswered(next);
+      persistAnswers(next);
+    }
+    logAttempt({ hub: "biology", kind: "mcq", item: q.id, unit: String(u), chosen: idx, correct: idx === q.correct });
   }
 
   async function resetProgress(scopeUnitId) {
@@ -273,7 +304,7 @@ export default function BiologyPage() {
   }
 
   return (
-    <div style={S.page}>
+    <div style={S.page} className={mode === "plan" ? "on-plan" : undefined}>
       <style>{getEngineCSS(BIOLOGY_COLORS)}</style>
       {/* TOP BAR */}
       <div style={S.topbar}>
@@ -293,6 +324,7 @@ export default function BiologyPage() {
           </div>
           <div className="topbar-actions">
             <Link to="/" style={S.backToHubPill} className="mode-pill-hover topbar-back">← Home</Link>
+            <RankTag c={course} store={planStore} where="top" onOpen={() => setMode("plan")} />
             <ProfileSlot />
           </div>
         </div>
@@ -311,11 +343,12 @@ export default function BiologyPage() {
               <span style={S.modePillIcon}><ModeIcon id={m.id} /></span>{m.label}
             </button>
           ))}
+          <RankTag c={course} store={planStore} where="cell" onOpen={() => setMode("plan")} />
         </div>
       </div>
 
-      <div style={S.body} className="app-body" data-no-sidebar={mode === "dashboard" || mode === "exams" || mode === "frqexams" || globalReview ? "true" : undefined}>
-        {mode !== "dashboard" && mode !== "exams" && mode !== "frqexams" && !globalReview && (
+      <div style={S.body} className="app-body" data-no-sidebar={mode === "dashboard" || mode === "exams" || mode === "frqexams" || mode === "plan" || globalReview ? "true" : undefined}>
+        {mode !== "dashboard" && mode !== "exams" && mode !== "frqexams" && mode !== "plan" && !globalReview && (
           <button style={S.unitSwitcher} className="mobile-only-switcher" onClick={() => setSidebarOpen(true)} aria-haspopup="dialog" aria-expanded={sidebarOpen}>
             <span style={S.unitSwitcherLeft}>
               <span style={S.unitSwitcherNum}>Unit {unit.id}</span>
@@ -327,7 +360,7 @@ export default function BiologyPage() {
           </button>
         )}
 
-        {mode !== "dashboard" && mode !== "exams" && mode !== "frqexams" && !globalReview && (
+        {mode !== "dashboard" && mode !== "exams" && mode !== "frqexams" && mode !== "plan" && !globalReview && (
           <div
             style={S.drawerBackdrop}
             className={sidebarOpen ? "app-sidebar-backdrop open" : "app-sidebar-backdrop"}
@@ -457,6 +490,7 @@ export default function BiologyPage() {
                               <div style={S.explanation}>
                                 <div style={S.explanationLabel}>Discussion</div>
                                 <p style={S.explanationText}><Explanation text={q.explanation} picked={a.selected} correct={q.correct} /></p>
+                                {flagButton(q)}
                                 <StudyLink content={STUDY_CONTENT} questions={QUESTIONS} q={q} unitId={qUnitId} onStudy={(u, sid) => openStudy(u, sid, "your missed questions")} />
                               </div>
                             )}
@@ -615,6 +649,7 @@ export default function BiologyPage() {
                           <div style={S.explanation}>
                             <div style={S.explanationLabel}>Discussion</div>
                             <p style={S.explanationText}><Explanation text={q.explanation} picked={a.selected} correct={q.correct} /></p>
+                            {flagButton(q)}
                             <StudyLink content={STUDY_CONTENT} questions={QUESTIONS} q={q} unitId={unitId} onStudy={(u, sid) => openStudy(u, sid, "the question")} />
                           </div>
                         )}
@@ -718,6 +753,13 @@ export default function BiologyPage() {
                 </div>
               )}
             </div>
+          )}
+
+          {mode === "plan" && (
+            <Suspense fallback={<div style={{ color: "#767F73", padding: 20 }}>Loading your plan…</div>}>
+              <Plan onRecord={record} onStudy={(u, sid) => openStudy(u, sid, "your plan")}
+                onFrq={(u, id) => { switchUnit(u); setActiveFrq(id); setMode("frq"); }} onExams={(k) => setMode(k === "exam" ? "exams" : "frqexams")} />
+            </Suspense>
           )}
 
           {(mode === "exams" || studyReturn.from === "exams") && (
@@ -943,6 +985,8 @@ const S = {
   choiceDisabled: { opacity: 0.7, color: "inherit", cursor: "default" },
 
   explanation: { marginTop: 14, padding: "13px 16px", background: "#EDE8F2", borderRadius: 12 },
+  flagBtn: { display: "block", margin: "12px 0 0", border: "2px solid #DAD8CE", background: "#fff", borderRadius: 999, padding: "8px 16px", minHeight: 44, fontFamily: "inherit", fontWeight: 800, fontSize: 14.5, color: "#50594E", cursor: "pointer" },
+  flagBtnOn: { borderColor: "#D8922B", background: "#FFF3DC", color: "#6B4300" },
   explanationLabel: { fontFamily: "'Nunito',sans-serif", fontWeight: 700, fontSize: 11, letterSpacing: "0.06em", textTransform: "uppercase", color: "#6B5A80", marginBottom: 6 },
   explanationText: { fontSize: 14.5, lineHeight: 1.55, margin: 0, color: "#3B4038", whiteSpace: "pre-line" },
 

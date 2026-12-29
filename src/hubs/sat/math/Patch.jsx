@@ -1,4 +1,4 @@
-// The 800 Club patch: a gold sewn-on badge. on = earned; otherwise a grey outline waiting for it. The Club 5 crest (physics2/plan/Crest.jsx) uses the same gold and stitching.
+// The 800 Club patch: a gold sewn-on badge. on = earned; otherwise a grey outline waiting for it. The Club 5 crest (shared/club5/Crest.jsx) uses the same gold and stitching.
 import { useId } from "react";
 import { Shine } from "../../../components/Moment";
 

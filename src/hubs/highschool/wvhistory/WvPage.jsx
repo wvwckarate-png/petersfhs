@@ -8,7 +8,7 @@ import { getSession } from "../../../lib/cloud";
 import Belt, { BeltCredit } from "../../sat/math/Belt";
 import LEVEL_CSS from "../../sat/review/levelCss";
 import { LEVELS, STAGES, dayDate, today } from "../../sat/review/schedule";
-import PLAN_CSS from "../../physics2/plan/planCss";
+import PLAN_CSS from "../../shared/club5/planCss";
 import NotFoundPage from "../../../NotFoundPage";
 import CALLOUTS from "./callouts";
 import CSS from "./css";

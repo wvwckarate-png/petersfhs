@@ -59,9 +59,7 @@ export const SKILLS = [
   S("15.8", "Alpha, beta and gamma decay", ["QCZQCi_uKpM", "iGr6atucsBw"], ["ksLNmLQbNT4"]),
   S("15.9", "Half-life", ["gDpyBifg6-s"]),
 ];
-export const ORDER = SKILLS.map((s) => s.id);
-export const SKILL = Object.fromEntries(SKILLS.map((s) => [s.id, s]));
-export const UNIT_ORDER = [...new Set(SKILLS.map((s) => s.unit))];
+const SKILL = Object.fromEntries(SKILLS.map((s) => [s.id, s]));
 export const UNIT_NAME = { 9: "Thermodynamics", 10: "Electric Force, Field and Potential", 11: "Electric Circuits", 12: "Magnetism", 13: "Geometric Optics", 14: "Waves, Sound and Physical Optics", 15: "Modern Physics" };
 
 /** The skill a practice question belongs to. Works for questions added later, too. */

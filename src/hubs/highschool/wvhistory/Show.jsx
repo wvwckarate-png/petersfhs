@@ -2,6 +2,7 @@
 import { FIGS } from "./figs.js";
 import Md from "./Md";
 import StateMap from "./StateMap";
+import MORE from "./Drawings";
 
 const tx = { fontFamily: "Nunito,sans-serif", fontWeight: 800, fill: "#22343A" };
 const DRAW = {
@@ -17,13 +18,15 @@ export function Table({ t }) { return <div className="wt"><table><thead><tr>{t.h
 export function Line({ of }) { return <ol className="wl">{of.map(([d, x], i) => <li key={i}><b>{d}</b><span><Md t={x} /></span></li>)}</ol>; }
 function Chart({ c }) {
   const W = 620, H = 300, L = 62, B = 250, one = c.type === "line", all = one ? c.y : c.series.flatMap((s) => s[1]), max = c.max || Math.max(...all) * 1.12, min = c.min || 0, y = (v) => B - ((v - min) / (max - min)) * 200, step = (W - L - 20) / c.x.length, x = (i) => L + step * (i + 0.5), ticks = [0, 1, 2, 3].map((i) => min + ((max - min) * i) / 3), col = ["#1F6470", "#E8A33D"];
-  return <figure className="wf"><svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${c.title}. ${one ? c.x.map((k, i) => `${k}: ${c.y[i]} ${c.unit}`).join(", ") : c.series.map(([n, v]) => `${n}: ${c.x.map((k, i) => `${k}, ${v[i]}`).join("; ")}`).join(". ")}`}><rect width={W} height={H} rx="12" fill="#fff" /><text x={W / 2} y="24" textAnchor="middle" fontSize="18" {...tx}>{c.title}</text>
+  return <div className="wv-chart"><svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${c.title}. ${one ? c.x.map((k, i) => `${k}: ${c.y[i]} ${c.unit}`).join(", ") : c.series.map(([n, v]) => `${n}: ${c.x.map((k, i) => `${k}, ${v[i]}`).join("; ")}`).join(". ")}`}><rect width={W} height={H} rx="12" fill="#fff" /><text x={W / 2} y="24" textAnchor="middle" fontSize="18" {...tx}>{c.title}</text>
     {ticks.map((t) => <g key={t}><path d={`M${L} ${y(t)}H${W - 20}`} stroke="#E1E7E6" /><text x={L - 8} y={y(t) + 5} textAnchor="end" fontSize="14" {...tx}>{one ? t.toFixed(1) : (Math.round(t / 100) * 100).toLocaleString()}</text></g>)}
     {c.x.map((k, i) => <text key={k} x={x(i)} y={B + 22} textAnchor="middle" fontSize="15" {...tx}>{k}</text>)}
-    {one ? <><path d={c.y.map((v, i) => `${i ? "L" : "M"}${x(i)} ${y(v)}`).join("")} fill="none" stroke={col[0]} strokeWidth="4" />{c.y.map((v, i) => <g key={i}><circle cx={x(i)} cy={y(v)} r="6" fill={col[0]} /><text x={x(i)} y={y(v) - 12} textAnchor="middle" fontSize="14.5" {...tx}>{v.toFixed(2)}</text></g>)}<text x={L} y={H - 8} fontSize="13.5" {...tx}>People, in millions</text></>
-      : c.series.map(([n, v], k) => <g key={n}>{v.map((q, i) => <g key={i}><rect x={x(i) - 38 + k * 38} y={y(q)} width="36" height={B - y(q)} rx="3" fill={col[k]} /><text x={x(i) - 20 + k * 38} y={y(q) - 5} textAnchor="middle" fontSize="13" {...tx}>{q.toLocaleString()}</text></g>)}<rect x={L + 10 + k * 130} y={H - 20} width="14" height="14" rx="3" fill={col[k]} /><text x={L + 30 + k * 130} y={H - 8} fontSize="14.5" {...tx}>{n}</text></g>)}</svg></figure>;
+    {one ? <><path d={c.y.map((v, i) => `${i ? "L" : "M"}${x(i)} ${y(v)}`).join("")} fill="none" stroke={col[0]} strokeWidth="4" />{c.y.map((v, i) => <g key={i}><circle cx={x(i)} cy={y(v)} r="6" fill={col[0]} /><text x={x(i)} y={y(v) + (i && i < c.y.length - 1 && v < c.y[i - 1] && v < c.y[i + 1] ? 24 : -12)} textAnchor="middle" fontSize="14.5" {...tx}>{v.toFixed(2)}</text></g>)}<text x={L} y={H - 8} fontSize="13.5" {...tx}>People, in millions</text></>
+      : c.series.map(([n, v], k) => <g key={n}>{v.map((q, i) => <g key={i}><rect x={x(i) - 38 + k * 38} y={y(q)} width="36" height={B - y(q)} rx="3" fill={col[k]} /><text x={x(i) - 20 + k * 38} y={y(q) - 5} textAnchor="middle" fontSize="13" {...tx}>{q.toLocaleString()}</text></g>)}<rect x={L + 10 + k * 130} y={H - 20} width="14" height="14" rx="3" fill={col[k]} /><text x={L + 30 + k * 130} y={H - 8} fontSize="14.5" {...tx}>{n}</text></g>)}</svg></div>;
 }
-export const Drawing = ({ id, cap }) => <figure className="wf">{DRAW[id]}<figcaption><Md t={cap} /></figcaption></figure>;
+export const Drawing = ({ id, cap }) => <figure className="wf">{DRAW[id] || MORE[id]}<figcaption><Md t={cap} /></figcaption></figure>;
 export const MapFig = ({ kind, cap }) => <figure className="wf"><StateMap kind={kind} label={cap} /><figcaption><Md t={cap} /></figcaption></figure>;
+/** One entry from visuals.js. */
+export const Viz = ({ v }) => (v.order ? <Line of={v.order} /> : v.svg ? <Drawing id={v.svg} cap={v.cap} /> : <figure className="wf">{v.map ? <StateMap {...v.map} label={v.cap} /> : <Chart c={v.chart} />}<figcaption><Md t={v.cap} /></figcaption></figure>);
 /** The extra part of a question: a map, chart, table or timeline. */
 export const Extra = ({ x }) => (!x ? null : x.map ? <div className="wq-map"><StateMap {...x.map} label="Map for this question" /></div> : x.chart ? <div className="wq-chart"><Chart c={x.chart} /></div> : x.table ? <Table t={x.table} /> : x.line ? <Line of={x.line} /> : null);

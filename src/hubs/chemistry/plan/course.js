@@ -1,0 +1,10 @@
+// AP Chemistry's Club 5 plan. The saved key, the skill ids and the belt counts never change once a student has started.
+import { makeCourse } from "../../shared/club5/course.js";
+import { SKILLS, UNIT_NAME } from "./skills.js";
+export default makeCourse({
+  id: "chemistry", name: "AP Chemistry", short: "Chemistry", subject: "chemistry", key: "chemistry-plan-cards-v1", examKey: "chemistry-exams-v1", essayKey: "chemistry-frq-exams-v1",
+  skills: SKILLS, unitName: UNIT_NAME, belts: [11, 26, 42], five: 70, test: "2027-05-06", first: "2026-12-29", credit: true, week: { exam: 4, essays: [1, 3, 5], rest: 2 }, essayCount: 53,
+  exams: ["exam-1", "exam-2", "exam-3", "exam-4"], essays: ["exam1", "exam2", "exam3", "exam4"], examNote: "60 questions, 90 minutes. Misses come back as second chances.", essayNote: "7 questions, 105 minutes", minutes: [90, 105],
+  colors: { accent: "#D98B7B", accentDeep: "#A85F4F", pale: "#F7E9E5", pill: "#F0D5CC" }, motif: "ring", tint: [11, 2.1],
+  lines: ["Write the balanced equation first. Half of chemistry goes wrong in the step people skip.", "Phone in another room. It isn't on the periodic table.", "Carry your units through every line. They'll tell on you long before the answer key does."],
+});

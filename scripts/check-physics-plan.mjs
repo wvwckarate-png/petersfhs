@@ -1,8 +1,10 @@
 // Checks the AP Physics 2 plan: node --import ./scripts/ext-hook.mjs scripts/check-physics-plan.mjs
 import { QUESTIONS, STUDY_CONTENT } from "../src/hubs/physics2/content.js";
-import { ORDER, SKILL, skillOf } from "../src/hubs/physics2/plan/skills.js";
+import { skillOf } from "../src/hubs/physics2/plan/skills.js";
+import course from "../src/hubs/physics2/plan/course.js";
 import { EXAM_FORMAT } from "../src/hubs/physics2/exams.js";
-import * as E from "../src/hubs/physics2/plan/engine.js";
+import * as Base from "../src/hubs/shared/club5/engine.js";
+const E = { ...Base, ...course.engine }, { ORDER, SKILL } = E;
 let bad = 0; const no = (...m) => { bad++; console.log("BAD", ...m); };
 const bank = {}, all = Object.values(QUESTIONS).flat(), of = {};
 for (const q of all) { const k = skillOf(q); if (!k) no("no skill", q.id, q.topic); else { (bank[k] ||= []).push(q.id); of[q.id] = k; if (SKILL[k].unit !== +q.id.split("-")[0]) no("unit", q.id, k); } }

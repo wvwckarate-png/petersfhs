@@ -29,12 +29,13 @@ const BITS = Array.from({ length: 18 }, (_, i) => ({ "--a": `${i * 20 + (i % 3) 
 /** The bright band that sweeps across a badge. Goes last inside its svg, clipped to its outline. */
 export function Shine({ clip, x = 0, y = 0, w, h }) { return <g clipPath={clip} aria-hidden="true"><g className="mo-shine"><path d={`M${x + w * 0.36} ${y}h${w * 0.2}l${-w * 0.18} ${h}h${-w * 0.2}z`} fill="#fff" opacity=".55" /></g></g>; }
 
-export default function Moment({ items, tone = "", onDone }) {
+/** glow: another subject's background, in place of the green one. */
+export default function Moment({ items, tone = "", glow, onDone }) {
   const box = useRef(null), opened = useRef(0), [at, setAt] = useState(0), [n, setN] = useState(0), it = items[at];
   useEffect(() => { const d = box.current; if (!d.open) d.showModal(); return () => d.close(); }, []);
   useEffect(() => { opened.current = Date.now(); }, [at]);
   const go = () => { if (Date.now() - opened.current < 700) return; if (at + 1 < items.length) setAt(at + 1); else onDone(); }; // a key still held down from the last question can't skip it
-  return <dialog ref={box} className={`mo ${it.tone || tone}`} aria-labelledby="mo-t" onCancel={(e) => { e.preventDefault(); go(); }}><style>{css}</style>
+  return <dialog ref={box} className={`mo ${it.tone || tone}`} aria-labelledby="mo-t" style={glow && !(it.tone || tone) ? { background: glow } : undefined} onCancel={(e) => { e.preventDefault(); go(); }}><style>{css}</style>
     <div className="mo-in" key={`${at}-${n}`} style={{ "--hit": it.hit || "1.35s" }}><div className="mo-stage" aria-hidden="true"><i className="mo-rays" /><i className="mo-ring" />{BITS.map((b, i) => <i key={i} className="mo-bit" style={b} />)}{it.art}</div>
       <p className="mo-kick">{it.kick}</p><h2 id="mo-t">{it.title}</h2><p className="mo-say">{it.text}</p>
       <div className="mo-go"><button type="button" className="mo-main" autoFocus onClick={go}>{at + 1 < items.length ? "There's more" : "Keep going"}</button><button type="button" className="mo-re" onClick={() => setN(n + 1)}>Watch it again</button></div></div></dialog>;

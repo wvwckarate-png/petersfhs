@@ -1,4 +1,4 @@
-// Styles for the West Virginia course. The plan pages reuse the Club 5 plan's styles (physics2/plan/planCss.js), recolored here to the High School teal.
+// Styles for the West Virginia course. The plan pages reuse the Club 5 plan's styles (shared/club5/planCss.js), recolored here to the High School teal.
 export default `
 .wv{--sage:#2C7F8C; --sage-deep:#154650; --sage-pill:#CBE1E4; --sky:#3F7FA6; --amber:#D9822B; --violet:#5C4A8C; min-height:100vh; box-sizing:border-box; width:100%; background:#FAF9F5; padding:40px 24px 80px; font-family:'Nunito',sans-serif; color:#2E332E; text-align:left;}
 .wv .c5{max-width:1000px;} .wv .c5 button:focus-visible,.wv a:focus-visible,.wv button:focus-visible,.wv summary:focus-visible,.wv .c5 select:focus-visible,.wv .c5 input:focus-visible{outline:3px solid #D9822B; outline-offset:2px;}

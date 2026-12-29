@@ -6,6 +6,8 @@ import * as N from "../src/hubs/highschool/wvhistory/lessons.js";
 import { FIGS } from "../src/hubs/highschool/wvhistory/figs.js";
 import { COUNTIES } from "../src/hubs/highschool/wvhistory/geo.js";
 import * as E from "../src/hubs/highschool/wvhistory/engine.js";
+import { VIZ } from "../src/hubs/highschool/wvhistory/visuals.js";
+import { readFileSync } from "node:fs";
 import { parts } from "../src/hubs/shared/explain.js";
 
 const bad = [], no = (ok, msg) => { if (!ok) bad.push(msg); }, eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -19,6 +21,7 @@ for (const q of all) {
   if (q.extra?.map) no(["states", "phys", "rivers", "density", "counties", "battle", "roads", "civil", "travel"].includes(q.extra.map.kind) && (q.extra.map.hi || []).every((c) => COUNTIES.some((x) => x[0] === c)), `${q.id}: map`);
 }
 for (const id of ORDER) { no(BANK[id].length >= 2, `${id}: only ${BANK[id].length} questions`); const l = LESSON[id]; no(l.hook && l.trick && l.trap, `${id}: hook, trick or trap missing`); no(l.steps.some((s) => s.ask), `${id}: no stops`); for (const s of l.steps) { if (s.fig) no(FIGS[s.fig] && existsSync(`public/wv-history/${s.fig}.jpg`), `${id}: picture ${s.fig}`); if (s.ask) no(s.a.length >= 3 && s.why, `${id}: stop`); if (s.svg) no(["rainshadow", "atlatl", "village"].includes(s.svg), `${id}: drawing`); } }
+const art = readFileSync("src/hubs/highschool/wvhistory/Drawings.jsx", "utf8"); for (const [id, list] of Object.entries(VIZ)) for (const [i, v] of list) no(LESSON[id] && i < LESSON[id].steps.length && (v.order || v.map || v.chart || art.includes(`\n  ${v.svg}: `)) && (v.order || v.cap), `${id}: extra picture after step ${i}`);
 const boxes = new Set(all.map((q) => q.box)), ids = new Set(); let untested = 0;
 for (const [id, title, text, step, qs] of TESTED) { const l = LESSON[id.slice(0, -1)], u = UNITS.find((x) => x.id === id.split(".")[0]); no(l && !ids.has(id), `box ${id}`); ids.add(id); no(title && text && step < l.steps.length, `box ${id}: step ${step} of ${l?.steps.length}`); no(qs.length && qs.every((n) => u.questions[n - 1]), `box ${id}: practice questions`); if (!boxes.has(id)) untested++; }
 for (const q of all) if (q.box) no(ids.has(q.box), `${q.id}: box ${q.box}`);

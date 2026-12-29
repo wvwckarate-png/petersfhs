@@ -1,9 +1,10 @@
 // One lesson: a hook, the story with pictures, stops that wait for an answer, the "This Gets Tested" boxes, a memory trick, the trap, and then the questions.
 import { useState } from "react";
 import Md from "./Md";
-import { Drawing, Fig, Line, MapFig, Table } from "./Show";
+import { Drawing, Fig, Line, MapFig, Table, Viz } from "./Show";
 import { shuffle } from "./content";
 import { testedFor } from "./tested";
+import { VIZ } from "./visuals";
 
 const YES = ["Yes. Look at you.", "Right.", "Exactly.", "That's it.", "Correct, and you didn't even hesitate."], NO = ["Not quite. That's why we stop and check.", "Close, but no golden horseshoe.", "Nope, and lots of people pick that one.", "Not this time. Read this part, it's worth it."];
 export function Tested({ t }) { return <div className="key-idea"><span className="tag-label idea">This Gets Tested: {t[1]}</span><p><Md t={t[2]} /></p></div>; }
@@ -24,6 +25,7 @@ export default function Lesson({ l, asked, onAsked, learned, children }) {
     else if (s.fig) out.push(<Fig key={i} id={s.fig} cap={s.cap} />);
     else if (s.svg) out.push(<Drawing key={i} id={s.svg} cap={s.cap} />);
     else if (s.map) out.push(<MapFig key={i} kind={Object.keys(s.map)[0]} cap={s.cap} />);
+    if (open) (VIZ[l.id] || []).filter((v) => v[0] === i).forEach((v) => out.push(<Viz key={`v${i}`} v={v[1]} />));
     if (open) boxes.filter((b) => b[3] === i).forEach((b) => out.push(<Tested key={b[0]} t={b} />));
   });
   const all = l.steps.filter((s) => s.ask).length;

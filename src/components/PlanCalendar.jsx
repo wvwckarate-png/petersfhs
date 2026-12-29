@@ -45,7 +45,7 @@ function Day({ o, now, col, r, children }) { // col = a narrow column in the wee
     {past && o.state === "did" && !o.learned.length && !done.length && <p>✓ Work done</p>}{children}</div></div>;
 }
 
-/** r = one student's report (satReport in lib/parent.js or physicsReport in hubs/physics2/plan/report.js). tools(day) adds buttons under an opened day. */
+/** r = one student's report (satReport in lib/parent.js or a Club 5 report, hubs/shared/club5/report.js). tools(day) adds buttons under an opened day. */
 export function Calendar({ r, tools = () => null, title = "Calendar", start = false }) {
   const { cal, plan } = r, now = today(), [wide, setWide] = useState(start), [week, setWeek] = useState(monday(now)), [sel, setSel] = useState(0), [one, setOne] = useState(now), first = monday(cal.from), last = monday(cal.to), t = cal.total;
   // whole months, as on a wall calendar; days outside the plan are shown but blank

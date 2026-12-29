@@ -5,12 +5,14 @@ import HubTopBar from "./components/HubTopBar";
 import { CSS } from "./hubs/sat/math/Shell";
 import Rich from "./hubs/sat/math/Rich";
 import Belt, { BeltCredit } from "./hubs/sat/math/Belt";
-import Crest from "./hubs/physics2/plan/Crest";
+import Crest from "./hubs/shared/club5/Crest";
 import { dayDate, today } from "./hubs/sat/review/schedule";
 import { parentClose, parentData, parentOpen, parentPass } from "./lib/cloud";
 import { activity, gradeList, lastSeen, monday, reader, satReport } from "./lib/parent";
 import { Belts, Calendar, Pick, Skills, VIEW_CSS } from "./ParentViews";
-import { physicsReport } from "./hubs/physics2/plan/report";
+import physics from "./hubs/physics2/plan/course";
+import biology from "./hubs/biology/plan/course";
+import chemistry from "./hubs/chemistry/plan/course";
 import HorseshoeCrest from "./hubs/highschool/wvhistory/Crest";
 import { wvReport } from "./hubs/highschool/wvhistory/engine";
 import { AP, loadApProgress, loadOtherProgress, pct, timeAgo } from "./lib/progress";
@@ -64,22 +66,23 @@ function Sat({ r, name }) {
     <section className="sm-card"><h3>Practice tests</h3><Trend tests={r.tests} />{r.tests.length ? <ul className="pp-list">{r.tests.map((t) => <li key={t.at}><b>{t.name}, {date(t.at)}</b><span>{t.rw && t.math ? <><b style={{ color: "#2A2350" }}>{t.rw + t.math}</b>: Reading and Writing {t.rw}, Math {t.math}</> : t.math ? `Math ${t.math}` : `Reading and Writing ${t.rw}`}</span></li>)}</ul> : <p style={{ margin: "4px 0 0" }}>None finished yet.</p>}{r.testNow > 0 && <p style={{ margin: "8px 0 0" }}>Practice Test {r.testNow} is in progress.</p>}{r.tests.length > 0 && <p className="pp-note" style={{ margin: "8px 0 0" }}>Scores are estimates.</p>}</section></>;
 }
 
-/** The AP Physics 2 plan. The report is the same one the student's own page uses. */
-function Physics({ r, name }) {
+const CLUB = [physics, biology, chemistry];
+/** One AP subject's Club 5 plan. The report is the same one the student's own page uses. */
+function Club({ c, r, name }) {
   const { plan: p } = r, now = {
     done: ["Today's work is done", `${name} finished ${r.did}.`], part: ["Partway through today's work", `Done so far: ${r.did}. Still to go: ${r.todo}.`], waiting: ["Today's work hasn't been started", `On the list: ${r.todo}.`],
     off: r.off === 1 ? ["Day off today", "The plan has already moved things over."] : ["Nothing due today", Number.isFinite(r.next) && r.next ? `The next new skill comes ${fmt(r.next, { weekday: "long", month: "long", day: "numeric" })}.` : "Everything is caught up."],
-    soon: [`Starts ${fmt(r.begins, { weekday: "long", month: "long", day: "numeric" })}`, "The plan is set up and ready."], none: ["The plan is off", `${name} can turn it back on under My Plan in the AP Physics 2 Hub.`] }[r.state];
+    soon: [`Starts ${fmt(r.begins, { weekday: "long", month: "long", day: "numeric" })}`, "The plan is set up and ready."], none: ["The plan is off", `${name} can turn it back on under My Plan in the ${c.name} Hub.`] }[r.state];
   return <>
-    <section className={`sm-card pp-now ${r.state}`}><p className="sm-kick">AP Physics 2, today</p><h2>{now[0]}</h2><p>{now[1]}</p>{r.names.due.length > 0 && <p className="pp-note"><b>Review:</b> {r.names.due.join(", ")}</p>}{r.names.fresh.length > 0 && <p className="pp-note"><b>New:</b> {r.names.fresh.join(", ")}</p>}</section>
+    <section className={`sm-card pp-now ${r.state}`}><p className="sm-kick">{c.name}, today</p><h2>{now[0]}</h2><p>{now[1]}</p>{r.names.due.length > 0 && <p className="pp-note"><b>Review:</b> {r.names.due.join(", ")}</p>}{r.names.fresh.length > 0 && <p className="pp-note"><b>New:</b> {r.names.fresh.join(", ")}</p>}</section>
     <div className="pp-stats">
       {p && <div><b>{p.tight ? "Time is tight" : p.ahead > 0 ? `${some(p.ahead, "day")} ahead` : p.ahead < 0 ? `${some(-p.ahead, "day")} behind` : "On schedule"}</b>{p.last ? `Last new skill ${fmt(p.last)}.` : "Every skill has been learned."} {some(p.days, "day")} to the AP exam.</div>}
-      <div><b>{r.every.filter((x) => x.level).length} of {r.every.length} skills learned</b>{r.won} passed for good at Day 7. {r.seen} of {AP.physics2.units.reduce((n, u) => n + u.mcq, 0)} practice questions seen.</div>
-      <div><Belt name={r.rank.name} stripes={r.rank.stripes} width={120} label="" /><b>{r.rank.label}</b>{r.inClub ? "In Club 5." : r.rank.next ? `${some(r.rank.next.need, "more skill")} to win for ${r.rank.next.what.replace(/^your /, "the ")}.` : "All seven units won."}</div>
+      <div><b>{r.every.filter((x) => x.level).length} of {r.every.length} skills learned</b>{r.won} won for good{r.base ? "" : " at Day 7"}.{r.checks > 0 && ` ${some(r.checks, "skill")} from before the plan still to check.`} {r.seen} of {AP[c.id].units.reduce((n, u) => n + u.mcq, 0)} practice questions seen.</div>
+      <div><Belt name={r.rank.name} stripes={r.rank.stripes} width={120} label="" /><b>{r.rank.label}</b>{r.inClub ? "In Club 5." : r.rank.next ? `${some(r.rank.next.need, "more skill")} to win for ${r.rank.next.what.replace(/^your /, "the ")}.` : `All ${c.word} units won.`}</div>
       <div><b>{some(r.owing, "question")} to clear</b>{r.owing ? `${r.missed} missed, ${r.flagged} flagged. Each one comes back until it's right on two different days.` : "Nothing missed or flagged right now."}</div></div>
-    <Calendar r={r} title="Physics 2 calendar" />
+    <Calendar r={r} title={`${c.short} calendar`} />
     <Skills r={r} />
-    <section className="sm-card"><div style={{ display: "flex", alignItems: "center", gap: 18 }}><Crest marks={r.rank.marks} member={!!r.inClub} size={74} /><div><h3>The road to Club 5</h3><p className="pp-note" style={{ margin: "3px 0 0" }}>White, blue, purple, brown, black, earned with skills passed at Day 7. Each unit finished lights a gold mark on the crest. The black belt is Club 5: every unit won, every miss cleared, and a practice score in the 5 range.</p></div></div><ul className="pp-list">{r.units.map((u) => <li key={u.u}><b>Unit {u.u}: {u.name}</b><span>{u.won === u.n ? "Won" : `${u.won} of ${u.n} skills`}</span></li>)}{r.club.slice(1).map(([n, ok, note]) => <li key={n}><b>{n}</b><span>{ok ? "Done" : note}</span></li>)}</ul></section></>;
+    <section className="sm-card"><div style={{ display: "flex", alignItems: "center", gap: 18 }}><Crest c={c} marks={r.rank.marks} member={!!r.inClub} size={74} /><div><h3>The road to Club 5</h3><p className="pp-note" style={{ margin: "3px 0 0" }}>White, blue, purple, brown, black, earned with skills won for good. Each unit finished lights a gold mark on the crest. The black belt is Club 5: every unit won, every miss cleared, and a practice score in the 5 range.</p></div></div><ul className="pp-list">{r.units.map((u) => <li key={u.u}><b>Unit {u.u}: {u.name}</b><span>{u.won === u.n ? "Won" : `${u.won} of ${u.n} skills`}</span></li>)}{r.club.slice(1).map(([n, ok, note]) => <li key={n}><b>{n}</b><span>{ok ? "Done" : note}</span></li>)}</ul></section></>;
 }
 
 /** The West Virginia history plan (Golden Horseshoe). Same report as the student's own page. */
@@ -127,13 +130,13 @@ export default function ParentPage() {
   }, []);
   useEffect(() => { document.title = "For parents | Peters Family Homeschool"; }, []);
   useEffect(() => { if (!open) return undefined; load(); const h = () => { if (document.visibilityState === "visible" && Date.now() - last.current > 60000) load(); }; document.addEventListener("visibilitychange", h); return () => document.removeEventListener("visibilitychange", h); }, [open, load]);
-  const kid = kids?.find((k) => k.id === who) || kids?.[0], r = kid && satReport(kid.saved, today()), ph = kid && physicsReport(reader(kid.saved)("physics2-plan-cards-v1"), today()), wv = kid && wvReport(reader(kid.saved)("highschool-wv-history-plan-cards-v1"), today());
+  const kid = kids?.find((k) => k.id === who) || kids?.[0], r = kid && satReport(kid.saved, today()), clubs = kid ? CLUB.map((c) => [c, c.report(reader(kid.saved)(c.key), today())]).filter(([, x]) => x) : [], wv = kid && wvReport(reader(kid.saved)("highschool-wv-history-plan-cards-v1"), today());
   return <div className="sm pp"><style>{CSS + css + VIEW_CSS}</style><HubTopBar title="For parents" titleColor="#2A2350" tagColor="#6A6590" border="#E5E2F0" pillBg="#EFEDFA" pillColor="#3D3470" backTo="/" backLabel="← Home" />
     <main className="narrow">{!open ? <Lock note={note} onOpen={() => { setNote(""); setOpen(true); }} /> : <>
       {err && <p className="pp-err" role="alert" style={{ marginBottom: 16 }}>{err} {kids ? "This is the last copy that loaded." : ""}</p>}
       {!kids ? !err && <p role="status">Loading…</p> : !kid ? <section className="sm-card"><h2>No students yet</h2><p style={{ margin: "8px 0 0" }}>Students show up here once they've made a profile with the Sign in button.</p></section> : <>
         <div className="pp-who" role="group" aria-label="Student">{kids.map((k) => <button key={k.id} type="button" aria-pressed={k === kid} onClick={() => setWho(k.id)}>{k.name}<small>{k.seen ? `Last saved ${timeAgo(k.seen)}` : "Nothing saved yet"}</small></button>)}</div>
-        <div key={kid.id}>{r && <Sat r={r} name={kid.name} />}{ph && <Physics r={ph} name={kid.name} />}{wv && <WestVirginia r={wv} name={kid.name} />}<Others kid={kid} />{(r || ph || wv) && <div style={{ margin: "-10px 0 16px" }}><BeltCredit /></div>}</div>
+        <div key={kid.id}>{r && <Sat r={r} name={kid.name} />}{clubs.map(([c, x]) => <Club key={c.id} c={c} r={x} name={kid.name} />)}{wv && <WestVirginia r={wv} name={kid.name} />}<Others kid={kid} />{(r || clubs.length > 0 || wv) && <div style={{ margin: "-10px 0 16px" }}><BeltCredit /></div>}</div>
         <p className="pp-note" style={{ margin: 0 }}>Only work done while signed in shows up here. If something looks missing, check that {kid.name} was signed in on that device.</p></>}
       <div className="pp-foot"><button type="button" className="sm-btn" onClick={load}>Refresh</button><button type="button" className="sm-btn lite" onClick={() => { parentClose(); setKids(null); setNote(""); setOpen(false); }}>Lock this page</button>{at > 0 && <span className="pp-note">Updated {new Date(at).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}</span>}</div></>}</main></div>;
 }

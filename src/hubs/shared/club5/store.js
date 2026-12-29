@@ -1,0 +1,51 @@
+// Saved progress for a Club 5 plan: one key per subject, like "physics2-plan-cards-v1" (never rename one; the parent page reads them because they end in "-cards-v1").
+// The shape is described at the top of engine.js. Also here: k: { [skill]: { n, ok } } questions answered, open: { [round]: { day, ids, a: { [question]: choice }, ok: { [question]: 1 or 0 }, res } },
+// exams / essays: { [exam]: { at, pct } } practice exams finished, club: the day the black belt was earned.
+import { useCallback, useEffect, useState } from "react";
+import { storage } from "../../../lib/storage";
+import { onSession } from "../../../lib/cloud";
+import { today } from "../../sat/review/schedule";
+import { result, start } from "./engine";
+
+const EMPTY = { c: {}, seen: {}, owe: {}, log: {}, off: {}, frq: {}, k: {}, open: {}, exams: {}, essays: {}, ts: 0 };
+export function makeStore({ key: KEY, id: COURSE, engine: { advance, note, rank } }) {
+const EV = `${COURSE}-plan`;
+const read = () => { try { return { ...structuredClone(EMPTY), ...JSON.parse(storage.getSync(KEY)) }; } catch { return structuredClone(EMPTY); } };
+const update = (fn) => {
+  const s = read(), day = today(); for (const k of Object.keys(s.open)) if (s.open[k].res && s.open[k].day < day) delete s.open[k];
+  fn(s, day); s.ts = Date.now(); storage.setSync(KEY, JSON.stringify(s)); window.dispatchEvent(new Event(EV)); return s;
+};
+function usePlan() {
+  const [s, set] = useState(read), load = useCallback(() => set(read()), []);
+  useEffect(() => {
+    const ev = ["storage", "focus", EV]; ev.forEach((e) => window.addEventListener(e, load)); const off = onSession(load);
+    return () => { ev.forEach((e) => window.removeEventListener(e, load)); off(); };
+  }, [load]);
+  return s;
+}
+const logOf = (s, day) => (s.log[day] ||= { n: 0, r: 0, x: 0, q: 0, ok: 0 });
+const count = (s, day, skill, ok) => { const l = logOf(s, day); l.q++; if (ok) l.ok++; if (skill) { const k = (s.k[skill] ||= { n: 0, ok: 0 }); k.n++; if (ok) k.ok++; } };
+
+/** Starts a round ("m" second chances, "l:9.1" lesson, "r:9.1" review), or picks up the one already going. */
+const begin = (key, ids) => ids.length && update((s, day) => { if (!s.open[key] || s.open[key].res) s.open[key] = { day, ids, a: {}, ok: {} }; });
+/** One answer in a round. The last one grades the round. */
+function answer(key, id, choice, ok, skill) {
+  update((s, day) => {
+    const o = s.open[key]; if (!o || o.a[id] !== undefined) return;
+    o.a[id] = choice; o.ok[id] = ok ? 1 : 0; note(s, id, ok, day, skill); s.seen[id] = day; count(s, day, skill, ok);
+    if (Object.keys(o.a).length < o.ids.length) return;
+    const l = logOf(s, day), n = o.ids.length, right = o.ids.filter((x) => o.ok[x]).length, was = rank(s), [kind, sk] = key.split(":"), res = { ok: right, n };
+    if (kind === "l" && !s.c[sk]) { s.c[sk] = start(day); l.n++; }
+    if (kind === "r" && s.c[sk]) { const first = !s.c[sk].won; if (s.c[sk].cr) res.old = 1; res.how = result(right, n); res.stage = s.c[sk].step; s.c[sk] = advance(s.c[sk], res.how, day); res.due = s.c[sk].due; l.r++; if (res.how !== "pass") l.x = (l.x || 0) + 1; if (first && s.c[sk].won) res.won = 1; }
+    if (kind === "m") { l.m = (l.m || 0) + 1; res.clear = o.ids.filter((x) => o.ok[x] && !s.owe[x]).length; }
+    const now = rank(s); if (now.name !== was.name) res.belt = now.name; else if (now.stripes > was.stripes) { res.stripe = now.stripes; res.on = now.name; }
+    const unit = now.per.find((x, i) => x.won === x.n && was.per[i].won < x.n); if (unit) res.unit = unit.u;
+    o.res = res;
+  });
+}
+/** "I got it, but I wasn't sure": the question comes back like a missed one. Pressing it again takes the flag off. */
+const flag = (id, skill) => update((s, day) => { const o = s.owe[id]; if (o?.f) { if (o.w) s.owe[id] = o.w; else delete s.owe[id]; } else s.owe[id] = { f: 1, g: 0, d: day, ...(skill ? { k: skill } : {}), ...(o ? { w: o } : {}) }; });
+/** An answer in regular MCQ Practice counts too: a miss comes back, and a right answer on a later day helps clear it. */
+const outside = (id, ok, skill) => update((s, day) => { note(s, id, ok, day, skill); s.seen[id] = day; count(s, day, skill, ok); });
+return { read, update, usePlan, logOf, begin, answer, flag, outside };
+}

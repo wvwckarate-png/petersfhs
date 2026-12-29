@@ -20,10 +20,11 @@ import ExamScoresCard from "../shared/ExamScoresCard";
 import FRQ_META from "./frqMeta";
 import BrandLogo from "../../components/BrandLogo";
 import ProfileSlot from "../../components/ProfileSlot";
-import { flag, outside, usePlan } from "./plan/store";
-import { syncExams } from "./plan/sync";
+import course from "./plan/course";
+import planStore from "./plan/store";
+import planSync from "./plan/sync";
 import { skillOf } from "./plan/skills";
-import { RankTag } from "./plan/Rank";
+import { RankTag } from "../shared/club5/Rank";
 
 const FrqExamsView = lazy(() => import("./FrqExamsView"));
 const LensLab = lazy(() => import("./lens/LensLab"));
@@ -201,10 +202,10 @@ export default function Physics2Page() {
   }, [unitId, mode, globalReview, qIndex, reviewFilter]);
 
   // Practice exams finished since the last look feed My Plan
-  useEffect(() => { if (navLoaded) syncExams(); }, [mode, navLoaded]);
-  const plan = usePlan();
+  useEffect(() => { if (navLoaded) planSync.syncExams(); }, [mode, navLoaded]);
+  const plan = planStore.usePlan();
   const flagButton = (q) => answered[q.id]?.correct && (
-    <button type="button" style={{ ...S.flagBtn, ...(plan.owe[q.id]?.f ? S.flagBtnOn : {}) }} aria-pressed={!!plan.owe[q.id]?.f} onClick={() => flag(q.id, skillOf(q))}>
+    <button type="button" style={{ ...S.flagBtn, ...(plan.owe[q.id]?.f ? S.flagBtnOn : {}) }} aria-pressed={!!plan.owe[q.id]?.f} onClick={() => planStore.flag(q.id, skillOf(q))}>
       {plan.owe[q.id]?.f ? "⚑ Flagged. It'll come back in My Plan." : "⚐ Got it, but I wasn't sure"}
     </button>
   );
@@ -220,7 +221,7 @@ export default function Physics2Page() {
   function selectChoice(q, idx) {
     if (answered[q.id] && answered[q.id].correct) return; // locked only once correct
     record({ q, bank: true, unit: Number(q.id.split("-")[0]) }, idx);
-    outside(q.id, idx === q.correct, skillOf(q)); // misses come back in My Plan
+    planStore.outside(q.id, idx === q.correct, skillOf(q)); // misses come back in My Plan
   }
   // An answer from MCQ Practice or from My Plan. Practice exam questions that come back in the plan aren't part of the practice bank's totals.
   function record({ q, bank, unit: u }, idx) {
@@ -335,7 +336,7 @@ export default function Physics2Page() {
             </div>
           </div>
           <div className="topbar-actions">
-            <RankTag where="top" onOpen={() => setMode("plan")} />
+            <RankTag c={course} store={planStore} where="top" onOpen={() => setMode("plan")} />
             <Link to="/" style={S.backToHubPill} className="mode-pill-hover topbar-back">← Home</Link>
             <ProfileSlot />
           </div>
@@ -355,7 +356,7 @@ export default function Physics2Page() {
               <span style={S.modePillIcon}><ModeIcon id={m.id} /></span>{m.label}
             </button>
           ))}
-          <RankTag where="cell" onOpen={() => setMode("plan")} />
+          <RankTag c={course} store={planStore} where="cell" onOpen={() => setMode("plan")} />
         </div>
       </div>
 
