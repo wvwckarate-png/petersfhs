@@ -19,6 +19,8 @@ import { COACH, quip } from "./coach";
 import { PATH, skill } from "./path";
 import { LAST, STAGES, dayDate, forecast, result, stage, streak, today } from "./schedule";
 import { bonus, build, canEase } from "./plan";
+import { LONG, testDays } from "./testDays";
+import { useTests } from "../tests/store";
 import { adopt, grade, read, update, useReview } from "./store";
 import { when } from "./Memory";
 import Words, { newWords } from "./Words";
@@ -64,13 +66,14 @@ function Home() {
   const did = PATH.filter((id) => s.c[id]?.d0 === day), left = P ? P.left : PATH.filter((id) => !s.c[id]), n = P ? P.now + did.length : pace(s, left.length + did.length, day), more = left.slice(0, Math.max(0, n - did.length)), off = P && left.length > 0 && !n, extra = bonus(s, P, day, due.length), ease = canEase(s, P, day);
   const noWords = s.plan?.words === false; // the student left vocabulary out of the plan
   const wDue = noWords ? 0 : Object.entries(s.c).filter(([id, c]) => isWord(id) && c.due <= day).length, wNew = noWords ? 0 : newWords(s, day).length, run = streak(s.log, day), known = PATH.filter((id) => s.c[id]).length;
-  const step = due.length ? 1 : more.length ? 2 : wDue + wNew ? 3 : 0, ms = readMath(), rs = readRw();
+  const G = testDays(s, useTests(), day), game = G?.on[day], played = G?.took[day]?.[0], things = ["", "", "Two", "Three", "Four"][2 + (noWords ? 0 : 1) + (game ? 1 : 0)]; // a practice test, on plans that have them
+  const step = due.length ? 1 : more.length ? 2 : wDue + wNew ? 3 : game ? 4 : 0, ms = readMath(), rs = readRw();
   const go = (id) => { const k = skill(id), x = id.slice(2), ready = (id[0] === "m" && statusOf(ms, x) === "ready") || (id[0] === "r" && rwStatus(rs, x) === "ready"); return { ...k, to: ready ? `${k.to}/check` : k.to, word: ready ? "Take the check" : "Learn it" }; };
   const cards = Object.entries(s.c).filter(([id]) => !isWord(id) && skill(id)), bars = forecast(cards.map(([, c]) => c), day, 14), top = Math.max(4, ...bars), days = s.test ? today(new Date(s.test + "T12:00")) - day : 0;
   return (
     <Shell title="Today's workout" css={css} backTo="/sat" backLabel="← SAT Hub">
       <section className="sm-card"><p className="sm-kick">{new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}{days > 0 ? `, ${days} ${days === 1 ? "day" : "days"} to ${s.plan?.frame ? "go" : "the test"}` : ""}{run > 1 ? `, ${run} days in a row` : ""}</p>
-        <h2>{step ? noWords ? "Two things today. Then go outside." : "Three things today. Then go outside." : extra ? "You're done for today. Nice work." : "You're done for today. Seriously, stop."}</h2>
+        <h2>{step ? `${things} things today. Then go outside.` : extra ? "You're done for today. Nice work." : "You're done for today. Seriously, stop."}</h2>
         <p className="sm-lead td-lead">{step ? `This is how players train. Pull the old stuff back out of your head, ${noWords ? "then put something new in." : "put something new in, and learn a few words."} In that order.` : extra ? "That was the whole plan. Stop here with a clear conscience, or take the bonus below." : "Cramming more tonight buys you nothing. Sleep is when the filing gets done. Come back tomorrow."}</p>
         <div className="td-row"><span className={`td-n${!due.length ? " ok" : ""}`}>{due.length ? 1 : "✓"}</span><div><h3>Review</h3><p>{due.length ? `${due.length} ${due.length === 1 ? "skill is" : "skills are"} due. Answer from memory first, then prove it.${due.length > ROUND ? ` We'll do ${ROUND} at a time.` : ""}` : log.r ? `Done. ${log.r} ${log.r === 1 ? "skill" : "skills"} pulled back out and put away again.` : known ? "Nothing is due today." : "Nothing yet. You have to learn something before you can forget it."}</p></div>{due.length > 0 && <Link className="sm-btn" to={`${HOME}/review`}>Start reviewing</Link>}</div>
         <div className="td-row"><span className={`td-n${!more.length ? " ok" : ""}`}>{more.length ? 2 : "✓"}</span><div><h3>Learn something new</h3><p>{off ? <>Nothing new today{P.nextNew ? `. The plan picks up again ${when(P.nextNew, day)}` : ""}.</> : left.length + did.length ? `Today is Day 0 for ${n === 1 ? "this one" : "these"}. Do the lesson and its practice, and it goes on your schedule.` : P ? "You've learned every skill on your plan. Now it's all about keeping them." : "You've learned every skill in the course. Now it's all about keeping them."}</p></div>
@@ -79,6 +82,7 @@ function Home() {
             {ease && <div className="td-tip"><p><b>The reviews have been putting up a fight lately.</b> That happens. Learn one new skill today instead of {n}, and you'll still finish in time.</p><button className="sm-btn" onClick={() => update((x) => { x.ease = day; })}>Make it one today</button></div>}
             {s.ease === day && P && left.length > 0 && <div className="td-tip"><p>Taking it lighter today: one new skill.</p><button className="sm-btn lite" onClick={() => update((x) => { delete x.ease; })}>Go back to {P.usual}</button></div>}</div></div>
         {!noWords && <div className="td-row"><span className={`td-n${!(wDue + wNew) ? " ok" : ""}`}>{wDue + wNew ? 3 : "✓"}</span><div><h3>Words</h3><p>{wDue + wNew ? [wNew && `${wNew} new`, wDue && `${wDue} to remember`].filter(Boolean).join(", ") + ". About three minutes." : "Done for today."}</p></div>{wDue + wNew > 0 && <Link className={step === 3 ? "sm-btn" : "sm-btn lite"} to={`${HOME}/words`}>Do the words</Link>}</div>}
+        {(game || played) && <div className="td-row"><span className={`td-n${game ? "" : " ok"}`}>{game ? (noWords ? 3 : 4) : "✓"}</span><div><h3>{game ? `Practice Test ${game}` : "Practice test"}</h3><p>{game ? `${G.kind === "full" ? "The whole game, timed and scored" : G.kind === "math" ? "The Math half, timed and scored" : "The Reading and Writing half, timed and scored"}. It takes ${LONG[G.kind]}. If today won't work, it waits two more days.` : `Done. You scored ${played.score}. Go over the ones you missed while they still sting.`}</p></div>{game ? <Link className={step === 4 ? "sm-btn" : "sm-btn lite"} to={`/sat/tests/${game}?kind=${G.kind}`}>Take the test</Link> : <Link className="sm-btn lite" to={`/sat/tests/${played.id}/${played.at}`}>See the report</Link>}</div>}
       </section>
       <details className="sm-card td-why" open={known < 3}><summary>Why the course keeps asking you again</summary><Curve />
         <p>Your brain throws out most of what it hears within days. It isn't broken; it's tidying. The one thing that tells it “keep this” is having to <b>pull the memory back out</b>, just as it's starting to fade. So every skill you learn comes back on this schedule:</p>

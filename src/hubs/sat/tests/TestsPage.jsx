@@ -1,11 +1,11 @@
 // Practice tests: /sat/tests (the list), /sat/tests/:id (start or continue), /sat/tests/:id/:attempt (score report)
 import { useCallback, useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import Shell from "../math/Shell";
 import Run from "./Run";
 import Report from "./Report";
 import NotFoundPage from "../../../NotFoundPage";
-import { SEC, TESTS, TEST, best, fresh, read, total, update, useTests } from "./store";
+import { KINDS, SEC, TESTS, TEST, best, fresh, read, total, update, useTests } from "./store";
 
 const css = `.tl-wrap{overflow-x:auto;} .tl-done{width:100%; border-collapse:collapse; margin:14px 0 0;} .tl-done th{text-align:left; font-size:14px; color:#5F5B73;} .tl-done td,.tl-done th{padding:9px 12px 9px 0; border-top:1px solid #E5E2F0; white-space:nowrap;} .tl-done tr:first-child th{border:0;} .tl-done a{color:#3D3470; font-weight:800;} .tl ul{padding-left:22px; margin:12px 0 18px;} .tl li{margin:0 0 7px;}
 .tl-kind{display:grid; gap:10px; margin:0 0 18px;} .tl-kind button{text-align:left; font:400 16px/1.45 'Nunito',sans-serif; color:#2B2A33; background:#fff; border:2px solid #D5D0E6; border-radius:14px; padding:13px 17px; cursor:pointer;} .tl-kind button[aria-pressed=true]{border-color:#3D3470; background:#F3F1FB;} .tl-kind b{display:block; font-size:17.5px; color:#2A2350;}`;
@@ -15,7 +15,7 @@ const KIND = [["full", "Full test", "About 2 hours 25 minutes with the break. Sc
 const bestTotal = (done, id) => Math.max(0, ...done.filter((d) => d.test === id).map((d) => total(d) || 0));
 
 export default function TestsPage() {
-  const { id, attempt } = useParams(), s = useTests(), nav = useNavigate(), [run, setRun] = useState(null), [kind, setKind] = useState("full");
+  const { id, attempt } = useParams(), s = useTests(), nav = useNavigate(), [run, setRun] = useState(null), [ask] = useSearchParams(), [kind, setKind] = useState(() => (Object.hasOwn(KINDS, ask.get("kind")) ? ask.get("kind") : "full"));
   useEffect(() => { window.scrollTo(0, 0); }, [id, attempt]);
   const done = useCallback((at) => { setRun(null); nav(`/sat/tests/${id}/${at}`, { replace: true }); }, [nav, id]);
   const leave = useCallback(() => { setRun(null); }, []);

@@ -6,6 +6,7 @@ import { onSession } from "./cloud";
 import { CLUBS } from "./clubs";
 import { AP, SAT_TOTALS } from "./progress";
 import { build } from "../hubs/sat/review/plan";
+import { testDays } from "../hubs/sat/review/testDays";
 import { today } from "../hubs/sat/review/schedule";
 import { rank as satRank } from "../hubs/sat/math/club";
 import { rank as wvRank, wvReport } from "../hubs/highschool/wvhistory/engine";
@@ -21,7 +22,7 @@ const COURSES = [...CLUBS.map(ap),
 /** Every course that has a plan: { id, key, name, to, c (Club 5 courses), on, rank, say (today's work, when enrolled) } */
 export function courses() {
   return COURSES.map(({ look, ...x }) => {
-    const l = look(); let say = ""; if (l.on) try { if (l.sat) { const P = build(l.sat, today()), n = P?.learn[today()]?.length || 0, d = P?.review[today()]?.length || 0; say = !P ? "The plan is finished" : n || d ? `Today: ${[d && some(d, "review"), n && some(n, "new skill")].filter(Boolean).join(" and ")}` : P.did.length ? "Done for today" : "Nothing due today"; } else say = todayLine(l.busy()); } catch { say = ""; }
+    const l = look(); let say = ""; if (l.on) try { if (l.sat) { const P = build(l.sat, today()), n = P?.learn[today()]?.length || 0, d = P?.review[today()]?.length || 0, g = testDays(l.sat, get("sat-tests-v1"), today())?.on[today()]; say = !P ? "The plan is finished" : n || d || g ? `Today: ${[d && some(d, "review"), n && some(n, "new skill"), g && "a practice test"].filter(Boolean).join(", ").replace(/, ([^,]*)$/, " and $1")}` : P.did.length ? "Done for today" : "Nothing due today"; } else say = todayLine(l.busy()); } catch { say = ""; }
     return { ...x, on: l.on, rank: l.rank, say: say && cap(say) };
   });
 }

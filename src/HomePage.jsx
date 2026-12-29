@@ -28,7 +28,7 @@ import { SAT_TOTALS, MODE_LABELS, loadApProgress, loadOtherProgress, pct, timeAg
 const SECTIONS = ["ap", "sat", "hs", "college", "jj", "recipes"];
 const DOORS = {
   ap: { title: "AP Courses", to: "/ap", color: "#4B7547", text: "Nine subjects with study guides, practice questions and full exams." },
-  sat: { title: "SAT", to: "/sat", color: "#3D3470", text: "A daily workout, both courses, practice tests and vocabulary." },
+  sat: { title: "SAT", to: "/sat", color: "#3D3470", text: "Math, reading and writing, Desmos, vocabulary and practice tests." },
   hs: { title: "High School", to: "/high-school", color: HS_DEEP, text: "9th Grade Language Arts, and West Virginia History with Golden Horseshoe training." },
   college: { title: "College", to: "/college", color: "#002855", text: "Preview a course before it starts, then study with it all semester." },
   jj: { title: "Jiu-Jitsu", to: "/jiujitsu", color: "#B93A24", text: "Positions, systems, drills and sparring plans for home." },
@@ -61,6 +61,7 @@ export default function HomePage() {
   const [session, setSession] = useState(getSession());
   const [ap, setAp] = useState(null);
   const [other, setOther] = useState(null);
+  const [Badge, setBadge] = useState(null);
   const [mine, setMine] = useState(null); // courses with a plan (lib/enroll.js), and what each one has for today
   const [edit, setEdit] = useState(false);
   const layout = useLayout("home-layout-v1", SECTIONS);
@@ -71,8 +72,8 @@ export default function HomePage() {
   useEffect(() => onSession(setSession), []);
   useEffect(() => {
     let live = true;
-    const plans = import("./lib/enroll").catch(() => null); // never holds the page up if it can't load
-    Promise.all([loadApProgress(), loadOtherProgress(), plans]).then(([a, o, e]) => { if (live) { if (e) setMine({ list: e.courses(), aim: e.aim }); setAp(a); setOther(o); } });
+    const plans = Promise.all([import("./lib/enroll"), import("./components/EnrollBadge")]).catch(() => null); // never holds the page up if it can't load
+    Promise.all([loadApProgress(), loadOtherProgress(), plans]).then(([a, o, e]) => { if (live) { if (e) { setMine({ list: e[0].courses(), aim: e[0].aim }); setBadge(() => e[1].default); } setAp(a); setOther(o); } });
     return () => { live = false; };
   }, [session && session.id]);
 
@@ -224,13 +225,14 @@ export default function HomePage() {
           <div className="doors">{layout.order.map((id, i) => {
             const d = DOORS[id], hidden = isHidden(id), D = edit ? "div" : Link;
             if (hidden && !edit) return null;
-            return <D key={id} {...(edit ? {} : { to: d.to })} className={`door${hidden ? " is-hidden" : ""}`} style={{ "--accent": d.color }}>
+            const sat = id === "sat" && !edit && Badge && mine?.list.find((x) => x.id === "sat");
+            return <div key={id} className="tile-wrap door-wrap"><D {...(edit ? {} : { to: d.to })} className={`door${hidden ? " is-hidden" : ""}`} style={{ "--accent": d.color }}>
               <DoorArt id={id} />
               <span className="door-text"><span className="door-title">{d.title}</span><span className="door-about">{d.text}</span>{status[id] && !edit && <span className="door-now">{status[id]}</span>}</span>
               {edit && <span className="edit-tools door-tools">
                 <button onClick={() => layout.move(id, -1)} disabled={i === 0} aria-label={`Move ${d.title} earlier`}>←</button><button onClick={() => layout.move(id, 1)} disabled={i === layout.order.length - 1} aria-label={`Move ${d.title} later`}>→</button>
                 <button className="wide" onClick={() => layout.toggle(id)} aria-pressed={hidden}>{hidden ? "Show" : "Hide"}</button></span>}
-            </D>;
+            </D>{sat && <Badge x={sat} />}</div>;
           })}</div>
         </section>
 

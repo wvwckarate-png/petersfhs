@@ -4,6 +4,8 @@ import { PATH, skill } from "../src/hubs/sat/review/path.js";
 import { COACH } from "../src/hubs/sat/review/coach.js";
 import { fresh, next, forecast, streak, stage, today, dayDate, result, STAGES } from "../src/hubs/sat/review/schedule.js";
 import { bonus, build, canEase, level, rough, starter } from "../src/hubs/sat/review/plan.js";
+import { HOW_MANY, kindOf, slots, testDays } from "../src/hubs/sat/review/testDays.js";
+import { TESTS } from "../src/hubs/sat/tests/list.js";
 import { TYPES } from "../src/hubs/sat/math/types/index.js";
 import { MOVES } from "../src/hubs/sat/math/desmosMoves.js";
 import { TYPES as RW } from "../src/hubs/sat/rw/types.js";
@@ -74,6 +76,16 @@ no(STAGES.length === 6, "stages");
   no(rough(at({}, bad), M) && !rough(at({}, good), M), "rough week"); let e = at(two(1), bad); no(canEase(e, pb(e), M), "offers to ease off"); e = { ...e, ease: M }; no(pb(e).now === 1 && !canEase(e, pb(e), M) && build(e, M + 1).now === 2, "one today, two tomorrow");
   e = { ...at(two(1), { [D + 54]: { r: 5, n: 0, w: 0, x: 4 } }) }; no(rough(e, D + 54) && !canEase(e, build(e, D + 54), D + 54), "no easing when there is no time left");
   no(build(mk({}), D + 71) === null && build({ c: {}, log: {}, test: "" }, D) === null, "no plan on test day or without one"); }
+// practice tests on the calendar
+{ no(HOW_MANY === TESTS.length, "number of practice tests"); const D = today(new Date(2026, 11, 29, 12)), iso = (d) => { const x = dayDate(d); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, 0)}-${String(x.getDate()).padStart(2, 0)}`; }, e = { c: {}, log: {}, test: "" }, out = [];
+  for (const w of [4, 6, 8, 10, 12, 16]) for (const days of [undefined, [0, 1, 2, 3, 4, 5, 6], [6, 0]]) { const r = starter(e, { test: iso(D + w * 7), frame: w, tests: true, days }, D), T = D + w * 7, a = slots(r.plan, T); if (!days) out.push(`${w} weeks: ${a.length}`);
+    no(a.length >= 1 && a.length <= HOW_MANY && a.every((d, i) => d >= D + 7 && d <= T - 4 && (!i || d - a[i - 1] >= 7)) && T - a.at(-1) <= 10, `test days ${w} ${days} ${a.map((d) => d - D)}`);
+    if (r.plan.days.length < 7) no(a.every((d) => !r.plan.days.includes((d + 4) % 7)), `tests stay off learning days ${w} ${days}`);
+    // a student who takes each one on time, one who is always a day late, and one who never does
+    for (const late of [0, 1]) { const done = [], s = { ...e, plan: r.plan, test: iso(T) }; for (let d = D; d < T; d++) { const g = testDays(s, { done }, d); no(JSON.stringify(g.days) === JSON.stringify(a), "test days never drift"); if (g.on[d] && a.some((x) => x === d - late)) { done.push({ test: g.on[d], kind: "full", rw: { score: 600 }, math: { score: 650 }, at: +dayDate(d) }); no(!testDays(s, { done }, d).on[d] && testDays(s, { done }, d).took[d][0].score === 1250, "done today"); } } no(done.length === a.length && done.every((x, i) => x.test === String(i + 1)), `every test taken in order, ${late} late: ${done.map((x) => x.test)}`); }
+    { const s = { ...e, plan: r.plan, test: iso(T) }; for (let d = D; d < T; d++) no(Object.keys(testDays(s, null, d).on).length <= HOW_MANY, "never more than there are"); } }
+  console.log("practice tests, " + out.join(", ")); no([["md", "math"], ["m", "math"], ["d", "math"], ["r", "rw"], ["mr", "full"], ["mdr", "full"], ["dr", "full"]].every(([p, k]) => kindOf({ parts: p }) === k), "which half");
+  const old = { ...e, test: iso(D + 67), plan: { by: [0, 2, 1, 2, 1, 2, 1], rw: false, per: 2, days: [1, 2, 3, 4, 5, 6], goal: D + 54, made: D - 4, start: D - 3 } }; no(testDays(old, { done: [{ test: "1", kind: "full", rw: { score: 600 }, math: { score: 600 }, at: Date.now() }] }, D) === null, "plans without practice tests stay without them"); no(!("tests" in starter(e, { test: iso(D + 60), frame: 0 }, D).plan), "only when chosen"); }
 // the teaching order and the tutor text cover every skill exactly once
 const all = [...TYPES.map((t) => "m:" + t.id), ...RW.map((t) => "r:" + t.id), ...MOVES.map((m) => "d:" + m.id)];
 for (const x of all) { no(PATH.filter((p) => p === x).length === 1, "teaching order: " + x); no(COACH[x], "no tutor text: " + x); }

@@ -2,7 +2,7 @@
 // Pure functions only (no saving), so scripts/check-sat-review.mjs can test them. Saved in "sat-review-v1" as
 //   plan: { days: [1,2,3,4,5] (0 = Sunday), per: new skills a day (0 = work it out),
 //   n: how many skills it covered when it was made (plans from before December 26, 2026 don't have it),
-//   by: [Sunday to Saturday] a different number for each day of the week, instead of per (days then lists the ones above zero), parts: what it covers ("mdr"), words: false to leave out the daily vocabulary, start: first day of new skills, made: day it was set up, goal: when the last new skill was due at that point }
+//   by: [Sunday to Saturday] a different number for each day of the week, instead of per (days then lists the ones above zero), parts: what it covers ("mdr"), words: false to leave out the daily vocabulary, tests: true to put practice tests on the calendar (testDays.js), start: first day of new skills, made: day it was set up, goal: when the last new skill was due at that point }
 // frame: weeks, if the student picked a time frame instead of a test date (s.test is then the finish line);
 // and ease: a day the student chose to learn one new skill instead of the usual number.
 import { ADDED, PATH } from "./path.js";
@@ -74,8 +74,8 @@ export function canEase(s, P, day) {
 /** How strong a skill is, from its reviews: 0 not started, 1 needs work, 2 just learned, 3 getting there (Day 1 passed), 4 strong (Day 7 passed), 5 locked in (two weeks and up). */
 export { LEVELS, level, weekday } from "./schedule.js";
 /** A first plan for a test date or a time frame (weeks). Days the student didn't choose: weekdays if that leaves enough time, otherwise every day. */
-export function starter(s, { test, frame, parts = "mdr", words = true, days: own, per = 0, by = null }, day) {
-  const make = (days) => ({ days, per, parts, words, start: day, made: day, ...(by ? { by } : {}), ...(frame ? { frame } : {}) }), look = (p) => build({ ...s, plan: p, test }, day);
+export function starter(s, { test, frame, parts = "mdr", words = true, tests = false, days: own, per = 0, by = null }, day) {
+  const make = (days) => ({ days, per, parts, words, start: day, made: day, ...(tests ? { tests: true } : {}), ...(by ? { by } : {}), ...(frame ? { frame } : {}) }), look = (p) => build({ ...s, plan: p, test }, day);
   let plan = make(own || [1, 2, 3, 4, 5]), P = look(plan); if (!P) return null;
   if (P.late.length && !own) { plan = make([1, 2, 3, 4, 5, 6, 0]); P = look(plan); }
   return { plan: { ...plan, goal: P.last, n: P.total }, P };

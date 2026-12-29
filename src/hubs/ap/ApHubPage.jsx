@@ -24,7 +24,7 @@ export default function ApHubPage() {
   return (
     <div style={styles.page}>
       <HubTopBar title="AP Hub" titleColor="#2E332E" tagColor="#767F73" border="#ECEAE3" pillBg="#EEF1EC" pillColor="#4A5A47" />
-      <HubHero tone="ap" title="Pick a subject">Open one to look around, or enroll to get a daily plan, a calendar and belts.</HubHero>
+      <HubHero tone="ap" title="Pick a subject">Open one to look around, or press + to enroll and get a daily plan, a calendar and belts.</HubHero>
       <div className="hub-wrap">
         <div className="tiles">
           {Object.entries(AP).map(([id, s]) => {
@@ -33,7 +33,7 @@ export default function ApHubPage() {
             const plan = plans.find((x) => x.id === id);
             return (
               <div key={id} className="tile-wrap">
-              <Link to={s.route} className="tile" style={{ "--accent": SUBJECT_COLORS[id], minHeight: 84, padding: `15px 17px ${plan ? 62 : 15}px` }}>
+              <Link to={s.route} className="tile" style={{ "--accent": SUBJECT_COLORS[id], minHeight: 84, padding: plan ? "15px 52px 15px 17px" : "15px 17px" }}>
                 <span className="tile-icon"><SubjectIcon id={id} /></span>
                 <span className="tile-main">
                   <span className="tile-name" style={{ fontSize: 17 }}>{s.name}</span>
@@ -54,7 +54,7 @@ export default function ApHubPage() {
                   )}
                 </span>
               </Link>
-              <EnrollBadge x={plan} className="tile-enroll" />
+              <EnrollBadge x={plan} />
               </div>
             );
           })}
