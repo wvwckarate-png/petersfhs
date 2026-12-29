@@ -9,6 +9,8 @@ import { recolor } from "./tint";
 const SHIELD = "M100 5C126 20 156 27 189 27V118C189 172 152 208 100 230C48 208 11 172 11 118V27C44 27 74 20 100 5Z";
 const FIVE = "M71 71H131V90H89.5L87.5 103.5C93 100.7 98.5 99.5 104.5 99.5C125 99.5 138 112.5 138 131.5C138 152.5 122.5 166 100 166C85 166 73 160.5 64.5 150L78.5 136.5C84.5 143.8 91 147.3 99.5 147.3C111 147.3 118.3 141 118.3 131.8C118.3 122.5 111.5 116.8 101 116.8C93.5 116.8 87.8 119.3 83.5 124L66 119.5Z";
 const ROW = {
+  5: [[56, 170], [77, 186], [100, 194], [123, 186], [144, 170]],
+  6: [[50, 163], [68, 179], [89, 190], [111, 190], [132, 179], [150, 163]],
   7: [[45, 158], [61, 174], [79, 187], [100, 197], [121, 187], [139, 174], [155, 158]],
   8: [[38, 145], [52, 164], [69, 180], [89, 192], [111, 192], [131, 180], [148, 164], [162, 145]],
   9: [[37, 139], [47, 159], [62, 175], [80, 187], [100, 196], [120, 187], [138, 175], [153, 159], [163, 139]],
@@ -18,9 +20,17 @@ const HX = Array.from({ length: 45 }, (_, i) => 27 + i * 3.32), wave = (s) => HX
 const HELIX = [wave(1), wave(-1), ...Array.from({ length: 13 }, (_, i) => 33 + i * 11.2).filter((x) => Math.abs(Math.sin((x - 27) / 23.2)) > 0.35).map((x) => { const y = 24 * Math.sin((x - 27) / 23.2); return `M${x.toFixed(1)} ${(118 - y).toFixed(1)}V${(118 + y).toFixed(1)}`; })];
 const hexagon = (r) => Array.from({ length: 6 }, (_, i) => `${i ? "L" : "M"}${(100 + r * Math.sin((i * Math.PI) / 3)).toFixed(1)} ${(119 - r * Math.cos((i * Math.PI) / 3)).toFixed(1)}`).join("") + "Z";
 const RING = [hexagon(55), "M148 91.5L172 78M52 91.5L28 78M148 146.5L170 159M52 146.5L30 159"];
+// a leaf with its veins, a five-pointed star, and a courthouse front
+const LEAF = ["M100 188C38 160 34 96 100 62C166 96 162 160 100 188Z", "M100 62V200", ...[88, 106, 124, 142, 160].flatMap((y, i) => { const w = [20, 34, 40, 36, 22][i]; return [`M100 ${y + 14}L${100 - w} ${y}`, `M100 ${y + 14}L${100 + w} ${y}`]; })];
+const star = (r) => Array.from({ length: 10 }, (_, i) => { const k = i % 2 ? r * 0.4 : r, a = (i * Math.PI) / 5; return `${i ? "L" : "M"}${(100 + k * Math.sin(a)).toFixed(1)} ${(122 - k * Math.cos(a)).toFixed(1)}`; }).join("") + "Z";
+const COLUMNS = ["M28 92L100 62L172 92Z", "M34 100H166", "M30 164H170M24 172H176", ...[42, 62, 82, 106, 126, 146].map((x) => `M${x} 102V162M${x + 12} 102V162`)];
 function Motif({ kind }) {
   if (kind === "helix") return HELIX.map((d) => <path key={d} d={d} />);
   if (kind === "ring") return <>{RING.map((d) => <path key={d} d={d} />)}<circle cx="100" cy="119" r="60" strokeDasharray="3 5" /></>;
+  if (kind === "arcs") return <>{[62, 48, 34].map((r) => <path key={r} d={`M${100 - r * 1.15} 168Q100 ${168 - r * 3} ${100 + r * 1.15} 168`} />)}<path d="M24 168H176" />{[-46, -26, 0, 26, 46].map((x) => <circle key={x} cx={100 + x} cy={75 + (x * x) / 55} r="2.6" fill="#F6D372" />)}</>;
+  if (kind === "leaf") return <>{LEAF.map((d) => <path key={d} d={d} />)}</>;
+  if (kind === "star") return <>{[64, 50].map((r) => <path key={r} d={star(r)} />)}<circle cx="100" cy="120" r="70" strokeDasharray="2 6" /></>;
+  if (kind === "columns") return <>{COLUMNS.map((d) => <path key={d} d={d} />)}</>;
   return [25, -25].map((a) => <ellipse key={a} cx="100" cy="118" rx="63" ry="19" transform={`rotate(${a} 100 118)`} />);
 }
 const Mark = ({ x, y, on, deep, off = "#14210F", rim = "#8C9A5A" }) => <path d={`M${x} ${y - 8}l6.6 8-6.6 8-6.6-8z`} fill={on ? (deep ? "#E3A92C" : "#FFD978") : deep ? "#fff" : off} stroke={on ? (deep ? "#9A6A0C" : "#FFF3CF") : rim} strokeWidth="1.5" />;

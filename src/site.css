@@ -281,3 +281,10 @@ a.door:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
   .doors { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .doors { gap: 10px; } .door { flex-flow: row wrap; border-radius: 18px; } .door-art { width: 92px; height: auto; min-height: 84px; } .door-art svg { height: 58px; } .door-text { flex: 1; padding: 13px 15px; } .door-title { font-size: 18.5px; } .door-about { font-size: 14.5px; } .door-tools { width: 100%; padding: 0 15px 14px; }
 }
+
+/* Enroll badges sit on top of a card, beside its link (components/EnrollBadge.jsx) */
+.tile-wrap { position: relative; display: grid; min-width: 0; }
+.tile-enroll { position: absolute; left: 73px; bottom: 14px; }
+.pickup.many { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 861px) { .pickup.four { grid-template-columns: repeat(4, minmax(0, 1fr)); } .pickup.four .pickup-go { display: none; } }
+@media (max-width: 860px) { .pickup.mine { grid-template-columns: minmax(0, 1fr); } .pickup.mine .pickup-card.on { display: flex; } }

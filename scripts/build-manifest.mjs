@@ -2,9 +2,10 @@
 // so the home page and hub pages can show progress without loading each subject's full content (about 1 MB each).
 // Runs automatically before `npm run dev` and `npm run build`.
 import "./ext-hook.mjs";
-import { writeFileSync } from "node:fs";
+import { existsSync, writeFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
+import { buildPlans } from "./build-plans.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -29,7 +30,7 @@ const sectionCount = (html) => {
   return [...m[0].matchAll(LI_RE)].filter((x) => x[1] !== "practice").length;
 };
 
-const out = {};
+const out = {}, planned = [];
 for (const s of SUBJECTS) {
   const mod = await import(pathToFileURL(path.join(root, "src/hubs", s.dir, "content.js")).href);
   const units = mod.UNITS.map((u) => {
@@ -37,6 +38,7 @@ for (const s of SUBJECTS) {
     const mcq = Array.isArray(q) ? q.length : (q ? (q.items || []).length + (q.writingItems || []).length : 0);
     return { id: u.id, name: u.name, mcq, sections: sectionCount(mod.STUDY_CONTENT[u.id]) };
   });
+  if (!existsSync(path.join(root, "src/hubs", s.dir, "plan/skills.js"))) planned.push({ id: s.id, mod }); // no hand-written plan
   out[s.id] = {
     name: s.name, route: `/ap/${s.route}`, hubKey: s.hubKey, examKey: s.examKey || null, group: s.group,
     units, mcqTotal: units.reduce((n, u) => n + u.mcq, 0), sectionTotal: units.reduce((n, u) => n + u.sections, 0),
@@ -52,4 +54,6 @@ const sat = { words: count(vocab.WORDS), questions: count(vocab.QUESTIONS), math
 
 const file = path.join(root, "src/hubs/manifest.json");
 writeFileSync(file, JSON.stringify({ ap: out, sat }, null, 1) + "\n");
+const plans = buildPlans(path.join(root, "src/hubs/shared/club5/skills.generated.json"), planned);
+console.log("plans:", Object.entries(plans).map(([k, v]) => `${k} ${v.skills.length} skills`).join(", "));
 console.log("manifest:", Object.entries(out).map(([k, v]) => `${k} ${v.mcqTotal}q/${v.sectionTotal}s`).join(", "));

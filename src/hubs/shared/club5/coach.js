@@ -16,11 +16,12 @@ const every = ([a, b, c]) => [
   "Guessing right isn't knowing. If you weren't sure, flag it. Nobody's grading your honesty but the exam.",
   "Nobody drifts into a 5. You're building one, and today is a brick.",
 ];
-/** One line for the top of the page. x = { days: to the exam, ahead, started: any skill learned, learning: skills left, weekend, off, soon, inClub, back: started today from earlier work, practice: exams run all year } */
-export function coachLine(x, day, { lines, id }) {
-  const EVERY = every(lines), at = day + ({ biology: 4, chemistry: 8 }[id] || 0);
+/** One line for the top of the page. x = { days: to the exam, ahead, started: any skill learned, learning: skills left, weekend, off, soon, inClub, back: started today from earlier work, practice: exams run all year, weeks: the plan runs for a set number of weeks, not to a test date } */
+export function coachLine(x, day, { lines, id, noCalc }) {
+  const EVERY = every(lines), at = day + ({ biology: 4, chemistry: 8, physics1: 2, environmental: 6, ushistory: 10, government: 5 }[id] || 0);
   const d = (n) => `${n} ${n === 1 ? "day" : "days"}`;
-  if (x.days <= 1) return "Tomorrow's the day. Nothing new tonight. Pack your calculator, go to bed, and trust the work.";
+  if (x.weeks && x.days <= 7) return x.days <= 1 ? "Last day of the plan. Clear what's left, then take a bow. You finished something hard." : "Final week. Keep the reviews going and hunt down the last few misses. Strong finish.";
+  if (x.days <= 1) return `Tomorrow's the day. Nothing new tonight. ${noCalc ? "Pack your pens" : "Pack your calculator"}, go to bed, and trust the work.`;
   if (x.days <= 7) return "Exam week. Short sessions, real sleep, no cramming. You've already done the hard part.";
   if (x.off) return "Day off. Resting is part of training. Be back tomorrow.";
   if (x.soon) return "The plan is loaded. All that's missing is you.";

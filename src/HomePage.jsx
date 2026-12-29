@@ -13,6 +13,8 @@ import { openProfilePanel } from "./lib/profileSlot";
 import { useFavorites } from "./hubs/recipes/favorites";
 import { useLayout } from "./lib/layoutPrefs";
 import { Scenery } from "./components/Ridges";
+import Club5Crest from "./hubs/shared/club5/Crest";
+import Patch from "./hubs/sat/math/Patch";
 import DoorArt from "./components/DoorArt";
 import { VERSION, FOUNDED } from "./version";
 import { useReview } from "./hubs/sat/review/store";
@@ -59,6 +61,7 @@ export default function HomePage() {
   const [session, setSession] = useState(getSession());
   const [ap, setAp] = useState(null);
   const [other, setOther] = useState(null);
+  const [mine, setMine] = useState(null); // courses with a plan (lib/enroll.js), and what each one has for today
   const [edit, setEdit] = useState(false);
   const layout = useLayout("home-layout-v1", SECTIONS);
   const recipeFavs = useFavorites().favs.length;
@@ -68,7 +71,8 @@ export default function HomePage() {
   useEffect(() => onSession(setSession), []);
   useEffect(() => {
     let live = true;
-    Promise.all([loadApProgress(), loadOtherProgress()]).then(([a, o]) => { if (live) { setAp(a); setOther(o); } });
+    const plans = import("./lib/enroll").catch(() => null); // never holds the page up if it can't load
+    Promise.all([loadApProgress(), loadOtherProgress(), plans]).then(([a, o, e]) => { if (live) { if (e) setMine({ list: e.courses(), aim: e.aim }); setAp(a); setOther(o); } });
     return () => { live = false; };
   }, [session && session.id]);
 
@@ -144,8 +148,15 @@ export default function HomePage() {
       bar: pct(mastered, types), note: <><b>{mastered}</b> of {types} question types mastered</>,
     });
     items.sort((a, b) => (b.last - a.last) || (b.weight - a.weight));
-    return items.filter((it) => !isHidden(it.sec === "prep" ? "college" : it.sec)).slice(0, 3);
-  }, [ap, other, isHidden, satDue]);
+    // the courses they're enrolled in come first, with today's work; anything else they've been studying fills the row
+    const on = (mine?.list || []).filter((x) => x.on).map((x) => ({
+      ...items.find((it) => it.key === x.key), key: x.key, to: x.to, title: x.name, on: true, go: () => mine.aim(x.id), where: x.say || "Your plan",
+      accent: SUBJECT_COLORS[x.id] || (x.id === "sat" ? SAT_COLOR : HS_COLOR), deep: SUBJECT_DEEP[x.id] || (x.id === "sat" ? SAT_DEEP : HS_DEEP),
+      icon: x.c ? <Club5Crest c={x.c} marks={x.rank.marks} size={34} label="" /> : x.id === "sat" ? <Patch size={36} label="" /> : <HorseshoeCrest size={32} stars={x.rank.stars} label="" />,
+    }));
+    const rest = items.filter((it) => !on.some((x) => x.key === it.key) && !isHidden(it.sec === "prep" ? "college" : it.sec));
+    return [...on, ...rest.slice(0, Math.max(0, 3 - on.length))];
+  }, [ap, other, isHidden, mine, satDue]);
 
   // One short line on a card, only when there is something worth saying.
   const apUsed = ap ? Object.values(ap).filter((x) => x.started) : [], n = (k, one, many = one + "s") => `${k} ${k === 1 ? one : many}`;
@@ -205,7 +216,7 @@ export default function HomePage() {
 
         {returning && !edit && (
           <section aria-label="Pick up where you left off">
-            <div className="pickup">{resume.map((it) => <PickupCard key={it.key} item={it} />)}</div>
+            <div className={`pickup${resume.some((it) => it.on) ? " mine" : ""}${resume.length > 3 ? ` many${resume.length === 4 ? " four" : ""}` : ""}`}>{resume.map((it) => <PickupCard key={it.key} item={it} />)}</div>
           </section>
         )}
 
@@ -245,7 +256,7 @@ export default function HomePage() {
 // One slim row, so the six main cards stay on the first screen.
 function PickupCard({ item }) {
   return (
-    <Link to={item.to} className="pickup-card" style={{ "--accent": item.accent, "--accent-deep": item.deep }} title={item.last > 0 ? `Last studied ${timeAgo(item.last)}` : undefined}>
+    <Link to={item.to} onClick={item.go} className={`pickup-card${item.on ? " on" : ""}`} style={{ "--accent": item.accent, "--accent-deep": item.deep }} title={item.last > 0 ? `Last studied ${timeAgo(item.last)}` : undefined}>
       <span className="tile-icon">{item.icon}</span>
       <span className="pickup-main"><span className="pickup-title">{item.title}</span><span className="pickup-where">{item.where}</span></span>
       <span className="pickup-go">Continue →</span>

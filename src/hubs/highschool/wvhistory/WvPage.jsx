@@ -12,6 +12,7 @@ import PLAN_CSS from "../../shared/club5/planCss";
 import NotFoundPage from "../../../NotFoundPage";
 import CALLOUTS from "./callouts";
 import Cards from "./Cards";
+import Length, { endOf } from "../../shared/club5/Length";
 import CSS from "./css";
 import Crest, { StarIcon } from "./Crest";
 import Md from "./Md";
@@ -21,7 +22,7 @@ import StateMap, { TRAVEL, travelOf } from "./StateMap";
 import { COUNTIES } from "./geo";
 import { BANK, FIND, LESSON, ORDER, SPREAD, TESTS, UNITS, shuffle } from "./content";
 import { TESTED, testedFor } from "./tested";
-import { BELTS, BY, TEST, dayOf, isoOf, newPlan, owed, pick, rank, wvReport } from "./engine";
+import { BELTS, BY, dayOf, isoOf, newPlan, owed, pick, rank, wvReport } from "./engine";
 import { ESSAY, begin, drop, get, put, update, usePlan } from "./store";
 import { EssayPage, Songs } from "./Extras";
 
@@ -50,11 +51,12 @@ function Result({ name, s, onDone, onLesson }) {
 }
 
 function Settings({ s, day, first }) {
-  const base = s.plan || { by: BY, start: day, test: TEST }, [p, setP] = useState(base), n = p.by.reduce((a, b) => a + b, 0), P = n > 0 && wvReport({ ...s, plan: newPlan(s, p, day) }, day)?.plan, save = () => update((x, d) => { x.plan = newPlan(x, p, d); }), dirty = first || JSON.stringify([p.by, p.start, p.test]) !== JSON.stringify([base.by, base.start, base.test]);
-  return <><h3 style={{ marginTop: first ? 22 : 8 }}>Which days are lesson days?</h3><div className="wv-pick wv-days" role="group" aria-label="Lesson days" style={{ gap: 8 }}>{DAYS.map((d, i) => <button key={d} type="button" style={{ flex: "0 0 auto" }} aria-pressed={p.by[i] > 0} aria-label={d} onClick={() => setP({ ...p, by: p.by.map((v, j) => (j === i ? (v ? 0 : 1) : v)) })}>{d.slice(0, 3)}</button>)}</div>
-    <div className="c5-row left c5-setup"><label>First day<input type="date" value={isoOf(p.start)} onChange={(e) => e.target.value && setP({ ...p, start: dayOf(e.target.value) })} /></label><label>Test day<input type="date" value={p.test} min={isoOf(day + 14)} onChange={(e) => e.target.value && dayOf(e.target.value) > day + 6 && setP({ ...p, test: e.target.value })} /></label></div>
-    <p className="c5-lead" role="status">{!n ? "Pick at least one day." : P?.late ? `${some(P.late, "lesson")} won't fit before the test. Add a day.` : P?.last ? `${some(n, "lesson")} a week. Last lesson: ${fmt(P.last, { month: "long", day: "numeric", year: "numeric" })}.` : "Every lesson is learned."} The state picks the real test day, usually in late winter of 8th grade. Change it here when you find out.</p>
-    <button type="button" className="c5-btn big" disabled={!n || !dirty} onClick={save}>{first ? "Start my plan" : "Save the change"}</button></>;
+  const base = s.plan || { by: BY, start: day, test: "", weeks: 0 }, [p, setP] = useState(base), n = p.by.reduce((a, b) => a + b, 0), P = n > 0 && !!p.test && wvReport({ ...s, plan: newPlan(s, p, day) }, day)?.plan, save = () => update((x, d) => { x.plan = newPlan(x, p, d); }), dirty = first || JSON.stringify([p.by, p.start, p.test]) !== JSON.stringify([base.by, base.start, base.test]);
+  return <><h3 style={{ marginTop: first ? 22 : 8 }}>How long do you want this to take?</h3><div style={{ margin: "10px 0 20px" }}><Length value={{ weeks: p.weeks || 0, test: p.test }} from={p.start} day={day} lengths={[16, 24, 32, 52]} onChange={(v) => setP({ ...p, ...v })} /></div>
+    <h3>Which days are lesson days?</h3><div className="wv-pick wv-days" role="group" aria-label="Lesson days" style={{ gap: 8 }}>{DAYS.map((d, i) => <button key={d} type="button" style={{ flex: "0 0 auto" }} aria-pressed={p.by[i] > 0} aria-label={d} onClick={() => setP({ ...p, by: p.by.map((v, j) => (j === i ? (v ? 0 : 1) : v)) })}>{d.slice(0, 3)}</button>)}</div>
+    <div className="c5-row left c5-setup"><label>First day<input type="date" value={isoOf(p.start)} onChange={(e) => e.target.value && setP({ ...p, start: dayOf(e.target.value), ...(p.weeks ? { test: endOf(dayOf(e.target.value), p.weeks) } : {}) })} /></label></div>
+    <p className="c5-lead" role="status">{!p.test ? "Pick a length, or the test date if you know it." : !n ? "Pick at least one day." : !P ? "Pick a later date." : P?.late ? `${some(P.late, "lesson")} won't fit. Add a day, or give it more time.` : P?.last ? `${some(n, "lesson")} a week. Last lesson: ${fmt(P.last, { month: "long", day: "numeric", year: "numeric" })}.` : "Every lesson is learned."} The state picks the real test day, usually in late winter of 8th grade. You can change this whenever you find out.</p>
+    <button type="button" className="c5-btn big" disabled={!n || !P || !dirty} onClick={save}>{first ? "Start my plan" : "Save the change"}</button></>;
 }
 
 function Belts({ r }) {
@@ -79,7 +81,7 @@ function Plan({ s, day, open, onLesson, onTab }) {
   return <>{!!r.inClub && !s.clubSeen && <Moment onDone={() => update((x) => { x.clubSeen = 1; })} items={[{ tone: "black", kick: "Thirteen stars. Every miss cleared. The score.", title: "You're a black belt", text: "A black belt is a white belt who never quit.", art: <Belt name="Black" width={310} moment="belt" /> }, { tone: "black", kick: "Welcome", title: "You're in the Horseshoe Club", text: "Now go show the state of West Virginia what you know about it.", art: <Crest member size={218} moment="member" /> }]} />}
     <header className="c5-banner"><button type="button" className="c5-crest" onClick={() => setTab("belts")} aria-label="Your Horseshoe Club crest. See what the stars mean"><Crest stars={r.rank.stars} member={!!r.inClub} size={104} label="" /></button><div style={{ flex: 1 }}><p>{r.inClub ? "Horseshoe Club member" : "The road to the Horseshoe Club"}</p><h1>{name ? `${name}'s West Virginia Plan` : "My West Virginia Plan"}</h1><span>{COACH[day % COACH.length]}</span></div><button type="button" className="c5-crest wv-belt" onClick={() => setTab("belts")} aria-label={`Your rank: ${r.rank.label}. See your belts`}><span style={{ display: "block", background: "#FFF6E0", borderRadius: 12, padding: "10px 12px 7px", textAlign: "center", color: "#2E3B29", fontWeight: 800, fontSize: 14.5 }}><Belt name={r.rank.name} stripes={r.rank.stripes} width={112} label="" />{r.rank.name} belt</span></button></header>
     <div className="c5-seg" role="group" aria-label="Plan pages">{[["today", "Today"], ["cal", "Calendar"], ["belts", "Belts and Stars"]].map(([k, n]) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)}>{n}</button>)}</div>
-    {plan && <div className="c5-stats"><div><b>{plan.learned} of {plan.total}</b>lessons learned</div><div><b>{plan.ahead > 0 ? `${some(plan.ahead, "day")} ahead` : plan.ahead < 0 ? `${some(-plan.ahead, "day")} behind` : "On schedule"}</b>{plan.last ? `last lesson ${fmt(plan.last, { month: "short", day: "numeric", year: "numeric" })}` : "every lesson learned"}</div><div><b>{r.owing}</b>missed {r.owing === 1 ? "question" : "questions"} to clear</div><div><b>{some(plan.days, "day")}</b>to the test</div></div>}
+    {plan && <div className="c5-stats"><div><b>{plan.learned} of {plan.total}</b>lessons learned</div><div><b>{plan.ahead > 0 ? `${some(plan.ahead, "day")} ahead` : plan.ahead < 0 ? `${some(-plan.ahead, "day")} behind` : "On schedule"}</b>{plan.last ? `last lesson ${fmt(plan.last, { month: "short", day: "numeric", year: "numeric" })}` : "every lesson learned"}</div><div><b>{r.owing}</b>missed {r.owing === 1 ? "question" : "questions"} to clear</div><div><b>{some(plan.days, "day")}</b>to {plan.frame ? "the finish line" : "the test"}</div></div>}
     {plan?.late > 0 && <p className="c5-tight" role="status"><b>Time is getting tight.</b> {some(plan.late, "lesson")} won't fit before the test. Add a lesson day on the Calendar page.</p>}
     {tab === "today" && (!P ? <section className="c5-card"><h2>Test day has come</h2><p className="c5-lead">Eat breakfast, read every question twice, and don't argue with question 12. If the date moved, change it on the Calendar page.</p></section> : <>
       <section className="c5-card"><div className="c5-head"><h2>{r.state === "soon" ? `You start ${fmt(plan && s.plan.start)}` : todo ? "Today" : r.did ? "Done. Nice work today." : r.off === 1 ? "Day off" : "Nothing due today"}</h2></div>{r.did && <p className="c5-lead">Finished so far: {r.did}.</p>}

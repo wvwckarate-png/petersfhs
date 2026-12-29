@@ -70,7 +70,7 @@ export function wvReport(raw, day) {
     if (d <= day) { if (l.q) more.push(`✓ ${some(l.q, "question")}, ${Math.round((l.ok / l.q) * 100)}% right`); if (l.t) more.push("✓ Practice test finished"); if (l.w) more.push("✓ Weak spots round"); }
     if (ex) more.push(ex === "test" ? "Practice test" : "Weak spots round"); if (off && d >= day) more.push(off === 1 ? "Day off" : "Reviews only");
     const lesson = plan && !off && d >= plan.start && d <= lastDay && plan.by[weekday(d)] > 0;
-    return { d, ...l, w: 0, learned: d <= day ? learned[d] || [] : [], fresh, reviews, more, off, mark: ex === "test" ? "exam" : ex ? "review" : off === 1 ? "off" : "", test: test === d, state: test === d ? "test" : work ? "did" : d === day ? "today" : d < day ? (lesson ? "missed" : "off") : fresh.length || reviews.length || ex ? "ahead" : off ? "off" : "rest" };
+    return { d, ...l, w: 0, learned: d <= day ? learned[d] || [] : [], fresh, reviews, more, off, mark: ex === "test" ? "exam" : ex ? "review" : off === 1 ? "off" : "", test: test === d, frame: s.plan?.weeks || 0, state: test === d ? "test" : work ? "did" : d === day ? "today" : d < day ? (lesson ? "missed" : "off") : fresh.length || reviews.length || ex ? "ahead" : off ? "off" : "rest" };
   };
   const none = { days: 0, n: 0, r: 0, x: 0, w: 0, missed: 0 }, span = (a, b) => { let o = none; for (let d = Math.max(a, from); d <= Math.min(b, day); d++) { const e = on(d); o = { days: o.days + (e.state === "did" ? 1 : 0), n: o.n + e.n, r: o.r + e.r, x: o.x + e.x, w: 0, missed: o.missed + (e.state === "missed" ? 1 : 0) }; } return o; }, weeks = []; for (let m = monday(day); m + 6 >= from; m -= 7) weeks.push({ m, ...span(m, m + 6) });
   const when = {}; for (const [d, l] of Object.entries(P?.learn || {})) for (const id of l) when[id] = +d;
@@ -80,7 +80,7 @@ export function wvReport(raw, day) {
   return {
     s, P, skill, exam: "Test", word: "lesson", missWord: "not passed yet", extra: ex, hasPlan: !!plan, state: !plan ? "none" : !P ? "over" : day < plan.start && !did.length ? "soon" : !todo.length ? (did.length ? "done" : "off") : did.length ? "part" : "waiting", did: list(did), todo: list(todo), begins: plan?.start || 0, off: s.off[day] || 0,
     names: { due: (P?.due || []).map((x) => NAMES[x.id]), fresh: (P?.now || []).map((id) => NAMES[id]) }, next: P ? Math.min(...Object.keys(P.learn).map(Number)) : 0, another: another(s, P, day),
-    plan: P && { days: P.test - day, learned: Object.keys(s.c).length, total: ORDER.length, ahead: P.ahead, last: P.last, late: P.rest, prep: P.prep }, cal: { from, to, on, total: span(from, day), weeks }, sure: P?.sure || 0, test, run: streak(s.log, day), week: span(day - 6, day),
+    plan: P && { frame: s.plan.weeks || 0, days: P.test - day, learned: Object.keys(s.c).length, total: ORDER.length, ahead: P.ahead, last: P.last, late: P.rest, prep: P.prep }, cal: { from, to, on, total: span(from, day), weeks }, sure: P?.sure || 0, test, run: streak(s.log, day), week: span(day - 6, day),
     every, weak: every.filter((x) => x.level === 1).sort((a, b) => b.miss - a.miss), rank: rank(s), owing: Object.keys(s.owe).length, seen: Object.keys(s.seen).filter((id) => /^\d/.test(id)).length, best: best(s), club: clubList(s), inClub: s.club || 0,
   };
 }

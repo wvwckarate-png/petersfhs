@@ -23,8 +23,9 @@ export const minutes = (n) => Math.round(n * 1.5);
 
 /** course: skills (in learning order), belts (skills won for blue, purple and brown), five (the exam percent that estimates as a 5),
     exams and essays (ids of the full practice exams), week { exam, essays, rest } (which weekdays they fall on; rest = the day later reviews move to), essayCount (single essay questions in the hub).
+    beltTest: the course has no full practice exams, so a mixed round of 40 questions stands in for them (its one exam id is "belt-test", passed at `five` percent).
     credit: earlier work in the hub counts when the plan starts (place, below), and full exams are spread out all the way to the test. */
-export function makeEngine({ skills: SKILLS, belts, five: FIVE, exams: EXAM_IDS, essays: ESSAY_IDS, essayCount, week, credit }) {
+export function makeEngine({ skills: SKILLS, belts, five: FIVE, exams: EXAM_IDS, essays: ESSAY_IDS, essayCount, week, credit, beltTest }) {
 const ORDER = SKILLS.map((s) => s.id), SKILL = Object.fromEntries(SKILLS.map((s) => [s.id, s])), UNIT_ORDER = [...new Set(SKILLS.map((s) => s.unit))], REST = week?.rest ?? WED;
 const cap = (d, busy) => (busy?.has(d) ? 1 : credit ? (weekend(d) ? 3 : 7) : weekend(d) ? 4 : 9); // most reviews in one day; the rest slide to the next one
 
@@ -57,7 +58,18 @@ function build(s, day) {
   if (p.goal && end && !P.rest) for (let d = Math.min(p.goal, end) + 1; d <= Math.max(p.goal, end); d++) if (p.by[weekday(d)]) ahead += end < p.goal ? 1 : -1;
   return { ...P, exams, busy, left, end, ahead, total: ORDER.length, now: P.learn[day] || [], due: P.review[day] || [], did: ORDER.filter((id) => s.c[id]?.d0 === day), won: ORDER.filter((id) => s.c[id]?.won).length };
 }
-function newPlan(s, { by = DEFAULT_BY, start: st, test }, day) { const plan = { by, start: st, test, made: day }; const P = build({ ...s, plan }, day); return { ...plan, goal: P?.last || 0 }; }
+function newPlan(s, { by = DEFAULT_BY, start: st, test, weeks = 0 }, day) { const plan = { by, start: st, test, made: day, ...(weeks ? { weeks } : {}) }; const P = build({ ...s, plan }, day); return { ...plan, goal: P?.last || 0 }; }
+/** The lightest pace that finishes in time, with room for the last reviews. Each try = [study days, new skills a day]; 1.5 is one skill on one study day and two on the next. */
+const PACES = [[[1, 2, 4, 5, 6], 1], [[1, 2, 3, 4, 5, 6], 1], [[1, 2, 4, 5, 6], 1.5], [[1, 2, 3, 4, 5, 6], 1.5], [[1, 2, 4, 5, 6], 2], [[1, 2, 3, 4, 5, 6], 2], [[0, 1, 2, 3, 4, 5, 6], 2]];
+const byOf = (days, per) => { let i = 0; return [0, 1, 2, 3, 4, 5, 6].map((d) => (!days.includes(d) ? 0 : per === 1.5 ? 1 + (i++ % 2) : per)); };
+function forecast(s, { by, start: st, test, weeks }, day) {
+  const plan = newPlan(s, { by, start: st, test, weeks }, day), P = build({ ...s, plan }, day); if (!P) return null;
+  const days = Object.keys(P.learn).map(Number).slice(0, 25), mins = days.length ? days.reduce((n, d) => n + P.learn[d].length * 22 + (P.review[d]?.length || 0) * minutes(FEWEST), 0) / days.length : 30; // 9 more below: second chances and essays, averaged out
+  return { plan, last: P.last, rest: P.rest, left: P.left.length, tight: P.rest > 0 || P.sure > P.test - 3, mins: Math.max(10, Math.round((mins + 9) / 5) * 5) };
+}
+function pace(s, o, day) { let f = null, x; for (x of PACES) { f = forecast(s, { ...o, by: byOf(...x) }, day); if (!f || !f.tight) break; } return { days: x[0], per: x[1], f }; }
+/** The fewest weeks that fit everything, at the fastest pace. */
+function fewest(s, st, day) { for (let w = 2; w < 60; w++) { const f = forecast(s, { by: byOf(...PACES.at(-1)), start: st, test: new Date((st + w * 7) * 864e5).toISOString().slice(0, 10), weeks: w }, day); if (f && !f.rest) return w; } return 60; }
 /** The next skill for someone working ahead, or null (today's cap reached, or nothing left). */
 const another = (P) => (P && P.left.length && !P.now.length && P.did.length < MOST ? P.left[0] : null);
 
@@ -118,7 +130,7 @@ function rank(s) {
 const unproven = (s) => ORDER.filter((id) => !s.c[id] || s.c[id].cr); // not passed yet inside this plan
 const good = (s) => EXAM_IDS.filter((id) => s.exams?.[id]?.pct >= FIVE).length;
 /** Club 5: every unit won, nothing owed, and a full practice exam in the 5 range (two of them, for a plan that started with credit). best = best exam percent, five = the cutoff. */
-const clubList = (s, best, five) => { const owing = Object.keys(s.owe).length, r = rank(s); return [[`All ${COUNT[UNIT_ORDER.length]} units won`, r.units === UNIT_ORDER.length, `${r.units} of ${UNIT_ORDER.length}`], ...(s.base ? [["Every skill proven again in this plan", !unproven(s).length, `${ORDER.length - unproven(s).length} of ${ORDER.length}`]] : []), ["No missed or flagged questions left", r.units === UNIT_ORDER.length && !owing, `${owing} to clear`], s.base ? [`${five}% or better on two full practice exams`, good(s) >= 2, `${Math.min(2, good(s))} of 2${best ? `, best so far ${best}%` : ""}`] : [`${five}% or better on a full practice exam`, best >= five, best ? `Best so far: ${best}%` : "None taken yet"]]; };
+const clubList = (s, best, five) => { const owing = Object.keys(s.owe).length, r = rank(s); return [[`All ${COUNT[UNIT_ORDER.length]} units won`, r.units === UNIT_ORDER.length, `${r.units} of ${UNIT_ORDER.length}`], ...(s.base ? [["Every skill proven again in this plan", !unproven(s).length, `${ORDER.length - unproven(s).length} of ${ORDER.length}`]] : []), ["No missed or flagged questions left", r.units === UNIT_ORDER.length && !owing, `${owing} to clear`], beltTest ? ["The Black Belt Test", best >= five, best ? `Best so far: ${best}%. You need ${five}%.` : `40 mixed questions, ${five}% to pass`] : s.base ? [`${five}% or better on two full practice exams`, good(s) >= 2, `${Math.min(2, good(s))} of 2${best ? `, best so far ${best}%` : ""}`] : [`${five}% or better on a full practice exam`, best >= five, best ? `Best so far: ${best}%` : "None taken yet"]]; };
 
 /* ---- plans that start with credit ----
    A student who has already worked through the hub starts from what that work shows. For each skill with most of its questions answered:
@@ -143,11 +155,18 @@ function place(s, got, bank, units, day) {
 }
 /** The full exams still to take, counted back from the test: one every other week, multiple choice and essays in turn. A missed one moves to the next free week. */
 function slots(s, P, day) {
-  const mc = EXAM_IDS.filter((id) => !s.exams?.[id]).map((id) => ({ k: "exam", id })), fr = ESSAY_IDS.filter((id) => !s.essays?.[id]).map((id) => ({ k: "frqexam", id })), list = []; while (mc.length || fr.length) list.push((fr.length > mc.length ? fr : mc).shift());
+  const mc = EXAM_IDS.filter((id) => !(beltTest ? s.exams?.[id]?.pct >= FIVE : s.exams?.[id])).map((id) => ({ k: "exam", id })), fr = ESSAY_IDS.filter((id) => !s.essays?.[id]).map((id) => ({ k: "frqexam", id })), list = []; while (mc.length || fr.length) list.push((fr.length > mc.length ? fr : mc).shift());
   const free = [], from = Math.max(day, s.plan.start, P.last ? P.last + 3 : 0); if (P.rest) return {}; for (let d = from; d < P.test - 3; d++) if (weekday(d) === week.exam && !s.off?.[d] && !(d === day && s.log[d]?.t)) free.push(d);
   if (free.length < list.length) { for (let d = from; d < P.test - 3; d++) if (weekday(d) === REST && !s.off?.[d] && !(d === day && s.log[d]?.t)) free.push(d); free.sort((a, b) => a - b); } // short on time: two a week
+  if (beltTest && list.length) return free.length ? { [free[Math.max(0, free.length - 3)]]: list[0] } : {}; // three weeks before the exam, and every week after that until it's passed
   const pick = new Set(); for (let j = 0; j < list.length; j++) { const i = free.length - 1 - 2 * j; if (i >= 0) pick.add(free[i]); } for (const d of free) if (pick.size < list.length) pick.add(d);
   return Object.fromEntries([...pick].sort((a, b) => a - b).map((d, i) => [d, list[i]]));
+}
+/** The Black Belt Test: questions from every unit in turn, a different skill each time, the ones not seen for longest first. bank = { [skill]: [questions] } */
+function testSet(s, bank, n = 40) {
+  const units = UNIT_ORDER.map((u) => { const l = ORDER.filter((id) => SKILL[id].unit === u).map((id) => [...(bank[id] || [])].sort(old(s))), out = []; for (let i = 0; l.some((x) => x[i]); i++) out.push(...l.map((x) => x[i]).filter(Boolean).sort(old(s))); return out; }), set = [];
+  for (let i = 0; set.length < n && units.some((u) => u[i]); i++) for (const u of units) if (u[i] && set.length < n) set.push(u[i]);
+  return set;
 }
 /** Those exams, plus one essay question on each essay day, the weakest unit first. */
 function spread(s, P, day) {
@@ -156,5 +175,5 @@ function spread(s, P, day) {
   if (known.length) for (let d = day; d < P.test - 1; d++) if (!out[d] && !s.off?.[d] && d >= s.plan.start && week.essays.includes(weekday(d)) && u < essayCount && !(d === day && (s.log[d]?.e || s.log[d]?.t))) out[d] = { k: "essay", unit: known[u++ % known.length] };
   return out;
 }
-return { SKILLS, ORDER, SKILL, UNIT_ORDER, FIVE, BELTS, advance, build, newPlan, another, extras, owed, lessonSet, reviewSet, chances, note, rank, clubList, place };
+return { SKILLS, ORDER, SKILL, UNIT_ORDER, FIVE, BELTS, advance, build, newPlan, byOf, forecast, pace, fewest, another, extras, owed, lessonSet, reviewSet, chances, note, rank, clubList, place, testSet };
 }

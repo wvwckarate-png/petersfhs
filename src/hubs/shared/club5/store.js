@@ -26,7 +26,7 @@ function usePlan() {
 const logOf = (s, day) => (s.log[day] ||= { n: 0, r: 0, x: 0, q: 0, ok: 0 });
 const count = (s, day, skill, ok) => { const l = logOf(s, day); l.q++; if (ok) l.ok++; if (skill) { const k = (s.k[skill] ||= { n: 0, ok: 0 }); k.n++; if (ok) k.ok++; } };
 
-/** Starts a round ("m" second chances, "l:9.1" lesson, "r:9.1" review), or picks up the one already going. */
+/** Starts a round ("m" second chances, "l:9.1" lesson, "r:9.1" review, "t:belt-test" the Black Belt Test), or picks up the one already going. */
 const begin = (key, ids) => ids.length && update((s, day) => { if (!s.open[key] || s.open[key].res) s.open[key] = { day, ids, a: {}, ok: {} }; });
 /** One answer in a round. The last one grades the round. */
 function answer(key, id, choice, ok, skill) {
@@ -38,6 +38,7 @@ function answer(key, id, choice, ok, skill) {
     if (kind === "l" && !s.c[sk]) { s.c[sk] = start(day); l.n++; }
     if (kind === "r" && s.c[sk]) { const first = !s.c[sk].won; if (s.c[sk].cr) res.old = 1; res.how = result(right, n); res.stage = s.c[sk].step; s.c[sk] = advance(s.c[sk], res.how, day); res.due = s.c[sk].due; l.r++; if (res.how !== "pass") l.x = (l.x || 0) + 1; if (first && s.c[sk].won) res.won = 1; }
     if (kind === "m") { l.m = (l.m || 0) + 1; res.clear = o.ids.filter((x) => o.ok[x] && !s.owe[x]).length; }
+    if (kind === "t") { const pct = Math.round((right / n) * 100); s.exams[sk] = { at: Date.now(), pct: Math.max(pct, s.exams[sk]?.pct || 0) }; res.pct = pct; l.t = 1; }
     const now = rank(s); if (now.name !== was.name) res.belt = now.name; else if (now.stripes > was.stripes) { res.stripe = now.stripes; res.on = now.name; }
     const unit = now.per.find((x, i) => x.won === x.n && was.per[i].won < x.n); if (unit) res.unit = unit.u;
     o.res = res;

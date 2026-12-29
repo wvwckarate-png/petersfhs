@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback } from "react";
+import React, { useState, useEffect, useMemo, useCallback, lazy, Suspense } from "react";
 import { storage } from "../../lib/storage";
 import { logAttempt } from "../../lib/cloud";
 import { Link } from "react-router-dom";
@@ -13,6 +13,9 @@ import { useMcqPosition } from "../shared/useMcqPosition";
 import QuestionScrubber from "../shared/QuestionScrubber";
 import NewMaterialCard from "../shared/NewMaterialCard";
 import { newQuestions, isRecent, useNewFilter } from "../shared/newMaterial";
+import plan from "./plan/hub"; // My Plan
+import { RankTag } from "../shared/club5/Rank";
+import Flag from "../shared/club5/Flag";
 import BrandLogo from "../../components/BrandLogo";
 import ProfileSlot from "../../components/ProfileSlot";
 
@@ -20,10 +23,12 @@ const ENVSCI_COLORS = {
   sage: "#6B8F5E", sageDeep: "#4A6B3F", sagePale: "#E7EFE4", sagePill: "#D0E0C9",
 };
 
+const Plan = lazy(() => import("./plan/Plan")); // My Plan
 const MCQ_STORAGE_KEY = "envsci-hub-mcq-progress-v1";
 const NAV_STORAGE_KEY = "envsci-hub-last-nav-v1";
 
 const MODES = [
+  { id: "plan", label: "My Plan" },
   { id: "study", label: "Study Guides" },
   { id: "mcq", label: "MCQ Practice" },
   { id: "frq", label: "FRQ Practice" },
@@ -32,6 +37,14 @@ const MODES = [
 
 function ModeIcon({ id, size = 16 }) {
   const common = { width: size, height: size, viewBox: "0 0 24 24", fill: "none" };
+  if (id === "plan") {
+    return (
+      <svg {...common}>
+        <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" strokeWidth="1.7"/>
+        <path d="M3.5 10H20.5M8 3V6.5M16 3V6.5M8.5 15L11 17.3L15.5 12.8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/>
+      </svg>
+    );
+  }
   if (id === "study") {
     return (
       <svg {...common}>
@@ -155,10 +168,17 @@ export default function EnvSciencePage() {
 
   function selectChoice(q, idx) {
     if (answered[q.id] && answered[q.id].correct) return; // locked only once correct
-    const next = { ...answered, [q.id]: { selected: idx, correct: idx === q.correct, ts: Date.now() } };
-    setAnswered(next);
-    persistAnswers(next);
-    logAttempt({ hub: "apes", kind: "mcq", item: q.id, unit: String(unitId), chosen: idx, correct: idx === q.correct });
+    record({ q, bank: true, unit: unitId }, idx);
+    plan.store.outside(q.id, idx === q.correct, plan.skillOf(q)); // misses come back in My Plan
+  }
+  // An answer from MCQ Practice or from My Plan. Practice exam questions that come back in the plan aren't part of the practice bank's totals.
+  function record({ q, bank, unit: u }, idx) {
+    if (bank) {
+      const next = { ...answered, [q.id]: { selected: idx, correct: idx === q.correct, ts: Date.now() } };
+      setAnswered(next);
+      persistAnswers(next);
+    }
+    logAttempt({ hub: "apes", kind: "mcq", item: q.id, unit: String(u), chosen: idx, correct: idx === q.correct });
   }
 
   async function resetProgress(scopeUnitId) {
@@ -244,7 +264,7 @@ export default function EnvSciencePage() {
   }
 
   return (
-    <div style={S.page}>
+    <div style={S.page} className={mode === "plan" ? "on-plan" : undefined}>
       <style>{getEngineCSS(ENVSCI_COLORS)}</style>
       {/* TOP BAR */}
       <div style={S.topbar}>
@@ -264,6 +284,7 @@ export default function EnvSciencePage() {
           </div>
           <div className="topbar-actions">
             <Link to="/" style={S.backToHubPill} className="mode-pill-hover topbar-back">← Home</Link>
+            <RankTag c={plan.course} store={plan.store} where="top" onOpen={() => setMode("plan")} />
             <ProfileSlot />
           </div>
         </div>
@@ -282,11 +303,12 @@ export default function EnvSciencePage() {
               <span style={S.modePillIcon}><ModeIcon id={m.id} /></span>{m.label}
             </button>
           ))}
+          <RankTag c={plan.course} store={plan.store} where="cell" onOpen={() => setMode("plan")} />
         </div>
       </div>
 
-      <div style={S.body} className="app-body" data-no-sidebar={mode === "dashboard" || mode === "exams" || globalReview ? "true" : undefined}>
-        {mode !== "dashboard" && mode !== "exams" && !globalReview && (
+      <div style={S.body} className="app-body" data-no-sidebar={mode === "dashboard" || mode === "plan" || mode === "exams" || globalReview ? "true" : undefined}>
+        {mode !== "dashboard" && mode !== "plan" && mode !== "exams" && !globalReview && (
           <button style={S.unitSwitcher} className="mobile-only-switcher" onClick={() => setSidebarOpen(true)} aria-haspopup="dialog" aria-expanded={sidebarOpen}>
             <span style={S.unitSwitcherLeft}>
               <span style={S.unitSwitcherNum}>Unit {unit.id}</span>
@@ -298,7 +320,7 @@ export default function EnvSciencePage() {
           </button>
         )}
 
-        {mode !== "dashboard" && mode !== "exams" && !globalReview && (
+        {mode !== "dashboard" && mode !== "plan" && mode !== "exams" && !globalReview && (
           <div
             style={S.drawerBackdrop}
             className={sidebarOpen ? "app-sidebar-backdrop open" : "app-sidebar-backdrop"}
@@ -428,6 +450,7 @@ export default function EnvSciencePage() {
                               <div style={S.explanation}>
                                 <div style={S.explanationLabel}>Discussion</div>
                                 <p style={S.explanationText}><Explanation text={q.explanation} picked={a.selected} correct={q.correct} /></p>
+                                <Flag q={q} answer={a} plan={plan} />
                                 <StudyLink content={STUDY_CONTENT} questions={QUESTIONS} q={q} unitId={qUnitId} onStudy={(u, sid) => openStudy(u, sid, "your missed questions")} />
                               </div>
                             )}
@@ -586,6 +609,7 @@ export default function EnvSciencePage() {
                           <div style={S.explanation}>
                             <div style={S.explanationLabel}>Discussion</div>
                             <p style={S.explanationText}><Explanation text={q.explanation} picked={a.selected} correct={q.correct} /></p>
+                            <Flag q={q} answer={a} plan={plan} />
                             <StudyLink content={STUDY_CONTENT} questions={QUESTIONS} q={q} unitId={unitId} onStudy={(u, sid) => openStudy(u, sid, "the question")} />
                           </div>
                         )}
@@ -689,6 +713,13 @@ export default function EnvSciencePage() {
                 </div>
               )}
             </div>
+          )}
+
+          {mode === "plan" && (
+            <Suspense fallback={<div style={{ color: "#767F73", padding: 20 }}>Loading your plan…</div>}>
+              <Plan onRecord={record} onStudy={(u, sid) => openStudy(u, sid, "your plan")}
+                onFrq={(u, id) => { switchUnit(u); setActiveFrq(id); setMode("frq"); }} />
+            </Suspense>
           )}
 
           {mode === "dashboard" && (
