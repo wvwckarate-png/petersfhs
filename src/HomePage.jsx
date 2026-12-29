@@ -72,6 +72,14 @@ export default function HomePage() {
     return () => { live = false; };
   }, [session && session.id]);
 
+  // The Wall of Fame looks for new medals once the page is up; it loads by itself so it never slows this page down.
+  const [wall, setWall] = useState(null);
+  useEffect(() => {
+    let live = true;
+    const t = setTimeout(() => import("./wall/awards").then((m) => m.loadWall()).then((w) => { if (live) setWall(w); }).catch(() => {}), 400);
+    return () => { live = false; clearTimeout(t); };
+  }, [session && session.id]);
+
   const signedIn = !!session && !session.expired;
   const deviceHasProgress = useMemo(() => !session && legacyEntries().length > 0, [session]);
 
@@ -175,7 +183,8 @@ export default function HomePage() {
 
       <div className="home-hello">
         <div>
-          <div className="eyebrow">{date}</div>
+          <div className="home-date"><div className="eyebrow">{date}</div>
+            {(signedIn || (wall && wall.count > 0)) && <Link to="/wall" className="home-wall"><svg width="13" height="17" viewBox="0 0 30 38" aria-hidden="true"><path d="M6 0h7l5 14h-6z" fill="#6F2219" /><path d="M24 0h-7l-5 14h6z" fill="#A63A2B" /><circle cx="15" cy="24" r="12.5" fill="#D9A32B" stroke="#6E4A06" strokeWidth="1.5" /></svg>Wall of Fame{wall && !wall.first && wall.fresh.length > 0 && <em>{wall.fresh.length} new</em>}</Link>}</div>
           <h1>{returning ? `${name ? `${greeting()}, ${name}` : "Welcome back"}.` : name ? `${greeting()}, ${name}.` : "What are we learning today?"}</h1>
         </div>
         <p className="home-quote">"Each thing you learn is one more thing you know."<b>Michael D. Peters, DVM</b></p>

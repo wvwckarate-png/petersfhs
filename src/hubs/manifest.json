@@ -541,7 +541,7 @@
  "sat": {
   "words": 250,
   "questions": 250,
-  "mathTypes": 39,
+  "mathTypes": 41,
   "rwTypes": 11,
   "wordIds": [
    "easy-6-6",

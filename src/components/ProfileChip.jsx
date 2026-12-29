@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
+import { Link } from "react-router-dom";
 import { getSlot, onSlot } from "../lib/profileSlot";
 import {
   getSession, onSession, onSync, getSyncState, listProfiles, createProfile, signIn, signOut, renameProfile,
@@ -230,6 +231,11 @@ export default function ProfileChip() {
             {mode === "welcome" && session && (
               <div style={{ display: "grid", gap: 12 }}>
                 <div style={{ fontSize: 13.5, color: MUTED }}>{statusText(sync, session)}</div>
+
+                <Link to="/wall" onClick={close} className="pf-wall">
+                  <svg width="30" height="38" viewBox="0 0 30 38" aria-hidden="true"><path d="M6 0h7l5 14h-6z" fill="#6F2219" /><path d="M24 0h-7l-5 14h6z" fill="#A63A2B" /><circle cx="15" cy="24" r="12.5" fill="#D9A32B" stroke="#6E4A06" /><circle cx="15" cy="24" r="9.3" fill="none" stroke="#FFE9A8" strokeWidth="1.2" /><path d="M15 17.6l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6z" fill="#FFF7DC" stroke="#6E4A06" strokeWidth=".7" /></svg>
+                  <span><b>Your Wall of Fame</b><small>Your belts, crests and medals</small></span><i aria-hidden="true">→</i>
+                </Link>
 
                 {canImport && !importMsg && !legacySkipped() && (
                   <div style={{ background: "#FBF6E6", border: "1px solid #EADBA0", borderRadius: 12, padding: 14 }}>

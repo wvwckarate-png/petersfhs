@@ -1,6 +1,7 @@
 // Builds src/hubs/manifest.json: a small summary of every AP subject (units, question counts, study-guide sections)
 // so the home page and hub pages can show progress without loading each subject's full content (about 1 MB each).
 // Runs automatically before `npm run dev` and `npm run build`.
+import "./ext-hook.mjs";
 import { writeFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
@@ -44,7 +45,7 @@ for (const s of SUBJECTS) {
 
 // SAT vocabulary totals (flash cards and question bank)
 const vocab = await import(pathToFileURL(path.join(root, "src/hubs/sat/vocab/core.js")).href);
-const mathTypes = (await Promise.all(["algebra", "advanced", "data", "geometry"].map((f) => import(pathToFileURL(path.join(root, `src/hubs/sat/math/types/${f}.js`)).href)))).reduce((n, m) => n + m.default.length, 0);
+const mathTypes = (await import(pathToFileURL(path.join(root, "src/hubs/sat/math/types/index.js")).href)).TYPES.length;
 const rwTypes = (await import(pathToFileURL(path.join(root, "src/hubs/sat/rw/types.js")).href)).TYPES.length;
 const count = (o) => Object.values(o).reduce((n, a) => n + a.length, 0);
 const sat = { words: count(vocab.WORDS), questions: count(vocab.QUESTIONS), mathTypes, rwTypes, wordIds: Object.values(vocab.WORDS).flat().map((w) => w.id), questionIds: Object.values(vocab.QUESTIONS).flat().map((q) => q.id) };

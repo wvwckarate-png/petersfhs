@@ -1,0 +1,18 @@
+// Checks the Wall of Fame: the totals it counts to match the courses, medal ids are unique, medals survive numbers going down, and new ones are celebrated once.
+// Run: node --import ./scripts/ext-hook.mjs scripts/check-wall.mjs
+import fs from "fs";
+const mem = new Map(); globalThis.localStorage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k), key: (i) => [...mem.keys()][i] ?? null, get length() { return mem.size; } };
+globalThis.document ||= { addEventListener() {}, visibilityState: "visible" }; globalThis.window ||= { addEventListener() {}, dispatchEvent() {}, localStorage };
+const root = "../src/", { MOVES } = await import(root + "hubs/sat/math/desmosMoves.js"), { TYPES } = await import(root + "hubs/sat/math/types/index.js"), { SAT_TOTALS } = await import(root + "lib/progress.js"), W = await import(root + "wall/awards.js"), { ORDER } = await import(root + "hubs/highschool/wvhistory/lessons.js");
+let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log("BAD", m); } }, put = (k, v) => mem.set("petersfhs:" + k, JSON.stringify(v)), saved = () => JSON.parse(mem.get("petersfhs:wall-cards-v1"));
+ok(MOVES.length === W.DESMOS, `Desmos moves ${MOVES.length}`); ok(TYPES.length === SAT_TOTALS.mathTypes, `math types ${TYPES.length}, manifest ${SAT_TOTALS.mathTypes}`);
+ok((fs.readFileSync("src/hubs/physics2/lens/LensLab.jsx", "utf8").match(/const GOALS = \[([\s\S]*?)\n\];/)[1].match(/^ {2}\["/gm) || []).length === W.GOALS, "lens goals");
+let w = await W.loadWall(); ok(w.count === 0 && w.first && !w.next.length, "empty wall"); ok(w.clubs.every((c) => !c.started), "no clubs"); ok(w.clubs.find((c) => c.id === "wv").of === ORDER.length, "WV lessons"); W.celebrated();
+const t0 = Date.UTC(2026, 10, 2, 17), day = 864e5, ans = (n) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`${1 + (i % 8)}-${i}`, { selected: 0, correct: true, ts: t0 + (i % 6) * day }]));
+put("biology-hub-mcq-progress-v1", ans(120)); w = await W.loadWall(); ok(w.fresh.map((m) => m.id).sort().join() === "days-5,q-100", "new: " + w.fresh.map((m) => m.id)); ok(w.fresh.every((m) => m.day > 0), "dated");
+w = await W.loadWall(); ok(w.fresh.length === 2, "still waiting to be shown"); W.celebrated(); w = await W.loadWall(); ok(!w.fresh.length && w.count === 2, "celebrated once");
+put("biology-hub-mcq-progress-v1", ans(3)); w = await W.loadWall(); ok(w.count === 2, "medals stay"); ok(!w.next.some((m) => m.id === "q-100"), "not offered again");
+put("biology-exams-v1", { sample: { status: "completed" } }); w = await W.loadWall(); ok(!saved().got["exam-1"], "a sample is not a full exam"); put("biology-exams-v1", { "exam-1": { status: "completed" } }); w = await W.loadWall(); ok(saved().got["exam-1"] > 0, "full exam");
+put("sat-math-v1", { t: Object.fromEntries(TYPES.map((t) => [t.id, { s: "master", p: 1 }])), n: 6000, dz: Object.fromEntries(MOVES.map((m) => [m.id, { ok: 1 }])), club: { drill: { best: 10 } } }); w = await W.loadWall(); ok(w.clubs[0].member && w.clubs[0].rank.name === "Black", "800 Club black belt"); ok(w.medals.some((m) => m.id === "math-41" && m.below === 3), "top of the ladder"); ok(new Set(w.medals.map((m) => m.family)).size === w.medals.length, "one medal per ladder"); ok(saved().got["ten-10"] === undefined && saved().got.ten > 0, "Hard Ten");
+const src = fs.readFileSync("src/wall/awards.js", "utf8"); ok(!/brynne|matthew|michael/i.test(src + fs.readFileSync("src/wall/WallPage.jsx", "utf8")), "no names");
+console.log(`${w.count} medals in the test, bad ${bad || "none"}`); process.exit(bad ? 1 : 0);

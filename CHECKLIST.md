@@ -48,6 +48,7 @@ The College Board publishes a free Course and Exam Description for each AP subje
 - [x] West Virginia history course with Golden Horseshoe test prep, inside High School: version 1 live in v9.47.0 (62 lessons, 277 practice questions, flashcards, adaptive plan, one 50-question practice test, Map Lab, belts and crest, parent page)
 - [x] West Virginia history, second pass: all 62 lessons fact-checked, 19 new maps, charts, drawings and timelines, Practice Tests 2 and 3, a true horseshoe shape on the club crest (v9.48.0)
 - [x] Club 5 daily plan, belts and crest for AP Biology and AP Chemistry, starting from work already done; parent page shows both (v9.48.0)
+- [x] Wall of Fame (/wall): framed crests and belts from every club, plus medals for milestones across the site; opened from the profile panel and the home page (v9.49.0)
 - [ ] West Virginia history, later: practice tests 2 and 3 (drafts are saved outside the repo; test 3 needs one question cut)
 - [ ] Offered, not approved: figure-based practice MCQs for every unit (none of the 615 has a figure)
 
