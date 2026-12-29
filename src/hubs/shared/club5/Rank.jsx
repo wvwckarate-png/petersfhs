@@ -17,14 +17,14 @@ const css = `
 @media (min-width:1360px){ .rk2-rail{display:block;} .on-plan .rk2-tag{display:none;} }
 @media (max-width:760px){ .rk2-tag.top{display:none;} .rk2-tag.cell{display:inline-flex; justify-content:center; padding:1px 8px; min-height:0;} }
 @media (prefers-reduced-motion:reduce){ .rk2-side{transition:none;} }`;
-const say = (r) => (r.next ? `${r.next.need} ${r.next.need === 1 ? "skill" : "skills"} to ${r.next.what}` : r.name === "Black" ? "Club 5 member" : "Almost Club 5");
+const say = (r, { club }) => (r.next ? `${r.next.need} ${r.next.need === 1 ? "skill" : "skills"} to ${r.next.what}` : r.name === "Black" ? `${club} member` : `Almost ${club}`);
 
 /** where: "top" (in the bar) or "cell" (phones: the open spot after the page buttons). */
 export function RankTag({ c, store, where, onOpen }) {
   const s = store.usePlan(); if (!s.plan) return null; const r = c.engine.rank(s);
-  return <><style>{recolor(css, c.tint)}</style><button type="button" className={`rk2 rk2-tag ${where}`} onClick={() => { openBelts(c); onOpen(); }} aria-label={`Your rank: ${r.label}. ${say(r)}. See your belts`} title={say(r)}><Belt name={r.name} stripes={r.stripes} width={where === "top" ? 70 : 62} label="" />{where === "top" && r.name + " belt"}</button></>;
+  return <><style>{recolor(css, c.tint)}</style><button type="button" className={`rk2 rk2-tag ${where}`} onClick={() => { openBelts(c); onOpen(); }} aria-label={`Your rank: ${r.label}. ${say(r, c.words)}. See your belts`} title={say(r, c.words)}><Belt name={r.name} stripes={r.stripes} width={where === "top" ? 70 : 62} label="" />{where === "top" && r.name + " belt"}</button></>;
 }
 export function RankBadge({ c, store }) {
   const s = store.usePlan(); if (!s.plan) return null; const r = c.engine.rank(s);
-  return <div className="rk2-rail"><style>{recolor(css, c.tint)}</style><button type="button" className="rk2 rk2-side" onClick={() => openBelts(c)} aria-label={`Your rank: ${r.label}. ${say(r)}. See your belts`}><span className="rk2-in"><i><Belt name={r.name} stripes={r.stripes} width={104} label="" /></i><b>{r.name} belt</b>{r.stripes > 0 && <span>{r.stripes} {r.stripes === 1 ? "stripe" : "stripes"}</span>}<span>{say(r)}</span></span></button></div>;
+  return <div className="rk2-rail"><style>{recolor(css, c.tint)}</style><button type="button" className="rk2 rk2-side" onClick={() => openBelts(c)} aria-label={`Your rank: ${r.label}. ${say(r, c.words)}. See your belts`}><span className="rk2-in"><i><Belt name={r.name} stripes={r.stripes} width={104} label="" /></i><b>{r.name} belt</b>{r.stripes > 0 && <span>{r.stripes} {r.stripes === 1 ? "stripe" : "stripes"}</span>}<span>{say(r, c.words)}</span></span></button></div>;
 }

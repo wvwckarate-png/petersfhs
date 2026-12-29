@@ -5,7 +5,7 @@ import { stageOf, weekday } from "./engine.js";
 const some = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`, monday = (d) => d - ((weekday(d) + 6) % 7);
 const list = (a) => (a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a.at(-1)}`);
 export const extraName = (e) => (!e ? "" : e.id === "belt-test" ? "The Black Belt Test" : e.k === "exam" ? `Practice Exam ${e.id.slice(-1)}` : e.k === "frqexam" ? `Essay Exam ${e.id.slice(-1)}` : "One essay question");
-export function makeReport({ engine: { ORDER, SKILL, FIVE, another, build, chances, clubList, extras, rank }, exams: EXAM_IDS, essays: ESSAY_IDS, unitName: UNIT_NAME, beltTest }) {
+export function makeReport({ engine: { ORDER, SKILL, FIVE, another, build, chances, clubList, extras, rank }, exams: EXAM_IDS, essays: ESSAY_IDS, unitName: UNIT_NAME, beltTest, words: W }) {
 const bestExam = (s) => Math.max(0, ...EXAM_IDS.map((id) => s.exams?.[id]?.pct || 0));
 
 return function report(raw, day) {
@@ -31,7 +31,7 @@ return function report(raw, day) {
   const did = [L.n && some(L.n, "new skill"), L.r && some(L.r, "review"), L.m && "second chances", L.e && "an essay question", L.t && (beltTest ? "the Black Belt Test" : "a practice exam")].filter(Boolean), todo = [second && some(second, "second chance"), due.length && some(due.length, "review"), fresh.length && some(fresh.length, "new skill"), todayExtra && extraName(todayExtra).replace("One", "one").replace(/^The B/, "the B")].filter(Boolean);
   const wait = plan && day < plan.start, best = bestExam(s), week = span(day - 6, day);
   return {
-    s, P, skill, base: s.base || null, checks: cards.filter(([, c]) => c.cr).length, exam: plan?.weeks ? "Finish line" : "AP exam", missWord: "not passed yet", extra: todayExtra, state: !plan ? "none" : wait && !did.length ? "soon" : !todo.length ? (did.length ? "done" : "off") : did.length ? "part" : "waiting", did: list(did), todo: list(todo), begins: plan?.start || 0,
+    s, P, skill, base: s.base || null, checks: cards.filter(([, c]) => c.cr).length, exam: plan?.weeks ? "Finish line" : W.examShort, missWord: "not passed yet", extra: todayExtra, state: !plan ? "none" : wait && !did.length ? "soon" : !todo.length ? (did.length ? "done" : "off") : did.length ? "part" : "waiting", did: list(did), todo: list(todo), begins: plan?.start || 0,
     names: { due: due.map((r) => SKILL[r.id].name), fresh: fresh.map((id) => SKILL[id].name) }, hasPlan: !!plan, next: P ? Math.min(...Object.keys(P.learn).map(Number)) : 0, another: another(P), off: s.off[day] || 0,
     plan: P && { weeks: plan.weeks || 0, frame: plan.weeks || 0, days: P.test - day, learned: cards.length, total: ORDER.length, ahead: P.ahead, last: P.last, end: P.end, late: P.rest, tight: P.rest > 0 || P.sure > P.test - 7 },
     cal: { from, to, on, total: span(from, day), weeks }, sure: P?.sure || 0, test, run: streak(s.log, day), week, every, weak: every.filter((x) => x.level === 1).sort((a, b) => b.miss - a.miss),

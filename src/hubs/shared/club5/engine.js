@@ -12,7 +12,7 @@ export const FEWEST = 5; // questions in a review
 export const dayOf = (iso) => (iso ? today(new Date(iso + "T12:00")) : 0);
 export const weekend = (d) => weekday(d) === 0 || weekday(d) === 6;
 export const DEFAULT_BY = [0, 1, 1, 0, 1, 1, 1];
-export const COUNT = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+export const COUNT = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
 const WED = 3;
 /** What a waiting review is called. A check-up is the first look at a skill that came in from earlier work. */
 export const stageOf = (c) => (c.cr ? "Check-up" : stage(c));
@@ -24,8 +24,9 @@ export const minutes = (n) => Math.round(n * 1.5);
 /** course: skills (in learning order), belts (skills won for blue, purple and brown), five (the exam percent that estimates as a 5),
     exams and essays (ids of the full practice exams), week { exam, essays, rest } (which weekdays they fall on; rest = the day later reviews move to), essayCount (single essay questions in the hub).
     beltTest: the course has no full practice exams, so a mixed round of 40 questions stands in for them (its one exam id is "belt-test", passed at `five` percent).
+    gentle: offer lighter paces than usual, so the plan lasts about as long as the class.
     credit: earlier work in the hub counts when the plan starts (place, below), and full exams are spread out all the way to the test. */
-export function makeEngine({ skills: SKILLS, belts, five: FIVE, exams: EXAM_IDS, essays: ESSAY_IDS, essayCount, week, credit, beltTest }) {
+export function makeEngine({ skills: SKILLS, belts, five: FIVE, exams: EXAM_IDS, essays: ESSAY_IDS, essayCount, week, credit, beltTest, gentle }) {
 const ORDER = SKILLS.map((s) => s.id), SKILL = Object.fromEntries(SKILLS.map((s) => [s.id, s])), UNIT_ORDER = [...new Set(SKILLS.map((s) => s.unit))], REST = week?.rest ?? WED;
 const cap = (d, busy) => (busy?.has(d) ? 1 : credit ? (weekend(d) ? 3 : 7) : weekend(d) ? 4 : 9); // most reviews in one day; the rest slide to the next one
 
@@ -61,13 +62,15 @@ function build(s, day) {
 function newPlan(s, { by = DEFAULT_BY, start: st, test, weeks = 0 }, day) { const plan = { by, start: st, test, made: day, ...(weeks ? { weeks } : {}) }; const P = build({ ...s, plan }, day); return { ...plan, goal: P?.last || 0 }; }
 /** The lightest pace that finishes in time, with room for the last reviews. Each try = [study days, new skills a day]; 1.5 is one skill on one study day and two on the next. */
 const PACES = [[[1, 2, 4, 5, 6], 1], [[1, 2, 3, 4, 5, 6], 1], [[1, 2, 4, 5, 6], 1.5], [[1, 2, 3, 4, 5, 6], 1.5], [[1, 2, 4, 5, 6], 2], [[1, 2, 3, 4, 5, 6], 2], [[0, 1, 2, 3, 4, 5, 6], 2]];
+/** Lighter still, for courses taken alongside a class (gentle): used when the last new skill still lands three weeks before the end. */
+const GENTLE = [[[1, 3], 1], [[1, 3, 5], 1], [[1, 2, 4, 5], 1]];
 const byOf = (days, per) => { let i = 0; return [0, 1, 2, 3, 4, 5, 6].map((d) => (!days.includes(d) ? 0 : per === 1.5 ? 1 + (i++ % 2) : per)); };
 function forecast(s, { by, start: st, test, weeks }, day) {
   const plan = newPlan(s, { by, start: st, test, weeks }, day), P = build({ ...s, plan }, day); if (!P) return null;
   const days = Object.keys(P.learn).map(Number).slice(0, 25), mins = days.length ? days.reduce((n, d) => n + P.learn[d].length * 22 + (P.review[d]?.length || 0) * minutes(FEWEST), 0) / days.length : 30; // 9 more below: second chances and essays, averaged out
-  return { plan, last: P.last, rest: P.rest, left: P.left.length, tight: P.rest > 0 || P.sure > P.test - 3, mins: Math.max(10, Math.round((mins + 9) / 5) * 5) };
+  return { plan, last: P.last, rest: P.rest, left: P.left.length, tight: P.rest > 0 || P.sure > P.test - 7, /* the same line report.js draws, so a plan never warns on day one about the pace it picked itself */ mins: Math.max(10, Math.round((mins + 9) / 5) * 5) };
 }
-function pace(s, o, day) { let f = null, x; for (x of PACES) { f = forecast(s, { ...o, by: byOf(...x) }, day); if (!f || !f.tight) break; } return { days: x[0], per: x[1], f }; }
+function pace(s, o, day) { let f = null, x; if (gentle) for (x of GENTLE) { f = forecast(s, { ...o, by: byOf(...x) }, day); if (f && !f.tight && f.last <= dayOf(o.test) - 21) return { days: x[0], per: x[1], f }; } for (x of PACES) { f = forecast(s, { ...o, by: byOf(...x) }, day); if (!f || !f.tight) break; } return { days: x[0], per: x[1], f }; }
 /** The fewest weeks that fit everything, at the fastest pace. */
 function fewest(s, st, day) { for (let w = 2; w < 60; w++) { const f = forecast(s, { by: byOf(...PACES.at(-1)), start: st, test: new Date((st + w * 7) * 864e5).toISOString().slice(0, 10), weeks: w }, day); if (f && !f.rest) return w; } return 60; }
 /** The next skill for someone working ahead, or null (today's cap reached, or nothing left). */

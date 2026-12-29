@@ -2,7 +2,7 @@
 import { COUNT } from "./engine.js";
 const Cap = (n) => COUNT[n][0].toUpperCase() + COUNT[n].slice(1);
 // lines = the subject's own three (plan/course.js); offset keeps two subjects from saying the same thing on the same day
-const every = ([a, b, c]) => [
+const every = ([a, b, c], goal) => [
   "Show up, do the list, go live your life. That's the whole secret.",
   "You don't need to be in the mood. You need the first question. Start there.",
   a,
@@ -14,11 +14,11 @@ const every = ([a, b, c]) => [
   "Explain one of today's ideas out loud at dinner. If you can teach it, you own it. They'll survive.",
   "Hard is supposed to feel hard. That's the feeling of getting better, not a sign to stop.",
   "Guessing right isn't knowing. If you weren't sure, flag it. Nobody's grading your honesty but the exam.",
-  "Nobody drifts into a 5. You're building one, and today is a brick.",
+  `Nobody drifts into ${goal}. You're building one, and today is a brick.`,
 ];
-/** One line for the top of the page. x = { days: to the exam, ahead, started: any skill learned, learning: skills left, weekend, off, soon, inClub, back: started today from earlier work, practice: exams run all year, weeks: the plan runs for a set number of weeks, not to a test date } */
-export function coachLine(x, day, { lines, id, noCalc }) {
-  const EVERY = every(lines), at = day + ({ biology: 4, chemistry: 8, physics1: 2, environmental: 6, ushistory: 10, government: 5 }[id] || 0);
+/** One line for the top of the page. x = { days: to the exam, ahead, started: any skill learned, learning: skills left, weekend, off, soon, inClub, back: started today from earlier work, practice: exams run all year, test: the Black Belt Test stands in for exams, weeks: the plan runs for a set number of weeks, not to a test date } */
+export function coachLine(x, day, { lines, id, noCalc, words: { goal } }) {
+  const EVERY = every(lines, goal), at = day + ({ biology: 4, chemistry: 8, physics1: 2, environmental: 6, ushistory: 10, government: 5 }[id] ?? [...id].reduce((n, ch) => n + ch.charCodeAt(0), 0));
   const d = (n) => `${n} ${n === 1 ? "day" : "days"}`;
   if (x.weeks && x.days <= 7) return x.days <= 1 ? "Last day of the plan. Clear what's left, then take a bow. You finished something hard." : "Final week. Keep the reviews going and hunt down the last few misses. Strong finish.";
   if (x.days <= 1) return `Tomorrow's the day. Nothing new tonight. ${noCalc ? "Pack your pens" : "Pack your calculator"}, go to bed, and trust the work.`;
@@ -27,8 +27,8 @@ export function coachLine(x, day, { lines, id, noCalc }) {
   if (x.soon) return "The plan is loaded. All that's missing is you.";
   if (x.inClub) return "You're in. Now stay sharp, because members do their reviews too.";
   if (x.back) return "You're not starting over. You're starting from everything you've already done. Now we make it stick.";
-  if (!x.started) return "Day one. Plenty of people want a 5. You're about to start working for one.";
-  if (!x.learning && (!x.practice || day % 5 === 0)) return "Every skill is in. Now we play full games: real exams, real clock, and we hunt down every miss.";
+  if (!x.started) return `Day one. Plenty of people want ${goal}. You're about to start working for one.`;
+  if (!x.learning && (!x.practice || day % 5 === 0)) return x.test ? "Every skill is in. Now it's reviews, the Black Belt Test, and hunting down every last miss." : "Every skill is in. Now we play full games: real exams, real clock, and we hunt down every miss.";
   if (x.ahead <= -2) return `You're ${d(-x.ahead)} behind. No speech. Do today's list, add one extra skill on a good day, and we're back on it.`;
   if (x.weekend) return "Weekend session. Keep it short, keep it sharp, then go be a person.";
   if (x.ahead >= 3 && day % 3 === 0) return `You're ${d(x.ahead)} ahead. That's not luck, that's you showing up. Hold the pace.`;

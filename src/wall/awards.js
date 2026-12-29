@@ -8,7 +8,7 @@ import { PREP_COURSES } from "../hubs/college/courses";
 import { today } from "../hubs/sat/review/schedule";
 import { rank as satRank } from "../hubs/sat/math/club";
 import { rank as wvRank, best as wvBest } from "../hubs/highschool/wvhistory/engine";
-import { CLUBS as C5, QUESTIONS_OF } from "../lib/clubs";
+import { CLUBS as C5, QUESTIONS_OF, placeOf } from "../lib/clubs";
 
 export const KEY = "wall-cards-v1";
 export const DESMOS = 34, GOALS = 6; // Desmos moves in the SAT course and goals in the Lens Lab (scripts/check-wall.mjs keeps these right)
@@ -18,7 +18,7 @@ const some = (n, one, many = one + "s") => `${n.toLocaleString("en-US")} ${n ===
 /** Most courses count work done before the plan. Until the plan is started, this works out the same belt the plan would start him with, and saves nothing.
     It needs the subject's questions, so they are only loaded here, on the wall itself. */
 async function early(c) {
-  const got = get(`${AP[c.id].hubKey}-mcq-progress-v1`), s = { c: {}, seen: {}, owe: {}, k: {} }; if (Object.keys(get(c.key).c || {}).length || get(c.key).plan || !Object.keys(got).length) return null;
+  const got = get(`${placeOf(c).hubKey}-mcq-progress-v1`), s = { c: {}, seen: {}, owe: {}, k: {} }; if (Object.keys(get(c.key).c || {}).length || get(c.key).plan || !Object.keys(got).length) return null;
   try {
     const { QUESTIONS, skillOf, sync } = await QUESTIONS_OF[c.id](), bank = {}; for (const q of Object.values(QUESTIONS).flat()) { const k = q && skillOf(q); if (k) (bank[k] ||= []).push(q.id); }
     c.engine.place(s, got, bank, sync.unitScores(), today()); return c.engine.rank(s).won ? s : null;
@@ -30,7 +30,7 @@ function clubs(before = {}) {
   const math = get("sat-math-v1"), t = Object.values(math.t || {}), patches = t.filter((x) => x.p).length, all = SAT_TOTALS.mathTypes, r = satRank(patches, all), wv = { c: {}, owe: {}, tests: [], ...get("highschool-wv-history-plan-cards-v1") }, w = wvRank(wv);
   return [
     { id: "sat", kind: "patch", name: "The 800 Club", area: "SAT Math", to: "/sat/math/club", started: t.length > 0, member: patches >= all, rank: r, n: patches, of: all, unit: "patch", units: "patches" },
-    ...C5.map((c) => { const s = { c: {}, owe: {}, exams: {}, ...get(c.key), ...before[c.id] }, q = c.engine.rank(s); return { id: c.id, kind: "crest", c, name: "Club 5", area: c.name, to: `/ap/${c.id}`, started: !!s.plan || Object.keys(s.c).length > 0, waiting: !!before[c.id], member: !!s.club, rank: q, marks: q.marks, n: q.won, of: c.skills.length, unit: "skill won", units: "skills won" }; }),
+    ...C5.map((c) => { const s = { c: {}, owe: {}, exams: {}, ...get(c.key), ...before[c.id] }, q = c.engine.rank(s); return { id: c.id, kind: "crest", c, name: c.words.club === "Club 5" ? "Club 5" : `The ${c.words.club}`, college: !!c.college, area: c.name, to: placeOf(c).route, started: !!s.plan || Object.keys(s.c).length > 0, waiting: !!before[c.id], member: !!s.club, rank: q, marks: q.marks, n: q.won, of: c.skills.length, unit: "skill won", units: "skills won" }; }),
     { id: "wv", kind: "shoe", name: "The Horseshoe Club", area: "West Virginia History", to: "/high-school/wv-history", started: !!wv.plan || Object.keys(wv.c).length > 0, member: !!wv.club, rank: w, marks: w.stars, n: w.won, of: 62, unit: "lesson won", units: "lessons won" },
   ];
 }
@@ -69,7 +69,7 @@ export async function loadWall(full = false) {
     ...subjects.map((s) => one(`all-${s.id}`, s.name, s.done, s.mcqTotal, 3, `Every question in ${s.name}`, `All ${some(s.mcqTotal, "practice question")} answered. There are none left.`, "All", "questions")),
     ...subjects.map((s) => one(`read-${s.id}`, s.name, s.sectionsDone, s.sectionTotal, 2, `Every ${s.name} study guide`, `All ${some(s.sectionTotal, "section")} finished, first page to last.`, "All", "guides")),
     ...ladder("exam", "AP", exams, [[1, 1], [4, 2], [10, 3], [20, 4]], (k) => (k === 1 ? "First full AP exam" : `${k} full AP exams`), (k) => (k === 1 ? "Sat down and finished a full practice exam." : `Finished ${k} full practice exams, multiple choice or essay.`), undefined, "AP exams"),
-    ...C5.map((c) => one(`five-${c.id}`, c.name, Math.max(0, ...Object.values(get(c.key).exams || {}).map((e) => e.pct || 0)), c.five, 3, c.beltTest ? `Black Belt Test, ${c.short}` : `A 5 on a ${c.short} exam`, c.beltTest ? `Got ${c.five}% or better on 40 questions from every unit, all mixed together.` : `Scored ${c.five}% or better on a full practice exam. That estimates as a 5.`, c.beltTest ? "80%" : "5", c.beltTest ? "passed" : c.short)),
+    ...C5.map((c) => one(`five-${c.id}`, c.name, Math.max(0, ...Object.values(get(c.key).exams || {}).map((e) => e.pct || 0)), c.five, 3, c.beltTest ? `Black Belt Test, ${c.short}` : `A 5 on a ${c.short} exam`, c.beltTest ? `Got ${c.five}% or better on 40 questions from every unit, all mixed together.` : `Scored ${c.five}% or better on a full practice exam. That estimates as a 5.`, c.beltTest ? `${c.five}%` : "5", c.beltTest ? "passed" : c.short)),
     one("lens", "AP Physics 2", goals, GOALS, 2, "Lens Lab, all six", "Made the light do all six things on the list.", "6", "lens goals"),
     ...ladder("math", "SAT Math", sat.mathMastered, [[1, 1], [10, 1], [25, 2], [SAT_TOTALS.mathTypes, 3]], (k) => (k === 1 ? "First math type mastered" : k === SAT_TOTALS.mathTypes ? "Every math type mastered" : `${k} math types mastered`), (k) => (k === 1 ? "Went 5 for 5 on a mastery check." : `Went 5 for 5 on ${k} mastery checks.`), undefined, "math types"),
     ...ladder("rw", "SAT Reading and Writing", sat.rwMastered, [[1, 1], [5, 2], [SAT_TOTALS.rwTypes, 3]], (k) => (k === 1 ? "First reading type mastered" : k === SAT_TOTALS.rwTypes ? "Every reading and writing type mastered" : `${k} reading and writing types mastered`), (k) => (k === 1 ? "Passed a reading and writing mastery check." : `Passed ${k} reading and writing mastery checks.`), undefined, "R&W types"),

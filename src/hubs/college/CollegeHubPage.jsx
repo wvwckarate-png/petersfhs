@@ -6,11 +6,13 @@ import { due, usePrep } from "./prep/store";
 import CourseIcon from "./CourseIcon";
 import HubTopBar from "../../components/HubTopBar";
 import { HubHero } from "../../components/Ridges";
+import { useCourses } from "../../lib/enroll";
+import EnrollBadge from "../../components/EnrollBadge";
 
 const ORDER = ["foundation", "", "business", "exph", "support"];
 
 export default function CollegeHubPage() {
-  const prep = usePrep(), dueNow = due(prep).length;
+  const plans = useCourses(), prep = usePrep(), dueNow = due(prep).length;
   return (
     <div style={styles.page}>
       <HubTopBar title="College Hub" titleColor={NAVY} tagColor="#767F73" border="#ECEAE3" pillBg={NAVY_PALE} pillColor={NAVY} />
@@ -37,13 +39,13 @@ export default function CollegeHubPage() {
 
       <section style={{ ...styles.area, borderTop: `5px solid ${NAVY}` }} aria-labelledby="college-companion">
         <h2 id="college-companion" style={styles.areaTitle}>College Companion</h2>
-        <p style={styles.areaText}>Full courses to use during the semester: study guides, flashcards and practice questions.</p>
+        <p style={styles.areaText}>Full courses to use during the semester. Open one to look around, or press + to enroll and get a daily plan, a calendar and belts.</p>
         <div style={{ ...styles.grid, margin: "18px 0 0" }}>
-          {ORDER.flatMap((k) => COURSES.filter((c) => (c.section || "") === k && COURSE_PAGES[c.id])).map((c) => (
-            <Link key={c.id} to={`/college/${c.id}`} style={{ ...styles.card, ...styles.plain }} className="college-card">
+          {ORDER.flatMap((k) => COURSES.filter((c) => (c.section || "") === k && COURSE_PAGES[c.id])).map((c) => { const plan = plans.find((x) => x.id === c.id && x.c?.college); return (
+            <div key={c.id} className="tile-wrap"><Link to={`/college/${c.id}`} style={{ ...styles.card, ...styles.plain, ...(plan ? { paddingRight: 52 } : {}) }} className="college-card">
               <div style={styles.iconBadge}><CourseIcon id={c.id} size={28} /></div>
               <div style={styles.cardText}><div style={styles.cardName}>{c.name}</div><div style={styles.cardCode}>{c.code}</div></div>
-            </Link>))}
+            </Link><EnrollBadge x={plan} /></div>); })}
         </div>
         <details style={{ marginTop: 18 }}><summary style={styles.later}>Coming later</summary><ul style={styles.laterList}>{COURSES.filter((c) => !COURSE_PAGES[c.id]).map((c) => <li key={c.id}>{c.name} <span style={{ color: GOLD_DEEP, fontWeight: 700 }}>{c.code}</span></li>)}</ul></details>
       </section>

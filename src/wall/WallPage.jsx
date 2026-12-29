@@ -54,7 +54,7 @@ export default function WallPage() {
     }).catch(() => { if (live) setW({ clubs: [], medals: [], next: [], start: [], count: 0 }); });
     return () => { live = false; };
   }, [who && who.id]);
-  const mine = w ? w.clubs.filter((x) => x.started) : [], others = w ? w.clubs.filter((x) => !x.started) : [];
+  const mine = w ? w.clubs.filter((x) => x.started) : [], others = w ? w.clubs.filter((x) => !x.started && !x.college) : [], campus = w ? w.clubs.filter((x) => !x.started && x.college) : [];
   return (
     <div className="wf"><style>{css}</style>
       <header className="site-header"><div className="site-header-inner"><BrandLogo height={46} /><div className="topbar-actions"><Link className="btn-ghost" to="/">← Home</Link><ProfileSlot /></div></div></header>
@@ -70,7 +70,7 @@ export default function WallPage() {
           <section><h2>Medals</h2>{w.medals.length ? <><p className="wf-lead">Pick one to see it land again.</p><ul className="wf-medals">{w.medals.map((m) => <li key={m.id}><button type="button" onClick={() => setShow([moment(m)])}><Medal m={m} size={98} /><b>{m.title}</b><span>{m.area} · {METAL_NAME[m.metal]}</span>{m.below > 0 && <span>and {m.below} earlier {m.below === 1 ? "one" : "ones"}</span>}{m.day > 0 && <span>{dateOf(m.day)}</span>}</button></li>)}</ul></>
             : <><p className="wf-lead">These three are the easiest to reach. They turn to color when you earn them.</p><ul className="wf-medals wf-off">{w.start.map((m) => <li key={m.id}><div><Medal m={m} size={98} /><b>{m.title}</b><span>{TO_DO[m.id]}</span></div></li>)}</ul></>}</section>
           {w.next.length > 0 && <section><h2>Next up</h2><p className="wf-lead">The closest ones first.</p><ul className="wf-next">{w.next.slice(0, 9).map((m) => <li key={m.id}><div><b>{m.title}</b><span>{m.n.toLocaleString("en-US")} of {m.need.toLocaleString("en-US")}{m.family.startsWith("five") && "%"}</span></div><span className="wf-bar" aria-hidden="true"><i style={{ width: `${Math.max(3, m.share * 100)}%` }} /></span></li>)}</ul></section>}
-          {others.length > 0 && <section><h2>{mine.length ? "More clubs to join" : "Clubs to join"}</h2><p className="wf-lead">Each one has its own belts, white to black.</p><div className="wf-more">{others.map((x) => <Link key={x.id} to={x.to}><Badge x={x} size={56} label="" /><span><b>{x.name}: {x.area}</b><span>{join(x)}</span></span></Link>)}</div></section>}
+          {others.length + campus.length > 0 && <section><h2>{mine.length ? "More clubs to join" : "Clubs to join"}</h2><p className="wf-lead">Each one has its own belts, white to black.</p><div className="wf-more">{others.map((x) => <Link key={x.id} to={x.to}><Badge x={x} size={56} label="" /><span><b>{x.name}: {x.area}</b><span>{join(x)}</span></span></Link>)}{campus.length > 0 && <Link to="/college"><Badge x={campus[0]} size={56} label="" /><span><b>The 4.0 Club: College</b><span>{campus.length} courses to pick from</span></span></Link>}</div></section>}
           {!who && <section><p>These awards are saved on this device only. <button type="button" className="btn-dark" onClick={openProfilePanel}>Sign in</button></p></section>}
           {mine.length > 0 && <BeltCredit />}
         </div>}

@@ -10,7 +10,7 @@ import { dayDate, today } from "./hubs/sat/review/schedule";
 import { parentClose, parentData, parentOpen, parentPass } from "./lib/cloud";
 import { activity, gradeList, lastSeen, monday, reader, satReport } from "./lib/parent";
 import { Belts, Calendar, Pick, Skills, VIEW_CSS } from "./ParentViews";
-import { CLUBS } from "./lib/clubs";
+import { CLUBS, placeOf } from "./lib/clubs";
 import HorseshoeCrest from "./hubs/highschool/wvhistory/Crest";
 import { wvReport } from "./hubs/highschool/wvhistory/engine";
 import { AP, loadApProgress, loadOtherProgress, pct, timeAgo } from "./lib/progress";
@@ -64,22 +64,22 @@ function Sat({ r, name }) {
     <section className="sm-card"><h3>Practice tests</h3><Trend tests={r.tests} />{r.tests.length ? <ul className="pp-list">{r.tests.map((t) => <li key={t.at}><b>{t.name}, {date(t.at)}</b><span>{t.rw && t.math ? <><b style={{ color: "#2A2350" }}>{t.rw + t.math}</b>: Reading and Writing {t.rw}, Math {t.math}</> : t.math ? `Math ${t.math}` : `Reading and Writing ${t.rw}`}</span></li>)}</ul> : <p style={{ margin: "4px 0 0" }}>None finished yet.</p>}{r.testNow > 0 && <p style={{ margin: "8px 0 0" }}>Practice Test {r.testNow} is in progress.</p>}{r.tests.length > 0 && <p className="pp-note" style={{ margin: "8px 0 0" }}>Scores are estimates.</p>}</section></>;
 }
 
-/** One AP subject's Club 5 plan. The report is the same one the student's own page uses. */
+/** One AP subject's Club 5 plan, or a college course's 4.0 Club plan. The report is the same one the student's own page uses. */
 function Club({ c, r, name }) {
   const { plan: p } = r, now = {
     done: ["Today's work is done", `${name} finished ${r.did}.`], part: ["Partway through today's work", `Done so far: ${r.did}. Still to go: ${r.todo}.`], waiting: ["Today's work hasn't been started", `On the list: ${r.todo}.`],
     off: r.off === 1 ? ["Day off today", "The plan has already moved things over."] : ["Nothing due today", Number.isFinite(r.next) && r.next ? `The next new skill comes ${fmt(r.next, { weekday: "long", month: "long", day: "numeric" })}.` : "Everything is caught up."],
-    soon: [`Starts ${fmt(r.begins, { weekday: "long", month: "long", day: "numeric" })}`, "The plan is set up and ready."], none: ["The plan is off", `${name} can turn it back on under My Plan in the ${c.name} Hub.`] }[r.state];
+    soon: [`Starts ${fmt(r.begins, { weekday: "long", month: "long", day: "numeric" })}`, "The plan is set up and ready."], none: ["The plan is off", `${name} can turn it back on under My Plan in ${c.name}.`] }[r.state];
   return <>
     <section className={`sm-card pp-now ${r.state}`}><p className="sm-kick">{c.name}, today</p><h2>{now[0]}</h2><p>{now[1]}</p>{r.names.due.length > 0 && <p className="pp-note"><b>Review:</b> {r.names.due.join(", ")}</p>}{r.names.fresh.length > 0 && <p className="pp-note"><b>New:</b> {r.names.fresh.join(", ")}</p>}</section>
     <div className="pp-stats">
-      {p && <div><b>{p.tight ? "Time is tight" : p.ahead > 0 ? `${some(p.ahead, "day")} ahead` : p.ahead < 0 ? `${some(-p.ahead, "day")} behind` : "On schedule"}</b>{p.last ? `Last new skill ${fmt(p.last)}.` : "Every skill has been learned."} {some(p.days, "day")} to {p.weeks ? "the finish line" : "the AP exam"}.</div>}
-      <div><b>{r.every.filter((x) => x.level).length} of {r.every.length} skills learned</b>{r.won} won for good{r.base ? "" : " at Day 7"}.{r.checks > 0 && ` ${some(r.checks, "skill")} from before the plan still to check.`} {r.seen} of {AP[c.id].units.reduce((n, u) => n + u.mcq, 0)} practice questions seen.</div>
-      <div><Belt name={r.rank.name} stripes={r.rank.stripes} width={120} label="" /><b>{r.rank.label}</b>{r.inClub ? "In Club 5." : r.rank.next ? `${some(r.rank.next.need, "more skill")} to win for ${r.rank.next.what.replace(/^your /, "the ")}.` : `All ${c.word} units won.`}</div>
+      {p && <div><b>{p.tight ? "Time is tight" : p.ahead > 0 ? `${some(p.ahead, "day")} ahead` : p.ahead < 0 ? `${some(-p.ahead, "day")} behind` : "On schedule"}</b>{p.last ? `Last new skill ${fmt(p.last)}.` : "Every skill has been learned."} {some(p.days, "day")} to {p.weeks ? "the finish line" : c.words.exam}.</div>}
+      <div><b>{r.every.filter((x) => x.level).length} of {r.every.length} skills learned</b>{r.won} won for good{r.base ? "" : " at Day 7"}.{r.checks > 0 && ` ${some(r.checks, "skill")} from before the plan still to check.`} {r.seen} of {placeOf(c).total} practice questions seen.</div>
+      <div><Belt name={r.rank.name} stripes={r.rank.stripes} width={120} label="" /><b>{r.rank.label}</b>{r.inClub ? `In ${c.words.the}.` : r.rank.next ? `${some(r.rank.next.need, "more skill")} to win for ${r.rank.next.what.replace(/^your /, "the ")}.` : `All ${c.word} units won.`}</div>
       <div><b>{some(r.owing, "question")} to clear</b>{r.owing ? `${r.missed} missed, ${r.flagged} flagged. Each one comes back until it's right on two different days.` : "Nothing missed or flagged right now."}</div></div>
     <Calendar r={r} title={`${c.short} calendar`} />
     <Skills r={r} />
-    <section className="sm-card"><div style={{ display: "flex", alignItems: "center", gap: 18 }}><Crest c={c} marks={r.rank.marks} member={!!r.inClub} size={74} /><div><h3>The road to Club 5</h3><p className="pp-note" style={{ margin: "3px 0 0" }}>White, blue, purple, brown, black, earned with skills won for good. Each unit finished lights a gold mark on the crest. The black belt is Club 5: every unit won, every miss cleared, and {c.beltTest ? "the Black Belt Test, passed" : "a practice score in the 5 range"}.</p></div></div><ul className="pp-list">{r.units.map((u) => <li key={u.u}><b>Unit {u.u}: {u.name}</b><span>{u.won === u.n ? "Won" : `${u.won} of ${u.n} skills`}</span></li>)}{r.club.slice(1).map(([n, ok, note]) => <li key={n}><b>{n}</b><span>{ok ? "Done" : note}</span></li>)}</ul></section></>;
+    <section className="sm-card"><div style={{ display: "flex", alignItems: "center", gap: 18 }}><Crest c={c} marks={r.rank.marks} member={!!r.inClub} size={74} /><div><h3>The road to {c.words.the}</h3><p className="pp-note" style={{ margin: "3px 0 0" }}>White, blue, purple, brown, black, earned with skills won for good. Each unit finished lights a gold mark on the crest. The black belt is {c.words.the}: every unit won, every miss cleared, and {c.beltTest ? "the Black Belt Test, passed" : "a practice score in the 5 range"}.</p></div></div><ul className="pp-list">{r.units.map((u) => <li key={u.u}><b>Unit {u.u}: {u.name}</b><span>{u.won === u.n ? "Won" : `${u.won} of ${u.n} skills`}</span></li>)}{r.club.slice(1).map(([n, ok, note]) => <li key={n}><b>{n}</b><span>{ok ? "Done" : note}</span></li>)}</ul></section></>;
 }
 
 /** The West Virginia history plan (Golden Horseshoe). Same report as the student's own page. */

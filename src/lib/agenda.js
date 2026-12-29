@@ -23,7 +23,7 @@ export function agenda(day) {
   return courses().filter((x) => x.on).flatMap((x) => {
     let r = null; try { r = REPORTS[x.id]?.(day); } catch { /* one course that can't be read never hides the others */ } if (!r?.hasPlan) return [];
     const to = Math.max(r.cal.to, r.test || 0);
-    return [{ id: x.id, name: x.name, to: x.to, short: x.c?.short || x.name, color: SUBJECT_DEEP[x.id] || "#3D3470", ...LOOK[x.id], r, from: r.cal.from, until: to, on: (d) => (d < r.cal.from || d > to ? null : r.cal.on(d)) }];
+    return [{ id: x.id, name: x.name, to: x.to, short: x.c?.short || x.name, color: x.c?.color || SUBJECT_DEEP[x.id] || "#3D3470", ...LOOK[x.id], r, from: r.cal.from, until: to, on: (d) => (d < r.cal.from || d > to ? null : r.cal.on(d)) }];
   });
 }
 /** One course on one day, in a few words for a calendar square: { say, mark: the same in a character or two, kind: "did" | "missed" | "test" | "todo" } or null if there is nothing to show. */

@@ -56,4 +56,6 @@ const file = path.join(root, "src/hubs/manifest.json");
 writeFileSync(file, JSON.stringify({ ap: out, sat }, null, 1) + "\n");
 const plans = buildPlans(path.join(root, "src/hubs/shared/club5/skills.generated.json"), planned);
 console.log("plans:", Object.entries(plans).map(([k, v]) => `${k} ${v.skills.length} skills`).join(", "));
+const { buildCollegePlans } = await import("./build-college-plans.mjs"); // loaded late: it needs ext-hook to be running
+console.log("college plans:", Object.entries(await buildCollegePlans(root)).map(([k, v]) => `${k} ${v.skills.length}`).join(", "));
 console.log("manifest:", Object.entries(out).map(([k, v]) => `${k} ${v.mcqTotal}q/${v.sectionTotal}s`).join(", "));

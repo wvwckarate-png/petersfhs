@@ -1,9 +1,9 @@
 // Which courses can be enrolled in, and which ones this student is in. Enrolled = the course has a plan, so anyone who started one before there was an Enroll button already counts.
-// Reads the plans the courses save; the only thing written is an AP hub's "last page", so the hub opens on My Plan.
+// Reads the plans the courses save; the only thing written is a course's "last page", so the hub opens on My Plan.
 import { useEffect, useState } from "react";
 import { storage } from "./storage";
 import { onSession } from "./cloud";
-import { CLUBS } from "./clubs";
+import { CLUBS, placeOf } from "./clubs";
 import { AP, SAT_TOTALS } from "./progress";
 import { build } from "../hubs/sat/review/plan";
 import { testDays } from "../hubs/sat/review/testDays";
@@ -14,7 +14,7 @@ import { rank as wvRank, wvReport } from "../hubs/highschool/wvhistory/engine";
 const get = (k, or = {}) => { try { return JSON.parse(storage.getSync(k)) || or; } catch { return or; } };
 const some = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`, cap = (t) => t[0].toUpperCase() + t.slice(1);
 const todayLine = (r) => (!r ? "" : r.state === "done" ? "Done for today" : r.todo ? `Today: ${r.todo}` : r.state === "soon" ? "Starts soon" : r.P || r.plan ? "Nothing due today" : "The plan is finished");
-const ap = (c) => ({ id: c.id, key: c.id, name: c.name, to: AP[c.id].route, c, look: () => { const s = get(c.key); return { on: !!s.plan, rank: c.engine.rank({ c: {}, ...s }), busy: () => c.report(s, today()) }; } });
+const ap = (c) => ({ id: c.id, key: c.id, name: c.name, to: placeOf(c).route, c, look: () => { const s = get(c.key); return { on: !!s.plan, rank: c.engine.rank({ c: {}, ...s }), busy: () => c.report(s, today()) }; } });
 const COURSES = [...CLUBS.map(ap),
   { id: "sat", key: "sat", name: "SAT", to: "/sat", look: () => { const s = { c: {}, log: {}, ...get("sat-review-v1") }, t = Object.values(get("sat-math-v1").t || {}); return { on: !!s.plan, rank: satRank(t.filter((x) => x.p).length, SAT_TOTALS.mathTypes), sat: s }; } },
   { id: "wv-history", key: "hs-wv-history", name: "West Virginia History", to: "/high-school/wv-history", look: () => { const s = get("highschool-wv-history-plan-cards-v1"); return { on: !!s.plan, rank: wvRank({ c: {}, ...s }), busy: () => wvReport(s, today()) }; } }];
@@ -26,8 +26,8 @@ export function courses() {
     return { ...x, on: l.on, rank: l.rank, say: say && cap(say) };
   });
 }
-/** Makes an AP hub open on My Plan. The other courses already open on theirs. */
-export function aim(id) { const a = AP[id]; if (a) { const k = `${a.hubKey}-last-nav-v1`; storage.setSync(k, JSON.stringify({ unitId: a.units[0].id, ...get(k), mode: "plan" })); } }
+/** Makes an AP or college course open on My Plan. The other courses already open on theirs. */
+export function aim(id) { const c = CLUBS.find((x) => x.id === id), a = AP[id]; if (c?.college) { const k = `${c.hubKey}-last-nav-v1`; storage.setSync(k, JSON.stringify({ ...get(k), mode: "plan" })); } else if (a) { const k = `${a.hubKey}-last-nav-v1`; storage.setSync(k, JSON.stringify({ unitId: a.units[0].id, ...get(k), mode: "plan" })); } }
 export function useCourses() {
   const [list, set] = useState(courses);
   useEffect(() => { const load = () => set(courses()); window.addEventListener("focus", load); const off = onSession(load); return () => { window.removeEventListener("focus", load); off(); }; }, []);

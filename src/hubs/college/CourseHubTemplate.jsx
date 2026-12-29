@@ -9,7 +9,7 @@
 //     STUDY_CONTENT: { [unitId]: html string }   (same "toc" / h2#id format as the AP study guides)
 //     QUESTIONS:     { [unitId]: [{ id, topic, stem, choices[4], correct, explanation }] }
 //     FLASHCARDS:    { [unitId]: [{ term, meaning, note? }] }
-import React, { useState, useEffect, useMemo, useCallback } from "react";
+import React, { Suspense, lazy, useState, useEffect, useMemo, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { storage } from "../../lib/storage";
 import StructText, { WordParts } from "./StructText";
@@ -24,8 +24,13 @@ import ChoiceHotkeys from "../shared/ChoiceHotkeys";
 import { StudyLink, StudyBackBar, useStudyReturn } from "../shared/studyLinks";
 import CourseIcon from "./CourseIcon";
 import StudyPath from "./StudyPath";
+import { RankTag } from "../shared/club5/Rank";
+import Flag from "../shared/club5/Flag";
+import { collegePlan } from "./plan/hub";
 import BrandLogo from "../../components/BrandLogo";
 import ProfileSlot from "../../components/ProfileSlot";
+
+const PlanPage = lazy(() => import("./plan/Plan")); // My Plan
 
 const COLLEGE_COLORS = {
   sage: "#002855", sageDeep: "#002855", sagePale: "#E6EBF3", sagePill: "#D5DEEC",
@@ -39,11 +44,22 @@ const MODES = [
   { id: "dashboard", label: "Dashboard" },
 ];
 
+// Shown only in courses with a plan (the plan prop)
+const PLAN_MODE = { id: "plan", label: "My Plan" };
+
 // Shown only in courses with a second reading order (content.PATH)
 const PATH_MODE = { id: "path", label: "Class Order" };
 
 function ModeIcon({ id, size = 16 }) {
   const common = { width: size, height: size, viewBox: "0 0 24 24", fill: "none" };
+  if (id === "plan") {
+    return (
+      <svg {...common}>
+        <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" strokeWidth="1.7"/>
+        <path d="M3.5 10H20.5M8 3V6.5M16 3V6.5M8.5 15L11 17.3L15.5 12.8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/>
+      </svg>
+    );
+  }
   if (id === "study") {
     return (
       <svg {...common}>
@@ -270,9 +286,10 @@ function CardExample({ text, structs, RichText }) {
   );
 }
 
-export default function CourseHubTemplate({ course, content, brand }) {
+export default function CourseHubTemplate({ course, content, brand, plan: planMap }) {
+  const plan = collegePlan(course.id, planMap); // the 4.0 Club plan, or null
   const { UNITS, STUDY_CONTENT, QUESTIONS, FLASHCARDS, STRUCTS, PATH } = content;
-  const modes = useMemo(() => (PATH ? [MODES[0], PATH_MODE, ...MODES.slice(1)] : MODES), [PATH]);
+  const hasPlan = !!plan, modes = useMemo(() => [...(hasPlan ? [PLAN_MODE] : []), ...(PATH ? [MODES[0], PATH_MODE, ...MODES.slice(1)] : MODES)], [PATH, hasPlan]);
   const RichText = useMemo(() => function RichText(props) { return <StructText text={props.text} structs={STRUCTS} />; }, [STRUCTS]);
   const hubKey = `${brand?.keyPrefix || "college"}-${course.id}`; // saved-progress prefix: never change it
   const MCQ_STORAGE_KEY = `${hubKey}-mcq-progress-v1`;
@@ -367,6 +384,11 @@ export default function CourseHubTemplate({ course, content, brand }) {
 
   function selectChoice(q, idx) {
     if (answered[q.id] && answered[q.id].correct) return;
+    record({ q }, idx);
+    plan?.store.outside(q.id, idx === q.correct, plan.skillOf(q)); // misses come back in My Plan
+  }
+  // An answer from MCQ Practice or from My Plan
+  function record({ q }, idx) {
     const next = { ...answered, [q.id]: { selected: idx, correct: idx === q.correct, ts: Date.now() } };
     setAnswered(next);
     persistAnswers(next);
@@ -484,10 +506,10 @@ export default function CourseHubTemplate({ course, content, brand }) {
     if (cardIndex < deck.length - 1 && (cardFilter === "all" || value === "learn")) setCardIndex(cardIndex + 1);
   }
 
-  const showSidebar = mode !== "dashboard" && mode !== "path" && !globalReview;
+  const showSidebar = mode !== "dashboard" && mode !== "plan" && mode !== "path" && !globalReview;
 
   return (
-    <div style={brand ? { ...S.page, ...brand.vars } : S.page}>
+    <div style={brand ? { ...S.page, ...brand.vars } : S.page} className={mode === "plan" ? "on-plan" : undefined}>
       <style>{getEngineCSS(brand?.colors || COLLEGE_COLORS)}</style>
       <style>{EXTRA_CSS + (brand?.css || "")}</style>
       <div style={S.topbar}>
@@ -505,6 +527,7 @@ export default function CourseHubTemplate({ course, content, brand }) {
           <div className="topbar-actions">
             {brand?.back && <Link to={brand.back.to} style={S.backToHubPill} className="mode-pill-hover topbar-back">{brand.back.label}</Link>}
             <Link to="/" style={S.backToHubPill} className="mode-pill-hover topbar-back">← Home</Link>
+            {plan && <RankTag c={plan.course} store={plan.store} where="top" onOpen={() => setMode("plan")} />}
             <ProfileSlot />
           </div>
         </div>
@@ -522,6 +545,7 @@ export default function CourseHubTemplate({ course, content, brand }) {
               <span style={S.modePillIcon}><ModeIcon id={m.id} /></span>{m.label}
             </button>
           ))}
+          {plan && <RankTag c={plan.course} store={plan.store} where="cell" onOpen={() => { setMode("plan"); setGlobalReview(false); }} />}
           {brand?.navLinks?.map((l) => (
             <Link key={l.to} to={l.to} style={{ ...S.modePill, textDecoration: "none" }} className="mode-pill-hover">
               <span style={S.modePillIcon}>
@@ -593,6 +617,12 @@ export default function CourseHubTemplate({ course, content, brand }) {
           <StudyBackBar jump={studyReturn} onBack={returnFromStudy} />
           {mode === "study" && (
             <div data-study-pane style={S.studyPane} dangerouslySetInnerHTML={studyHtml} />
+          )}
+
+          {mode === "plan" && plan && (
+            <Suspense fallback={<div style={{ color: "#767F73", padding: 20 }}>Loading your plan…</div>}>
+              <PlanPage plan={plan} content={content} onRecord={record} onStudy={(u, sid) => openStudy(u, sid, "your plan")} />
+            </Suspense>
           )}
 
           {mode === "path" && PATH && <StudyPath path={PATH} units={UNITS} sp={sectionProgress} onOpen={(u, s) => openStudy(u, s, "the class order")} />}
@@ -748,6 +778,7 @@ export default function CourseHubTemplate({ course, content, brand }) {
                               <div style={S.explanation}>
                                 <div style={S.explanationLabel}>Discussion</div>
                                 <p style={S.explanationText}><RichText text={q.explanation} /></p>
+                                {plan && <Flag q={q} answer={a} plan={plan} />}
                                 <StudyLink content={STUDY_CONTENT} questions={QUESTIONS} q={q} unitId={qUnitId} onStudy={(u, sid) => openStudy(u, sid, "your missed questions")} />
                               </div>
                             )}
@@ -861,6 +892,7 @@ export default function CourseHubTemplate({ course, content, brand }) {
                           <div style={S.explanation}>
                             <div style={S.explanationLabel}>Discussion</div>
                             <p style={S.explanationText}><RichText text={q.explanation} /></p>
+                            {plan && <Flag q={q} answer={a} plan={plan} />}
                             <StudyLink content={STUDY_CONTENT} questions={QUESTIONS} q={q} unitId={unitId} onStudy={(u, sid) => openStudy(u, sid, "the question")} />
                           </div>
                         )}
