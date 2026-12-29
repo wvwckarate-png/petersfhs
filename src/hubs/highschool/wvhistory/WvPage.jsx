@@ -11,6 +11,7 @@ import { LEVELS, STAGES, dayDate, today } from "../../sat/review/schedule";
 import PLAN_CSS from "../../shared/club5/planCss";
 import NotFoundPage from "../../../NotFoundPage";
 import CALLOUTS from "./callouts";
+import Cards from "./Cards";
 import CSS from "./css";
 import Crest, { StarIcon } from "./Crest";
 import Md from "./Md";
@@ -21,7 +22,7 @@ import { COUNTIES } from "./geo";
 import { BANK, FIND, LESSON, ORDER, SPREAD, TESTS, UNITS, shuffle } from "./content";
 import { TESTED, testedFor } from "./tested";
 import { BELTS, BY, TEST, dayOf, isoOf, newPlan, owed, pick, rank, wvReport } from "./engine";
-import { CARDS, ESSAY, begin, drop, get, put, update, useCards, usePlan } from "./store";
+import { ESSAY, begin, drop, get, put, update, usePlan } from "./store";
 import { EssayPage, Songs } from "./Extras";
 
 const BASE = "/high-school/wv-history", TABS = [["", "My Plan"], ["lessons", "Lessons"], ["cards", "Flashcards"], ["practice", "Practice"], ["test", "Practice Test"], ["tested", "Tested Often"], ["maps", "Map Lab"], ["essay", "Essay"], ["songs", "Songs"]];
@@ -97,12 +98,6 @@ function LessonView({ id, s, day, open }) {
   return <><Link className="c5-link" to={`${BASE}/lessons`} style={{ display: "inline-block", marginBottom: 6 }}>← All lessons</Link>{u.lessons[0].id === id && <p className="c5-lead" style={{ margin: "0 0 16px" }}><b>Unit {u.id}: {u.name}.</b> <Md t={u.intro} /></p>}
     <Lesson key={id} l={l} asked={s.ask[id] || 0} learned={learned} onAsked={(n) => update((x) => { x.ask[id] = Math.max(n, x.ask[id] || 0); })}><div className="wv-check"><div><b>{learned ? "Want to run it again?" : "Quick check"}</b>{learned ? "You've learned this one. It comes back in your reviews." : `${Math.min(5, BANK[id].length)} questions, just like the ones on the test. Then this lesson is learned.`}</div><button type="button" className="c5-btn" onClick={() => { go.lesson(s, id, day); open(`l:${id}`); }}>{going && !going.res && Object.keys(going.a).length ? "Keep going" : "Start"}</button></div></Lesson>
     <div className="wv-nav">{i > 0 ? <button type="button" className="c5-link" onClick={() => to(ORDER[i - 1])}>← {LESSON[ORDER[i - 1]].title}</button> : <span />}{ORDER[i + 1] && <button type="button" className="c5-link" onClick={() => to(ORDER[i + 1])}>{LESSON[ORDER[i + 1]].title} →</button>}</div></>;
-}
-function Cards() {
-  const known = useCards(), [u, setU] = useState("1"), [all, setAll] = useState(false), [skip, setSkip] = useState([]), [back, setBack] = useState(false), unit = UNITS.find((x) => x.id === u), ids = unit.cards.map((_, i) => `${u}-${i}`), left = ids.filter((k) => all || known[k] !== "know").sort((a, b) => skip.indexOf(a) - skip.indexOf(b)), k = left[0], card = k && unit.cards[+k.split("-")[1]], n = ids.filter((x) => known[x] === "know").length;
-  const say = (v) => { put(CARDS, { ...get(CARDS, {}), [k]: v }); setBack(false); setSkip([...skip.filter((x) => x !== k), k]); };
-  return <section className="c5-card"><div className="c5-head"><h2>Flashcards</h2><span>{n} of {ids.length} known in this unit</span></div><div className="c5-row left c5-setup"><label>Unit<select value={u} onChange={(e) => { setU(e.target.value); setBack(false); setSkip([]); setAll(false); }}>{UNITS.map((x) => <option key={x.id} value={x.id}>{x.id}. {x.name}</option>)}</select></label></div>
-    {card ? <><div className="wv-card"><button type="button" className={back ? "back" : ""} onClick={() => setBack(!back)}><Md t={card[back ? 1 : 0]} /><small>{back ? "Tap to see the front" : "Say it out loud, then tap to check"}</small></button></div><div className="wv-two"><button type="button" className="c5-btn soft" onClick={() => say("learning")}>Still learning</button><button type="button" className="c5-btn" onClick={() => say("know")}>I know it</button></div></> : <><p className="c5-lead">You know all {ids.length} of these.</p><button type="button" className="c5-btn" style={{ marginTop: 12 }} onClick={() => setAll(true)}>Go through them again</button></>}</section>;
 }
 function Practice({ s, day, open }) {
   const run = (u) => { go.practice(s, u, day); open(`p:${u}`); }, miss = Object.keys(s.owe).length, going = (k) => s.open[k] && !s.open[k].res;
