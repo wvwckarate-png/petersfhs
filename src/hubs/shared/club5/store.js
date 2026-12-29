@@ -8,7 +8,7 @@ import { today } from "../../sat/review/schedule";
 import { result, start } from "./engine";
 
 const EMPTY = { c: {}, seen: {}, owe: {}, log: {}, off: {}, frq: {}, k: {}, open: {}, exams: {}, essays: {}, ts: 0 };
-export function makeStore({ key: KEY, id: COURSE, engine: { advance, note, rank } }) {
+export function makeStore({ key: KEY, id: COURSE, engine: { advance, again, note, rank } }) {
 const EV = `${COURSE}-plan`;
 const read = () => { try { return { ...structuredClone(EMPTY), ...JSON.parse(storage.getSync(KEY)) }; } catch { return structuredClone(EMPTY); } };
 const update = (fn) => {
@@ -48,5 +48,9 @@ function answer(key, id, choice, ok, skill) {
 const flag = (id, skill) => update((s, day) => { const o = s.owe[id]; if (o?.f) { if (o.w) s.owe[id] = o.w; else delete s.owe[id]; } else s.owe[id] = { f: 1, g: 0, d: day, ...(skill ? { k: skill } : {}), ...(o ? { w: o } : {}) }; });
 /** An answer in regular MCQ Practice counts too: a miss comes back, and a right answer on a later day helps clear it. */
 const outside = (id, ok, skill) => update((s, day) => { note(s, id, ok, day, skill); s.seen[id] = day; count(s, day, skill, ok); });
-return { read, update, usePlan, logOf, begin, answer, flag, outside };
+const swap = (s, to) => { for (const k of Object.keys(s)) delete s[k]; Object.assign(s, structuredClone(EMPTY), to); };
+/** Back to white belt, and the way back from that. Undoing keeps the restarted work too, so pressing it by mistake loses nothing. */
+const restart = () => update((s, day) => { const x = again(s, day); if (x) swap(s, x); });
+const undo = () => update((s) => { if (!s.before) return; const { before, ...now } = structuredClone(s); swap(s, { ...before, before: now }); });
+return { restart, undo, read, update, usePlan, logOf, begin, answer, flag, outside };
 }

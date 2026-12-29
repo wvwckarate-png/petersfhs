@@ -133,7 +133,7 @@ function rank(s) {
 const unproven = (s) => ORDER.filter((id) => !s.c[id] || s.c[id].cr); // not passed yet inside this plan
 const good = (s) => EXAM_IDS.filter((id) => s.exams?.[id]?.pct >= FIVE).length;
 /** Club 5: every unit won, nothing owed, and a full practice exam in the 5 range (two of them, for a plan that started with credit). best = best exam percent, five = the cutoff. */
-const clubList = (s, best, five) => { const owing = Object.keys(s.owe).length, r = rank(s); return [[`All ${COUNT[UNIT_ORDER.length]} units won`, r.units === UNIT_ORDER.length, `${r.units} of ${UNIT_ORDER.length}`], ...(s.base ? [["Every skill proven again in this plan", !unproven(s).length, `${ORDER.length - unproven(s).length} of ${ORDER.length}`]] : []), ["No missed or flagged questions left", r.units === UNIT_ORDER.length && !owing, `${owing} to clear`], beltTest ? ["The Black Belt Test", best >= five, best ? `Best so far: ${best}%. You need ${five}%.` : `40 mixed questions, ${five}% to pass`] : s.base ? [`${five}% or better on two full practice exams`, good(s) >= 2, `${Math.min(2, good(s))} of 2${best ? `, best so far ${best}%` : ""}`] : [`${five}% or better on a full practice exam`, best >= five, best ? `Best so far: ${best}%` : "None taken yet"]]; };
+const clubList = (s, best, five) => { const owing = Object.keys(s.owe).length, r = rank(s); return [[`All ${COUNT[UNIT_ORDER.length]} units won`, r.units === UNIT_ORDER.length, `${r.units} of ${UNIT_ORDER.length}`], ...(s.base ? [["Every skill proven again in this plan", !unproven(s).length, `${ORDER.length - unproven(s).length} of ${ORDER.length}`]] : []), ["No missed or flagged questions left", r.units === UNIT_ORDER.length && !owing, `${owing} to clear`], beltTest ? ["The Black Belt Test", best >= five, best ? `Best so far: ${best}%. You need ${five}%.` : `40 mixed questions, ${five}% to pass`] : s.base || (s.again && credit) ? [`${five}% or better on two full practice exams`, good(s) >= 2, `${Math.min(2, good(s))} of 2${best ? `, best so far ${best}%` : ""}`] : [`${five}% or better on a full practice exam`, best >= five, best ? `Best so far: ${best}%` : "None taken yet"]]; };
 
 /* ---- plans that start with credit ----
    A student who has already worked through the hub starts from what that work shows. For each skill with most of its questions answered:
@@ -178,5 +178,12 @@ function spread(s, P, day) {
   if (known.length) for (let d = day; d < P.test - 1; d++) if (!out[d] && !s.off?.[d] && d >= s.plan.start && week.essays.includes(weekday(d)) && u < essayCount && !(d === day && (s.log[d]?.e || s.log[d]?.t))) out[d] = { k: "essay", unit: known[u++ % known.length] };
   return out;
 }
-return { SKILLS, ORDER, SKILL, UNIT_ORDER, FIVE, BELTS, advance, build, newPlan, byOf, forecast, pace, fewest, another, extras, owed, lessonSet, reviewSet, chances, note, rank, clubList, place, testSet };
+/** The same course again from white belt: no skills, belts or owed questions, and nothing from earlier work counts. Same days and same test date as before (a plan measured in weeks
+    starts its weeks over). Practice exams already taken stay on the record, but not the Black Belt Test. The old progress is kept in `before`, so it can be put back. */
+function again(s, day) {
+  const { before: _, ...old } = s, p = s.plan, test = p.weeks ? new Date((day + p.weeks * 7) * 864e5).toISOString().slice(0, 10) : p.test, x = { c: {}, seen: {}, owe: {}, log: {}, off: Object.fromEntries(Object.entries(s.off || {}).filter(([d]) => +d >= day)), frq: {}, k: {}, open: {}, exams: beltTest ? {} : { ...s.exams }, essays: { ...s.essays }, again: day, hello: 1 };
+  const o = { start: Math.max(day, p.start), test, weeks: p.weeks || 0 }, f = forecast(x, { ...o, by: p.by }, day), g = !f || f.tight ? pace(x, o, day).f : f; if (!g) return null;
+  return { ...x, plan: g.plan, before: old };
+}
+return { again, SKILLS, ORDER, SKILL, UNIT_ORDER, FIVE, BELTS, advance, build, newPlan, byOf, forecast, pace, fewest, another, extras, owed, lessonSet, reviewSet, chances, note, rank, clubList, place, testSet };
 }

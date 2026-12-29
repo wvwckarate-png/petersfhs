@@ -25,7 +25,7 @@ import { beltLine, coachLine, firstTry, praise, unitLine } from "./coach";
 
 export function makePlan({ c, store, sync, videos: VIDEOS = {}, QUESTIONS, STUDY_CONTENT, FRQ_CONTENT, EXAMS, skillOf, progressKey, Text = RichText }) {
 const W = c.words, Club = W.the[0].toUpperCase() + W.the.slice(1);
-const { SKILLS, ORDER, SKILL, UNIT_ORDER, BELTS, byOf, chances, fewest, forecast, lessonSet, newPlan, owed, pace, place, rank, reviewSet, testSet } = c.engine, { answer, begin, flag, logOf, update, usePlan } = store;
+const { SKILLS, ORDER, SKILL, UNIT_ORDER, BELTS, again, byOf, chances, fewest, forecast, lessonSet, newPlan, owed, pace, place, rank, reviewSet, testSet } = c.engine, { answer, begin, flag, logOf, restart, undo, update, usePlan } = store;
 const BANK = {}, FIND = {};
 for (const q of Object.values(QUESTIONS).flat()) { const k = skillOf(q); if (!k) continue; (BANK[k] ||= []).push(q.id); FIND[q.id] = { q, skill: k, unit: SKILL[k].unit, bank: true }; }
 for (const e of EXAMS) for (const q of e.questions) FIND[q.id] = { q, unit: q.unit, set: q.setId && e.sets?.[q.setId] };
@@ -99,12 +99,22 @@ function Lesson({ id, s, day, onQuestions, onStudy, onLab, onBack }) {
 }
 
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+/** Start over from white belt, or go back to the progress from before that. Both ask first and say exactly what changes. */
+function StartOver({ s, day }) {
+  const [ask, setAsk] = useState(""), now = rank(s), next = useMemo(() => (ask === "over" ? again(structuredClone(s), day) : null), [ask, s, day]), P = next && c.report(next, day)?.P, was = s.before && rank({ c: {}, ...s.before });
+  const go = (f) => { f(); setAsk(""); top(); }, row = (label, f) => <div className="c5-row left"><button type="button" className="c5-btn soft" onClick={() => setAsk("")}>Never mind</button><button type="button" className="c5-btn" onClick={() => go(f)}>{label}</button></div>;
+  if (!Object.keys(s.c).length && !was) return null;
+  return <div className="c5-leave">{ask === "over" ? <><p><b>Start {c.name} over from white belt?</b> All {ORDER.length} skills go back on the calendar as new, and the gold marks and second chances start empty.{P && P.last > 0 && ` The last new skill lands on ${fmt(P.last, { month: "long", day: "numeric" })}.`} {c.beltTest ? "Your medals stay." : "Your medals and practice exam scores stay."} Your {now.label.toLowerCase()} is saved, so you can change your mind.</p>{row("Start over", restart)}</>
+    : ask === "back" ? <><p><b>Go back to your {was.label.toLowerCase()}?</b> The plan returns to how it was before you switched. What you have now is saved too, so you can switch again.</p>{row("Go back to it", undo)}</>
+      : <><button type="button" className="c5-link" onClick={() => setAsk("over")}>Start over from white belt</button>{was && <><br /><button type="button" className="c5-link" onClick={() => setAsk("back")}>Go back to my {was.label.toLowerCase()}</button></>}</>}</div>;
+}
 function Settings({ s, day }) {
   const p = s.plan, [ask, setAsk] = useState(false), set = (x) => update((y) => { const n = { ...y.plan, ...x }; y.plan = { ...newPlan(y, { by: n.by, start: n.start, test: n.test, weeks: n.weeks }, day), made: n.made }; });
   return <details className="c5-card c5-setup"><summary>Change the plan</summary><p>This never touches what you've learned. It only moves what's left.</p>
     <h4 className="c5-q">How long should it take?</h4><Length value={{ weeks: p.weeks || 0, test: p.test }} from={p.start} day={day} lengths={c.lengths} dateLabel={W.dateLabel} onChange={(v) => v.test && dayOf(v.test) > day && set(v)} />
     <h4 className="c5-q">New skills each day</h4><div className="c5-days" role="group" aria-label="New skills each day">{DAYS.map((n, i) => <label key={n}>{n.slice(0, 3)}<select aria-label={`New skills on ${n}`} value={p.by[i]} onChange={(e) => set({ by: p.by.map((v, j) => (j === i ? +e.target.value : v)) })}>{[0, 1, 2].map((v) => <option key={v}>{v}</option>)}</select></label>)}</div>
     <div className="c5-row left"><label>First day<input type="date" value={iso(p.start)} onChange={(e) => e.target.value && set({ start: dayOf(e.target.value) })} /></label></div>
+    <StartOver s={s} day={day} />
     <div className="c5-leave">{ask ? <><p><b>Leave {c.name}?</b> The calendar goes away. Your belt, your answers and your gold marks all stay, and you can enroll again any time.</p><div className="c5-row left"><button type="button" className="c5-btn soft" onClick={() => setAsk(false)}>Stay enrolled</button><button type="button" className="c5-btn" onClick={() => update((x) => { x.left = { plan: x.plan, day }; delete x.plan; })}>Leave the course</button></div></> : <button type="button" className="c5-link" onClick={() => setAsk(true)}>Leave this course</button>}</div></details>;
 }
 
