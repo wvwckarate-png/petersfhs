@@ -18,6 +18,7 @@ const css = `
 .mm-bar span{display:block;}
 .mm-legend{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:14.5px; color:#4E4B5E;} .mm-legend i{display:inline-block; width:13px; height:13px; border-radius:4px; margin-right:6px; vertical-align:-1.5px; border:1px solid;}
 .mm-count{font-family:'Manrope',sans-serif; font-weight:800; font-size:22px; color:#2A2350;}
+.mm-pts{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:12px; margin:16px 0 0;} .mm-pts a{display:block; background:#F7F6FC; border-radius:14px; padding:13px 16px; text-decoration:none; color:#4E4B5E; font-size:15px; line-height:1.45;} .mm-pts a:hover{background:#EFEDFA;} .mm-pts b{display:block; font:800 16.5px/1.3 'Manrope',sans-serif; color:#2A2350;} .mm-pts strong{font:800 25px/1.3 'Manrope',sans-serif; color:#3D3470;} .mm-pts i{display:block; height:9px; border-radius:9px; background:#E1DDF0; overflow:hidden; margin:8px 0 6px;} .mm-pts i span{display:block; height:100%; background:#3E9A5C;}
 .mm-tools{display:grid; grid-template-columns:repeat(auto-fit,minmax(225px,1fr)); gap:12px; margin:0 0 30px;}
 .mm-tool{background:#fff; border:1px solid #E5E2F0; border-radius:16px; padding:16px 18px; text-decoration:none; color:#4E4B5E; font-size:15px; line-height:1.45;} .mm-tool:hover{border-color:#8D83C4;} .mm-tool b{display:block; font-family:'Manrope',sans-serif; font-size:16.5px; color:#2A2350; margin-bottom:3px;}
 .mm-tool.club{background:#2A2350; border-color:#2A2350; color:#DDD8F5; display:flex; gap:14px; align-items:center;} .mm-tool.club b{color:#FFD978;}
@@ -28,6 +29,7 @@ const css = `
 .mm-tile{display:flex; flex-direction:column; justify-content:space-between; gap:10px; min-height:96px; border:1.5px solid; border-radius:14px; padding:13px 15px; text-decoration:none; color:#2A2350; transition:transform .12s;} .mm-tile:hover{transform:translateY(-2px);} .mm-tile b{font-size:16px; line-height:1.3;} .mm-tile span{font-size:13.5px; font-weight:800;}
 @media (max-width:760px){ .mm-top{grid-template-columns:1fr; gap:18px;} } @media (max-width:520px){ .mm-grid{grid-template-columns:1fr;} .mm-tile{min-height:0; flex-direction:row; align-items:center;} .mm-tile span{text-align:right; flex-shrink:0; max-width:44%;} }`;
 
+const SHARE = { algebra: "13 to 15", advanced: "13 to 15", data: "5 to 7", geometry: "5 to 7" }; // the College Board's published numbers
 const GAME = (types, moves) => [
   ["The field", "44 questions in two rounds of 35 minutes. Each round starts easy and gets harder. Play the first one well and the second one opens the door to the top scores."],
   ["The other team", `The people who write the test. They run the same ${types} plays every time and change the numbers. Once you've seen a play enough, you know what's coming.`],
@@ -64,6 +66,8 @@ export default function MathHome() {
           <div className="mm-legend">{["new", "learn", "ready", "master", "refresh"].map((k) => <span key={k}><i style={{ background: STATUS[k].bg, borderColor: STATUS[k].edge }} />{STATUS[k].label} ({by(k).length})</span>)}</div>
         </div>
       </section>
+      {started && <section className="sm-card"><h3>Where the points are</h3><p style={{ margin: "5px 0 0" }}>The College Board publishes its recipe. Seven of every ten math questions come from the first two areas. And a hard question you get right does more for your score than an easy one, so green is good and gold is better.</p>
+        <div className="mm-pts">{AREAS.map((a) => { const g = a.types.filter((t) => statusOf(s, t.id) === "master").length, p = a.types.filter((t) => s.t[t.id]?.p).length; return <a key={a.id} href={`#a-${a.id}`} onClick={(e) => { e.preventDefault(); document.getElementById(`a-${a.id}`)?.scrollIntoView({ behavior: "smooth" }); }}><b>{a.name}</b><strong>{SHARE[a.id]}</strong> of 44 questions<i aria-hidden="true"><span style={{ width: `${(g / a.types.length) * 100}%` }} /></i>{g} of {a.types.length} mastered, {p} {p === 1 ? "patch" : "patches"}</a>; })}</div></section>}
       <details className="sm-card mm-how" open={!started}><summary>How the game works</summary>
         <p>The math is real, and you'll learn it for real. Think of it as how the pieces move. Knowing how the pieces move doesn't make you a chess player, though. Reading the board does, and so does knowing your openings and keeping an eye on the clock. We train all of it.</p>
         <dl>{GAME(TYPES.length, MOVES.length).map(([a, b, to, link]) => <div key={a}><dt>{a}</dt><dd>{b}{to && <> <Link to={to}>{link}</Link></>}</dd></div>)}</dl>

@@ -9,7 +9,7 @@ import Fig from "../math/Fig";
 import Answer from "../math/Answer";
 import { QZ, answered, isRight } from "../math/quiz";
 import { TYPE as M, at, make, newSeed } from "../math/types";
-import { read as readMath, record as recordMath, statusOf } from "../math/store";
+import { read as readMath, record as recordMath, statusOf, useProgress as useMath } from "../math/store";
 import { MOVE, deal, nice } from "../math/desmosMoves";
 import { dealHard } from "../math/desmosHard";
 import Passage, { PCSS, Text } from "../rw/Passage";
@@ -19,7 +19,7 @@ import { COACH, quip } from "./coach";
 import { PATH, skill } from "./path";
 import { LAST, STAGES, dayDate, forecast, result, stage, streak, today } from "./schedule";
 import { bonus, build, canEase } from "./plan";
-import { LONG, testDays } from "./testDays";
+import { game as named, setDone, sharpen, testDays } from "./testDays";
 import { useTests } from "../tests/store";
 import { adopt, grade, read, update, useReview } from "./store";
 import { when } from "./Memory";
@@ -63,11 +63,12 @@ const dueSkills = (s, day) => Object.entries(s.c).filter(([id, c]) => !isWord(id
 function Home() {
   const s = useReview(), day = today(), due = dueSkills(s, day), log = s.log[day] || { r: 0, n: 0, w: 0 };
   const P = build(s, day); // the day-by-day plan (/sat/plan), if there is one
-  const did = PATH.filter((id) => s.c[id]?.d0 === day), left = P ? P.left : PATH.filter((id) => !s.c[id]), n = P ? P.now + did.length : pace(s, left.length + did.length, day), more = left.slice(0, Math.max(0, n - did.length)), off = P && left.length > 0 && !n, extra = bonus(s, P, day, due.length), ease = canEase(s, P, day);
+  const did = PATH.filter((id) => s.c[id]?.d0 === day), left = P ? P.left : PATH.filter((id) => !s.c[id]), n = P ? P.now + did.length : pace(s, left.length + did.length, day), more = P ? P.learn[day] || [] : left.slice(0, Math.max(0, n - did.length)), off = P && left.length > 0 && !n, extra = bonus(s, P, day, due.length), ease = canEase(s, P, day);
   const noWords = s.plan?.words === false; // the student left vocabulary out of the plan
   const wDue = noWords ? 0 : Object.entries(s.c).filter(([id, c]) => isWord(id) && c.due <= day).length, wNew = noWords ? 0 : newWords(s, day).length, run = streak(s.log, day), known = PATH.filter((id) => s.c[id]).length;
-  const G = testDays(s, useTests(), day), game = G?.on[day], played = G?.took[day]?.[0], things = ["", "", "Two", "Three", "Four"][2 + (noWords ? 0 : 1) + (game ? 1 : 0)]; // a practice test, on plans that have them
-  const step = due.length ? 1 : more.length ? 2 : wDue + wNew ? 3 : game ? 4 : 0, ms = readMath(), rs = readRw();
+  const ms = useMath(), G = testDays(s, useTests(), day, ms), game = G?.on[day] && named(G.on[day], G.kind), played = !game && G?.took[day]?.at(-1);
+  const timed = sharpen(s, P, G, day)[day], set = timed && named(timed), did2 = timed && setDone(ms, timed, day), things = ["", "", "Two", "Three", "Four"][2 + (noWords ? 0 : 1) + (game || set ? 1 : 0)]; // a practice test, on plans that have them
+  const step = due.length ? 1 : more.length ? 2 : wDue + wNew ? 3 : game || (set && !did2) ? 4 : 0, rs = readRw();
   const go = (id) => { const k = skill(id), x = id.slice(2), ready = (id[0] === "m" && statusOf(ms, x) === "ready") || (id[0] === "r" && rwStatus(rs, x) === "ready"); return { ...k, to: ready ? `${k.to}/check` : k.to, word: ready ? "Take the check" : "Learn it" }; };
   const cards = Object.entries(s.c).filter(([id]) => !isWord(id) && skill(id)), bars = forecast(cards.map(([, c]) => c), day, 14), top = Math.max(4, ...bars), days = s.test ? today(new Date(s.test + "T12:00")) - day : 0;
   return (
@@ -82,7 +83,8 @@ function Home() {
             {ease && <div className="td-tip"><p><b>The reviews have been putting up a fight lately.</b> That happens. Learn one new skill today instead of {n}, and you'll still finish in time.</p><button className="sm-btn" onClick={() => update((x) => { x.ease = day; })}>Make it one today</button></div>}
             {s.ease === day && P && left.length > 0 && <div className="td-tip"><p>Taking it lighter today: one new skill.</p><button className="sm-btn lite" onClick={() => update((x) => { delete x.ease; })}>Go back to {P.usual}</button></div>}</div></div>
         {!noWords && <div className="td-row"><span className={`td-n${!(wDue + wNew) ? " ok" : ""}`}>{wDue + wNew ? 3 : "✓"}</span><div><h3>Words</h3><p>{wDue + wNew ? [wNew && `${wNew} new`, wDue && `${wDue} to remember`].filter(Boolean).join(", ") + ". About three minutes." : "Done for today."}</p></div>{wDue + wNew > 0 && <Link className={step === 3 ? "sm-btn" : "sm-btn lite"} to={`${HOME}/words`}>Do the words</Link>}</div>}
-        {(game || played) && <div className="td-row"><span className={`td-n${game ? "" : " ok"}`}>{game ? (noWords ? 3 : 4) : "✓"}</span><div><h3>{game ? `Practice Test ${game}` : "Practice test"}</h3><p>{game ? `${G.kind === "full" ? "The whole game, timed and scored" : G.kind === "math" ? "The Math half, timed and scored" : "The Reading and Writing half, timed and scored"}. It takes ${LONG[G.kind]}. If today won't work, it waits two more days.` : `Done. You scored ${played.score}. Go over the ones you missed while they still sting.`}</p></div>{game ? <Link className={step === 4 ? "sm-btn" : "sm-btn lite"} to={`/sat/tests/${game}?kind=${G.kind}`}>Take the test</Link> : <Link className="sm-btn lite" to={`/sat/tests/${played.id}/${played.at}`}>See the report</Link>}</div>}
+        {(game || played) && <div className="td-row"><span className={`td-n${game ? "" : " ok"}`}>{game ? (noWords ? 3 : 4) : "✓"}</span><div><h3>{(game || played).name}</h3><p>{game ? `${game.text} If today won't work, it waits two more days.` : `Done. You scored ${played.score}. Go over the ones you missed while they still sting.`}</p></div>{game ? <Link className={step === 4 ? "sm-btn" : "sm-btn lite"} to={game.to}>{game.go}</Link> : /^\d/.test(played.id) && <Link className="sm-btn lite" to={played.to}>See the report</Link>}</div>}
+        {set && <div className="td-row"><span className={`td-n${did2 ? " ok" : ""}`}>{did2 ? "✓" : noWords ? 3 : 4}</span><div><h3>{set.name}</h3><p>{did2 ? "Done for today. That's one more round before the real thing." : `${set.text} Every skill is learned, so now you sharpen: mixed questions, on the clock.`}</p></div>{!did2 && <Link className={step === 4 ? "sm-btn" : "sm-btn lite"} to={set.to}>{set.go}</Link>}</div>}
       </section>
       <details className="sm-card td-why" open={known < 3}><summary>Why the course keeps asking you again</summary><Curve />
         <p>Your brain throws out most of what it hears within days. It isn't broken; it's tidying. The one thing that tells it “keep this” is having to <b>pull the memory back out</b>, just as it's starting to fade. So every skill you learn comes back on this schedule:</p>

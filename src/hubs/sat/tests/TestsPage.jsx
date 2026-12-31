@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom"
 import Shell from "../math/Shell";
 import Run from "./Run";
 import Report from "./Report";
+import Official from "./Official";
 import NotFoundPage from "../../../NotFoundPage";
 import { KINDS, SEC, TESTS, TEST, best, fresh, read, total, update, useTests } from "./store";
 
@@ -20,6 +21,7 @@ export default function TestsPage() {
   const done = useCallback((at) => { setRun(null); nav(`/sat/tests/${id}/${at}`, { replace: true }); }, [nav, id]);
   const leave = useCallback(() => { setRun(null); }, []);
   if (!id) return <List s={s} />;
+  if (id === "official") return <Official s={s} />;
   if (!Object.hasOwn(TEST, id)) return <NotFoundPage />;
   if (attempt) { const r = s.done.find((d) => d.test === id && String(d.at) === attempt); return r ? <Report key={attempt} r={r} first={!s.done.some((d) => d.test === id && d.at < r.at && ((d.rw && r.rw) || (d.math && r.math)))} /> : <NotFoundPage />; }
   if (run) return <Run key={run.start} start={run} onDone={done} onLeave={leave} />;
@@ -44,6 +46,7 @@ function Attempts({ done, id }) {
 function List({ s }) {
   return (
     <Shell narrow free belt={false} title="Practice tests" css={css} backTo="/sat" backLabel="← SAT Hub"><section className="sm-card"><h2>Play a full game</h2><p className="sm-lead">Real timing, a break in the middle, a module 2 that adjusts to you, and an estimated score out of 1600. Play one, watch the film (that's every question you missed), then play the next. By the real thing, you'll have been here before.</p></section>
+      <section className="sm-card" style={{ background: "#FFF6E0", border: "1.5px solid #E8C27A" }}><div className="sm-row" style={{ justifyContent: "space-between", flexWrap: "nowrap" }}><div><h3>Official Bluebook tests</h3><p style={{ margin: "4px 0 0" }}>{s.off?.length ? `Latest score: ${s.off.at(-1).rw + s.off.at(-1).math}` : "Made by the College Board, free, and the best measure there is."}</p></div><Link className="sm-btn" style={{ flexShrink: 0 }} to="/sat/tests/official">{s.off?.length ? "Scores" : "How to take one"}</Link></div></section>
       {TESTS.map((t) => { const cur = s.cur && s.cur.test === t.id ? s.cur : null, b = bestTotal(s.done, t.id), r = best(s.done, t.id, "rw"), m = best(s.done, t.id, "math"), any = r || m; return (
         <section key={t.id} className="sm-card"><div className="sm-row" style={{ justifyContent: "space-between", flexWrap: "nowrap" }}><div><h3>{t.name}</h3><p style={{ margin: "4px 0 0" }}>{cur ? `In progress: ${left(cur)}` : b ? `Best score: ${b}` : any ? [r && `Reading ${r}`, m && `Math ${m}`].filter(Boolean).join(", ") : "98 questions, 1600 points"}</p></div><Link className={any && !cur ? "sm-btn lite" : "sm-btn"} style={{ flexShrink: 0 }} to={`/sat/tests/${t.id}`}>{cur ? "Continue" : any ? "Scores and retake" : "Take the test"}</Link></div></section>); })}
     </Shell>

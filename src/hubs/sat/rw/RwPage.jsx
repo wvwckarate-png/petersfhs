@@ -7,7 +7,8 @@ import Shell from "../math/Shell";
 import { STATUS } from "../math/store";
 import Passage, { PCSS, Text } from "./Passage";
 import NotFoundPage from "../../../NotFoundPage";
-import { AREAS, TYPES, TYPE, Q } from "./types";
+import { AREAS, FAST, TYPES, TYPE, Q } from "./types";
+import { LESSON, MORE } from "./lessons";
 import Memory from "../review/Memory";
 import NextUp, { inOrder } from "../review/NextUp";
 import Hook from "../review/Hook";
@@ -22,6 +23,10 @@ const HOME = "/sat/reading", L = "ABCD", PACE = 71; // the real test: 64 minutes
 const css = PCSS + `
 .rd-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(235px,1fr)); gap:10px; margin:0 0 26px;} .rd-t{display:flex; flex-direction:column; justify-content:space-between; gap:12px; min-height:98px; border:1px solid; border-radius:14px; padding:13px 15px; text-decoration:none; color:#2B2A33; font-weight:700; line-height:1.35;} .rd-t small{font-size:14px; font-weight:800;} .rd-t:hover{box-shadow:0 3px 14px rgba(42,35,80,.13);} @media (max-width:520px){ .rd-grid{grid-template-columns:1fr;} .rd-t{flex-direction:row; align-items:center; min-height:0;} .rd-t small{text-align:right; flex-shrink:0; max-width:44%;} }
 .rd-list{margin:10px 0 0; padding-left:24px;} .rd-list li{margin:0 0 9px;} .rd-basic{background:#FFF7E6; border-color:#EFD9A8;} .rd-trap li::marker{color:#B3431B;} .rd-pill{display:inline-block; border:1px solid; border-radius:100px; padding:4px 13px; font-size:14.5px; font-weight:800;}
+.rd-table{width:100%; border-collapse:collapse; margin:16px 0 0; font-size:16px;} .rd-table th{text-align:left; font-size:14px; color:#5F5B73;} .rd-table td,.rd-table th{padding:9px 12px 9px 0; border-top:1px solid #E5E2F0; vertical-align:top; line-height:1.45;} .rd-table tr:first-child th{border:0;}
+.rd-step{display:grid; grid-template-columns:34px minmax(0,1fr); gap:4px 13px; padding:12px 0; border-top:1px solid #E5E2F0;} .rd-step i{width:32px; height:32px; border-radius:50%; background:#3D3470; color:#fff; display:grid; place-items:center; font:800 15.5px 'Manrope',sans-serif;} .rd-step b.t{display:block; font:800 17px/1.4 'Manrope',sans-serif; color:#2A2350; padding-top:4px;} .rd-step p{margin:3px 0 0;} .rd-step s{color:#8A86A0;}
+.rd-warm{list-style:none; margin:12px 0 0; padding:0;} .rd-warm>li{border-top:1px solid #E5E2F0; padding:13px 0;} .rd-warm>li:first-child{border:0;} .rd-warm p{margin:0 0 9px; font-size:17px; line-height:1.5;} .rd-warm button{font:800 15.5px 'Nunito',sans-serif; background:#fff; color:#2A2350; border:1.5px solid #CFC9E8; border-radius:100px; padding:8px 17px; min-height:42px; cursor:pointer;} .rd-warm button:hover:not(:disabled){border-color:#6F62B5;} .rd-warm button:disabled{cursor:default; color:#5F5B73;} .rd-warm button.good{background:#DDF1E2; border-color:#3E9A5C; color:#1D6237;} .rd-warm button.bad{background:#FCE6DA; border-color:#C8603A; color:#8A3B12;} .rd-warm em.w{display:block; font-style:normal; margin:9px 0 0; color:#4E4B5E;}
+.rd-more>summary{cursor:pointer; font:800 19px 'Manrope',sans-serif; color:#2A2350;} .rd-more>div{margin-top:14px;} .rd-fast{align-self:flex-start; background:#FFF1D6; color:#6B4200; border-radius:100px; padding:2px 10px; font-size:13px; font-weight:800;}
 .rd-go{background:#2A2350; color:#fff;} .rd-go h3{color:#fff;} .rd-go p{color:#DAD6EE;}
 .rd-ch{display:flex; align-items:center; gap:14px; width:100%; text-align:left; font:400 17px/1.5 'Nunito',sans-serif; color:#2B2A33; background:#fff; border:1.5px solid #CFCADF; border-radius:12px; padding:11px 15px; min-height:52px; margin:0 0 10px; cursor:pointer;} .rd-ch:hover:not(:disabled){border-color:#6F62B5;} .rd-ch:disabled{cursor:default; color:#2B2A33;} .rd-ch i{flex-shrink:0; width:29px; height:29px; border:1.5px solid #8D87A8; border-radius:50%; display:grid; place-items:center; font-style:normal; font-weight:800; font-size:14.5px;}
 .rd-ch.on{border-color:#3D3470; background:#F3F1FB;} .rd-ch.on i{background:#3D3470; color:#fff;} .rd-ch.good{border-color:#3E9A5C; background:#EAF6ED;} .rd-ch.good i{background:#2F7D49; border-color:#2F7D49; color:#fff;} .rd-ch.bad{border-color:#C8603A; background:#FDF0E9;} .rd-ch.bad i{background:#B3431B; border-color:#B3431B; color:#fff;}
@@ -47,28 +52,45 @@ function Home() {
   const word = { refresh: "Refresh", ready: "Take the check", learn: "Keep going", new: "Start" };
   return (
     <Page backTo="/sat" backLabel="← SAT Hub">
-      <section className="sm-card"><h2>Reading and Writing, in 11 question types</h2><p className="sm-lead">Every text on the real test is short, with one question each. Learn what each type wants, practice it, then get 5 out of 5 on its mastery check.</p>
+      <section className="sm-card"><h2>Reading and Writing, in {TYPES.length} skills</h2><p className="sm-lead">Every text on the real test is short, with one question each. Learn what each one wants, practice it, then get 5 out of 5 on its mastery check. Short on time? Start with the {FAST.length} marked <b>Fast points</b>. Most are rules you learn once, and they cover about half the section.</p>
         <p style={{ margin: "14px 0" }}><b>{done} of {TYPES.length} mastered</b></p>
         <div className="sm-row">{go ? <Link className="sm-btn" to={`${HOME}/${go.id}${statusOf(s, go.id) === "ready" ? "/check" : ""}`}>{word[statusOf(s, go.id)]}: {go.name}</Link> : <Link className="sm-btn" to="/sat/tests">All mastered. Take a practice test</Link>}
           <Link className="sm-btn lite" to={`${HOME}/mixed`}>Mixed review</Link>{miss > 0 && <Link className="sm-btn lite" to={`${HOME}/misses`}>Redo my misses ({miss})</Link>}</div>
         <p style={{ margin: "14px 0 0", fontSize: 15.5, color: "#5F5B73" }}>Taking a practice test also fills in this map: types you get right are marked “Ready for the check.”</p></section>
-      {AREAS.map((x) => <section key={x.id}><h3 style={{ fontSize: 21 }}>{x.name}</h3><p style={{ margin: "2px 0 12px", color: "#5F5B73" }}>{x.about}</p><div className="rd-grid">{TYPES.filter((t) => t.area === x.id).map((t) => { const st = STATUS[statusOf(s, t.id)]; return <Link key={t.id} className="rd-t" to={`${HOME}/${t.id}`} style={{ background: st.bg, borderColor: st.edge }}><span>{t.name}</span><small style={{ color: st.ink }}>{st.label}</small></Link>; })}</div></section>)}
+      {AREAS.map((x) => <section key={x.id}><h3 style={{ fontSize: 21 }}>{x.name}</h3><p style={{ margin: "2px 0 12px", color: "#5F5B73" }}>{x.about}</p><div className="rd-grid">{TYPES.filter((t) => t.area === x.id).map((t) => { const st = STATUS[statusOf(s, t.id)]; return <Link key={t.id} className="rd-t" to={`${HOME}/${t.id}`} style={{ background: st.bg, borderColor: st.edge }}><span>{t.name}</span>{FAST.includes(t.id) && <span className="rd-fast">Fast points</span>}<small style={{ color: st.ink }}>{st.label}</small></Link>; })}</div></section>)}
       <Watch ids={HOME_VIDEOS.rw} title="Watch the big picture">Strategy for the whole section. Good before you start, and good again the week before the test.</Watch>
     </Page>
   );
 }
 const List = ({ items, ol, cls = "" }) => { const E = ol ? "ol" : "ul"; return <E className={`rd-list ${cls}`}>{items.map((x, i) => <li key={i}><Text>{x}</Text></li>)}</E>; };
+const Basics = ({ l }) => <><List items={l.basics} />{l.table && <div style={{ overflowX: "auto" }}><table className="rd-table"><thead><tr>{l.table[0].map((x) => <th key={x}>{x}</th>)}</tr></thead><tbody>{l.table.slice(1).map((r, i) => <tr key={i}>{r.map((x, j) => <td key={j}><Text>{x}</Text></td>)}</tr>)}</tbody></table></div>}</>;
+/** A full question: pick an answer first, then see how a strong reader gets there, one step at a time. */
+function Worked({ w }) {
+  const [a, setA] = useState(undefined), [n, setN] = useState(0), end = n >= w.steps.length, q = { ...w, ans: w.a };
+  return <><div style={{ marginTop: 10 }}><Passage q={q} /></div><p className="rd-ask">{w.q}</p><Choices q={q} a={a} locked={end} onPick={setA} />
+    {w.steps.slice(0, n).map(([title, text], i) => <div key={i} className="rd-step"><i>{i + 1}</i><div><b className="t"><Text>{title}</Text></b><p><Text>{text}</Text></p></div></div>)}
+    {!end && <div className="sm-row" style={{ marginTop: 14 }}><button className="sm-btn" disabled={a === undefined} onClick={() => setN(n + 1)}>{n ? "Next step" : "Show me how to think it through"}</button>{a === undefined && <span style={{ color: "#5F5B73" }}>Pick an answer first. A guess is fine.</span>}</div>}
+    {end && <p role="status" style={{ margin: "12px 0 0", fontWeight: 700 }}>{a === w.a ? "You had it. Now you know why, too." : `The answer is ${L[w.a]}. Getting it wrong here is free.`}</p>}</>;
+}
+function Warm({ list }) {
+  const [got, setGot] = useState({});
+  return <ul className="rd-warm">{list.map(([text, opts, right, why], i) => <li key={i}><p><Text>{text}</Text></p><div className="sm-row" style={{ gap: 8 }}>{opts.map((o, k) => <button key={k} disabled={got[i] !== undefined} className={got[i] === undefined ? "" : k === right ? "good" : k === got[i] ? "bad" : ""} onClick={() => setGot({ ...got, [i]: k })}><Text>{o}</Text></button>)}</div>{got[i] !== undefined && <em className="w" role="status"><b>{got[i] === right ? "Yes." : "Not quite."}</b> <Text>{why}</Text></em>}</li>)}</ul>;
+}
 function Lesson({ t }) {
-  const s = useProgress(), st = STATUS[statusOf(s, t.id)], [open, setOpen] = useState(false), i = TYPES.indexOf(t), prev = TYPES[i - 1], nx = TYPES[i + 1];
+  const s = useProgress(), st = STATUS[statusOf(s, t.id)], [open, setOpen] = useState(false), i = TYPES.indexOf(t), prev = TYPES[i - 1], nx = TYPES[i + 1], l = LESSON[t.id];
   useEffect(() => { setOpen(false); }, [t]);
   return (
     <Page narrow><p className="sm-kick">{AREAS.find((x) => x.id === t.area).name}</p><h2 style={{ marginBottom: 8 }}>{t.name}</h2><p><span className="rd-pill" style={{ background: st.bg, color: st.ink, borderColor: st.edge }}>{st.label}</span> <span style={{ marginLeft: 8, color: "#5F5B73" }}>{t.share}</span></p>
       <Hook id={"r:" + t.id} /><Memory id={"r:" + t.id} />
-      <section className="sm-card"><h3>What it looks like</h3><List items={t.spot} /></section>
+      <section className="sm-card"><h3>The basics, from zero</h3><Basics l={l} /></section>
+      <section className="sm-card"><h3>What it looks like on the test</h3><List items={t.spot} /></section>
       <section className="sm-card"><h3>The method</h3><List ol items={t.method} /></section>
-      <section className="sm-card rd-basic"><h3>Try it, then look</h3><div style={{ marginTop: 10 }}><Passage q={{ p: t.demo[0] }} /></div>{open ? <div className="rd-fb y"><Text>{t.demo[1]}</Text></div> : <button className="sm-btn" onClick={() => setOpen(true)}>Show how to think it through</button>}</section>
+      <section className="sm-card rd-basic"><h3>A short one</h3><div style={{ marginTop: 10 }}><Passage q={{ p: t.demo[0] }} /></div>{open ? <div className="rd-fb y"><Text>{t.demo[1]}</Text></div> : <button className="sm-btn" onClick={() => setOpen(true)}>Show how to think it through</button>}</section>
+      <section className="sm-card"><h3>Now a real one, step by step</h3><Worked key={"k" + t.id} w={l.worked} /></section>
+      <section className="sm-card"><h3>Warm up</h3><p style={{ margin: "4px 0 0", color: "#5F5B73" }}>Quick taps. Nothing here counts.</p><Warm key={"q" + t.id} list={l.warm} /></section>
       <Watch key={"w" + t.id} ids={RW_VIDEOS[t.id]}>A different voice helps. Pause when the question appears and pick your answer first.</Watch>
       <section className="sm-card"><h3>Traps to watch for</h3><List items={t.traps} cls="rd-trap" /></section>
+      {(MORE[t.id] || []).map(([id, name]) => <details key={id} className="sm-card rd-more"><summary>{name}</summary><div><Basics l={LESSON[id]} /><h3 style={{ margin: "20px 0 0" }}>Step by step</h3><Worked w={LESSON[id].worked} /><h3 style={{ margin: "22px 0 0" }}>Warm up</h3><Warm list={LESSON[id].warm} /></div></details>)}
       <section className="sm-card rd-go"><h3>Your turn</h3><p style={{ margin: "6px 0 16px" }}>Practice is 7 questions, explained as you go. The mastery check is 5 questions in {mmss(5 * PACE)}, the real test's pace. Get all 5 to turn this green.</p><div className="sm-row"><Link className="sm-btn gold" to={`${HOME}/${t.id}/practice`}>Practice 7 questions</Link><Link className="sm-btn lite" to={`${HOME}/${t.id}/check`}>Mastery check</Link></div></section>
       <div style={{ display: "flex", justifyContent: "space-between", gap: 20 }}>{prev ? <Link className="rd-link" to={`${HOME}/${prev.id}`}>← {prev.name}</Link> : <span />}{nx && <Link className="rd-link" style={{ textAlign: "right" }} to={`${HOME}/${nx.id}`}>{nx.name} →</Link>}</div>
     </Page>

@@ -52,10 +52,10 @@ export default [
   ]),
 },
 {
-  id: "bound", name: "Punctuation: joining and separating", area: "grammar", share: "About 8 of the 54 questions",
-  spot: ["The choices are the same words with **different punctuation**.", "“…conforms to the conventions of Standard English?”"],
-  method: ["Is there a full sentence before the blank? Is there a full sentence after it?", "**Full + full:** use a period, a semicolon, or a comma with *and, but, so*. Never a comma alone.", "**Full + list or explanation:** use a colon (or a dash).", "**Extra information in the middle:** the same mark on both sides. Two commas, or two dashes.", "**None of these:** no punctuation at all."],
-  traps: ["The comma splice: two full sentences with only a comma.", "A comma between a subject and its verb.", "Words like “however” and “therefore” can't join sentences by themselves."],
+  id: "bound", name: "Joining two sentences", area: "grammar", share: "About 3 of the 54 questions",
+  spot: ["The choices are the same words with **different punctuation**: a comma, a semicolon, a period, or nothing.", "There is something that looks like a full sentence on each side of the blank."],
+  method: ["Read up to the blank. Full sentence, or not?", "Read from the blank on. Full sentence, or not?", "**Full + full:** a period, a semicolon, or a comma with *and, but, so*. Never a comma alone.", "**Not full + full** (“Because it rained…”): a comma.", "**Full + because…:** usually no mark at all."],
+  traps: ["The comma splice: two full sentences with only a comma.", "“However,” “therefore” and “then” can't join two sentences. They need a period or semicolon in front.", "A second comma after *and*."],
   demo: ["The storm passed ______ the lights stayed off until morning. (quickly, / quickly; / quickly)", "Before: “The storm passed quickly” is full. After: “the lights stayed off until morning” is full. Full + full needs a semicolon: **quickly;**"],
   T: pool("bound", [
     ["The bakery opens at five in the ______ the first customers are usually nurses coming off the night shift.", null, ["morning; the", "morning, the", "morning the", "morning: and the"], "Full sentence, full sentence. A semicolon joins them; a comma alone does not."],
@@ -74,10 +74,10 @@ export default [
   ]),
 },
 {
-  id: "form", name: "Grammar: verbs, pronouns, modifiers", area: "grammar", share: "About 6 of the 54 questions",
-  spot: ["The choices are **different forms** of the same word, or the same ideas in a different order.", "“…conforms to the conventions of Standard English?”"],
-  method: ["**Verbs:** find the subject. Cross out everything between it and the verb. Singular or plural?", "**Time:** look at the other verbs and at date words. Match them.", "**Is there a main verb?** Words with “-ing” or “to” can't be the only verb.", "**Opening description + comma:** the very next word must be the person or thing it describes.", "**Apostrophes:** its = belongs to it; it's = it is. One dog's, two dogs'."],
-  traps: ["Matching the verb to the nearest noun and not to the real subject.", "“It's” for “its,” and “they're” for “their.”"],
+  id: "form", name: "Subjects and verbs that agree", area: "grammar", share: "About 1 of the 54 questions",
+  spot: ["The choices are the same verb: some for one thing (*is, has, runs*), some for many (*are, have, run*)."],
+  method: ["Find the verb's real subject. Ask “**who or what** is doing this?”", "Cross out everything between the subject and the verb.", "Read the short version out loud: one thing or many?", "Three choices the same number and one different? The different one is often right."],
+  traps: ["Matching the verb to the nearest noun and not to the real subject.", "*Each, every, either, neither* and *one* are singular, no matter what comes after them.", "Sentences that run backward: “On the shelf **sit** two **trophies**.”"],
   demo: ["The box of old letters ______ in the attic. (sit / sits)", "What sits? Cross out “of old letters.” The **box** sits. The answer is **sits**."],
   T: pool("form", [
     ["The paintings on the wall of the cave ______ more than thirty thousand years old.", null, ["are", "is", "was", "has been"], "Cross out “on the wall of the cave.” The **paintings** are."],

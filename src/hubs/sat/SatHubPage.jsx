@@ -13,7 +13,7 @@ const PlanCard = lazy(() => import("./review/PlanCard"));
 const GROUPS = [
   ["Learn it", [
     { id: "math", name: "Math Course", about: "Learn to play it like a game: 41 kinds of questions, and there is no 42nd" },
-    { id: "reading", name: "Reading and Writing", about: "All 11 question types, traps included" },
+    { id: "reading", name: "Reading and Writing", about: "18 skills, with the fast points marked" },
     { id: "math/desmos", icon: "desmos", name: "The Desmos Course", about: "The best equipment in the game: 34 moves that turn hard questions into typing" }]],
   ["Practice it", [
     { id: "tests", name: "Practice Tests", about: "Six full practice games, timed and scored out of 1600" },

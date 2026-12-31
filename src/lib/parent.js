@@ -1,7 +1,7 @@
 // What the parent page says about one student, worked out from the saved records (nothing here saves anything).
 // saved = { [key]: { v: the saved text, t: when } }, day = today as a whole number (hubs/sat/review/schedule.js).
 import { build, dayOf, inPlan, level, weekday } from "../hubs/sat/review/plan";
-import { testDays } from "../hubs/sat/review/testDays";
+import { game, setDone, sharpen, testDays } from "../hubs/sat/review/testDays";
 import { skill } from "../hubs/sat/review/path";
 import { COACH } from "../hubs/sat/review/coach";
 import { stage, streak, today } from "../hubs/sat/review/schedule";
@@ -15,7 +15,7 @@ const list = (a) => (a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} a
 
 export const monday = (d) => d - ((weekday(d) + 6) % 7);
 /** The whole plan, day by day: { from, to, on(d), totals, weeks }. on(d).state: did, missed (a learning day with nothing done), off, today, ahead (something planned), rest, test. */
-function calendar(s, P, plan, start, day, G) {
+function calendar(s, P, plan, start, day, G, H) {
   const days = Object.keys(s.log).map(Number), walk = start?.done ? today(new Date(start.done)) : 0, test = plan ? dayOf(s.test) : 0, from = Math.min(day, ...days, ...(plan ? [plan.made] : [])), to = Math.max(day, test);
   const learned = {}; for (const [id, c] of Object.entries(s.c)) if (!id.startsWith("w:") && skill(id)) (learned[c.d0] ||= []).push(id);
   // once every skill is learned (or the test is over), a quiet day isn't a missed one
@@ -23,8 +23,8 @@ function calendar(s, P, plan, start, day, G) {
   const on = (d) => {
     const l = { r: 0, n: 0, w: 0, x: 0, ...s.log[d] }, work = d <= day && (l.r + l.n + l.w > 0 || !!learned[d] || !!G?.took[d]), fresh = P?.learn[d] || [], reviews = d >= day ? P?.review[d] || [] : [];
     const lesson = plan && d >= plan.start && d <= lastDay && (plan.by ? plan.by[weekday(d)] > 0 : plan.days.includes(weekday(d)));
-    return { d, ...l, learned: d <= day ? learned[d] || [] : [], fresh, reviews: reviews.map((x) => ({ id: x.id, stage: x.stage })), walk: walk === d, test: test === d, frame: !!plan?.frame, ...(G?.on[d] || G?.took[d] ? { mark: G.on[d] ? "test" : "", more: [...(G.took[d] || []).map((x) => `✓ Practice Test ${x.id}: ${x.score}`), ...(G.on[d] ? [`Practice Test ${G.on[d]}`] : [])] } : {}),
-      state: test === d ? "test" : work ? "did" : d === day ? "today" : d < day ? (lesson ? "missed" : "off") : fresh.length || reviews.length || G?.on[d] ? "ahead" : "rest" };
+    return { d, ...l, learned: d <= day ? learned[d] || [] : [], fresh, reviews: reviews.map((x) => ({ id: x.id, stage: x.stage })), walk: walk === d, test: test === d, frame: !!plan?.frame, ...(G?.on[d] || G?.took[d] ? { mark: G.on[d] ? "test" : "", more: [...(G.took[d] || []).map((x) => `✓ ${x.name}: ${x.score}`), ...(G.on[d] ? [game(G.on[d], G.kind).name] : [])] } : H?.[d] ? { more: [game(H[d]).name] } : {}),
+      state: test === d ? "test" : work ? "did" : d === day ? "today" : d < day ? (lesson ? "missed" : "off") : fresh.length || reviews.length || G?.on[d] || H?.[d] ? "ahead" : "rest" };
   };
   const add = (a, b) => { const o = on(b); return { days: a.days + (o.r + o.n + o.w > 0 || o.learned.length ? 1 : 0), n: a.n + o.n, r: a.r + o.r, x: a.x + o.x, w: a.w + o.w, missed: a.missed + (o.state === "missed" ? 1 : 0) }; }, none = { days: 0, n: 0, r: 0, x: 0, w: 0, missed: 0 };
   const span = (a, b) => { let o = none; for (let d = Math.max(a, from); d <= Math.min(b, day); d++) o = add(o, d); return o; }, weeks = [];
@@ -50,17 +50,17 @@ export function satReport(saved, day) {
   const get = reader(saved), raw = get("sat-review-v1"), math = { t: {}, dz: {}, n: 0, ok: 0, ...get("sat-math-v1") }, tests = get("sat-tests-v1"), start = get("sat-start-v1");
   if (!raw && !math.n && !tests?.done?.length) return null;
   const s = { c: {}, log: {}, pace: 0, test: "", why: {}, ...raw }, P = build(s, day), plan = s.plan, log = s.log[day] || { r: 0, n: 0, w: 0 };
-  const skills = Object.entries(s.c).filter(([id]) => !id.startsWith("w:") && skill(id)), G = testDays(s, tests, day);
-  const due = skills.filter(([, c]) => c.due <= day).map(([id]) => id), fresh = P?.learn[day] || [], did = [log.n && some(log.n, "new skill"), log.r && some(log.r, "review"), log.w && some(log.w, "word"), G?.took[day] && "a practice test"].filter(Boolean), todo = [due.length && some(due.length, "review"), fresh.length && some(fresh.length, "new skill"), G?.on[day] && "a practice test"].filter(Boolean);
+  const skills = Object.entries(s.c).filter(([id]) => !id.startsWith("w:") && skill(id)), G = testDays(s, tests, day, math), H = sharpen(s, P, G, day), set = H[day];
+  const due = skills.filter(([, c]) => c.due <= day).map(([id]) => id), fresh = P?.learn[day] || [], did = [log.n && some(log.n, "new skill"), log.r && some(log.r, "review"), log.w && some(log.w, "word"), G?.took[day] && (G.took[day].every((x) => x.id === "cp") ? "a checkpoint" : "a practice test"), set && setDone(math, set, day) && "a timed set"].filter(Boolean), todo = [due.length && some(due.length, "review"), fresh.length && some(fresh.length, "new skill"), G?.on[day] && (G.on[day] === "cp" ? "a checkpoint" : "a practice test"), set && !setDone(math, set, day) && "a timed set"].filter(Boolean);
   // done | part | waiting | off (nothing on the list) | start (the walkthrough comes first) | none (no plan)
   const state = plan && !start?.done ? "start" : !P && !due.length && !did.length ? "none" : !todo.length ? (did.length ? "done" : "off") : did.length ? "part" : "waiting";
-  const at = calendar(s, P, plan, start, day, G);
+  const at = calendar(s, P, plan, start, day, G, H);
   const ids = plan ? inPlan(plan) : skills.map(([id]) => id), weak = skills.filter(([, c]) => level(c) === 1).sort((a, b) => b[1].miss - a[1].miss).map(([id, c]) => ({ id, ...skill(id), miss: c.miss }));
   const levels = [1, 2, 3, 4, 5].map((l) => skills.filter(([, c]) => level(c) === l).length), patches = TYPES.filter((t) => math.t[t.id]?.p).length;
   const week = Object.entries(s.log).filter(([d]) => +d > day - 7 && +d <= day).reduce((a, [, l]) => ({ r: a.r + (l.r || 0), x: a.x + (l.x || 0) }), { r: 0, x: 0 });
   // one question to ask out loud: a weak skill first, otherwise the newest one (yesterday's before today's)
   const latest = [...skills].sort((a, b) => b[1].d0 - a[1].d0).map(([id]) => id), pick = [...weak.map((w) => w.id), ...latest].find((id) => COACH[id]?.ask);
-  const done = (tests?.done || []).map((d) => ({ at: d.at, name: `Practice Test ${d.test}`, rw: d.rw?.score || 0, math: d.kind ? d.math?.score || 0 : d.score })).sort((a, b) => b.at - a.at);
+  const done = (tests?.done || []).map((d) => ({ at: d.at, name: `Practice Test ${d.test}`, rw: d.rw?.score || 0, math: d.kind ? d.math?.score || 0 : d.score })).concat((tests?.off || []).map((d) => ({ at: d.at, name: `Official Bluebook test${d.n ? ` ${d.n}` : ""}`, rw: d.rw, math: d.math }))).sort((a, b) => b.at - a.at);
   return {
     skill, exam: "SAT", state, did: list(did), todo: list(todo), names: { due: due.map((id) => skill(id).name), fresh: fresh.map((id) => skill(id).name) }, started: start?.done || 0,
     plan: P && { days: P.test - day, frame: !!plan.frame, learned: P.total - P.left.length, total: P.total, ahead: P.ahead, late: P.late.length, last: P.last, next: P.nextNew }, hasPlan: !!plan,

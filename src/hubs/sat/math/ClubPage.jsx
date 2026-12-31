@@ -1,4 +1,4 @@
-// The 800 Club's home page: belt, the two timed sets, and the wall of patches.
+// The 800 Club's home page: belt, the timed sets and whole modules, and the wall of patches.
 import { Link } from "react-router-dom";
 import Shell from "./Shell";
 import Belt, { BeltCredit } from "./Belt";
@@ -13,14 +13,14 @@ const css = `
 .cl-hero>svg{filter:drop-shadow(0 6px 12px rgba(0,0,0,.45));} .cl-rank{grid-column:1/-1;} .cl-rank b{color:#FFD978;} .cl-bar{height:14px; border-radius:7px; background:#120E29; overflow:hidden; margin:10px 0 12px;} .cl-bar i{display:block; height:100%; border-radius:7px; background:linear-gradient(90deg,#D9A32B,#FFD978);}
 .cl-now{display:flex; flex-wrap:wrap; align-items:center; gap:12px 22px;} .cl-now span{display:block;} .cl-label{font-family:'Manrope',sans-serif; font-size:23px;}
 .cl-belts{list-style:none; display:flex; flex-wrap:wrap; gap:12px 24px; margin:16px 0 0; padding:0;} .cl-belts li{display:flex; flex-direction:column; align-items:center; gap:3px; font-weight:800; font-size:14px; color:#DDD8F5;}
-.cl-two{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:16px; margin:0 0 26px;} .cl-two .sm-card{margin:0; display:flex; flex-direction:column; align-items:flex-start;} .cl-two p{margin:7px 0 14px;} .cl-two .sm-row{margin-top:auto;} .cl-two .main{background:linear-gradient(160deg,#FFF7E2,#FFEFC8); border:2px solid #D9A32B;} .cl-best{font-weight:800; font-size:15px; color:#6B4E07;}
+.cl-two{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr)); gap:16px; margin:0 0 26px;} .cl-two .sm-card{margin:0; display:flex; flex-direction:column; align-items:flex-start;} .cl-two p{margin:7px 0 14px;} .cl-two .sm-row{margin-top:auto;} .cl-two .main{background:linear-gradient(160deg,#FFF7E2,#FFEFC8); border:2px solid #D9A32B;} .cl-best{font-weight:800; font-size:15px; color:#6B4E07;}
 .cl-ready a{color:#3D3470; font-weight:800;} .cl-how{margin:0; padding-left:22px;} .cl-how li{margin:0 0 8px;}
 .cl-area{margin:0 0 24px;} .cl-area h4{font-family:'Manrope',sans-serif; font-size:17px; color:#2A2350; margin:0 0 10px;} .cl-wall{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px;}
 .cl-p{display:flex; flex-direction:column; align-items:center; text-align:center; gap:7px; background:#fff; border:1.5px solid #E5E2F0; border-radius:16px; padding:14px 10px 12px; text-decoration:none; color:#2A2350; font-weight:700; font-size:14.5px; line-height:1.3;} .cl-p:hover{border-color:#8D83C4;} .cl-p.on{background:#FFF7E2; border-color:#E3BE63;} .cl-p.go{border-color:#3E9A5C;} .cl-p small{font-size:13px; font-weight:800; color:#6A6590;} .cl-p.go small{color:#1D6237;} .cl-p.on small{color:#7A5200;}
 @media (max-width:620px){ .cl-hero{grid-template-columns:1fr; padding:24px 20px;} .cl-hero>svg{display:none;} .cl-hero h2{font-size:30px !important;} .cl-wall{grid-template-columns:1fr 1fr;} }`;
 
 export default function ClubPage() {
-  const s = useProgress(), n = TYPES.filter((t) => s.t[t.id]?.p).length, r = rank(n, TYPES.length), club = s.club || {}, drill = club.drill, bank = club.bank;
+  const s = useProgress(), n = TYPES.filter((t) => s.t[t.id]?.p).length, r = rank(n, TYPES.length), club = s.club || {}, drill = club.drill, bank = club.bank, best = (x) => x && <p className="cl-best">Best: {x.best} of 22 in {clock(x.secs)}. Tries: {x.tries}.</p>;
   const ready = TYPES.filter((t) => statusOf(s, t.id) === "master" && !s.t[t.id].p);
   return (
     <Shell css={css} belt={false}>
@@ -28,6 +28,8 @@ export default function ClubPage() {
         <div className="cl-rank"><div className="cl-now"><Belt name={r.name} stripes={r.stripes} width={200} /><div><b className="cl-label">{r.label}</b><span>{n} of {TYPES.length} patches. {r.next ? `${r.next.need} more for ${r.next.what}.` : "Every patch there is. Bow to yourself in the mirror."}</span></div></div><div className="cl-bar" aria-hidden="true"><i style={{ width: `${(n / TYPES.length) * 100}%` }} /></div>
           <ol className="cl-belts" aria-label="Belts">{BELTS.map(([name, k], i) => <li key={name}><Belt name={name} stripes={i < r.i ? 4 : i === r.i ? r.stripes : 0} width={112} dim={i > r.i} /><span>{name}{k > 0 && `, ${i === BELTS.length - 1 ? TYPES.length : k}`}</span></li>)}</ol></div></section>
       <div className="cl-two">
+        <section className="sm-card main"><h3>The Hard Module</h3><p>22 questions in 35 minutes, built like the harder second math module on the real test. This is the closest thing to test day, and the questions are new every time.</p>{best(club.mod2)}<div className="sm-row"><Link className="sm-btn gold" to="/sat/math/club/mod2">Start the Hard Module</Link></div></section>
+        <section className="sm-card"><h3>Module 1, no misses</h3><p>22 questions in 35 minutes, like the first math module. Do well here and the real test hands you the harder module, the only one that reaches 800. So the goal is zero misses.</p>{best(club.mod1)}<div className="sm-row"><Link className="sm-btn" to="/sat/math/club/mod1">Start Module 1</Link></div></section>
         <section className="sm-card main"><h3>The Hard Ten</h3><p>10 hard questions in 20 minutes, mixed like the real test. Afterward you see how long you spent on each one, because at this level the clock is half the test.</p>{drill && <p className="cl-best">Best: {drill.best} of 10 in {clock(drill.secs)}. Tries: {drill.tries}.</p>}<div className="sm-row"><Link className="sm-btn gold" to="/sat/math/club/drill">Start the Hard Ten</Link></div></section>
         <section className="sm-card"><h3>Bank Time</h3><p>10 easier questions in 9 minutes. Every one you finish in under a minute puts spare seconds in the bank, and the hard questions at the end are where you spend them.</p>{bank && <p className="cl-best">Best: {bank.best} of 10 in {clock(bank.secs)}. Tries: {bank.tries}.</p>}<div className="sm-row"><Link className="sm-btn" to="/sat/math/club/bank">Start Bank Time</Link></div></section>
       </div>

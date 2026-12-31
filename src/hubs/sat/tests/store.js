@@ -1,4 +1,5 @@
 // Practice tests: the list of tests, saved progress, and scoring. Saved under one key, "sat-tests-v1" (never rename it).
+//   off:  [{ n: which one, rw, math, at }], scores from official Bluebook tests, typed in by the student, oldest first
 // { cur: a test in progress or null, done: [finished attempts, oldest first], ts }
 //   cur:  { test, kind: "full" | "rw" | "math", sec: "rw" | "math", mod: 1 | 2, path, i, view, ans: { [question id]: answer },
 //           x: { [id]: [crossed out] }, mark: { [id]: 1 }, left, used: [seconds], res: { rw?: result }, breakEnd, at }

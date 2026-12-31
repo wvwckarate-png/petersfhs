@@ -9,15 +9,15 @@ import Reference from "./Reference";
 import { AREAS, TYPES, TYPE, at, make, newSeed } from "./types";
 import { QZ as css, answered, isRight } from "./quiz";
 import Answer from "./Answer";
-import { MIX, SLOW, clock, rank } from "./club";
+import { MIX, MODULE, SLOW, clock, rank } from "./club";
 import Belt from "./Belt";
 import Moment from "../../../components/Moment";
 import LessonLink from "../LessonLink";
-import { learn } from "../review/store";
+import { learn, pull, read as readReview } from "../review/store";
 import Memory from "../review/Memory";
 import NextUp from "../review/NextUp";
 import { quip } from "../review/coach";
-import { read, record, recordArea, recordCheck, recordClub, recordDiag, recordPatch, statusOf } from "./store";
+import { read, record, recordArea, recordCheck, recordClub, recordDiag, recordPatch, recordPoint, statusOf } from "./store";
 
 const L = "ABCD", PACE = 95; // the real test: 70 minutes for 44 questions, about 95 seconds each
 const mix = (a) => { const o = [...a]; for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; };
@@ -42,6 +42,14 @@ function build(mode, id) {
     const ts = mix(AREAS.flatMap((a) => first(a, MIX[a.id])));
     return mode === "bank" ? ts.map((t) => one(t, [1, 2])) : ts.map((t) => one(t, [4]));
   }
+  if (mode === "mod1" || mode === "mod2") { // a whole module: the official number of questions from each area, every type before any repeats, easy to hard
+    const ts = AREAS.flatMap((a) => { const l = mix(a.types.map((t) => t.id)); return Array.from({ length: MODULE[mode][a.id] }, (_, i) => l[i % l.length]); }), lv = mode === "mod1" ? [...Array(7).fill([1]), ...Array(9).fill([2]), ...Array(6).fill([3])] : [...Array(4).fill([2]), ...Array(9).fill([3]), ...Array(9).fill([4])];
+    return mix(ts).map((t, i) => one(t, lv[i])).sort((x, y) => x.level - y.level);
+  }
+  if (mode === "point") { // only skills on the review schedule, newest and shakiest included
+    const c = readReview().c, ts = mix(Object.keys(c).filter((x) => x.startsWith("m:") && TYPE[x.slice(2)]).map((x) => x.slice(2))); if (!ts.length) return [];
+    return Array.from({ length: 15 }, (_, i) => one(ts[i % ts.length], i < 4 ? [1, 2] : i < 12 ? [2, 3] : [4])).sort((x, y) => x.level - y.level);
+  }
   if (mode === "diagnostic") return AREAS.find((a) => a.id === id).types.map((t) => one(t.id, [2]));
   if (mode === "area") { const ts = AREAS.find((a) => a.id === id).types.map((t) => t.id); return mix([...ts, ...mix(ts), ...mix(ts)].slice(0, 15)).map((t) => one(t, [2, 3])); }
   if (mode === "misses") return read().miss.slice(0, 10).filter(([t, k]) => TYPE[t] && TYPE[t].T[k]).map(([t, k, seed]) => make(t, k, seed));
@@ -60,6 +68,9 @@ const INFO = {
   patch: { live: true, title: (id) => `800 Club: ${TYPE[id].name}`, intro: ["4 questions, the kind that show up at the end of the harder math module.", "Take your time. These have two or three steps, and no clock is running.", "Get all 4 on the first try and you earn this type's **800 patch**. The questions change every time, so come back as often as you like."] },
   drill: { timed: true, pace: 120, title: () => "The Hard Ten", intro: ["10 hard questions from all over the course.", "20 minutes. That's 2 minutes each, about what you have left for the hard ones if you were quick on the easy ones.", "Stuck after 30 seconds with no plan? Put down a guess, go on, and come back. That's what the best scorers do."] },
   bank: { timed: true, pace: 54, title: () => "Bank Time", intro: ["10 easy and medium questions.", "9 minutes, so a little under a minute each.", "Quick, not sloppy. A fast wrong answer banks nothing."] },
+  mod1: { timed: true, pace: PACE, title: () => "Module 1", intro: ["22 questions, easy to hard, mixed exactly like the first math module of the real test.", "35 minutes.", "This is the module where 800s are won. Nothing in it is above your level, so the goal is **zero misses**. Finish early? Go back and check with Desmos."] },
+  mod2: { timed: true, pace: PACE, title: () => "The Hard Module", intro: ["22 questions, like the harder second math module: a few medium, then hard, then 800-level.", "35 minutes.", "Take the first ones quickly to save time for the last nine. Stuck after 30 seconds with no plan? Guess, go on, and come back."] },
+  point: { timed: true, pace: 96, home: "/sat/today", title: () => "Checkpoint", intro: ["15 questions from the math you've **already learned**. Nothing new.", "24 minutes, the real test's pace.", "What you miss comes back in your reviews over the next days, a few at a time."] },
   check: { timed: true, title: (id) => `Mastery check: ${TYPE[id].name}`, intro: ["5 new questions.", "7 minutes 55 seconds, the same pace as the real test.", "You need all 5. If you miss one, you can try again as often as you like, and the questions change every time."] },
   area: { timed: true, title: (id) => `Area test: ${AREAS.find((a) => a.id === id).name}`, intro: ["15 questions from all over this area.", "23 minutes 45 seconds, the same pace as the real test.", "Nobody tells you which type each question is. Missing a type you mastered sends it back for a refresh."] },
   diagnostic: { unsure: true, title: (id) => `Placement test: ${AREAS.find((a) => a.id === id).name}`, intro: ["One question for each type in this area, with no time limit.", "Get one right and that type is marked “Ready for the check”, so you can skip its lesson.", "**Don't guess.** If you don't know how to do one, press “I don't know this yet”. A lucky guess would hide something you need to learn."] },
@@ -69,7 +80,8 @@ export default function QuizPage({ mode, id }) {
   const info = INFO[mode], [round, setRound] = useState(0);
   const [begun, setBegun] = useState(!info.intro);
   const qs = useMemo(() => build(mode, id), [mode, id, round]); // eslint-disable-line react-hooks/exhaustive-deps
-  const back = ["practice", "check", "patch"].includes(mode) ? { backTo: `/sat/math/${id}`, backLabel: "← Lesson" } : info.pace ? { backTo: "/sat/math/club", backLabel: "← 800 Club" } : {};
+  const back = ["practice", "check", "patch"].includes(mode) ? { backTo: `/sat/math/${id}`, backLabel: "← Lesson" } : info.home ? { backTo: info.home, backLabel: "← Today" } : info.pace ? { backTo: "/sat/math/club", backLabel: "← 800 Club" } : {};
+  if (!qs.length && mode === "point") return <Shell narrow css={css}><section className="sm-card"><h2>Not yet</h2><p className="sm-lead">A checkpoint tests the math you've learned, so learn a skill or two first.</p><p style={{ marginTop: 16 }}><Link className="sm-btn" to="/sat/today">Back to today</Link></p></section></Shell>;
   if (!qs.length) return <Shell narrow css={css}><section className="sm-card"><h2>Nothing to redo</h2><p className="sm-lead">Questions you get wrong are saved here, and they leave when you get them right.</p><p style={{ marginTop: 16 }}><Link className="sm-btn" to="/sat/math">Back to the math map</Link></p></section></Shell>;
   return (
     <Shell narrow css={css} {...back}>
@@ -93,7 +105,8 @@ function Run({ mode, id, qs, info, again }) {
     if (mode === "check") recordCheck(id, score, qs.length);
     if (mode === "practice" || (mode === "check" && score === qs.length)) learn("m:" + id);
     const had = read().t[id]?.p; if (mode === "patch") recordPatch(id, score, qs.length);
-    if (info.pace) recordClub(mode, score, Math.round(Math.min(total, spent.s.reduce((x, y) => x + y, 0))));
+    if (mode === "point") recordPoint(score, qs.length); else if (info.pace) recordClub(mode, score, Math.round(Math.min(total, spent.s.reduce((x, y) => x + y, 0))));
+    if (["point", "mod1", "mod2", "area"].includes(mode)) pull(qs.filter((x, j) => !isRight(x, ans[j]) && x.level < 4).map((x) => "m:" + x.type));
     if (mode === "area") recordArea(id, score, qs.length);
     if (mode === "diagnostic") recordDiag(id, score, qs.length);
     setDone(mode === "patch" && score === qs.length && !had ? "earned" : true); window.scrollTo(0, 0);
@@ -137,7 +150,7 @@ function Times({ qs, ans, secs, bank }) { // where the minutes went
   return <section className="sm-card"><h3>Where the time went</h3><p style={{ margin: "4px 0 12px", color: "#5F5B73" }}>{clock(secs.reduce((a, b) => a + b, 0))} in all.</p>
     <ol className="qz-times">{secs.map((s, j) => { const r = isRight(qs[j], ans[j]); return <li key={j} aria-label={`Question ${j + 1}, ${r ? "right" : "missed"}, ${clock(s)}`}><span>{j + 1}</span><i><b className={r ? "y" : "n"} style={{ width: `${Math.max(2, (s / max) * 100)}%` }} /></i><span>{clock(s)}</span></li>; })}</ol>
     <p style={{ margin: "12px 0 0" }}>{bank ? quick ? `${quick} right in under a minute each. That's time in the bank for the hard ones.${slow.length ? ` ${q(slow)} ran past 1:15, so practice ${slow.length > 1 ? "those types" : "that type"} until ${slow.length > 1 ? "they feel" : "it feels"} automatic.` : ""}` : "Nothing right in under a minute yet. That's what this set is for. Speed comes from seeing the same type enough times."
-      : lost.length ? `${q(lost)} took more than 2:30 and still got away. On test day, that's the moment to guess, mark it and move on.` : slow.length ? `${q(slow)} took more than 2:30, but you got ${slow.length > 1 ? "them" : "it"}. Look for a faster way in the steps below.` : "Nothing ran past 2:30. That's how you finish a hard module."}</p></section>;
+      : lost.length ? `${q(lost)} took more than 2:30 and still got away. On test day, that's the moment to guess, mark it and move on.` : slow.length ? `${q(slow)} took more than 2:30, but you got ${slow.length > 1 ? "them" : "it"}. Look for a faster way in the steps below.` : "Nothing ran past 2:30. That pace gets you to the last question with time to check."}</p></section>;
 }
 
 /** The first time a patch is earned: the patch gets sewn on, then the stripe or belt it brought, if any. */
@@ -151,7 +164,9 @@ function Earned({ id }) {
 
 function Results({ mode, id, qs, ans, late, again, secs, earned }) {
   const score = qs.filter((x, j) => isRight(x, ans[j])).length, all = score === qs.length;
-  const head = { drill: `${late ? "Time ran out. " : ""}${score >= 9 ? "That's an 800-level set. Frame it." : score >= 7 ? "Strong. These are the questions most people skip." : score >= 4 ? "A real fight, and you landed some. Read the ones that got you, then go again." : "These are supposed to hurt at first. Read the steps, earn a few patches, and come back."}`,
+  const head = { mod1: `${late ? "Time ran out. " : ""}${all ? "A perfect Module 1. That is what an 800 is built on." : score >= 20 ? "So close to clean. Every miss here costs more than you'd think, so look at what slipped." : score >= 15 ? "On the real test, that opens the harder module. Now go get the ones that slipped." : "This is the module to win first. Read the misses, fix those skills, and take a new one."}`,
+    mod2: `${late ? "Time ran out. " : ""}${score >= 20 ? "That's what 800 looks like. Frame it." : score >= 16 ? "Strong. That's a 700s kind of module." : score >= 10 ? "You're in the fight. These are the questions most people never even see." : "It's called the Hard Module for a reason. Read the steps, earn some patches, come back."}`,
+    point: all ? "All 15. What you've learned is sticking." : score >= 12 ? "Solid. The ones you missed are on their way back into your reviews." : "Good to know now and not in March. These skills are coming back in your reviews, a few a day.", drill: `${late ? "Time ran out. " : ""}${score >= 9 ? "That's an 800-level set. Frame it." : score >= 7 ? "Strong. These are the questions most people skip." : score >= 4 ? "A real fight, and you landed some. Read the ones that got you, then go again." : "These are supposed to hurt at first. Read the steps, earn a few patches, and come back."}`,
     bank: `${late ? "Time ran out. " : ""}${all ? "All 10. These are the points you never want to give away." : score >= 8 ? "Close. A missed easy question costs as much as a missed hard one, so check what slipped." : "Slow down a notch. Right first, then fast."}`, patch: all ? "Patch earned. Those were 800-level questions, and you just swept them." : `${score} of 4. You got caught, so tap, reset and go again. First read the ones that got you and find what they changed.`, practice: all ? "All 10. Take the mastery check." : score >= 8 ? "Close. Read the ones you missed, then try the mastery check." : "Read through the ones you missed, then practice again.",
     check: all ? "Mastered. This type is green on your map." : late ? "Time ran out. You need all 5 inside the time." : `${score} of 5. You need all 5, so look at what went wrong and try again.`,
     diagnostic: `${score} ${score === 1 ? "type is" : "types are"} ready for the mastery check. ${qs.length - score ? `${qs.length - score} to learn.` : ""}`, area: all ? "Perfect." : "The types you missed are listed below.", mixed: all ? "All 10 right." : "Look at the ones you missed. They are also saved in “Redo my misses”.", misses: all ? "All cleared." : "The ones you missed again stay on the list." }[mode];
@@ -162,7 +177,8 @@ function Results({ mode, id, qs, ans, late, again, secs, earned }) {
         <div className="sm-row" style={{ marginTop: 16 }}>
           {mode === "practice" && <Link className={score >= 8 ? "sm-btn" : "sm-btn lite"} to={`/sat/math/${id}/check`}>Mastery check</Link>}
           {mode === "check" && all && <Link className="sm-btn gold" to={`/sat/math/${id}/club`}>Go for the 800 patch</Link>}
-          {info.pace && <Link className="sm-btn" to="/sat/math/club">Back to the 800 Club</Link>}
+          {info.home && <Link className="sm-btn" to={info.home}>Back to today</Link>}
+          {info.pace && !info.home && <Link className="sm-btn" to="/sat/math/club">Back to the 800 Club</Link>}
           {mode === "patch" && all && <Link className="sm-btn gold" to="/sat/math/club">See your patch wall</Link>}
           {mode === "patch" && <Link className="sm-btn lite" to={`/sat/math/${id}`}>Back to the lesson</Link>}
           {(mode === "check" || mode === "patch") && all && <NextUp id={"m:" + id} className={mode === "check" ? "sm-btn lite" : "sm-btn"} word="Next type" />}

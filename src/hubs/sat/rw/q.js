@@ -8,6 +8,7 @@ const ASK = {
   form: "Which choice completes the text so that it conforms to the conventions of Standard English?",
   trans: "Which choice completes the text with the most logical transition?",
 };
+for (const k of ["commas", "colons", "apos", "tense", "verbform", "pronouns", "modifiers"]) ASK[k] = ASK.bound;
 /** id, type, passage, question (null = the usual one), [right, wrong, wrong, wrong], why */
 export const rw = (id, type, p, q, ch, ex, more = {}) => ({ id, type, p, q: q || ASK[type], ch, ans: 0, ex: [].concat(ex), ...more });
 /** Notes question: notes, goal, choices, why */

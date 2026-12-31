@@ -1,0 +1,21 @@
+// Official practice tests: how to take one in the College Board's own app, and a place to write the scores down.   /sat/tests/official
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import Shell from "../math/Shell";
+import { update } from "./store";
+
+const css = `.of ol{padding-left:24px; margin:12px 0 0;} .of li{margin:0 0 9px; line-height:1.55;} .of a{color:#3D3470; font-weight:800;} .of form{display:flex; flex-wrap:wrap; gap:14px 18px; align-items:end; margin:14px 0 0;} .of label{display:grid; gap:5px; font-weight:800; font-size:15px;} .of input{font:400 17px 'Nunito',sans-serif; box-sizing:border-box; width:150px; border:1.5px solid #8D87A8; border-radius:10px; padding:9px 12px; min-height:46px; background:#fff; color:#2A2350;} .of-t{width:100%; border-collapse:collapse; margin:12px 0 0;} .of-t th{text-align:left; font-size:14px; color:#5F5B73;} .of-t td,.of-t th{padding:9px 12px 9px 0; border-top:1px solid #E5E2F0;} .of-t tr:first-child th{border:0;} .of-t button{font:800 14.5px 'Nunito',sans-serif; background:none; border:0; color:#8A3B12; cursor:pointer; min-height:36px;}`;
+const ok = (v) => /^\d{3}$/.test(v) && +v >= 200 && +v <= 800 && +v % 10 === 0;
+
+export default function Official({ s }) {
+  const [v, set] = useState({ n: "", rw: "", math: "" }), [note, setNote] = useState(""), list = [...(s.off || [])].reverse(), put = (k) => (e) => { set({ ...v, [k]: e.target.value.trim() }); setNote(""); };
+  const save = (e) => { e.preventDefault(); if (!ok(v.rw) || !ok(v.math)) { setNote("Section scores run from 200 to 800 and end in a zero. Check the two numbers and try again."); return; }
+    update((x) => { x.off = [...(x.off || []), { n: v.n.slice(0, 12), rw: +v.rw, math: +v.math, at: Date.now() }]; }); set({ n: "", rw: "", math: "" }); setNote("Saved."); };
+  return <Shell narrow free belt={false} title="Official tests" css={css} backTo="/sat/tests" backLabel="← Practice tests"><div className="of">
+    <section className="sm-card"><h2>Official Bluebook tests</h2><p className="sm-lead">These are real College Board tests, in the same app you'll use on test day. There are only a few, so they're saved for the days that count.</p>
+      <ol><li>Open <b>Bluebook</b> on your laptop. No app yet? Get it free from <a href="https://bluebook.collegeboard.org/" target="_blank" rel="noreferrer">bluebook.collegeboard.org</a>.</li><li>Sign in, choose a full-length <b>SAT practice test</b> you haven't taken, and start it.</li><li>Do it like the real thing: quiet room, scratch paper, phone in another room, one 10-minute break.</li><li>When it's over, look at your score and every question you missed at <a href="https://mypractice.collegeboard.org/" target="_blank" rel="noreferrer">mypractice.collegeboard.org</a>.</li><li>Come back and write your two scores here.</li></ol></section>
+    <section className="sm-card"><h3>Write down a score</h3><form onSubmit={save}><label>Which test<input value={v.n} onChange={put("n")} placeholder="like 4" maxLength={12} /></label><label>Reading and Writing<input inputMode="numeric" value={v.rw} onChange={put("rw")} placeholder="200 to 800" /></label><label>Math<input inputMode="numeric" value={v.math} onChange={put("math")} placeholder="200 to 800" /></label><button className="sm-btn">Save the score</button></form>{note && <p role="status" style={{ margin: "12px 0 0", fontWeight: 700 }}>{note}</p>}</section>
+    {list.length > 0 && <section className="sm-card"><h3>Your official scores</h3><table className="of-t"><thead><tr><th>Date</th><th>Test</th><th>Total</th><th>English</th><th>Math</th><th></th></tr></thead><tbody>{list.map((x) => <tr key={x.at}><td>{new Date(x.at).toLocaleDateString(undefined, { month: "short", day: "numeric" })}</td><td>{x.n}</td><td><b>{x.rw + x.math}</b></td><td>{x.rw}</td><td>{x.math}</td><td><button type="button" onClick={() => { if (window.confirm("Remove this score?")) update((y) => { y.off = y.off.filter((z) => z.at !== x.at); }); }}>Remove</button></td></tr>)}</tbody></table>
+      <p style={{ margin: "14px 0 0" }}>Math questions you missed? Find the skill on the <Link to="/sat/math">math map</Link> and take its practice again.</p></section>}
+  </div></Shell>;
+}

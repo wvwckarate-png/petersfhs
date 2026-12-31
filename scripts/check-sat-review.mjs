@@ -1,10 +1,10 @@
 // Checks the spaced repetition schedule, the teaching order and the tutor text. Run: node --import ./scripts/ext-hook.mjs scripts/check-sat-review.mjs
 import katex from "katex";
-import { PATH, skill } from "../src/hubs/sat/review/path.js";
+import { LITE, PATH, skill } from "../src/hubs/sat/review/path.js";
 import { COACH } from "../src/hubs/sat/review/coach.js";
 import { fresh, next, forecast, streak, stage, today, dayDate, result, STAGES } from "../src/hubs/sat/review/schedule.js";
-import { bonus, build, canEase, level, rough, starter } from "../src/hubs/sat/review/plan.js";
-import { HOW_MANY, kindOf, slots, testDays } from "../src/hubs/sat/review/testDays.js";
+import { bonus, build, canEase, enDays, level, rough, starter } from "../src/hubs/sat/review/plan.js";
+import { HOW_MANY, kindOf, season, sharpen, slots, testDays } from "../src/hubs/sat/review/testDays.js";
 import { TESTS } from "../src/hubs/sat/tests/list.js";
 import { TYPES } from "../src/hubs/sat/math/types/index.js";
 import { MOVES } from "../src/hubs/sat/math/desmosMoves.js";
@@ -57,7 +57,7 @@ no(STAGES.length === 6, "stages");
   let P = build(mk({}), D); no(P.total === MD && !P.late.length && P.last === lastDay(MD, D + 3, WK) && P.sure === P.last + 7 && P.now === 0 && P.nextNew === D + 3, "plan, math and Desmos " + ds(P.last) + ds(P.sure));
   no(Object.keys(P.learn).every((d) => ![0, 6].includes(dayDate(+d).getDay()) && P.learn[d].length <= 2) && new Set(Object.values(P.learn).flat()).size === MD, "plan: weekdays only, each skill once");
   const f = Object.values(P.learn)[0][0]; no(Object.entries(P.review).filter(([, l]) => l.some((r) => r.id === f)).map(([d]) => d - D - 3).join() === "1,3,7,14,30,60", "plan: reviews of the first skill");
-  P = build(mk({ rw: true }), D); no(P.total === ALL && P.last === lastDay(ALL, D + 3, WK) && P.sure === P.last + 7 && !P.late.length, "plan, everything");
+  P = build(mk({ rw: true, per: 3 }), D); no(P.total === ALL && P.last === lastDay(ALL, D + 3, WK.map((x) => (x ? 3 : 0))) && P.sure === P.last + 7 && !P.late.length, "plan, everything");
   P = build(mk({}, { "m:lin-eq": fresh(D) }), D); no(P.left.length === MD - 1 && P.last === lastDay(MD - 1, D + 3, WK), "plan counts what is learned " + ds(P.last));
   P = build(mk({ per: 1 }), D); no(P.late.length === MD - 44, "one a day is too slow: " + P.late.length);
   const wk = build(mk({ days: [0, 1, 2, 3, 4, 5, 6], per: 1, start: D }, {}, "2027-03-06"), D); no(wk.late.length === MD - 63, "Feb 25 is the last safe day: " + wk.late.length);
@@ -86,6 +86,16 @@ no(STAGES.length === 6, "stages");
     { const s = { ...e, plan: r.plan, test: iso(T) }; for (let d = D; d < T; d++) no(Object.keys(testDays(s, null, d).on).length <= HOW_MANY, "never more than there are"); } }
   console.log("practice tests, " + out.join(", ")); no([["md", "math"], ["m", "math"], ["d", "math"], ["r", "rw"], ["mr", "full"], ["mdr", "full"], ["dr", "full"]].every(([p, k]) => kindOf({ parts: p }) === k), "which half");
   const old = { ...e, test: iso(D + 67), plan: { by: [0, 2, 1, 2, 1, 2, 1], rw: false, per: 2, days: [1, 2, 3, 4, 5, 6], goal: D + 54, made: D - 4, start: D - 3 } }; no(testDays(old, { done: [{ test: "1", kind: "full", rw: { score: 600 }, math: { score: 600 }, at: Date.now() }] }, D) === null, "plans without practice tests stay without them"); no(!("tests" in starter(e, { test: iso(D + 60), frame: 0 }, D).plan), "only when chosen"); }
+// the short English plan and the season of practice days, on the plan they were made for: no math day may move
+{ const D = today(new Date(2026, 11, 31, 12)), T = "2027-03-06", iso = (d) => dayDate(d).toDateString().slice(4, 10), base = { by: [0, 2, 1, 2, 1, 2, 1], rw: false, per: 2, days: [1, 2, 3, 4, 5, 6], goal: D + 53, made: D - 6, start: D - 5 }, by = enDays(base), more = { ...base, en: { by, start: D }, games: season(base, D + 65, D) };
+  no(by.join() === "0,0,1,0,1,0,0", "English on Tuesday and Thursday: " + by); no(more.games.map(([d, k]) => `${iso(d)} ${k}`).join("; ") === "Jan 03 bb; Jan 10 cp; Jan 17 cp; Jan 24 t; Jan 31 cp; Feb 07 t; Feb 14 bb; Feb 21 t; Feb 28 bb", "the season: " + more.games.map(([d, k]) => `${iso(d)} ${k}`).join("; "));
+  let most = 0, enEnd = 0; for (let day = D; day < D + 60; day++) { const c = {}; { const a = build({ c: {}, log: {}, test: T, plan: base }, D); for (const [d, l] of Object.entries(a.learn)) if (+d < day) l.forEach((id) => { let x = fresh(+d); while (x.due < day) x = next(x, "pass", x.due); c[id] = x; }); }
+    const a = build({ c, log: {}, test: T, plan: base }, day), b = build({ c, log: {}, test: T, plan: more }, day), math = (P) => JSON.stringify([Object.entries(P.learn).map(([d, l]) => [d, l.filter((x) => x[0] !== "r")]).filter(([, l]) => l.length), P.mathLast, P.sure > 0, P.ahead, P.end]);
+    no(math(a) === math(b) && b.late.length === a.late.length, "English moved a math day on " + iso(day)); if (day === D) { most = Math.max(...Object.values(b.review).map((l) => l.length)); enEnd = Math.max(...Object.entries(b.learn).filter(([, l]) => l.some((x) => x[0] === "r")).map(([d]) => +d)); no(Object.values(b.learn).flat().filter((x) => x[0] === "r").join() === LITE.join() && Object.values(b.learn).every((l) => l.length <= 2), "all twelve, in order, never more than two new skills a day"); } }
+  console.log(`English beside the math: last one ${iso(enEnd)}, most reviews in a day ${most}`);
+  const s = { c: {}, log: {}, test: T, plan: more }, G = testDays(s, null, D + 3); no(G.on[D + 3] === "bb" && Object.values(G.on).filter((x) => /\d/.test(x)).join() === "1,2,3" && testDays(s, null, D + 5).on[D + 5] === "bb" && !testDays(s, null, D + 6).on[D + 6], "a missed Sunday waits two days");
+  const off = { off: [{ rw: 600, math: 700, at: +dayDate(D + 3) + 4e7 }] }; no(!testDays(s, off, D + 3).on[D + 3] && testDays(s, off, D + 3).took[D + 3][0].score === 1300, "an official score counts"); no(!testDays(s, null, D + 10, { pts: [{ at: +dayDate(D + 10) + 4e7, ok: 12, n: 15 }] }).on[D + 10], "a checkpoint counts");
+  const P = build(s, D), h = sharpen(s, P, testDays(s, null, D), D), hd = Object.keys(h).map(Number); no(hd[0] === P.mathLast + 1 && hd.at(-1) === D + 63 && !hd.some((d) => (d + 4) % 7 === 0), "timed sets after the last skill"); no(!Object.keys(sharpen({ ...s, plan: base }, P, null, D)).length && enDays({ days: [6, 0] }).join() === "1,0,0,0,0,0,1", "only on plans with a season"); }
 // the teaching order and the tutor text cover every skill exactly once
 const all = [...TYPES.map((t) => "m:" + t.id), ...RW.map((t) => "r:" + t.id), ...MOVES.map((m) => "d:" + m.id)];
 for (const x of all) { no(PATH.filter((p) => p === x).length === 1, "teaching order: " + x); no(COACH[x], "no tutor text: " + x); }

@@ -6,9 +6,10 @@ import Rich from "../math/Rich";
 import Fig from "../math/Fig";
 import Reference from "../math/Reference";
 import Passage, { PCSS, Text } from "../rw/Passage";
-import { TEST, SEC, KINDS, moduleQs, answered, count, scaled, update, read } from "./store";
+import { TEST, SEC, KINDS, moduleQs, answered, count, isRight, scaled, update, read } from "./store";
 import { recordTest } from "../math/store";
 import { recordTest as recordReading } from "../rw/store";
+import { pull } from "../review/store";
 
 const L = "ABCD";
 export const STEM = `
@@ -73,7 +74,7 @@ export default function Run({ start, onDone, onLeave }) {
     if (s.mod === 1) { wait({ mod: 2, path: count(list, s.ans) >= sec.hard ? "hard" : "easy", view: "between", used }, sec.min); return; }
     const first = TEST[s.test][s.sec].m1, m1 = count(first, s.ans), m2 = count(list, s.ans);
     const res = { ...s.res, [s.sec]: { path: s.path, m1, m2, score: scaled(s.sec, s.path, m1 + m2), used } };
-    if (!stopped.current) (s.sec === "math" ? recordTest : recordReading)([...first, ...list], s.ans);
+    if (!stopped.current) { const all = [...first, ...list]; (s.sec === "math" ? recordTest : recordReading)(all, s.ans); pull(all.filter((q) => !isRight(q, s.ans[q.id])).map((q) => (s.sec === "math" ? "m:" : "r:") + q.type)); }
     const next = KINDS[s.kind][KINDS[s.kind].indexOf(s.sec) + 1];
     if (next) { wait({ sec: next, mod: 1, path: null, view: "break", used: [], res, breakEnd: Date.now() + 600000 }, SEC[next].min); return; }
     if (stopped.current) return; stopped.current = true;

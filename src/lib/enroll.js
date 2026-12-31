@@ -22,7 +22,7 @@ const COURSES = [...CLUBS.map(ap),
 /** Every course that has a plan: { id, key, name, to, c (Club 5 courses), on, rank, say (today's work, when enrolled) } */
 export function courses() {
   return COURSES.map(({ look, ...x }) => {
-    const l = look(); let say = ""; if (l.on) try { if (l.sat) { const P = build(l.sat, today()), n = P?.learn[today()]?.length || 0, d = P?.review[today()]?.length || 0, g = testDays(l.sat, get("sat-tests-v1"), today())?.on[today()]; say = !P ? "The plan is finished" : n || d || g ? `Today: ${[d && some(d, "review"), n && some(n, "new skill"), g && "a practice test"].filter(Boolean).join(", ").replace(/, ([^,]*)$/, " and $1")}` : P.did.length ? "Done for today" : "Nothing due today"; } else say = todayLine(l.busy()); } catch { say = ""; }
+    const l = look(); let say = ""; if (l.on) try { if (l.sat) { const P = build(l.sat, today()), n = P?.learn[today()]?.length || 0, d = P?.review[today()]?.length || 0, g = testDays(l.sat, get("sat-tests-v1"), today(), get("sat-math-v1"))?.on[today()]; say = !P ? "The plan is finished" : n || d || g ? `Today: ${[d && some(d, "review"), n && some(n, "new skill"), g && (g === "cp" ? "a checkpoint" : "a practice test")].filter(Boolean).join(", ").replace(/, ([^,]*)$/, " and $1")}` : P.did.length ? "Done for today" : "Nothing due today"; } else say = todayLine(l.busy()); } catch { say = ""; }
     return { ...x, on: l.on, rank: l.rank, say: say && cap(say) };
   });
 }

@@ -211,6 +211,8 @@ export const RW_VIDEOS = {
   "trans": ["_8TsLQSNv_o", "JBZEWRhwmCM", "BhDFdrPA368"],
   "synth": ["9x4ihhkkOdw", "8weSnLltx5A"],
 };
+// The grammar skills split off from "bound" and "form" use the same videos.
+for (const [id, from] of [["commas", "bound"], ["colons", "bound"], ["tense", "form"], ["verbform", "form"], ["pronouns", "form"], ["apos", "form"], ["modifiers", "form"]]) RW_VIDEOS[id] = RW_VIDEOS[from];
 export const DESMOS_VIDEOS = {
   "settings": ["Kjm-tNBxLY8"],
   "solve": ["TFmt1VwZte8"],

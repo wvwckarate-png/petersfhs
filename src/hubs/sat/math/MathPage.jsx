@@ -21,8 +21,9 @@ export default function MathPage() {
   if (!a) return <MathHome />;
   if (a === "desmos" && (!b || b === "sprint" || b === "choose" || Object.hasOwn(MOVE, b))) return <DesmosPage key={pathname} move={b} />;
   if (a === "club" && !b) return <ClubPage />;
-  if (a === "club" && (b === "drill" || b === "bank")) return <QuizPage key={pathname} mode={b} />;
+  if (a === "club" && ["drill", "bank", "mod1", "mod2"].includes(b)) return <QuizPage key={pathname} mode={b} />;
   if ((a === "mixed" || a === "misses") && !b) return <QuizPage key={a} mode={a} />;
+  if (a === "checkpoint" && !b) return <QuizPage key={a} mode="point" />;
   if (a === "placement" && area) return <QuizPage key={pathname} mode="diagnostic" id={b} />;
   if (a === "test" && area) return <QuizPage key={pathname} mode="area" id={b} />;
   if (Object.hasOwn(TYPE, a) && !b) return <TypePage key={a} id={a} />;

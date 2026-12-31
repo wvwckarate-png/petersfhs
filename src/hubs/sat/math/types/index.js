@@ -6,6 +6,7 @@ import data from "./data";
 import geometry from "./geometry";
 import { EIGHT } from "./eight";
 import { MORE, NEW_GEOMETRY } from "./more";
+import { TOP } from "./top";
 import { rng } from "../lib.js";
 
 export const AREAS = [
@@ -14,7 +15,7 @@ export const AREAS = [
   { id: "data", name: "Problem-Solving and Data Analysis", about: "5 to 7 of the 44 math questions", types: data },
   { id: "geometry", name: "Geometry and Trigonometry", about: "5 to 7 of the 44 math questions", types: [...geometry, ...NEW_GEOMETRY] },
 ];
-export const TYPES = AREAS.flatMap((a) => a.types.map((t) => ({ ...t, T: [...t.T, ...(EIGHT[t.id] || []), ...(MORE[t.id] || [])], area: a.id })));
+export const TYPES = AREAS.flatMap((a) => a.types.map((t) => ({ ...t, T: [...t.T, ...(EIGHT[t.id] || []), ...(MORE[t.id] || []), ...(TOP[t.id] || [])], area: a.id })));
 /** Pattern numbers of a type at the given levels: 1 to 3 are the course, 4 is the 800 level. */
 export const at = (t, ...lv) => t.T.map((x, k) => [x[0], k]).filter(([l]) => lv.includes(l)).map(([, k]) => k);
 export const TYPE = Object.fromEntries(TYPES.map((t) => [t.id, t]));

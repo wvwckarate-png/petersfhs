@@ -12,5 +12,7 @@ export function rank(n, of) {
 }
 /** How many questions each area gets in a set of 10, about like the real test. */
 export const MIX = { algebra: 3, advanced: 4, data: 1, geometry: 2 };
+/** Questions from each area in one whole module (22), from the College Board's own numbers: about 35% algebra, 35% advanced math, 15% data, 15% geometry. */
+export const MODULE = { mod1: { algebra: 8, advanced: 7, data: 4, geometry: 3 }, mod2: { algebra: 7, advanced: 8, data: 3, geometry: 4 } };
 export const SLOW = 150; // seconds: past this, on the real test, it is time to guess, mark it and come back
 export const clock = (s) => `${Math.floor(s / 60)}:${String(Math.round(s) % 60).padStart(2, "0")}`;
