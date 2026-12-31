@@ -1,3 +1,7 @@
+import LESSONS from "./skillLessons.js";
+import GRAPH_FRQS from "./graphFrqs.js";
+import { addLessons } from "../shared/addLessons.js";
+import DATA_QUESTIONS from "./dataQuestions.js";
 import PICTURE_QUESTIONS from "./pictureQuestions.js";
 
 const STUDY_CONTENT = {
@@ -10155,4 +10159,9 @@ const FRQ_CONTENT = {
 // Questions with a figure (ids 9-p1, 9-p2, …) follow the others in each unit.
 for (const u of Object.keys(PICTURE_QUESTIONS)) QUESTIONS[u].push(...PICTURE_QUESTIONS[u]);
 
+// Questions about graphs, tables and models, at the end of each unit (tools/exam-authoring/build_data.mjs)
+for (const u of Object.keys(DATA_QUESTIONS)) QUESTIONS[u].push(...DATA_QUESTIONS[u]);
+
+for (const u of Object.keys(GRAPH_FRQS)) FRQ_CONTENT[u].push(...GRAPH_FRQS[u]);
+addLessons(STUDY_CONTENT, LESSONS);
 export { STUDY_CONTENT, UNITS, QUESTIONS, FRQ_CONTENT };

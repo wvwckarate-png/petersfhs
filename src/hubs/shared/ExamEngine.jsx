@@ -594,6 +594,9 @@ export default function ExamEngine({ hubKey, format, exams, units, colors, refer
           <div style={S.reportKicker}>{exam.title} · Score report</div>
           <div style={S.reportScore}>{sc.correct}<span style={S.reportOf}> / {sc.total}</span></div>
           <div style={S.reportPct}>{pct}% correct{rec.elapsed ? ` · ${fmtClock(rec.elapsed)} used` : ""}</div>
+          {rec.elapsed > 0 && minutesFor(exam) * 60 - rec.elapsed >= 600 && missed.length + blank.length >= 3 && (
+            <div style={S.reportCounts}>You finished with {Math.floor((minutesFor(exam) * 60 - rec.elapsed) / 60)} minutes to spare. Next time, spend them rechecking the ones you weren't sure of.</div>
+          )}
           <div style={S.reportCounts}>
             {missed.length} incorrect · {blank.length} unanswered
             {flaggedItems.length > 0 && ` · ${flaggedItems.length} flagged`}
@@ -770,6 +773,7 @@ export default function ExamEngine({ hubKey, format, exams, units, colors, refer
         </>
       );
     } else if (modal.kind === "submit") {
+      const spare = Math.floor((minutesFor(ex) * 60 - elapsed) / 60);
       body = (
         <>
           <h3 style={S.modalTitle}>Submit exam?</h3>
@@ -779,8 +783,13 @@ export default function ExamEngine({ hubKey, format, exams, units, colors, refer
               : "You've answered every question."}
             {flaggedCount > 0 ? ` ${flaggedCount} question${flaggedCount === 1 ? " is" : "s are"} still flagged for review.` : ""}
           </p>
+          {spare >= 5 && (
+            <p style={{ ...S.modalText, background: C.pale, borderRadius: 12, padding: "12px 15px" }}>
+              <b>You have {spare} minutes left.</b> That's worth points. {flaggedCount > 0 ? "Go back to the ones you flagged first, then" : "Go back and"} reread the questions with graphs and tables, and check that you answered what each one asked.
+            </p>
+          )}
           <div style={S.modalBtns}>
-            <button style={S.ghostBtn} onClick={() => setModal(null)}>Keep working</button>
+            <button style={S.ghostBtn} onClick={() => { const at = spare >= 5 ? ex.questions.findIndex((x) => store[ex.id]?.flags?.[x.id]) : -1; if (at >= 0) patch(ex.id, { index: at }); setModal(null); }}>{spare >= 5 ? "Use the time" : "Keep working"}</button>
             <button style={S.primaryBtn} onClick={() => submitExam(ex.id)}>Submit &amp; see score</button>
           </div>
         </>

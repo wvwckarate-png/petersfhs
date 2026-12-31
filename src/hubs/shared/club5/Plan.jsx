@@ -21,17 +21,20 @@ import { RankBadge, beltsEvent, takeBelts } from "./Rank";
 import Crest, { MarkIcon } from "./Crest";
 import Length from "./Length";
 import Moment from "../../../components/Moment";
+import Checkpoint from "./Checkpoint";
+import PointDrill from "../PointDrill";
 import { beltLine, coachLine, firstTry, praise, unitLine } from "./coach";
 
-export function makePlan({ c, store, sync, videos: VIDEOS = {}, QUESTIONS, STUDY_CONTENT, FRQ_CONTENT, EXAMS, skillOf, progressKey, Text = RichText }) {
+export function makePlan({ c, store, sync, videos: VIDEOS = {}, QUESTIONS, STUDY_CONTENT, FRQ_CONTENT, EXAMS, skillOf, progressKey, Text = RichText, DRILLS = [] }) {
 const W = c.words, Club = W.the[0].toUpperCase() + W.the.slice(1);
-const { SKILLS, ORDER, SKILL, UNIT_ORDER, BELTS, again, byOf, chances, fewest, forecast, lessonSet, newPlan, owed, pace, place, rank, reviewSet, testSet } = c.engine, { answer, begin, flag, logOf, restart, undo, update, usePlan } = store;
+const { SKILLS, ORDER, SKILL, UNIT_ORDER, BELTS, again, byOf, chances, fewest, forecast, lessonSet, newPlan, owed, pace, place, rank, reviewSet, testSet, checkSet } = c.engine, { answer, begin, flag, drilled, logOf, points, restart, undo, update, usePlan } = store;
 const BANK = {}, FIND = {};
 for (const q of Object.values(QUESTIONS).flat()) { const k = skillOf(q); if (!k) continue; (BANK[k] ||= []).push(q.id); FIND[q.id] = { q, skill: k, unit: SKILL[k].unit, bank: true }; }
 for (const e of EXAMS) for (const q of e.questions) FIND[q.id] = { q, unit: q.unit, set: q.setId && e.sets?.[q.setId] };
 const sk = (id) => FIND[id]?.skill, KIND = { saq: "Short answer question", leq: "Long essay question", dbq: "Document-based question" };
 const essaysOf = (u) => { const l = FRQ_CONTENT[u] || []; return Array.isArray(l) ? l : Object.entries(l).map(([k, x]) => ({ ...x, title: x.title || KIND[k] || "Essay question" })); };
-const BT = "t:belt-test";
+const BT = "t:belt-test", CK = "k:check", PICS = new Set(Object.values(FIND).filter((f) => f.bank && f.q.figures?.length).map((f) => f.q.id));
+const OFFICIAL = Object.fromEntries((c.official || []).map((x) => [x.id, x]));
 const some = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`;
 const fmt = (d, o = { weekday: "long", month: "long", day: "numeric" }) => dayDate(d).toLocaleDateString(undefined, o), iso = (d) => new Date(d * 864e5).toISOString().slice(0, 10);
 const len = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -98,6 +101,12 @@ function Lesson({ id, s, day, onQuestions, onStudy, onLab, onBack }) {
       <li><h3>Try it</h3><p>{got ? "You've learned this one. Its questions come back in your reviews." : `${n} questions, about ${minutes(n)} minutes. Go for it. A miss today just tells the plan what to bring back.`}</p>{!got && <button type="button" className="c5-btn big" onClick={onQuestions}>{going && Object.keys(going.a).length ? "Pick up where you left off" : "Start the questions"}</button>}</li></ol></section>;
 }
 
+/** Checkpoints and official questions so far. */
+function Scores({ r }) {
+  if (!r.checkpoints.length && !r.official.length) return null; const on = (d) => fmt(d, { month: "short", day: "numeric" });
+  return <section className="c5-card"><h3>Checkpoints and official questions</h3><ul className="c5-skills" style={{ marginTop: 12 }}>{r.checkpoints.map((x) => <li key={x.d}>Checkpoint, {on(x.d)}<small>{x.ok} of {x.n} right, {Math.round((x.ok / x.n) * 100)}%, in {Math.max(1, Math.round((x.t || 0) / 60))} minutes</small></li>)}{r.official.map((x) => <li key={x.name}>Official {x.name}<small>{x.got.reduce((a, n) => a + n, 0)} of {x.of} points, {on(x.d)}</small></li>)}</ul></section>;
+}
+
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 /** Start over from white belt, or go back to the progress from before that. Both ask first and say exactly what changes. */
 function StartOver({ s, day }) {
@@ -136,11 +145,13 @@ function Setup({ pre, day, onStart }) {
 function Today({ s, r, day, open, onFrq, onExams }) {
   const { P } = r, L = s.log[day] || {}, chance = chances(s, sk, P, day), going = s.open.m && !s.open.m.res, allOwed = owed(s, Object.keys(s.owe), day), later = allOwed.filter((id) => !P.due.some((x) => x.id === sk(id)));
   const off = (v) => update((x) => { if (v) x.off[day] = v; else delete x.off[day]; });
-  const essay = useMemo(() => { if (r.extra?.k !== "essay") return null; const known = UNIT_ORDER.filter((u) => ORDER.some((id) => SKILL[id].unit === u && s.c[id])), units = r.extra.unit ? [r.extra.unit, ...known] : [...known].reverse(); for (const u of units) { const f = essaysOf(u).find((x) => !s.frq[x.id]); if (f) return { ...f, unit: u }; } return null; }, [r.extra, s.c, s.frq]);
+  const essay = useMemo(() => { if (r.extra?.k !== "essay") return null; const known = UNIT_ORDER.filter((u) => ORDER.some((id) => SKILL[id].unit === u && s.c[id])), units = r.extra.unit ? [r.extra.unit, ...known] : [...known].reverse(); for (const u of units) { const l = essaysOf(u).filter((x) => !s.frq[x.id]), f = l.find((x) => x.figures) || l[0]; if (f) return { ...f, unit: u }; } return null; }, [r.extra, s.c, s.frq]);
   const lessons = [...new Set([...P.now, ...Object.keys(s.open).filter((k) => k[0] === "l" && !s.open[k].res && Object.keys(s.open[k].a).length && !s.c[k.slice(2)]).map((k) => k.slice(2))])];
   const reviewN = (x) => (s.open[`r:${x.id}`] && !s.open[`r:${x.id}`].res ? s.open[`r:${x.id}`].ids.length : setFor(s, x.id, day).length);
-  const mins = lessons.reduce((a, id) => a + minutes(lessonSet(s, BANK[id], day).length) + 10 + Math.round(SKILL[id].v.reduce((n, v) => n + VIDEOS[v][2], 0) / 60), 0) + minutes(P.due.reduce((a, x) => a + reviewN(x), 0) + (going ? s.open.m.ids.length : chance.length)) + ({ exam: c.minutes[0], frqexam: c.minutes[1], essay: essay ? 20 : 0 }[r.extra?.k] || 0);
-  const done = !lessons.length && !P.due.length && !chance.length && !going && !essay && !(r.extra && r.extra.k !== "essay"), next = r.another;
+  const ck = s.open[CK] && !s.open[CK].res, real = r.extra?.k === "official" && OFFICIAL[r.extra.id];
+  const [drill] = useState(() => { const got = Object.values(s.pd).some((x) => x.d === day); return got || !["essay", "official"].includes(r.extra?.k) ? null : DRILLS.filter((x) => s.c[x.skill]).sort((a, b) => (s.pd[a.id]?.d || 0) - (s.pd[b.id]?.d || 0))[0] || null; }), [warm, setWarm] = useState(false);
+  const mins = lessons.reduce((a, id) => a + minutes(lessonSet(s, BANK[id], day).length) + 10 + Math.round(SKILL[id].v.reduce((n, v) => n + VIDEOS[v][2], 0) / 60), 0) + minutes(P.due.reduce((a, x) => a + reviewN(x), 0) + (going ? s.open.m.ids.length : chance.length)) + ({ exam: c.minutes[0], frqexam: c.minutes[1], essay: essay ? 20 : 0, check: c.check?.minutes, official: 25, rehearse: r.extra?.parts?.reduce((a, x) => a + c.minutes[x.k === "exam" ? 0 : 1], 0) }[r.extra?.k] || 0) + (drill ? 3 : 0);
+  const done = !lessons.length && !P.due.length && !chance.length && !going && !essay && !ck && !(r.extra && r.extra.k !== "essay"), next = r.another;
   const Item = ({ kick, name, note, act, cta, k = "" }) => <li className={k}><div><small>{kick}</small><b>{name}</b>{note && <span>{note}</span>}</div><button type="button" className="c5-btn" onClick={act}>{cta}</button></li>;
   if (r.state === "soon") return <section className="c5-card"><h2>You start {fmt(r.begins)}</h2><p className="c5-lead">First up: {SKILL[P.left[0]].name.toLowerCase()}. Want a head start?</p><button type="button" className="c5-btn big" onClick={() => open(`l:${P.left[0]}`)}>Start the first skill now</button></section>;
   return <>
@@ -151,12 +162,25 @@ function Today({ s, r, day, open, onFrq, onExams }) {
         {(chance.length > 0 || going) && <Item kick="Warm up" name="Second chances" note={`${some(going ? s.open.m.ids.length : chance.length, "question")} you missed or flagged`} cta={going ? "Keep going" : "Start"} act={() => open("m", chance)} />}
         {P.due.map((x) => <Item key={x.id} kick={x.stage === "Check-up" ? `Check-up, Unit ${SKILL[x.id].unit}` : `Review, ${x.stage}`} name={SKILL[x.id].name} note={some(reviewN(x), "question")} cta={s.open[`r:${x.id}`] && !s.open[`r:${x.id}`].res ? "Keep going" : "Start"} act={() => open(`r:${x.id}`)} />)}
         {lessons.map((id) => <Item key={id} k="new" kick={`${s.base?.[id] ? "Tune-up" : "New skill"}, Unit ${SKILL[id].unit}`} name={SKILL[id].name} note={c.noVideos ? "Read it, then try it" : "Watch, read, try it"} cta={s.open[`l:${id}`] ? "Keep going" : s.base?.[id] ? "Fix it" : "Learn it"} act={() => open(`l:${id}`)} />)}
+        {drill && (essay || real) && !warm && <Item kick="Warm up" name="What earns the point?" note={s.pd[drill.id]?.d === day ? "Done" : "Grade three sample answers before you write your own. About 3 minutes."} cta={s.pd[drill.id]?.d === day ? "Look again" : "Start"} act={() => setWarm(true)} />}
+        {drill && warm && <li className="c5-drill"><PointDrill d={drill} colors={COLORS} onDone={drilled} next="Now write one" onNext={() => setWarm(false)} /></li>}
+        {(r.extra?.k === "check" || ck) && <Item kick="Checkpoint" name={`${ck ? s.open[CK].ids.length : r.extra.n} mixed questions, ${c.check.minutes} minutes`} note="Everything you've learned so far, at the real exam's speed. No hints until you hand it in." cta={ck ? "Keep going" : "Start the clock"} act={() => open(CK)} />}
+        {real && <Official x={real} />}
+        {r.extra?.k === "rehearse" && r.extra.parts.map((x, i) => <Item key={x.k} kick={`Full rehearsal${r.extra.half ? `, ${r.extra.half}` : ""}`} name={extraName(x)} note={`${x.k === "exam" ? c.examNote.replace(/ Misses.*/, "") : `${c.essayNote}.`} ${i || r.extra.parts.length < 2 ? "Paper, pens and calculator out, phone in another room." : "Then a 10 minute break, then the written half."}`} cta="Go to it" act={() => onExams(x.k)} />)}
         {r.extra?.k === "essay" && essay && <li><div><small>Essay question, Unit {essay.unit}</small><b>{essay.title}</b><span>Write it out, then check yourself against the answer.</span></div><div className="c5-two"><button type="button" className="c5-btn soft" onClick={() => onFrq(essay.unit, essay.id)}>Open it</button><button type="button" className="c5-btn" onClick={() => update((x, d) => { x.frq[essay.id] = d; logOf(x, d).e = 1; })}>I did it</button></div></li>}
-        {r.extra && r.extra.k !== "essay" && <Item kick="The real thing" name={extraName(r.extra)} note={r.extra.k === "exam" ? c.examNote : c.essayNote} cta={c.beltTest ? (s.open[BT] && !s.open[BT].res ? "Keep going" : "Take the test") : "Go to it"} act={() => (c.beltTest ? open(BT) : onExams(r.extra.k))} />}
+        {r.extra && ["exam", "frqexam"].includes(r.extra.k) && <Item kick="The real thing" name={extraName(r.extra)} note={r.extra.k === "exam" ? c.examNote : c.essayNote} cta={c.beltTest ? (s.open[BT] && !s.open[BT].res ? "Keep going" : "Take the test") : "Go to it"} act={() => (c.beltTest ? open(BT) : onExams(r.extra.k))} />}
       </ol>
       {done && <p className="c5-lead">{r.off === 1 ? "The plan has already moved things over." : r.next && Number.isFinite(r.next) ? `The next new skill is ${fmt(r.next)}.` : "Everything is caught up."}</p>}</section>
     {(next || later.length > chance.length || (r.did && P.left.length > 0)) && done && <section className="c5-card c5-more"><h3>Still got gas in the tank?</h3><p>Anything extra you do today moves your finish date up.</p><div className="c5-row left">{next && r.off !== 1 && <button type="button" className="c5-btn" onClick={() => open(`l:${next}`)}>Learn another one: {SKILL[next].name}</button>}{later.length > 0 && <button type="button" className="c5-btn soft" onClick={() => open("m", later.slice(0, 10))}>{some(Math.min(10, later.length), "more second chance")}</button>}{!next && P.left.length > 0 && P.did.length >= MOST && <p>{MOST} new skills is the most for one day. More than that and they stop sticking. Go home, champ.</p>}</div></section>}
     {(!done || s.off[day]) && <p className="c5-off">{s.off[day] ? <button type="button" className="c5-link" onClick={() => off(0)}>Put today back on the plan</button> : <>Rough day? {lessons.length > 0 && !L.n && <><button type="button" className="c5-link" onClick={() => off(2)}>Just do reviews</button> or </>}<button type="button" className="c5-link" onClick={() => off(1)}>{lessons.length > 0 && !L.n ? "take" : "Take"} today off</button>. The plan moves things over.</>}</p>}</>;
+}
+
+/** A real past exam question: done on paper from the College Board's own page, then scored by the student with the official guidelines. */
+function Official({ x }) {
+  const [got, setGot] = useState(null), max = x.q.reduce((a, [, n]) => a + n, 0), sum = got?.reduce((a, n) => a + +n, 0);
+  return <li className="c5-real"><div><small>The real thing, straight from the College Board</small><b>{c.name} {x.name}</b><span>Open the {x.name.slice(0, 4)} free-response questions and do {x.q.length > 1 ? "these two" : "this one"} on paper, about 25 minutes. Then open the scoring guidelines for the same year and grade yourself like a stranger would.</span>
+    {got && <div className="c5-row left c5-setup">{x.q.map(([q, n], i) => <label key={q}>Points on Question {q}<select value={got[i]} onChange={(e) => setGot(got.map((v, j) => (j === i ? +e.target.value : v)))}>{Array.from({ length: n + 1 }, (_, k) => <option key={k} value={k}>{k} of {n}</option>)}</select></label>)}<button type="button" className="c5-btn" onClick={() => points(x.id, got)}>Save {sum} of {max}</button></div>}</div>
+    <div className="c5-two"><a className="c5-btn soft" href={c.officialUrl} target="_blank" rel="noreferrer">Open the questions</a>{!got && <button type="button" className="c5-btn" onClick={() => setGot(x.q.map(() => 0))}>Enter my points</button>}</div></li>;
 }
 
 /** Club 5 members only: the finished crest, their name and the day they got in. */
@@ -192,7 +216,7 @@ function Join({ s, day, css }) {
     <Setup pre={pre} day={day} onStart={start} /></section></div>;
 }
 
-return function Plan({ onRecord, onStudy, onLab, onFrq, onExams }) {
+return function Plan({ onRecord, onRecordAll, onStudy, onLab, onFrq, onExams }) {
   const s = usePlan(), day = today(), r = useMemo(() => c.report(s, day), [s, day]), [tab, setTab] = useState("today"), [view, setView] = useState(() => { try { return sessionStorage.getItem(VIEW) || ""; } catch { return ""; } }), name = getSession()?.name; // view: "", "l:9.1" (lesson page), "q:l:9.1" (its questions), "q:r:9.1", "q:m"
   useEffect(() => { try { sessionStorage.setItem(VIEW, view); } catch { /* private window */ } top(); }, [view, tab]);
   useEffect(() => { if (r && !r.inClub && r.club.every(([, ok]) => ok)) update((x, d) => { x.club = d; }); }, [r]);
@@ -200,9 +224,10 @@ return function Plan({ onRecord, onStudy, onLab, onFrq, onExams }) {
   const css = <style>{STYLE}</style>;
   if (!s.plan) return <Join {...{ s, day, css }} />;
   if (!r.P) return <div className="c5">{css}<RankBadge c={c} store={store} /><section className="c5-card"><h2>That's the final bell</h2><p className="c5-lead">You learned {r.every.filter((x) => x.level).length} skills and took on {r.seen} questions. Whatever the score says, you put in the work, and that part is yours.</p>{s.plan.weeks > 0 && <More s={s} day={day} />}</section><Belts r={r} /></div>;
-  const go = (key, ids) => { if (key === BT) { begin(key, testSet(s, BANK)); return setView(`q:${key}`); } if (key[0] === "l") return setView(s.open[key] && !s.open[key].res && Object.keys(s.open[key].a).length ? `q:${key}` : key); const id = key.slice(2); begin(key, key === "m" ? ids : setFor(s, id, day)); setView(`q:${key}`); };
+  const go = (key, ids) => { if (key === BT) { begin(key, testSet(s, BANK)); return setView(`q:${key}`); } if (key === CK) { if (!s.open[CK] || s.open[CK].res) begin(CK, checkSet(s, BANK, PICS)); return setView(`q:${CK}`); } if (key[0] === "l") return setView(s.open[key] && !s.open[key].res && Object.keys(s.open[key].a).length ? `q:${key}` : key); const id = key.slice(2); begin(key, key === "m" ? ids : setFor(s, id, day)); setView(`q:${key}`); };
   const round = view.startsWith("q:") ? view.slice(2) : "", o = round && s.open[round], lesson = !round && view[0] === "l" && SKILL[view.slice(2)] ? view.slice(2) : "", { plan } = r;
   if (o) { const [k, id] = round.split(":"), home = (again) => { setTab("today"); setView(typeof again === "string" ? `l:${again}` : ""); };
+    if (k === "k") return <div className="c5">{css}<RankBadge c={c} store={store} />{!o.res && <button type="button" className="c5-link" onClick={() => home()}>← Stop the clock and go back to today</button>}<Checkpoint {...{ c, name: round, o, store, onStudy }} find={(x) => FIND[x]} content={STUDY_CONTENT} questions={QUESTIONS} onAnswers={onRecordAll} onHome={home} /></div>;
     return <div className="c5">{css}<RankBadge c={c} store={store} />{o.res && o.shown ? <Result name={round} res={o.res} rank={r.rank} onHome={home} /> : <><button type="button" className="c5-link" onClick={() => home()}>← Save and go back to today</button><Round key={round} {...{ s, name: round, onRecord, onStudy }} label={k === "t" ? "The Black Belt Test" : k === "m" ? "Second chances" : k === "l" ? SKILL[id].name : (o.res ? o.res.old : s.c[id]?.cr) ? `Check-up: ${SKILL[id].name}` : `${STAGES[s.c[id]?.step] && !o.res ? STAGES[s.c[id].step] : ""} review: ${SKILL[id].name}`.trim()} onDone={() => { update((x) => { if (x.open[round]) x.open[round].shown = 1; }); top(); }} /></>}</div>; }
   if (lesson) return <div className="c5">{css}<RankBadge c={c} store={store} /><Lesson {...{ id: lesson, s, day, onStudy, onLab }} onBack={() => setView("")} onQuestions={() => { begin(`l:${lesson}`, lessonSet(s, BANK[lesson], day)); setView(`q:l:${lesson}`); }} /></div>;
   const tools = (d) => (d < day || d >= r.test ? null : <div className="c5-tools">{s.off[d] ? <button type="button" className="c5-btn soft" onClick={() => update((x) => { delete x.off[d]; })}>Put this day back</button> : <><button type="button" className="c5-btn soft" onClick={() => update((x) => { x.off[d] = 2; })}>Reviews only</button><button type="button" className="c5-btn soft" onClick={() => update((x) => { x.off[d] = 1; })}>Day off</button></>}</div>);
@@ -213,7 +238,7 @@ return function Plan({ onRecord, onStudy, onLab, onFrq, onExams }) {
     <div className="c5-stats"><div><b>{plan.learned} of {plan.total}</b>skills learned</div><div><b>{plan.ahead > 0 ? `${some(plan.ahead, "day")} ahead` : plan.ahead < 0 ? `${some(-plan.ahead, "day")} behind` : "On schedule"}</b>{plan.last ? `last new skill ${fmt(plan.last, { month: "short", day: "numeric" })}` : "every skill learned"}</div><div><b>{r.owing}</b>{r.owing === 1 ? "question" : "questions"} to clear</div><div><b>{some(plan.days, "day")}</b>{plan.weeks ? "to the finish line" : `to ${W.exam}`}</div></div>
     {plan.tight && <p className="c5-tight" role="status"><b>Straight talk: time is getting tight.</b> At this pace, {plan.late ? `${some(plan.late, "skill")} won't fit before the ${plan.weeks ? "finish line" : "exam"}` : "the last reviews land in the final week"}. An extra skill on a good day fixes it, or add one under "Change the plan" on the Calendar page.</p>}
     {tab === "today" && <Today {...{ s, r, day, onFrq, onExams }} open={go} />}
-    {tab === "cal" && <><Calendar r={r} tools={tools} start title="Calendar" /><Settings s={s} day={day} /></>}
+    {tab === "cal" && <><Calendar r={r} tools={tools} start title="Calendar" /><Scores r={r} /><Settings s={s} day={day} /></>}
     {tab === "belts" && <Belts r={r} onTest={c.beltTest && !r.P.left.length && r.best < c.five ? () => { setTab("today"); go(BT); } : null} />}</div>;
 };
 }

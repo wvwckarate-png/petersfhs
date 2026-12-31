@@ -10,6 +10,8 @@ the generated files by hand.
 - `build.mjs` — builds an exam file from a pool, balances answer positions, and runs checks (unit counts, figure validity, overlap with the practice bank, choice-length bias).
 - `v_*.mjs` + `verify.mjs` — independent recomputation of every numeric answer.
 - `pool2.mjs` + `p2figs2.mjs` — newer pool format (Physics 2 Exams 5–6): each wrong choice carries its own reason, and the builder writes the "Correct: (X) … (Y) is wrong because …" explanation for the final letters.
+- `dataq.mjs`, `bdata_*.mjs`, `cdata_*.mjs`, `pdata_a.mjs` + `build_data.mjs <hub>` — practice questions about graphs, tables and models (v9.57.0) → `src/hubs/<hub>/dataQuestions.js`. Ids like `3-d7`; append only.
+- `written.mjs`, `written_bio|chem|phys.mjs` + `build_written.mjs <hub>` — exam skill lessons (`skillLessons.js`, added to the end of a study guide section), written questions with graphs (`graphFrqs.js`, ids `frq-3-g1`) and point drills (`pointDrills.js`, ids `pd-1`). Append only.
 - `p2_replacements.mjs` — whole questions swapped into Physics 2 Exams 1–4 (new id = old id + "r"), applied by `apply_overrides.mjs`.
 - `apply_overrides.mjs` + `overrides/<hub>.json` — reviewed corrections (full per-choice explanations, fixed stems/choices/keys) applied by question id to the generated exam files; both build scripts re-run it automatically, so rebuilding an exam keeps the corrections.
 - `fixlen.py` — helper to rewrite a question's answer choices; `sheet.mjs` — renders a contact sheet of an exam's figures.

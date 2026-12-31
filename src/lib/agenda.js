@@ -34,6 +34,6 @@ export function brief(c, d, day) {
   const left = d === day ? c.r.todo : "";
   if (d < day || (d === day && !left)) return o.state === "did" ? { kind: "did", say: "done" } : null;
   const extra = (o.more || []).filter((x) => !/^✓|^Day off$|^Reviews only$/.test(x));
-  const parts = [o.fresh.length && `${o.fresh.length} new`, extra[0] && /exam|test/i.test(extra[0]) && (/exam/i.test(extra[0]) ? "exam" : "practice test"), extra[0] && /checkpoint/i.test(extra[0]) && "checkpoint", o.reviews.length && some(o.reviews.length, "review"), extra[0] && !/exam|test|checkpoint/i.test(extra[0]) && (c.id === "sat" ? "timed set" : "extra")].filter(Boolean);
-  return parts.length ? { kind: "todo", say: parts.slice(0, 2).join(", "), mark: extra[0] && /exam|test/i.test(extra[0]) ? "test" : o.fresh.length + o.reviews.length + extra.length } : left ? { kind: "todo", say: "to do", mark: "•" } : null;
+  const parts = [o.fresh.length && `${o.fresh.length} new`, extra[0] && /exam|test/i.test(extra[0]) && (/exam/i.test(extra[0]) ? "exam" : "practice test"), extra[0] && /rehearsal/i.test(extra[0]) && "rehearsal", extra[0] && /checkpoint/i.test(extra[0]) && "checkpoint", o.reviews.length && some(o.reviews.length, "review"), extra[0] && !/exam|test|checkpoint|rehearsal/i.test(extra[0]) && (c.id === "sat" ? "timed set" : "extra")].filter(Boolean);
+  return parts.length ? { kind: "todo", say: parts.slice(0, 2).join(", "), mark: extra[0] && /exam|test|rehearsal/i.test(extra[0]) ? "test" : o.fresh.length + o.reviews.length + extra.length } : left ? { kind: "todo", say: "to do", mark: "•" } : null;
 }

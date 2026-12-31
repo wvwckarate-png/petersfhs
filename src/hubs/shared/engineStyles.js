@@ -215,6 +215,14 @@ export function getEngineCSS(colors = {}) {
     .skillbox::before{content:""; position:absolute; left:22px; top:22px; width:50px; height:50px; border-radius:50%; background:var(--bx-deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3Ccircle cx='12' cy='12' r='1.2' fill='white'/%3E%3C/svg%3E") center/56% no-repeat; box-shadow:0 0 0 5px color-mix(in srgb, var(--violet) 22%, transparent), 0 4px 10px rgba(60,70,60,0.22);}
     .skillbox .tag-label{background:var(--bx-deep); color:#fff; font-size:12.5px; font-weight:800; letter-spacing:0.08em; line-height:1.4; padding:6px 15px; border-radius:14px; box-shadow:none;}
     .skillbox p{margin:0 0 10px;}
+    .vsteps{display:grid; gap:16px; margin:22px 0;}
+    .vstep{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:22px; align-items:center; background:var(--card); border:2px solid var(--sage-pill); border-radius:18px; padding:18px 22px;}
+    .vstep.plain{grid-template-columns:1fr;}
+    .vstep-n{display:inline-block; background:var(--sage-deep); color:#fff; border-radius:999px; padding:3px 14px; font:800 14px/1.5 'Nunito',sans-serif;}
+    .vstep h4{margin:9px 0 6px; font-family:'Manrope',sans-serif; font-weight:800; font-size:18.5px; line-height:1.3; color:var(--ink,#2E332E);}
+    .vstep p{margin:0 0 9px;} .vstep p:last-child{margin-bottom:0;}
+    .vstep-f svg{display:block; width:100%; height:auto;}
+    @media (max-width:820px){ .vstep{grid-template-columns:1fr; padding:16px; gap:12px;} }
     .worked{--bx:var(--sky); --bx-deep:color-mix(in srgb, var(--sky) 72%, #000); position:relative; overflow:hidden; background-image:repeating-conic-gradient(from 195deg at 100% 0%, color-mix(in srgb, var(--sky) 7%, transparent) 0 7deg, transparent 7deg 15deg), linear-gradient(135deg, var(--sky-pale), #fff 92%); background-color:var(--sky-pale); border:2.5px solid var(--sky); border-radius:20px; padding:24px 26px 20px 92px; margin:30px 0; min-height:88px; box-shadow:0 8px 20px rgba(60,70,60,0.10);}
     .worked::before{content:""; position:absolute; left:22px; top:22px; width:50px; height:50px; border-radius:50%; background:var(--bx-deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19l-4 1z'/%3E%3Cpath d='M14.5 6.5l3 3'/%3E%3C/svg%3E") center/56% no-repeat; box-shadow:0 0 0 5px color-mix(in srgb, var(--sky) 22%, transparent), 0 4px 10px rgba(60,70,60,0.22);}
     .worked .tag-label{background:var(--bx-deep); color:#fff; font-size:12.5px; font-weight:800; letter-spacing:0.08em; line-height:1.4; padding:6px 15px; border-radius:14px; box-shadow:none;}

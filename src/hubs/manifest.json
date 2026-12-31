@@ -69,47 +69,47 @@
     {
      "id": 9,
      "name": "Thermodynamics",
-     "mcq": 98,
+     "mcq": 104,
      "sections": 6
     },
     {
      "id": 10,
      "name": "Electric Force, Field & Potential",
-     "mcq": 97,
+     "mcq": 104,
      "sections": 7
     },
     {
      "id": 11,
      "name": "Electric Circuits",
-     "mcq": 95,
+     "mcq": 101,
      "sections": 9
     },
     {
      "id": 12,
      "name": "Magnetism & Electromagnetism",
-     "mcq": 96,
+     "mcq": 100,
      "sections": 4
     },
     {
      "id": 13,
      "name": "Geometric Optics",
-     "mcq": 110,
+     "mcq": 112,
      "sections": 4
     },
     {
      "id": 14,
      "name": "Waves, Sound & Physical Optics",
-     "mcq": 112,
+     "mcq": 117,
      "sections": 9
     },
     {
      "id": 15,
      "name": "Modern Physics",
-     "mcq": 99,
+     "mcq": 106,
      "sections": 9
     }
    ],
-   "mcqTotal": 707,
+   "mcqTotal": 744,
    "sectionTotal": 48
   },
   "biology": {
@@ -122,53 +122,53 @@
     {
      "id": 1,
      "name": "Chemistry of Life",
-     "mcq": 69,
+     "mcq": 83,
      "sections": 5
     },
     {
      "id": 2,
      "name": "Cell Structure and Function",
-     "mcq": 79,
+     "mcq": 93,
      "sections": 5
     },
     {
      "id": 3,
      "name": "Cellular Energetics",
-     "mcq": 77,
+     "mcq": 92,
      "sections": 5
     },
     {
      "id": 4,
      "name": "Cell Communication and Cell Cycle",
-     "mcq": 72,
+     "mcq": 86,
      "sections": 5
     },
     {
      "id": 5,
      "name": "Heredity",
-     "mcq": 73,
+     "mcq": 89,
      "sections": 5
     },
     {
      "id": 6,
      "name": "Gene Expression and Regulation",
-     "mcq": 82,
+     "mcq": 96,
      "sections": 6
     },
     {
      "id": 7,
      "name": "Natural Selection",
-     "mcq": 82,
+     "mcq": 97,
      "sections": 5
     },
     {
      "id": 8,
      "name": "Ecology",
-     "mcq": 88,
+     "mcq": 105,
      "sections": 6
     }
    ],
-   "mcqTotal": 622,
+   "mcqTotal": 741,
    "sectionTotal": 42
   },
   "chemistry": {
@@ -181,59 +181,59 @@
     {
      "id": 1,
      "name": "Atomic Structure and Properties",
-     "mcq": 76,
+     "mcq": 88,
      "sections": 8
     },
     {
      "id": 2,
      "name": "Compound Structure and Properties",
-     "mcq": 77,
+     "mcq": 89,
      "sections": 7
     },
     {
      "id": 3,
      "name": "Properties of Substances and Mixtures",
-     "mcq": 121,
+     "mcq": 135,
      "sections": 13
     },
     {
      "id": 4,
      "name": "Chemical Reactions",
-     "mcq": 71,
+     "mcq": 83,
      "sections": 9
     },
     {
      "id": 5,
      "name": "Kinetics",
-     "mcq": 73,
+     "mcq": 86,
      "sections": 11
     },
     {
      "id": 6,
      "name": "Thermochemistry",
-     "mcq": 76,
+     "mcq": 88,
      "sections": 9
     },
     {
      "id": 7,
      "name": "Equilibrium",
-     "mcq": 81,
+     "mcq": 96,
      "sections": 12
     },
     {
      "id": 8,
      "name": "Acids and Bases",
-     "mcq": 90,
+     "mcq": 105,
      "sections": 11
     },
     {
      "id": 9,
      "name": "Thermodynamics and Electrochemistry",
-     "mcq": 76,
+     "mcq": 88,
      "sections": 11
     }
    ],
-   "mcqTotal": 741,
+   "mcqTotal": 858,
    "sectionTotal": 91
   },
   "environmental": {

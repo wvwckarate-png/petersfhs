@@ -44,6 +44,18 @@ export function particleBoxes({ boxes, boxW = 150, boxH = 140, seed = 5, legend 
   return svg(W, H, b);
 }
 
+/** Particle boxes on a loose grid, so molecules never overlap. boxes: [{title, parts:[{kind, n}]}]; names = { A: "H", … } for the key. */
+export function gridBoxes({ boxes, boxW = 230, boxH = 170, cols = 4, rows = 3, seed = 3, names, W = 520 }) {
+  const R = rng(seed), gap = 24, x00 = (W - boxes.length * boxW - (boxes.length - 1) * gap) / 2, kinds = new Set(); let b = "";
+  boxes.forEach((bx, i) => {
+    const x0 = x00 + i * (boxW + gap), y0 = 34, cw = (boxW - 8) / cols, ch = (boxH - 8) / rows, cells = Array.from({ length: cols * rows }, (_, k) => k).map((k) => [R(), k]).sort((a, c) => a[0] - c[0]).map((x) => x[1]);
+    b += text(x0 + boxW / 2, 20, bx.title, { weight: 800, size: 14 }) + rect(x0, y0, boxW, boxH, { w: 1.8, fill: "#fff" });
+    for (const p of bx.parts) for (let k = 0; k < p.n; k++) { const c = cells.pop(); if (c === undefined) throw new Error("too many particles"); b += drawParticle(p.kind, x0 + 4 + cw * ((c % cols) + 0.5) + (R() - 0.5) * 6, y0 + 4 + ch * (Math.floor(c / cols) + 0.5) + (R() - 0.5) * 6, R() * Math.PI); for (const l of p.kind.replace(/\d/g, "")) kinds.add(l); }
+  });
+  let lx = x00; for (const k of [...kinds].sort()) { b += circle(lx + 7, boxH + 58, 7, { fill: ATOM[k], stroke: "#333", w: 1 }) + text(lx + 20, boxH + 62, "= " + (names?.[k] || "atom " + k), { anchor: "start", size: 12 }); lx += 100; }
+  return svg(W, boxH + 75, b);
+}
+
 /** Photoelectron spectrum. peaks: [{E (MJ/mol), n (relative height), label}] ; x axis reversed (high binding energy at left). */
 export function pesSpectrum({ peaks, xMax = 100, unit = "MJ/mol", xTicks }) {
   const W = 520, H = 280, mL = 56, mR = 24, mT = 24, mB = 54;

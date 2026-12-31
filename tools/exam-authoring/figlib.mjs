@@ -61,6 +61,7 @@ export function chart(o) {
     const col = s.color || [COL.a, COL.b, COL.c, COL.d, COL.e][i % 5];
     const P = s.pts.map(([x, y]) => [px(x), py(y)]);
     if (s.line !== false && P.length > 1) b += poly(P, { stroke: col, w: s.w || 2.2, dash: s.dash });
+    if (s.err) s.pts.forEach(([x, y], k) => { const e = Array.isArray(s.err) ? s.err[k] : s.err; if (e) b += line(px(x), py(y + e), px(x), py(y - e), { w: 1.4 }) + line(px(x) - 4, py(y + e), px(x) + 4, py(y + e), { w: 1.4 }) + line(px(x) - 4, py(y - e), px(x) + 4, py(y - e), { w: 1.4 }); });
     if (s.markers) P.forEach(([x, y]) => (b += circle(x, y, 3.8, { fill: s.hollow ? "#fff" : col, stroke: col, w: 1.8 })));
   });
   (o.annotations || []).forEach((a) => {

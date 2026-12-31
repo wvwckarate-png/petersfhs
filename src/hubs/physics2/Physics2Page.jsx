@@ -6,6 +6,8 @@ import { STUDY_CONTENT, UNITS, QUESTIONS, FRQ_CONTENT } from "./content";
 import RichText from "../shared/RichText";
 import Explanation from "../shared/Explanation";
 import PracticeFigures from "../shared/PracticeFigures";
+import { PointDrills } from "../shared/PointDrill";
+import DRILLS from "./pointDrills";
 import ChoiceHotkeys from "../shared/ChoiceHotkeys";
 import { StudyLink, StudyBackBar, useStudyReturn } from "../shared/studyLinks";
 import ExamEngine from "../shared/ExamEngine";
@@ -224,13 +226,12 @@ export default function Physics2Page() {
     planStore.outside(q.id, idx === q.correct, skillOf(q)); // misses come back in My Plan
   }
   // An answer from MCQ Practice or from My Plan. Practice exam questions that come back in the plan aren't part of the practice bank's totals.
-  function record({ q, bank, unit: u }, idx) {
-    if (bank) {
-      const next = { ...answered, [q.id]: { selected: idx, correct: idx === q.correct, ts: Date.now() } };
-      setAnswered(next);
-      persistAnswers(next);
-    }
-    logAttempt({ hub: "physics2", kind: "mcq", item: q.id, unit: String(u), chosen: idx, correct: idx === q.correct });
+  const record = (x, idx) => recordAll([[x, idx]]);
+  function recordAll(list) {
+    const next = { ...answered }, ts = Date.now(), own = list.filter(([x]) => x.bank);
+    for (const [{ q }, idx] of own) next[q.id] = { selected: idx, correct: idx === q.correct, ts };
+    if (own.length) { setAnswered(next); persistAnswers(next); }
+    for (const [{ q, unit: u }, idx] of list) logAttempt({ hub: "physics2", kind: "mcq", item: q.id, unit: String(u), chosen: idx, correct: idx === q.correct });
   }
 
   async function resetProgress(scopeUnitId) {
@@ -707,10 +708,11 @@ export default function Physics2Page() {
                 </div>
               ) : (
                 <div style={S.frqList}>
+                  <PointDrills key={unitId} list={DRILLS.filter((d) => d.unit === Number(unitId))} colors={EXAM_COLORS} onDone={planStore.drilled} />
                   {frqs.map((frq) => {
                     const isOpen = activeFrq === frq.id;
                     return (
-                      <div key={frq.id} style={S.frqCard} className="frq-card-hover">
+                      <div key={frq.id} id={frq.id} style={S.frqCard} className="frq-card-hover">
                         <button style={S.frqHeader} onClick={() => setActiveFrq(isOpen ? null : frq.id)} aria-expanded={isOpen}>
                           <div>
                             <div style={S.frqSource}>{frq.source}</div>
@@ -723,6 +725,7 @@ export default function Physics2Page() {
                         {isOpen && (
                           <div style={S.frqBody}>
                             <p style={S.frqPrompt}><RichText text={frq.prompt} /></p>
+                            <PracticeFigures q={frq} colors={EXAM_COLORS} />
                             {frq.parts.map((part, pIdx) => {
                               const key = `${frq.id}::${pIdx}`;
                               const revealed = frqSteps[key] || 0;
@@ -779,8 +782,8 @@ export default function Physics2Page() {
 
           {mode === "plan" && (
             <Suspense fallback={<div style={{ color: "#767F73", padding: 20 }}>Loading your plan…</div>}>
-              <Plan onRecord={record} onStudy={(u, sid) => openStudy(u, sid, "your plan")} onLab={() => setMode("lenslab")}
-                onFrq={(u, id) => { switchUnit(u); setActiveFrq(id); setMode("frq"); }} onExams={(k) => setMode(k === "exam" ? "exams" : "frqexams")} />
+              <Plan onRecord={record} onRecordAll={recordAll} onStudy={(u, sid) => openStudy(u, sid, "your plan")} onLab={() => setMode("lenslab")}
+                onFrq={(u, id) => { switchUnit(u); setActiveFrq(id); setMode("frq"); if (id) setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: "start" }), 120); }} onExams={(k) => setMode(k === "exam" ? "exams" : "frqexams")} />
             </Suspense>
           )}
 
