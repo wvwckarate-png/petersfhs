@@ -31,7 +31,7 @@ function clubs(before = {}) {
   return [
     { id: "sat", kind: "patch", name: "The 800 Club", area: "SAT Math", to: "/sat/math/club", started: t.length > 0, member: patches >= all, rank: r, n: patches, of: all, unit: "patch", units: "patches" },
     ...C5.map((c) => { const s = { c: {}, owe: {}, exams: {}, ...get(c.key), ...before[c.id] }, q = c.engine.rank(s); return { id: c.id, kind: "crest", c, name: c.words.club === "Club 5" ? "Club 5" : `The ${c.words.club}`, college: !!c.college, area: c.name, to: placeOf(c).route, started: !!s.plan || Object.keys(s.c).length > 0, waiting: !!before[c.id], member: !!s.club, rank: q, marks: q.marks, n: q.won, of: c.skills.length, unit: "skill won", units: "skills won" }; }),
-    { id: "wv", kind: "shoe", name: "The Horseshoe Club", area: "West Virginia History", to: "/high-school/wv-history", started: !!wv.plan || Object.keys(wv.c).length > 0, member: !!wv.club, rank: w, marks: w.stars, n: w.won, of: 62, unit: "lesson won", units: "lessons won" },
+    { id: "wv", kind: "shoe", name: "The Horseshoe Club", area: "West Virginia History", to: "/high-school/wv-history", started: !!wv.plan || Object.keys(wv.c).length > 0, member: !!wv.club, rank: w, marks: w.stars, n: w.won, of: w.per.reduce((n, x) => n + x.n, 0), unit: "lesson won", units: "lessons won" },
   ];
 }
 
