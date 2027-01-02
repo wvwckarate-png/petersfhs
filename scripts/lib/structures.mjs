@@ -21,9 +21,9 @@ function parseSvg(svg) {
   return { w, h, vb, inner };
 }
 
-export function molSvgParts(smiles) {
+export function molSvgParts(smiles, { plain } = {}) { // plain: draw a double bond with no stated E or Z as an ordinary double bond, not a crossed one
   const mol = OCL.Molecule.fromSmiles(smiles);
-  if (/=\[O\+\]|\[O\+\]=/.test(smiles)) for (let i = 0; i < mol.getAllBonds(); i++) if (mol.getBondType(i) === OCL.Molecule.cBondTypeCross) mol.setBondType(i, OCL.Molecule.cBondTypeDouble); // an oxonium has no E or Z worth drawing
+  if (plain || /=\[O\+\]|\[O\+\]=/.test(smiles)) for (let i = 0; i < mol.getAllBonds(); i++) if (mol.getBondType(i) === OCL.Molecule.cBondTypeCross) mol.setBondType(i, OCL.Molecule.cBondTypeDouble); // an oxonium has no E or Z worth drawing
   const n = mol.getAllAtoms();
   let avg = mol.getAverageBondLength();
   if (!avg || avg < 0.1) avg = 1.5;

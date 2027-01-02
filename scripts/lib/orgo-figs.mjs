@@ -4,6 +4,7 @@
 //        atoms are named by map number ([OH-:1]). Arrows: "1>2" lone pair on 1 makes a bond to 2 · "2-3>3" bond becomes a lone pair on 3 · "1-2>3" the bond's electrons, held by 2, make a bond to 3
 //        "1-2>2-3" the bond slides over · "1>1-2" lone pair becomes a pi bond · "r..." one-electron arrow · a trailing +20 or -20 sets which side it bows to.
 //        checkMech() applies the arrows of each panel and compares the result with the next panel, atom by atom.
+//        tag: { 2: "3 H" } writes a label beside atom 2. v: "y" or "n" shows a check or a cross in place of the step number.
 //   { grid: [[SMILES | "svg:..." | "rxn:...", title, note]], cols }   { menu: SMILES, name, rows: [[reagents, SMILES, note]] }
 //   { flow: [[question, answer if yes, color?, "yes" label?]], end: [text, color?] }   { table: [headers], rows: [[cell | "m:SMILES"]], w: [column shares] }
 import OCL from "openchemlib";
@@ -80,7 +81,7 @@ function place(panel, prev) {
   const nums = [...inner.matchAll(/<text x="([\d.]+)" y="([\d.]+)"[^>]*>([^<]*)</g)].map((m) => [+m[1], +m[2], m[3].length * 9]), X = pos.map((p) => p[0]).concat(nums.map((q) => q[0]), nums.map((q) => q[0] + q[2])), Y = pos.map((p) => p[1]).concat(nums.map((q) => q[1]), nums.map((q) => q[1] - 10));
   const at = {}; for (const [k, i] of Object.entries(id)) at[k] = { chg, p: pos[i], nb: adj[i].map((j) => pos[j]), hy: mol.getAtomLabel(i) !== "C" || tails.some((t) => t[0] === i) };
   const glow = []; if (prev) { const g = graph(prev).bo, h = graph(panel).bo; for (const k of Object.keys(h)) if ((g[k] || 0) < h[k] && k.split("-").every((q) => graph(prev).at[q])) glow.push(k.split("-").map((q) => at[q].p)); }
-  return { inner, at, glow, l: Math.min(...X) - 6, r: Math.max(...X) + 6, t: Math.min(...Y) - 8, b: Math.max(...Y) + 8 };
+  return { inner, at, glow, segs, l: Math.min(...X) - 6, r: Math.max(...X) + 6, t: Math.min(...Y) - 8, b: Math.max(...Y) + 8 };
 }
 function arrow(str, at) {
   const A = parseA(str), P = (k) => at[k].p, mid = (a, b) => [(P(a)[0] + P(b)[0]) / 2, (P(a)[1] + P(b)[1]) / 2], tgt = A.d ? mid(A.c, A.d) : P(A.c), src = A.b ? mid(A.a, A.b) : P(A.a);
@@ -94,15 +95,24 @@ function arrow(str, at) {
   const back = [c0[0] - tgt[0], c0[1] - tgt[1]], bl = Math.hypot(...back) || 1, off = A.d ? 3.5 : at[A.c].hy ? 10.5 : 6, e = [tgt[0] + (back[0] / bl) * off, tgt[1] + (back[1] / bl) * off], h = head(e[0], e[1], e[0] - c0[0], e[1] - c0[1], RED, 7.5, A.one), el = Math.hypot(e[0] - c0[0], e[1] - c0[1]) || 1, e2 = [e[0] - ((e[0] - c0[0]) / el) * 5, e[1] - ((e[1] - c0[1]) / el) * 5];
   return { s: `${dots}<path d="M${n1(s[0])} ${n1(s[1])} Q${n1(c0[0])} ${n1(c0[1])} ${n1(e2[0])} ${n1(e2[1])}" fill="none" stroke="${RED}" stroke-width="1.9" stroke-linecap="round"/>${h}`, pt: [c0, s].map((q) => [(q[0] + (src[0] + tgt[0]) / 2) / 2, (q[1] + (src[1] + tgt[1]) / 2) / 2]) };
 }
+const badge = (x, y, ok) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="12.5" fill="${ok ? "#2F855A" : "#C2410C"}"/><path d="${ok ? `M${n1(x - 5.5)} ${n1(y + 0.5)}l4 4.5l7.5 -9` : `M${n1(x - 4.5)} ${n1(y - 4.5)}l9 9m0 -9l-9 9`}" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+/** A small label beside an atom, placed in the widest open space around it. */
+function tagAt(at, k, t, segs, done) {
+  const o = at[k]; if (!o) throw new Error("tag on a missing atom " + k); const w = t.length * 5.9 + 9, h = 14.5, [X, Y] = o.p; let best = null;
+  const hit = (x, y, m) => x > m[0] - w / 2 - 1 && x < m[0] + w / 2 + 1 && y > m[1] - h / 2 - 1 && y < m[1] + h / 2 + 1;
+  for (const r of [14, 17, 20, 24, 28]) for (let i = 0; i < 24; i++) { const th = (i * Math.PI) / 12, c = [X + Math.cos(th) * (r + (o.hy ? 4 : 0) + Math.abs(Math.cos(th)) * (w / 2 - 6)), Y + Math.sin(th) * (r + (o.hy ? 4 : 0))]; let q = r + (o.nb.length ? Math.max(...o.nb.map((b) => (Math.cos(th) * (b[0] - X) + Math.sin(th) * (b[1] - Y)) / Math.hypot(b[0] - X, b[1] - Y))) * 7 : 0);
+    for (const [a, b] of segs) for (let u = 0; u <= 1; u += 0.1) if (hit(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, c)) q += 25; for (const p of Object.values(at)) if (p.hy && hit(p.p[0], p.p[1], [c[0], c[1]])) q += 40; else if (p.hy && Math.abs(p.p[0] - c[0]) < w / 2 + 9 && Math.abs(p.p[1] - c[1]) < h / 2 + 7) q += 40; for (const g of o.chg) if (Math.abs(g[0] - c[0]) < w / 2 + 6 && Math.abs(g[1] - c[1]) < h / 2 + 6) q += 40; for (const { b } of done) if (c[0] + w / 2 > b[0] && c[0] - w / 2 < b[2] && c[1] + h / 2 > b[1] && c[1] - h / 2 < b[3]) q += 40; for (const p of Object.values(at)) if (p !== o && Math.hypot(p.p[0] - c[0], p.p[1] - c[1]) < Math.hypot(X - c[0], Y - c[1]) + 4) q += 12; if (!best || q < best[0]) best = [q, c]; }
+  const [x, y] = best[1]; return { b: [x - w / 2 - 3, y - h / 2 - 3, x + w / 2 + 3, y + h / 2 + 3], s: `<rect x="${n1(x - w / 2)}" y="${n1(y - h / 2)}" width="${n1(w)}" height="${h}" rx="7.2" fill="#FFF3CC" stroke="#EAAA00" stroke-width="0.9"/><text x="${n1(x)}" y="${n1(y + 3.6)}" ${F} text-anchor="middle" font-size="10.2" font-weight="800" fill="#5C4300">${esc(t)}</text>` };
+}
 function mech(f, name) {
-  const cols = f.cols || (f.mech.length === 4 || f.mech.length === 2 ? 2 : Math.min(3, f.mech.length)), g = 14, w = (W - g * (cols - 1)) / cols, D = f.mech.map((p, i) => { const d = place(p, i && !p.fresh ? f.mech[i - 1] : null), ar = (p.a || []).map((x) => arrow(x, d.at)); for (const q of ar.flatMap((x) => x.pt)) { d.l = Math.min(d.l, q[0] - 6); d.r = Math.max(d.r, q[0] + 6); d.t = Math.min(d.t, q[1] - 6); d.b = Math.max(d.b, q[1] + 6); } return { ...d, ar }; });
+  const cols = f.cols || (f.mech.length === 4 || f.mech.length === 2 ? 2 : Math.min(3, f.mech.length)), g = 14, w = (W - g * (cols - 1)) / cols, D = f.mech.map((p, i) => { const d = place(p, i && !p.fresh ? f.mech[i - 1] : null), ar = (p.a || []).map((x) => arrow(x, d.at)); for (const q of ar.flatMap((x) => x.pt)) { d.l = Math.min(d.l, q[0] - 6); d.r = Math.max(d.r, q[0] + 6); d.t = Math.min(d.t, q[1] - 6); d.b = Math.max(d.b, q[1] + 6); } const tags = []; for (const [k, t] of Object.entries(p.tag || {})) tags.push(tagAt(d.at, k, t, d.segs, tags)); for (const q of tags) { d.l = Math.min(d.l, q.b[0]); d.t = Math.min(d.t, q.b[1]); d.r = Math.max(d.r, q.b[2]); d.b = Math.max(d.b, q.b[3]); } return { ...d, ar, tags }; });
   let y = 2, out = "";
   for (let i = 0; i < D.length; i += cols) {
     const row = D.slice(i, i + cols).map((d, k) => ({ d, p: f.mech[i + k], n: i + k + 1 })), rw = row.map(({ d }) => Math.min(Z, (w - 18) / (d.r - d.l))), bh = Math.max(...row.map(({ d }, k) => (d.b - d.t) * rw[k])), th = Math.max(...row.map(({ p }) => wrap(p.t, w - 52, 15).length)) * 20, nh = Math.max(...row.map(({ p }) => (p.n ? wrap(p.n, w - 28, 13.5).length * 13.5 * 1.32 : 0))), H = 16 + Math.max(th, 24) + 8 + bh + 12 + nh + 12;
     row.forEach(({ d, p, n }, k) => { const x = k * (w + g), z = rw[k]; if (z < 0.92) console.log(`  note: ${name} panel ${n} is squeezed to ${z.toFixed(2)}`);
-      out += box(x + 0.7, y, w - 1.4, H) + `<circle cx="${n1(x + 24)}" cy="${n1(y + 24)}" r="12.5" fill="${NAVY}"/>` + text(x + 24, y + 29, n, { s: 14, c: "#fff", a: "middle", b: 800 }) + para(x + 44, y + 29, p.t, w - 52, { s: 15, c: NAVY, b: 800 })[0];
+      out += box(x + 0.7, y, w - 1.4, H) + (p.v ? badge(x + 24, y + 24, p.v === "y") : `<circle cx="${n1(x + 24)}" cy="${n1(y + 24)}" r="12.5" fill="${NAVY}"/>` + text(x + 24, y + 29, n, { s: 14, c: "#fff", a: "middle", b: 800 })) + para(x + 44, y + 29, p.t, w - 52, { s: 15, c: NAVY, b: 800 })[0];
       const cx = x + w / 2 - ((d.l + d.r) / 2) * z, cy = y + 16 + Math.max(th, 24) + 8 + bh / 2 - ((d.t + d.b) / 2) * z;
-      out += `<g transform="translate(${n1(cx)} ${n1(cy)}) scale(${n1(z * 100) / 100})">${d.glow.map(([a, b]) => `<line x1="${n1(a[0])}" y1="${n1(a[1])}" x2="${n1(b[0])}" y2="${n1(b[1])}" stroke="#FFD75E" stroke-width="11" stroke-linecap="round"/>`).join("")}${d.inner}${d.ar.map((q) => q.s).join("")}</g>`;
+      out += `<g transform="translate(${n1(cx)} ${n1(cy)}) scale(${n1(z * 100) / 100})">${d.glow.map(([a, b]) => `<line x1="${n1(a[0])}" y1="${n1(a[1])}" x2="${n1(b[0])}" y2="${n1(b[1])}" stroke="#FFD75E" stroke-width="11" stroke-linecap="round"/>`).join("")}${d.inner}${d.ar.map((q) => q.s).join("")}${d.tags.map((q) => q.s).join("")}</g>`;
       if (p.n) out += para(x + w / 2, y + H - nh - 12 + 11, p.n, w - 28, { s: 13.5, c: GREY, a: "middle" })[0]; });
     y += H + g;
   }
@@ -145,4 +155,18 @@ export const drawFig = (name, f) => calm(draw(name, f));
 /** A small molecule for use inside a sentence or an answer choice. */
 // Alkenes whose shape is not the point are drawn trans instead of with a crossed double bond.
 const DRAW_AS = { "CC=CCCC": "C/C=C/CCC", "CC(N)=CC": "C/C(N)=C/C", "CCC=CO": "CC/C=C/O", "CC=CC=C": "C/C=C/C=C", "CC=CCBr": "C/C=C/CBr", "BrCC=CCBr": "BrC/C=C/CBr", "C=CC=CC=CC=C": "C=C/C=C/C=C/C=C", "C=CC=CC=C": "C=C/C=C/C=C", "CC=Nc1ccccc1": "C/C=N/c1ccccc1", "CCC=C(C)C=O": "CC/C=C(C)/C=O", "CC(=O)C=Cc1ccccc1": "CC(=O)/C=C/c1ccccc1", "CCN=C(C)Cl": "CC/N=C(C)/Cl", "CCC=CC": "CC/C=C/C", "CC=CC": "C/C=C/C", "CC=CBr": "C/C=C/Br", "CCC(C)=CC": "CC/C(C)=C/C", "CC=CC=O": "C/C=C/C=O", "C1=CC=CC=CC=C1": "C1=C\\C=C/C=C\\C=C/1" };
-export function inline(s) { s = DRAW_AS[s] || s; const p = molSvgParts(s), z = Math.min(1.15, 190 / p.w, 96 / p.h); return calm(`<svg class="cp-mol" role="img" aria-label="Chemical structure" width="${n1(p.w * z)}" height="${n1(p.h * z)}" viewBox="${p.vb}">${p.inner}</svg>`); }
+/** Redraws the tiny + and - signs as circled charges, in the clearest spot around their atom, and grows the picture to fit. */
+function bigCharges(p) {
+  const T = [...p.inner.matchAll(/<text x="([\d.]+)" y="([\d.]+)"([^>]*)>([^<]*)<\/text>/g)].map((m) => ({ all: m[0], x: +m[1], y: +m[2], t: m[4], col: /fill="([^"]+)"/.exec(m[3])?.[1] || "#000", small: /font-size="9"/.test(m[3]) })), sign = T.filter((t) => t.small && /^\d?[+-]$/.test(t.t)); if (!sign.length) return p;
+  const words = T.filter((t) => !sign.includes(t)).map((t) => ({ ...t, w: t.t.length * (t.small ? 5.5 : 10.5), h: t.small ? 7 : 10.5 })), segs = [...p.inner.matchAll(/<line x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"/g)].map((m) => m.slice(1).map(Number)), done = []; let [X, Y, W2, H2] = p.vb.split(" ").map(Number), R = X + W2, B = Y + H2, inner = p.inner;
+  for (const c of sign) {
+    const o = words.filter((t) => !t.small && !/^H$/.test(t.t)).sort((a, b) => Math.hypot(a.x + a.w - c.x, a.y - 5 - c.y) - Math.hypot(b.x + b.w - c.x, b.y - 5 - c.y))[0], cx = o.x + o.w / 2, cy = o.y - 5.1, r0 = c.t.length > 1 ? 6 : 4.6; let best = null;
+    for (const r of [11.5, 13, 15, 17.5]) for (let k = 0; k < 24; k++) { const x = cx + r * Math.cos((k * Math.PI) / 12), y = cy + r * Math.sin((k * Math.PI) / 12); let q = r * 0.6 + Math.hypot(x - c.x - 3, y - c.y + 4) * 0.06;
+      for (const [a, b, d, e] of segs) { const u = d - a, v = e - b, t = Math.max(0, Math.min(1, ((x - a) * u + (y - b) * v) / (u * u + v * v || 1))); q += Math.max(0, 7.4 - Math.hypot(x - a - t * u, y - b - t * v)) * 4; }
+      for (const w of words) { const dx = Math.max(w.x - x, 0, x - w.x - w.w), dy = Math.max(w.y - w.h - y, 0, y - w.y); q += Math.max(0, 5.4 - Math.hypot(dx, dy)) * 5; } for (const d of done) q += Math.max(0, 11 - Math.hypot(x - d[0], y - d[1])) * 4; if (!best || q < best[0]) best = [q, x, y]; }
+    const [, x, y] = best; done.push([x, y]); X = Math.min(X, x - r0 - 1.5); Y = Math.min(Y, y - r0 - 1.5); R = Math.max(R, x + r0 + 1.5); B = Math.max(B, y + r0 + 1.5);
+    inner = inner.replace(c.all, `<circle cx="${n1(x)}" cy="${n1(y)}" r="${r0}" fill="#fff" stroke="${c.col}" stroke-width="1"/>${c.t.length > 1 ? `<text x="${n1(x)}" y="${n1(y + 3)}" text-anchor="middle" font-size="8.5" font-weight="800" fill="${c.col}">${c.t.replace("-", "−")}</text>` : `<path d="M${n1(x - 2.4)} ${n1(y)}h4.8${c.t === "+" ? `M${n1(x)} ${n1(y - 2.4)}v4.8` : ""}" stroke="${c.col}" stroke-width="1.2" fill="none"/>`}`);
+  }
+  return { ...p, inner, vb: [X, Y, R - X, B - Y].map(n1).join(" "), w: n1(R - X), h: n1(B - Y) };
+}
+export function inline(s) { s = DRAW_AS[s] || s; const p = bigCharges(molSvgParts(s, { plain: true })), z = Math.min(1.15, 190 / p.w, 96 / p.h); return calm(`<svg class="cp-mol" role="img" aria-label="Chemical structure" width="${n1(p.w * z)}" height="${n1(p.h * z)}" viewBox="${p.vb}">${p.inner}</svg>`); }
